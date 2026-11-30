@@ -182,8 +182,8 @@
     },
     {
       id: "tuxedo_cat",
-      name: "새근새근 턱시도 고양이",
-      shortName: "턱시도 고양이",
+      name: "새근새근 까만 고양이",
+      shortName: "까만 고양이",
       category: "pet",
       categoryLabel: "🐾 동물",
       zoneLabel: "반려동물",
@@ -193,31 +193,23 @@
       defaultPlaced: false,
       defaultPos: { x: 224, y: 160 },
       badge: "인기",
-      description: "하얀 배와 차콜 털이 포근한 턱시도냥",
-      reactionQuote: "골골골... 턱시도 입고 새근새근 쉬고 있어요 🐱 (부스트 +5%)",
+      description: "창가에서 새근새근 낮잠 자는 까만 친구",
+      reactionQuote: "골골골... 따스한 햇살 아래서 낮잠 자는 까만 고양이 🐈‍⬛ (부스트 +5%)",
       cardBg: "#F3F1EE",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 58)">
-            <path d="M21 -3 C29 1, 32 11, 26 15 C21 18, 18 12, 20 7" fill="none" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M-24 0 C-27 -16, -15 -26, 2 -25 C17 -24, 26 -14, 23 0 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="M-14 0 C-14 -9, -1 -11, 10 -8 C15 -6, 17 -2, 16 0 Z" fill="#FEF9F1"/>
-            <ellipse cx="-14" cy="-1.2" rx="3.8" ry="2.1" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45"/>
-            <ellipse cx="-6.5" cy="-1.2" rx="3.6" ry="2.1" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45"/>
-            <g>
-              <path d="M-20 -20 L-23 -29 L-15 -23 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round"/>
-              <path d="M-10 -23 L-5 -30 L-3 -21 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round"/>
-              <path d="M-21.5 -8 C-24 -16, -19 -24, -11 -23 C-4 -23, -1 -16, -3 -8 C-5 -5, -19.5 -5, -21.5 -8 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M-19 -8.5 C-18 -13.5, -14 -14.5, -12 -12 C-10 -14.5, -6 -13.5, -5 -8.5 C-7 -5.8, -17 -5.8, -19 -8.5 Z" fill="#FEF9F1"/>
-              <path d="M-18 -15.2 Q-15.5 -12.8 -13 -15.2" fill="none" stroke="#FEF9F1" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M-11 -15.2 Q-8.5 -12.8 -6 -15.2" fill="none" stroke="#FEF9F1" stroke-width="1.4" stroke-linecap="round"/>
-              <polygon points="-13.1,-11.5 -10.9,-11.5 -12,-10.2" fill="#F09E96"/>
-              <ellipse cx="-17.5" cy="-11.5" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.82"/>
-              <ellipse cx="-6.5" cy="-11.5" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.82"/>
-              <line x1="-28" y1="-13" x2="-22.5" y2="-13" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round"/>
-              <line x1="-27" y1="-10" x2="-22.5" y2="-10.5" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round"/>
-            </g>
-          </g>
+          <line x1="12" y1="62" x2="88" y2="62" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round"/>
+          <path d="M28 62 C25 46, 38 36, 54 38 C68 39, 75 49, 72 62 Z" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M31 52 C29 44, 34 37, 42 38 C48 39, 51 45, 49 52" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round"/>
+          <path d="M32 41 L30 33 L37 38" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M42 38 L46 32 L48 40" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M35 46 Q37 48 39 46" stroke="#FEF9F1" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M42 46 Q44 48 46 46" stroke="#FEF9F1" stroke-width="1.7" stroke-linecap="round"/>
+          <line x1="26" y1="48" x2="31" y2="48" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="27" y1="51" x2="31" y2="50" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M70 59 C76 62, 78 69, 73 72 C69 74, 66 70, 68 66" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <text x="58" y="30" fill="#D97736" font-size="10" font-weight="700" font-family="sans-serif">z</text>
+          <text x="65" y="23" fill="#D97736" font-size="12" font-weight="700" font-family="sans-serif">Z</text>
         </svg>
       `
     },

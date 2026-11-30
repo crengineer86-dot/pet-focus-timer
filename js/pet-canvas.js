@@ -1818,48 +1818,30 @@
         `;
 
       case "tuxedo_cat":
-        // 새근새근 턱시도 고양이 (기존 id tuxedo_cat 호환): 낮잠 고양이 실루엣 기반 + 부드러운 차콜 털 + 하얀 배/턱/앞발
+        // 새근새근 까만 고양이 (기존 id tuxedo_cat 호환): 하얀 낮잠 고양이(window_cat)와 100% 동일한 조형·눈·귀·꼬리, 털 색상만 검은색으로 변경
         return `
           <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="22" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="tuxedo-visual">
-            <g data-part="tuxedo-body-wrap">
-              <!-- 걷기 상태일 때만 나오는 다리 (식빵 앞발과 상호 배타) -->
-              <g data-part="tuxedo-walk-legs" style="display:none;">
-                <line data-part="tux-leg-fl" x1="-14" y1="-2" x2="-15" y2="4.2" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-                <line data-part="tux-leg-fr" x1="-8" y1="-2" x2="-7" y2="4.2" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-                <line data-part="tux-leg-bl" x1="10" y1="-2" x2="9" y2="4.2" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-                <line data-part="tux-leg-br" x1="16" y1="-2" x2="17" y2="4.2" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              </g>
-              <path data-part="tuxedo-tail" d="M21 -3 C29 1, 32 11, 26 15 C21 18, 18 12, 20 7" fill="none" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
-              <!-- 차콜/블랙 턱시도 몸통 + 하얀 배 포인트 -->
-              <path d="M-24 0 C-27 -16, -15 -26, 2 -25 C17 -24, 26 -14, 23 0 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <path d="M-14 0 C-14 -9, -1 -11, 10 -8 C15 -6, 17 -2, 16 0 Z" fill="#FEF9F1" />
-              <!-- 정지·식빵·그루밍 시 표시되는 하얀 양말 앞발 (이동 시 자동 숨김) -->
-              <ellipse data-part="tuxedo-loaf-paw-l" cx="-14" cy="-1.2" rx="3.8" ry="2.1" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45" />
-              <ellipse data-part="tuxedo-groom-paw" cx="-6.5" cy="-1.2" rx="3.8" ry="2.1" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45" />
-              <g data-part="tuxedo-head">
-                <path d="M-20 -20 L-23 -29 L-15 -23 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M-10 -23 L-5 -30 L-3 -21 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M-21.5 -8 C-24 -16, -19 -24, -11 -23 C-4 -23, -1 -16, -3 -8 C-5 -5, -19.5 -5, -21.5 -8 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-                <!-- 턱시도 하얀 주둥이/턱 포인트 -->
-                <path d="M-19 -8.5 C-18 -13.5, -14 -14.5, -12 -12 C-10 -14.5, -6 -13.5, -5 -8.5 C-7 -5.8, -17 -5.8, -19 -8.5 Z" fill="#FEF9F1" />
-                <g data-part="tuxedo-eyes-open">
-                  <circle cx="-15.5" cy="-15.2" r="1.45" fill="#FEF9F1" />
-                  <circle cx="-15.5" cy="-15.2" r="0.8" fill="#1F1E1D" />
-                  <circle cx="-8.5" cy="-15.2" r="1.45" fill="#FEF9F1" />
-                  <circle cx="-8.5" cy="-15.2" r="0.8" fill="#1F1E1D" />
-                </g>
-                <g data-part="tuxedo-eyes-closed" style="display:none;">
-                  <path d="M-18 -15.2 Q-15.5 -12.8 -13 -15.2" fill="none" stroke="#FEF9F1" stroke-width="1.35" stroke-linecap="round" />
-                  <path d="M-11 -15.2 Q-8.5 -12.8 -6 -15.2" fill="none" stroke="#FEF9F1" stroke-width="1.35" stroke-linecap="round" />
-                </g>
-                <polygon points="-13.1,-11.5 -10.9,-11.5 -12,-10.2" fill="#F09E96" />
-                <ellipse cx="-17.5" cy="-11.5" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.84" />
-                <ellipse cx="-6.5" cy="-11.5" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.84" />
-                <line x1="-28" y1="-13" x2="-22.5" y2="-13" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
-                <line x1="-27" y1="-10" x2="-22.5" y2="-10.5" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
-              </g>
+            <!-- 걷기 상태일 때만 나타나는 사뿐사뿐 네 다리 -->
+            <g data-part="tuxedo-walk-legs" style="display:none;">
+              <line data-part="tux-leg-fl" x1="-14" y1="-2" x2="-15" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
+              <line data-part="tux-leg-fr" x1="-8" y1="-2" x2="-7" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
+              <line data-part="tux-leg-bl" x1="10" y1="-2" x2="9" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
+              <line data-part="tux-leg-br" x1="16" y1="-2" x2="17" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
             </g>
+            <path d="M-24 0 C-27 -16, -15 -26, 2 -25 C17 -24, 26 -14, 23 0 Z" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+            <g data-part="tuxedo-head">
+              <path d="M-21 -8 C-24 -16, -19 -24, -11 -23 C-4 -23, -1 -16, -3 -8" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M-20 -20 L-23 -29 L-15 -23" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+              <path d="M-10 -23 L-5 -30 L-3 -21" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+              <path d="M-18 -15 Q-15.5 -12.5 -13 -15" fill="none" stroke="#FEF9F1" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M-11 -15 Q-8.5 -12.5 -6 -15" fill="none" stroke="#FEF9F1" stroke-width="1.4" stroke-linecap="round" />
+              <line x1="-28" y1="-13" x2="-23" y2="-13" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+              <line x1="-27" y1="-10" x2="-23" y2="-10.5" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+            </g>
+            <!-- 그루밍(세수)할 때 볼 옆으로 올라오는 앞발 -->
+            <ellipse data-part="tuxedo-groom-paw" cx="-19" cy="-12" rx="3.5" ry="2.3" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.45" style="display:none;" />
+            <path data-part="tuxedo-tail" d="M21 -3 C29 1, 32 11, 26 15 C21 18, 18 12, 20 7" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
           </g>
           <g data-part="tuxedo-zzz" style="display:none;">
             <text x="8" y="-33" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
@@ -6316,40 +6298,31 @@
           visual.setAttribute("transform", `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
         }
 
-        const loafPawL = root.querySelector('[data-part="tuxedo-loaf-paw-l"]');
         const isMovingLegs = a.state === "walk" || a.state === "jump_arc";
         if (legs) {
           if (isMovingLegs) {
             legs.style.display = "block";
             if (a.state === "walk") {
               const s = Math.sin(a.walkPhase * 1.6) * 2.6;
-              root.querySelector('[data-part="tux-leg-fl"]')?.setAttribute("x2", String(-12 + s));
-              root.querySelector('[data-part="tux-leg-fr"]')?.setAttribute("x2", String(-5 - s));
-              root.querySelector('[data-part="tux-leg-bl"]')?.setAttribute("x2", String(7 - s));
-              root.querySelector('[data-part="tux-leg-br"]')?.setAttribute("x2", String(13 + s));
+              root.querySelector('[data-part="tux-leg-fl"]')?.setAttribute("x2", String(-14 + s));
+              root.querySelector('[data-part="tux-leg-fr"]')?.setAttribute("x2", String(-8 - s));
+              root.querySelector('[data-part="tux-leg-bl"]')?.setAttribute("x2", String(10 - s));
+              root.querySelector('[data-part="tux-leg-br"]')?.setAttribute("x2", String(16 + s));
             }
           } else {
             legs.style.display = "none";
           }
         }
-        // 이동 중에는 식빵 자세용 모은 앞발을 완전히 숨겨 걷는 다리와 겹치지 않게 상호 배타 처리
-        if (loafPawL) {
-          loafPawL.style.display = isMovingLegs ? "none" : "block";
-        }
-        if (groomPaw) {
-          groomPaw.style.display = isMovingLegs ? "none" : "block";
-        }
 
-        // 앞발로 세수(그루밍)
+        // 앞발로 얼굴 닦기(그루밍) — window_cat과 동일하게 그루밍할 때만 표시
         if (groomPaw && head) {
           if (!isMovingLegs && a.state === "play" && a.playType === 0) {
-            const rubY = -12 + Math.sin(elapsedSec * 12) * 2.8;
+            groomPaw.style.display = "block";
+            const rubY = -12 + Math.sin(elapsedSec * 12) * 2.5;
             groomPaw.setAttribute("cy", rubY.toFixed(1));
-            groomPaw.setAttribute("cx", "-19");
             head.setAttribute("transform", `rotate(${(Math.sin(elapsedSec * 6) * 5).toFixed(1)} -13 -15)`);
           } else {
-            groomPaw.setAttribute("cx", "-6.5");
-            groomPaw.setAttribute("cy", "-1.2");
+            groomPaw.style.display = "none";
             head.setAttribute("transform", "rotate(0)");
           }
         }
