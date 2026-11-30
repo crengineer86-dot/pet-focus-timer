@@ -128,6 +128,15 @@
     ...CLIMBER_PETS,
     ...FLYER_PETS
   ]);
+  // 포근한 펫 코트(rattan_basket) 이용 가능 동물 6종 (비행 2종·거북이 제외)
+  const PET_COT_ELIGIBLE_PETS = new Set([
+    "living_room_dog",
+    "window_cat",
+    "tuxedo_cat",
+    "white_rabbit",
+    "hamster_friend",
+    "welsh_corgi"
+  ]);
 
   /**
    * 4분할 창문의 3단 가로 창틀 라인 정의 (① 맨 윗틀 y=24, ② 가운데 가로창살 y=92, ③ 아래 창틀·선반 y=160)
@@ -255,7 +264,7 @@
     cozy_single_sofa:    { top: 48, bottom: 4,  left: 34, right: 34 },
     wooden_tea_table:    { top: 32, bottom: 4,  left: 25, right: 25 },
     vintage_turntable:   { top: 30, bottom: 4,  left: 23, right: 23 },
-    rattan_basket:       { top: 36, bottom: 4,  left: 24, right: 24 },
+    rattan_basket:       { top: 26, bottom: 5,  left: 32, right: 32 },
     mini_cactus_pot:     { top: 40, bottom: 4,  left: 14, right: 14 },
     tulip_glass_vase:    { top: 28, bottom: 28, left: 20, right: 20 },
     hanging_plant:       { top: 28, bottom: 24, left: 15, right: 15 },
@@ -2334,13 +2343,19 @@
         `;
 
       case "rattan_basket":
-        // 포근한 1인 빈백 쿠션 (기존 id rattan_basket 호환)
+        // 포근한 펫 코트 (쿠션 얹은 도그 코트 — 기존 id rattan_basket 호환)
+        // 바닥에서 짧은 프레임 다리로 떠 있고, 한쪽에 미니 쿠션이 얹혀 있으며 앞쪽 턱을 낮게 그려 동물이 올라가 누웠을 때 가리지 않음
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="22" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
-          <path d="M-21 -3 C-23 -14, -15 -26, -3 -32 C3 -35, 9 -32, 11 -26 C18 -20, 23 -11, 21 -3 C19 1, -19 1, -21 -3 Z" fill="#EFE4D4" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-          <path d="M-12 -24 C-10 -15, -4 -9, 6 -7" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
-          <path d="M-15 -10 C-7 -12, 4 -11, 13 -6" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
-          <path d="M-2 -31 C0 -27, 4 -25, 8 -25" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="30" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
+          <line x1="-22" y1="-11" x2="-22" y2="-2" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="22" y1="-11" x2="22" y2="-2" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M-28 -8 L-22 -18 L22 -18 L28 -8 Z" fill="#EFE5D6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+          <path d="M-21 -15 L21 -15" stroke="#D5C5AE" stroke-width="1.1" stroke-dasharray="3 2.5" stroke-linecap="round" />
+          <path d="M8 -15 C9 -21, 18 -22, 22 -17 C24 -14, 22 -10, 15 -10 C10 -10, 7 -12, 8 -15 Z" fill="#F8EDE0" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+          <path d="M12 -15.5 Q15.5 -14 18.5 -15.5" fill="none" stroke="#C8B69E" stroke-width="1.05" stroke-linecap="round" />
+          <rect x="-29" y="-9.5" width="58" height="3.2" rx="1.6" fill="#D8C3A5" stroke="#1F1E1D" stroke-width="1.6" />
+          <line x1="-25" y1="-6.3" x2="-26" y2="1" stroke="#1F1E1D" stroke-width="1.9" stroke-linecap="round" />
+          <line x1="25" y1="-6.3" x2="26" y2="1" stroke="#1F1E1D" stroke-width="1.9" stroke-linecap="round" />
         `;
 
       /* ================= [신규 식물·데코 8종] ================= */
@@ -2508,6 +2523,7 @@
       };
 
       this.dragState = null;
+      this.cotOccupantKey = null; // 포근한 펫 코트 1마리 전용 점유 상태
       this.initializedAnimalPositions = new Set();
       this.extraAnimalStates = new Map();
       this.toyRollStates = new Map();
@@ -2797,9 +2813,181 @@
 
       this.syncRoomLightingOverlay();
 
+      if (!nextOn) {
+        // 어둠 모드 전환 시 빈 펫 코트가 있으면 바닥의 가장 가까운 이용 가능 동물 1마리가 코트로 이동해 수면
+        this.assignNearestPetToCotForSleep();
+      }
+
       if (!silent && typeof this.onRoomLightChange === "function") {
         this.onRoomLightChange(nextOn);
       }
+    }
+
+    // ================= [포근한 펫 코트(rattan_basket) 1마리 전용 점유·휴식 제어] =================
+    getActivePetCotPosition() {
+      if (!this.placedItems.has("rattan_basket")) return null;
+      const pos = this.getCurrentItemPosition("rattan_basket");
+      return pos && !Number.isNaN(pos.x) && !Number.isNaN(pos.y) ? pos : null;
+    }
+
+    getPetCotRestSpot(itemId, cotPos = null) {
+      const cot = cotPos || this.getActivePetCotPosition();
+      if (!cot) return null;
+      // 강아지는 로컬 발끝이 y=+17 부근, 나머지 5종은 로컬 바닥 기준점(bottom center)이 y=0
+      // 코트 패브릭 중앙(쿠션 왼쪽 옆)에 몸통이 뜨거나 파묻히지 않고 자연스럽게 안착하도록 보정
+      const yOffset = itemId === "living_room_dog" ? 18 : 10.5;
+      return this.clampPositionForItem(cot.x - 4, cot.y - yOffset, itemId);
+    }
+
+    claimPetCot(petKey) {
+      if (!petKey || !this.getActivePetCotPosition()) return false;
+      if (this.cotOccupantKey && this.cotOccupantKey !== petKey) {
+        // 기존 점유자가 배치 해제되었으면 점유 자동 정리
+        if (!this.placedItems.has(this.cotOccupantKey)) {
+          this.cotOccupantKey = null;
+        } else {
+          return false;
+        }
+      }
+      this.cotOccupantKey = petKey;
+      return true;
+    }
+
+    releasePetCot(petKey = null) {
+      if (!petKey || this.cotOccupantKey === petKey) {
+        this.cotOccupantKey = null;
+      }
+    }
+
+    evictPetFromCotToFloor() {
+      if (!this.cotOccupantKey) return;
+      const key = this.cotOccupantKey;
+      this.cotOccupantKey = null;
+
+      if (key === "living_room_dog") {
+        const d = this.dog;
+        d.nextActionAfterWalk = null;
+        d.pendingPath = [];
+        const safe = this.resolveValidLandingPosition(
+          d.x,
+          Math.max(245, d.baseY + 18),
+          "living_room_dog"
+        );
+        d.x = safe.x;
+        d.baseY = safe.y;
+        d.y = safe.y;
+        d.state = "idle";
+        d.stateTimer = 2.0;
+        return;
+      }
+
+      const a = this.animals[key];
+      if (a) {
+        a.nextActionAfterWalk = null;
+        a.pendingPath = [];
+        const safe = this.resolveValidLandingPosition(a.x, Math.max(245, a.y + 12), key);
+        a.x = safe.x;
+        a.y = safe.y;
+        a.state = "idle";
+        a.stateTimer = 2.0;
+      }
+    }
+
+    assignNearestPetToCotForSleep() {
+      const cot = this.getActivePetCotPosition();
+      if (!cot) return null;
+
+      // 이미 누군가 점유 중이고 거실에 배치되어 있으면 그대로 유지
+      if (this.cotOccupantKey) {
+        if (this.placedItems.has(this.cotOccupantKey)) {
+          return this.cotOccupantKey;
+        }
+        this.cotOccupantKey = null;
+      }
+
+      const candidates = [];
+      // 1) 크로키 강아지
+      if (this.placedItems.has("living_room_dog")) {
+        const d = this.dog;
+        const dogBottom = ITEM_BOTTOM_OFFSET.living_room_dog || 17;
+        const onFloor = d.baseY + dogBottom > WINDOW_SILL_Y + 14;
+        if (onFloor && d.state !== "climb_ladder") {
+          candidates.push({
+            key: "living_room_dog",
+            id: "living_room_dog",
+            dist: Math.hypot(d.x - cot.x, d.baseY - cot.y),
+            isDog: true
+          });
+        }
+      }
+
+      // 2) 나머지 이용 가능 동물 5종 (고양이 2종, 토끼, 햄스터, 아기 오리)
+      PET_COT_ELIGIBLE_PETS.forEach((pid) => {
+        if (pid === "living_room_dog" || !this.placedItems.has(pid)) return;
+        const a = this.animals[pid];
+        if (!a || a.state === "climb_ladder" || a.state === "jump_arc" || a.state === "crouch_jump") {
+          return;
+        }
+        const offset = ITEM_BOTTOM_OFFSET[pid] || 0;
+        const onFloor = a.y + offset > WINDOW_SILL_Y + 14;
+        if (!onFloor) return;
+        candidates.push({
+          key: pid,
+          id: pid,
+          dist: Math.hypot(a.x - cot.x, a.y - cot.y),
+          isDog: false
+        });
+      });
+
+      if (candidates.length === 0) return null;
+      candidates.sort((c1, c2) => c1.dist - c2.dist);
+      const picked = candidates[0];
+      if (!this.claimPetCot(picked.key)) return null;
+
+      const restSpot = this.getPetCotRestSpot(picked.id, cot);
+      if (!restSpot) {
+        this.releasePetCot(picked.key);
+        return null;
+      }
+
+      if (picked.isDog) {
+        const d = this.dog;
+        d.pendingPath = [];
+        const dist = Math.hypot(restSpot.x - d.x, restSpot.y - d.baseY);
+        if (dist <= 6) {
+          d.x = restSpot.x;
+          d.baseY = restSpot.y;
+          d.y = restSpot.y;
+          d.nextActionAfterWalk = null;
+          d.state = "rest";
+          d.stateTimer = 11.0 + Math.random() * 5.0;
+        } else {
+          d.targetX = restSpot.x;
+          d.targetY = restSpot.y;
+          d.moveDir = restSpot.x >= d.x ? 1 : -1;
+          d.nextActionAfterWalk = "rest_on_cot";
+          d.state = "walk";
+        }
+      } else {
+        const a = this.animals[picked.id];
+        a.pendingPath = [];
+        a.pauseDuringWalk = 0;
+        const dist = Math.hypot(restSpot.x - a.x, restSpot.y - a.y);
+        if (dist <= 6) {
+          a.x = restSpot.x;
+          a.y = restSpot.y;
+          a.nextActionAfterWalk = null;
+          a.state = "rest";
+          a.stateTimer = 11.0 + Math.random() * 5.0;
+        } else {
+          a.targetX = restSpot.x;
+          a.targetY = restSpot.y;
+          a.moveDir = restSpot.x >= a.x ? 1 : -1;
+          a.nextActionAfterWalk = "rest_on_cot";
+          a.state = "walk";
+        }
+      }
+      return picked.key;
     }
 
     toggleRoomLights(opts = {}) {
@@ -3600,6 +3788,11 @@
             this.dragState.isDragging = true;
             el.classList.add("is-dragging");
             this.hideSpeechBubble();
+            if (this.dragState.itemId === "rattan_basket") {
+              this.evictPetFromCotToFloor();
+            } else if (this.cotOccupantKey === this.dragState.itemId) {
+              this.releasePetCot(this.dragState.itemId);
+            }
           }
 
           if (this.dragState.isDragging) {
@@ -3923,6 +4116,15 @@
       const dogEl = this.svg.querySelector("#dog-character");
       if (dogEl) {
         dogEl.style.display = this.placedItems.has("living_room_dog") ? "block" : "none";
+      }
+
+      // 포근한 펫 코트가 배치 해제되었거나 점유 동물이 제거되면 즉시 안전하게 바닥 복귀 및 점유 해제
+      if (this.cotOccupantKey) {
+        if (!this.placedItems.has("rattan_basket")) {
+          this.evictPetFromCotToFloor();
+        } else if (!this.placedItems.has(this.cotOccupantKey)) {
+          this.releasePetCot(this.cotOccupantKey);
+        }
       }
 
       this.renderExtraInstances();
@@ -4354,15 +4556,19 @@
       const sunbeam = this.svg?.querySelector("#scene-sunbeam");
 
       if (mode === "running") {
-        if (this.placedItems.has("beige_cushion")) {
-          const cushionPos = appStorage.getItemPosition("beige_cushion");
-          this.dog.targetX = cushionPos.x;
-          this.dog.targetY = cushionPos.y - 10;
+        // 집중 모드 시작 시 빈 펫 코트가 있으면 바닥의 가장 가까운 동물 1마리가 코트로 이동해 수면
+        const cotAssigned = this.assignNearestPetToCotForSleep();
+        if (cotAssigned !== "living_room_dog") {
+          if (this.placedItems.has("beige_cushion")) {
+            const cushionPos = appStorage.getItemPosition("beige_cushion");
+            this.dog.targetX = cushionPos.x;
+            this.dog.targetY = cushionPos.y - 10;
+          }
+          this.dog.state = "rest";
         }
-        this.dog.state = "rest";
         if (sunbeam) sunbeam.setAttribute("opacity", "1");
       } else {
-        if (this.dog.state === "rest") {
+        if (this.dog.state === "rest" && this.cotOccupantKey !== "living_room_dog") {
           this.dog.state = "idle";
           this.dog.stateTimer = 2.0;
         }
@@ -4752,6 +4958,24 @@
           break;
         }
 
+        case "rattan_basket": {
+          // 포근한 펫 코트: 비어 있으면 바닥의 가장 가까운 동물 1마리를 초대해 휴식·수면, 이미 점유 중이면 꿀잠 안내
+          if (this.cotOccupantKey && this.placedItems.has(this.cotOccupantKey)) {
+            this.showSmartSpeechBubble("펫 코트에서 새근새근 꿀잠 자는 중이에요 🛏️", el);
+          } else {
+            const invited = this.assignNearestPetToCotForSleep();
+            if (invited) {
+              this.showSmartSpeechBubble("폭신한 펫 코트로 쉬러 왔어요 🛏️", el);
+            } else {
+              this.showSmartSpeechBubble(
+                item?.reactionQuote || "폭신한 쿠션이 얹힌 아늑한 펫 코트 🛏️",
+                el
+              );
+            }
+          }
+          break;
+        }
+
         case "yellow_duck_toy": {
           this.duckSqueakTimer = 0.9;
           audioEngine.playPetReactionSound("bark");
@@ -5075,8 +5299,42 @@
      */
     pickNextDogState(targetDog = this.dog) {
       const d = targetDog || this.dog;
+      const isMainDog = d === this.dog;
+      if (isMainDog && this.cotOccupantKey === "living_room_dog") {
+        // 펫 코트 휴식이 끝나면 점유 해제 후 거실로 내려와 다음 행동 선택
+        this.releasePetCot("living_room_dog");
+      }
+
       const roll = Math.random();
       const hasCushion = this.placedItems.has("beige_cushion");
+      const dogBottomOffsetInit = ITEM_BOTTOM_OFFSET.living_room_dog || 17;
+      const dogOnSillInit = d.baseY + dogBottomOffsetInit <= WINDOW_SILL_Y + 12;
+
+      // 포근한 펫 코트(rattan_basket)가 비어 있고 강아지가 바닥에 있으면 일정 확률로 1마리 전용 점유 후 올라가 휴식
+      if (isMainDog && !dogOnSillInit && !this.cotOccupantKey && this.getActivePetCotPosition() && roll < 0.24) {
+        if (this.claimPetCot("living_room_dog")) {
+          const cotSpot = this.getPetCotRestSpot("living_room_dog");
+          if (cotSpot) {
+            const dist = Math.hypot(cotSpot.x - d.x, cotSpot.y - d.baseY);
+            if (dist <= 6) {
+              d.x = cotSpot.x;
+              d.baseY = cotSpot.y;
+              d.y = cotSpot.y;
+              d.state = "rest";
+              d.stateTimer = 8.5 + Math.random() * 5.0;
+            } else {
+              d.pendingPath = [];
+              d.targetX = cotSpot.x;
+              d.targetY = cotSpot.y;
+              d.moveDir = cotSpot.x >= d.x ? 1 : -1;
+              d.nextActionAfterWalk = "rest_on_cot";
+              d.state = "walk";
+            }
+            return;
+          }
+          this.releasePetCot("living_room_dog");
+        }
+      }
 
       // 거실에 방석·소파·텐트가 있으면 중복 배치된 모든 인스턴스 중 비어 있는 곳을 우선 선택해 낮잠(rest)
       const restFurnitureSpots = [];
@@ -5165,11 +5423,52 @@
      * - 웰시코기·토끼·고슴도치·거북이: 베이지 방석(beige_cushion) 위 낮잠·휴식 연동
      */
     pickNextAnimalState(itemId, a) {
+      const isPrimaryPet = this.animals[itemId] === a;
+      if (isPrimaryPet && this.cotOccupantKey === itemId) {
+        // 펫 코트 휴식이 끝나면 점유 해제 후 거실로 내려와 다음 행동 선택
+        this.releasePetCot(itemId);
+      }
+
       const bounds = this.getStageSvgBounds();
       const btn = this.getFocusButtonSvgMetrics();
       const roll = Math.random();
       const hasCushion = this.placedItems.has("beige_cushion");
       const cushionPos = hasCushion ? this.getCurrentItemPosition("beige_cushion") : null;
+
+      // 포근한 펫 코트(rattan_basket): 이용 가능 6종 중 바닥에 있는 동물이 비어 있을 때만 1마리 전용 점유 후 휴식
+      if (
+        isPrimaryPet &&
+        PET_COT_ELIGIBLE_PETS.has(itemId) &&
+        !this.cotOccupantKey &&
+        this.getActivePetCotPosition() &&
+        roll < 0.24
+      ) {
+        const curBar = this.getCurrentWindowBar(a.x, a.y, itemId);
+        const offset = ITEM_BOTTOM_OFFSET[itemId] || 0;
+        const onFloor = !curBar && a.y + offset > WINDOW_SILL_Y + 14;
+        if (onFloor && this.claimPetCot(itemId)) {
+          const cotSpot = this.getPetCotRestSpot(itemId);
+          if (cotSpot) {
+            const dist = Math.hypot(cotSpot.x - a.x, cotSpot.y - a.y);
+            if (dist <= 6) {
+              a.x = cotSpot.x;
+              a.y = cotSpot.y;
+              a.state = "rest";
+              a.stateTimer = 8.5 + Math.random() * 5.0;
+            } else {
+              a.pendingPath = [];
+              a.pauseDuringWalk = 0;
+              a.targetX = cotSpot.x;
+              a.targetY = cotSpot.y;
+              a.moveDir = cotSpot.x >= a.x ? 1 : -1;
+              a.nextActionAfterWalk = "rest_on_cot";
+              a.state = "walk";
+            }
+            return;
+          }
+          this.releasePetCot(itemId);
+        }
+      }
 
       // -----------------------------------------------------------------------
       // [A] 비행/고지대 그룹 (왕관앵무, 밤샘 아기 부엉이):
@@ -6000,6 +6299,10 @@
                 a.state = "wheel_run";
                 a.stateTimer = 3.4 + Math.random() * 2.6; // 3.4~6초 동안 쳇바퀴 안에서 신나게 달리기
                 this.wheelSpinTimer = Math.max(this.wheelSpinTimer, a.stateTimer);
+              } else if (a.nextActionAfterWalk === "rest_on_cot") {
+                a.nextActionAfterWalk = null;
+                a.state = "rest";
+                a.stateTimer = 8.5 + Math.random() * 5.5; // 포근한 펫 코트 위에서 1마리 전용 꿀잠
               } else if (a.nextActionAfterWalk === "rest_on_cushion") {
                 a.nextActionAfterWalk = null;
                 a.state = "rest";
@@ -6978,6 +7281,11 @@
               d.baseY = d.targetY;
               if (this.advanceEntityPath(d, true)) {
                 // 다음 경로(사다리 등반 또는 창틀/바닥 이동)로 자연스럽게 이어짐
+              } else if (d.nextActionAfterWalk === "rest_on_cot") {
+                d.nextActionAfterWalk = null;
+                d.state = "rest";
+                d.stateTimer = 8.5 + Math.random() * 5.5; // 포근한 펫 코트 위에서 1마리 전용 꿀잠
+                this.setDogLegs(0, dogGroup);
               } else if (d.nextActionAfterWalk === "rest_on_cushion") {
                 d.nextActionAfterWalk = null;
                 d.state = "rest";

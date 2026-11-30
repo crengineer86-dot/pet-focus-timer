@@ -1023,8 +1023,8 @@
     },
     {
       id: "rattan_basket",
-      name: "포근한 1인 빈백 쿠션",
-      shortName: "1인 빈백 쿠션",
+      name: "포근한 펫 코트",
+      shortName: "펫 코트",
       category: "furniture",
       categoryLabel: "💡 가구·조명",
       zoneLabel: "가구·조명",
@@ -1034,16 +1034,22 @@
       defaultPlaced: false,
       defaultPos: { x: 316, y: 375 },
       badge: "휴식",
-      description: "푹신하게 몸을 감싸주는 감성 1인 빈백 쿠션",
-      reactionQuote: "폭신폭신~ 몸이 사르르 녹는 1인 빈백 쿠션 🛋️ (부스트 +2%)",
+      description: "폭신한 쿠션이 얹힌 아늑한 반려동물 침대",
+      reactionQuote: "폭신한 쿠션이 얹힌 펫 코트! 동물 친구가 올라가 쉬러 와요 🛏️ (부스트 +2%)",
       cardBg: "#F5EDE1",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 62)">
-            <path d="M-21 -3 C-23 -14, -15 -26, -3 -32 C3 -35, 9 -32, 11 -26 C18 -20, 23 -11, 21 -3 C19 1, -19 1, -21 -3 Z" fill="#EFE4D4" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
-            <path d="M-12 -24 C-10 -15, -4 -9, 6 -7" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
-            <path d="M-15 -10 C-7 -12, 4 -11, 13 -6" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" opacity="0.55"/>
-            <path d="M-2 -31 C0 -27, 4 -25, 8 -25" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" opacity="0.55"/>
+          <g transform="translate(50, 56)">
+            <ellipse cx="0" cy="2" rx="31" ry="4" fill="rgba(31, 30, 29, 0.08)"/>
+            <line x1="-22" y1="-11" x2="-22" y2="-2" stroke="#1F1E1D" stroke-width="1.9" stroke-linecap="round"/>
+            <line x1="22" y1="-11" x2="22" y2="-2" stroke="#1F1E1D" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M-28 -8 L-22 -18 L22 -18 L28 -8 Z" fill="#EFE5D6" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M-21 -15 L21 -15" stroke="#D5C5AE" stroke-width="1.15" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+            <path d="M8 -15 C9 -21, 18 -22, 22 -17 C24 -14, 22 -10, 15 -10 C10 -10, 7 -12, 8 -15 Z" fill="#F8EDE0" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 -15.5 Q15.5 -14 18.5 -15.5" fill="none" stroke="#C8B69E" stroke-width="1.15" stroke-linecap="round"/>
+            <rect x="-29" y="-9.5" width="58" height="3.2" rx="1.6" fill="#D8C3A5" stroke="#1F1E1D" stroke-width="1.7"/>
+            <line x1="-25" y1="-6.3" x2="-26" y2="1" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="25" y1="-6.3" x2="26" y2="1" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round"/>
           </g>
         </svg>
       `
