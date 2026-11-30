@@ -26,7 +26,7 @@
   const LADDER_TOP_Y = WINDOW_SILL_Y; // 160
   const LADDER_BOTTOM_Y = 248;
 
-  // 소등 시 웜 다크 모드에서 은은한 원형 발광(radial glow)을 연출하는 상점 조명 소품
+  // 소등 시 어둠 오버레이 속에서 따뜻한 원형 발광을 연출하는 상점 조명 소품
   const LAMP_ITEM_IDS = new Set([
     "stand_lamp",
     "cloud_wall_lamp",
@@ -35,6 +35,15 @@
     "starlight_garland",
     "aroma_candle"
   ]);
+
+  const LAMP_GLOW_SPECS = {
+    stand_lamp: { dy: -26, maskRx: 102, maskRy: 98, glowRx: 86, glowRy: 82 },
+    cloud_wall_lamp: { dy: -2, maskRx: 84, maskRy: 68, glowRx: 70, glowRy: 54 },
+    crescent_mood_lamp: { dy: -17, maskRx: 78, maskRy: 78, glowRx: 64, glowRy: 64 },
+    mushroom_stand_lamp: { dy: -16, maskRx: 80, maskRy: 74, glowRx: 66, glowRy: 60 },
+    starlight_garland: { dy: 8, maskRx: 100, maskRy: 58, glowRx: 84, glowRy: 46 },
+    aroma_candle: { dy: -22, maskRx: 64, maskRy: 64, glowRx: 52, glowRy: 52 }
+  };
 
   // 동물별 이동/휴식 영역 분류
   const GROUND_ONLY_PETS = new Set([
@@ -314,20 +323,24 @@
     const yBot = WINDOW_SILL_Y;
     return `
       <defs>
-        <linearGradient id="${prefix}roomSunbeamGrad" x1="0.82" y1="0" x2="0.18" y2="1">
-          <stop offset="0%" stop-color="#FFD98E" stop-opacity="0.34"/>
-          <stop offset="48%" stop-color="#FFE6B0" stop-opacity="0.16"/>
+        <linearGradient id="${prefix}roomSunbeamGrad" x1="0.78" y1="0" x2="0.22" y2="1">
+          <stop offset="0%" stop-color="#FFE09C" stop-opacity="0.28"/>
+          <stop offset="32%" stop-color="#FFE8B5" stop-opacity="0.16"/>
+          <stop offset="68%" stop-color="#FFF0CC" stop-opacity="0.05"/>
           <stop offset="100%" stop-color="#FEF9F1" stop-opacity="0"/>
         </linearGradient>
+        <filter id="${prefix}roomSunbeamFeather" x="-25%" y="-15%" width="150%" height="145%">
+          <feGaussianBlur stdDeviation="8.5" />
+        </filter>
       </defs>
-      <g opacity="0.82" style="pointer-events:none;">
-        <!-- 창문 전체에서 바닥 왼쪽 사선으로 부드럽게 쏟아지는 메인 햇살 -->
-        <polygon points="122,${yBot} 258,${yBot} 166,392 18,358" fill="url(#${prefix}roomSunbeamGrad)">
-          ${animated ? '<animate attributeName="opacity" values="0.72;1;0.72" dur="5.8s" repeatCount="indefinite"/>' : ""}
+      <g opacity="0.88" filter="url(#${prefix}roomSunbeamFeather)" style="pointer-events:none;">
+        <!-- 창문 전체에서 바닥 왼쪽 사선으로 부드럽게 번지며 사라지는 메인 햇살 -->
+        <polygon points="124,${yBot - 2} 256,${yBot - 2} 174,386 24,354" fill="url(#${prefix}roomSunbeamGrad)">
+          ${animated ? '<animate attributeName="opacity" values="0.74;1;0.74" dur="6.2s" repeatCount="indefinite"/>' : ""}
         </polygon>
-        <!-- 창살 사이로 갈라져 내려오는 은은한 빛갈림 2줄기 -->
-        <polygon points="126,${yMid + 4} 186,${yMid + 4} 96,356 32,334" fill="url(#${prefix}roomSunbeamGrad)" opacity="0.52"/>
-        <polygon points="194,${yTop + 12} 254,${yTop + 12} 174,372 114,350" fill="url(#${prefix}roomSunbeamGrad)" opacity="0.48"/>
+        <!-- 창살 사이로 은은하게 스미는 빛갈림 2줄기 -->
+        <polygon points="128,${yMid + 4} 186,${yMid + 4} 102,350 38,328" fill="url(#${prefix}roomSunbeamGrad)" opacity="0.46"/>
+        <polygon points="194,${yTop + 14} 252,${yTop + 14} 178,366 118,344" fill="url(#${prefix}roomSunbeamGrad)" opacity="0.42"/>
       </g>
     `;
   }
@@ -811,16 +824,57 @@
         <stop offset="100%" stop-color="#FFB245" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}lampDarkAuraGrad" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#FFE082" stop-opacity="0.56"/>
-        <stop offset="42%" stop-color="#FFB74D" stop-opacity="0.28"/>
-        <stop offset="76%" stop-color="#E5893C" stop-opacity="0.10"/>
+        <stop offset="0%" stop-color="#FFE082" stop-opacity="0.52"/>
+        <stop offset="42%" stop-color="#FFB74D" stop-opacity="0.24"/>
+        <stop offset="76%" stop-color="#E5893C" stop-opacity="0.08"/>
         <stop offset="100%" stop-color="#D97736" stop-opacity="0"/>
       </radialGradient>
-      <radialGradient id="${prefix}ceilingLightConeGrad" cx="50%" cy="15%" r="65%">
-        <stop offset="0%" stop-color="#FFF3C4" stop-opacity="0.52"/>
-        <stop offset="55%" stop-color="#FFE29A" stop-opacity="0.16"/>
-        <stop offset="100%" stop-color="#FFE29A" stop-opacity="0"/>
+      <radialGradient id="${prefix}ceilingMaskRadialGrad" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.78"/>
+        <stop offset="36%" stop-color="#000000" stop-opacity="0.52"/>
+        <stop offset="70%" stop-color="#000000" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
+      <linearGradient id="${prefix}ceilingMaskConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.82"/>
+        <stop offset="34%" stop-color="#000000" stop-opacity="0.54"/>
+        <stop offset="68%" stop-color="#000000" stop-opacity="0.18"/>
+        <stop offset="92%" stop-color="#000000" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="${prefix}ceilingWarmConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+        <stop offset="0%" stop-color="#FFEAA8" stop-opacity="0.34"/>
+        <stop offset="30%" stop-color="#FFD480" stop-opacity="0.19"/>
+        <stop offset="66%" stop-color="#FFB95A" stop-opacity="0.06"/>
+        <stop offset="92%" stop-color="#FFA940" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#FFA940" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="${prefix}ceilingBulbHaloGrad" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.82"/>
+        <stop offset="36%" stop-color="#FFD980" stop-opacity="0.34"/>
+        <stop offset="72%" stop-color="#FFB954" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#FFA940" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${prefix}shopLampMaskGrad" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.88"/>
+        <stop offset="38%" stop-color="#000000" stop-opacity="0.58"/>
+        <stop offset="72%" stop-color="#000000" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${prefix}shopLampWarmOverlayGrad" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#FFE69B" stop-opacity="0.40"/>
+        <stop offset="38%" stop-color="#FFC460" stop-opacity="0.21"/>
+        <stop offset="72%" stop-color="#E8923A" stop-opacity="0.07"/>
+        <stop offset="100%" stop-color="#D97736" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${prefix}windowMaskGrad" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.38"/>
+        <stop offset="56%" stop-color="#000000" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="${prefix}ceilingConeBlur" x="-45%" y="-20%" width="190%" height="165%">
+        <feGaussianBlur stdDeviation="22" />
+      </filter>
       <radialGradient id="${prefix}sunbeamGrad" cx="50%" cy="30%" r="60%">
         <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.6"/>
         <stop offset="100%" stop-color="#FEF9F1" stop-opacity="0"/>
@@ -841,17 +895,18 @@
       view_summer_leaves: { inner: "#DCEEC2", mid: "#8CB374", op1: 0.26, op2: 0.10 },
       view_sunny_clouds: { inner: "#FFF0C6", mid: "#E8C588", op1: 0.30, op2: 0.12 }
     };
-    const p = palettes[viewId] || { inner: "#F5E4C8", mid: "#C8A984", op1: 0.22, op2: 0.08 };
+    if (!viewId || !palettes[viewId]) return "";
+    const p = palettes[viewId];
     const gradId = `${prefix}windowDarkAmbientGrad`;
     return `
       <defs>
-        <radialGradient id="${gradId}" cx="50%" cy="46%" r="54%">
+        <radialGradient id="${gradId}" cx="50%" cy="50%" r="48%">
           <stop offset="0%" stop-color="${p.inner}" stop-opacity="${p.op1}" />
           <stop offset="52%" stop-color="${p.mid}" stop-opacity="${p.op2}" />
           <stop offset="100%" stop-color="${p.mid}" stop-opacity="0" />
         </radialGradient>
       </defs>
-      <ellipse cx="190" cy="94" rx="134" ry="112" fill="url(#${gradId})" />
+      <ellipse cx="190" cy="94" rx="142" ry="120" fill="url(#${gradId})" />
     `;
   }
 
@@ -881,27 +936,51 @@
   }
 
   function getCeilingPendantLightMarkup() {
-    // 창문 우측 상단 천장(x=278)에서 내려오는 고정형 펜던트 거실등 + 손잡이 당김줄
-    const cx = 278;
+    // 창문 정중앙 최상단(cx=190)에 배치된 미니멀 펜던트 기본 천장등 (당김줄 없음 · 어둠 모드 시 개별 ON/OFF)
+    const cx = 190;
     return `
-      <g id="ceiling-pendant-light" role="button" tabindex="0" aria-label="거실 천장등 켜기/끄기" style="cursor:pointer; touch-action:none; pointer-events:auto;">
-        <!-- 점등 시 은은한 하향 빛 번짐 -->
-        <ellipse id="ceiling-light-cone" cx="${cx}" cy="44" rx="44" ry="30" fill="url(#ceilingLightConeGrad)" style="pointer-events:none;" />
-        <!-- 천장 연결 얇은 전선 -->
-        <line class="ceiling-stroke" x1="${cx}" y1="${VIEWBOX_MIN_Y - 8}" x2="${cx}" y2="2" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+      <!-- 천장 연결 얇은 전선 (클릭 히트박스에 영향을 주지 않도록 분리) -->
+      <line id="ceiling-pendant-wire" class="ceiling-stroke" x1="${cx}" y1="${VIEWBOX_MIN_Y - 320}" x2="${cx}" y2="-13" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" style="pointer-events:none;" />
+      <g id="ceiling-pendant-light" role="button" tabindex="0" aria-label="중앙 천장등 켜기/끄기" aria-pressed="true" style="cursor:pointer; touch-action:none; pointer-events:auto; outline:none; -webkit-tap-highlight-color:transparent;">
         <!-- 소켓 캡 -->
-        <rect class="ceiling-stroke ceiling-shade-fill" x="${cx - 3.5}" y="1.5" width="7" height="4.5" rx="1.5" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.4" />
+        <rect class="ceiling-stroke ceiling-cap-fill" x="${cx - 3.5}" y="-14" width="7" height="4.2" rx="1.5" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.35" />
         <!-- 전구 알 -->
-        <circle class="ceiling-stroke ceiling-bulb-fill" cx="${cx}" cy="18.5" r="3.4" fill="#FFE694" stroke="#1F1E1D" stroke-width="1.3" />
+        <circle class="ceiling-stroke ceiling-bulb-fill" cx="${cx}" cy="4.2" r="3.5" fill="#FFF2C2" stroke="#1F1E1D" stroke-width="1.25" />
         <!-- 미니멀 돔 갓 -->
-        <path class="ceiling-stroke ceiling-shade-fill" d="M${cx - 14} 17 C${cx - 14} 7.5, ${cx - 7.5} 5, ${cx} 5 C${cx + 7.5} 5, ${cx + 14} 7.5, ${cx + 14} 17 Z" fill="#FFF7E4" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-        <!-- 당김줄 + 손잡이 구슬 (원터치 / 아래로 당겨서 조작) -->
-        <g id="ceiling-pull-cord-group">
-          <line class="ceiling-stroke" x1="${cx + 7.5}" y1="17" x2="${cx + 7.5}" y2="39" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
-          <circle class="ceiling-cord-bead" cx="${cx + 7.5}" cy="41.8" r="3.1" fill="#D97736" stroke="#1F1E1D" stroke-width="1.35" />
+        <path class="ceiling-stroke ceiling-shade-fill" d="M${cx - 14.5} 3 C${cx - 14.5} -6.5, ${cx - 7.8} -10, ${cx} -10 C${cx + 7.8} -10, ${cx + 14.5} -6.5, ${cx + 14.5} 3 Z" fill="#FFF7E4" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+        <!-- 터치 편의를 위한 투명 히트 영역 -->
+        <rect x="${cx - 24}" y="-20" width="48" height="34" fill="transparent" />
+      </g>
+    `;
+  }
+
+  function getWallSwitchMarkup() {
+    // 창문 우측 여유 벽면(x=277, y=124)의 미니멀 똑딱이 벽 스위치 (거실 전체 밝음/어둠 전환)
+    const sx = 277;
+    const sy = 124;
+    return `
+      <g id="room-wall-switch" role="button" tabindex="0" aria-label="거실 조명 벽 스위치" aria-pressed="true" style="cursor:pointer; touch-action:none; pointer-events:auto; outline:none; -webkit-tap-highlight-color:transparent;">
+        <!-- 스위치 외곽 플레이트 -->
+        <rect class="wall-switch-plate" x="${sx - 8.5}" y="${sy - 12.5}" width="17" height="25" rx="3.2" fill="#FFFDF8" stroke="#1F1E1D" stroke-width="1.45" />
+        <!-- 상·하단 미세 나사 점 -->
+        <circle class="wall-switch-screw" cx="${sx}" cy="${sy - 9.3}" r="0.85" fill="#8C8378" />
+        <circle class="wall-switch-screw" cx="${sx}" cy="${sy + 9.3}" r="0.85" fill="#8C8378" />
+        <!-- 똑딱이 로커 하우징 -->
+        <rect class="wall-switch-well" x="${sx - 4}" y="${sy - 6.6}" width="8" height="13.2" rx="1.6" fill="#EFE7D8" stroke="#1F1E1D" stroke-width="1.2" />
+        <!-- ON 상태 (밝은 거실: 위쪽 돌출 + 아래쪽 눌림 음영 + 상단 오렌지 점) -->
+        <g id="wall-switch-on-group">
+          <rect x="${sx - 3.3}" y="${sy + 0.2}" width="6.6" height="5.8" rx="1" fill="#DDD2BF" />
+          <line x1="${sx - 3.3}" y1="${sy + 0.2}" x2="${sx + 3.3}" y2="${sy + 0.2}" stroke="#1F1E1D" stroke-width="1.05" />
+          <circle cx="${sx}" cy="${sy - 3.3}" r="1.15" fill="#D97736" />
         </g>
-        <!-- 터치/드래그 편의를 위한 투명 히트 영역 -->
-        <rect x="${cx - 22}" y="${VIEWBOX_MIN_Y}" width="46" height="98" fill="transparent" />
+        <!-- OFF 상태 (어두운 거실: 아래쪽 돌출 + 위쪽 눌림 음영 + 은은한 야간 표시 점) -->
+        <g id="wall-switch-off-group" style="display:none;">
+          <rect x="${sx - 3.3}" y="${sy - 6}" width="6.6" height="5.8" rx="1" fill="#4B3E34" />
+          <line x1="${sx - 3.3}" y1="${sy - 0.2}" x2="${sx + 3.3}" y2="${sy - 0.2}" stroke="#231B16" stroke-width="1.05" />
+          <circle class="wall-switch-night-dot" cx="${sx}" cy="${sy + 3.3}" r="1.25" fill="#F2AE57" />
+        </g>
+        <!-- 모바일 원터치 여유 히트 영역 -->
+        <rect x="${sx - 19}" y="${sy - 22}" width="38" height="44" fill="transparent" />
       </g>
     `;
   }
@@ -1768,12 +1847,21 @@
           <clipPath id="main_windowGlassClip">
             <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" />
           </clipPath>
+          <!-- 어둠 모드 시 천장등·상점 조명·창문 빛이 어둠 막을 자연스럽게 뚫고 나오는 동적 마스크 -->
+          <mask id="room-darkness-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2400" height="2600">
+            <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
+            <g id="darkness-mask-window" style="display:none;">
+              <ellipse cx="190" cy="92" rx="116" ry="102" fill="url(#windowMaskGrad)" />
+            </g>
+            <g id="darkness-mask-ceiling">
+              <polygon points="178,4 202,4 388,430 -8,430" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+              <ellipse cx="190" cy="148" rx="228" ry="240" fill="url(#ceilingMaskRadialGrad)" opacity="0.92" />
+            </g>
+            <g id="darkness-mask-lamps"></g>
+          </mask>
         </defs>
 
         <ellipse id="scene-sunbeam" cx="190" cy="245" rx="150" ry="110" fill="url(#sunbeamGrad)" opacity="0" style="pointer-events:none;" />
-
-        <!-- ================= [소등 시 창문 주변 달빛·배경빛 은은한 발광 레이어] ================= -->
-        <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
 
         <!-- ================= [창밖 풍경 레이어: 4각 창문 유리 안쪽에만 마스킹 (미착용 시 빈 창문)] ================= -->
         <g id="window-view-layer" clip-path="url(#main_windowGlassClip)" style="pointer-events:none;"></g>
@@ -1789,11 +1877,8 @@
         <!-- ================= [거실 우측 고정 원목 사다리: 1층 바닥 ↔ 2층 창틀 가로선 연결] ================= -->
         ${getFixedWoodenLadderMarkup()}
 
-        <!-- ================= [1번 뭉게구름 맑은 날 전용: 창살을 넘어 방 안 바닥으로 비추는 은은한 햇살 내림] ================= -->
+        <!-- ================= [1번 뭉게구름 맑은 날 전용: 창살을 넘어 방 안 바닥으로 부드럽게 퍼지는 햇살] ================= -->
         <g id="window-sunbeam-layer" style="pointer-events:none;"></g>
-
-        <!-- ================= [거실 상단 고정형 펜던트 천장등 + 당김줄 (원터치/당기기 점등·소등)] ================= -->
-        ${getCeilingPendantLightMarkup()}
 
         <!-- ================= [드래그 시 3단 가로 창틀(y=24, 92, 160)에만 표시되는 자석 가이드선] ================= -->
         <g id="snap-guides-layer" style="pointer-events:none;">
@@ -1815,35 +1900,68 @@
           ${this.getDuplicateDogMarkup()}
         </g>
         <g id="extra-instances-layer"></g>
+
+        <!-- ================= [레이어 4: 소등(어둠 모드) 반투명 웜 다크 오버레이 막 + 따뜻한 조명 발광 합성] ================= -->
+        <g id="room-darkness-overlay" style="pointer-events:none;">
+          <rect id="room-darkness-veil" x="-1000" y="-1000" width="2400" height="2600" fill="rgba(20, 13, 8, 0.78)" mask="url(#room-darkness-mask)" />
+        </g>
+        <g id="room-warm-glow-overlay" style="pointer-events:none;">
+          <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
+          <g id="ceiling-warm-cone-group" style="pointer-events:none;">
+            <polygon points="177,4 203,4 382,420 -2,420" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
+            <ellipse cx="190" cy="12" rx="52" ry="38" fill="url(#ceilingBulbHaloGrad)" />
+          </g>
+          <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
+        </g>
+
+        <!-- ================= [레이어 5: 중앙 기본 천장등 + 벽 스위치 (항상 어둠 막 위에서 터치 가능)] ================= -->
+        ${getCeilingPendantLightMarkup()}
+        ${getWallSwitchMarkup()}
       `;
 
       this.roomLightsOn = true;
+      this.ceilingLightOn = true;
       this.syncPositionsFromStorage();
       this.applyPlacedItemsVisibility();
-      this.bindCeilingLightEvents();
+      this.bindRoomLightControls();
+      this.syncRoomLightingOverlay();
     }
 
-    setRoomLights(isOn, { animatePull = true, silent = false } = {}) {
+    setRoomLights(isOn, { silent = false } = {}) {
       const nextOn = Boolean(isOn);
       this.roomLightsOn = nextOn;
       document.body.classList.toggle("room-lights-off", !nextOn);
 
-      if (animatePull && this.svg) {
-        const cordGroup = this.svg.querySelector("#ceiling-pull-cord-group");
-        if (cordGroup) {
-          cordGroup.style.transform = "";
-          cordGroup.classList.remove("is-springing");
-          void cordGroup.getBoundingClientRect();
-          cordGroup.classList.add("is-springing");
+      if (!nextOn) {
+        // 거실이 어두워지면 중앙 기본 천장등은 기본 ON 상태로 켜짐
+        this.ceilingLightOn = true;
+        document.body.classList.remove("ceiling-light-off");
+      } else {
+        document.body.classList.remove("ceiling-light-off");
+      }
+
+      if (this.svg) {
+        const sw = this.svg.querySelector("#room-wall-switch");
+        const onGroup = this.svg.querySelector("#wall-switch-on-group");
+        const offGroup = this.svg.querySelector("#wall-switch-off-group");
+        if (sw) sw.setAttribute("aria-pressed", String(nextOn));
+        if (onGroup) onGroup.style.display = nextOn ? "inline" : "none";
+        if (offGroup) offGroup.style.display = nextOn ? "none" : "inline";
+
+        const lampEl = this.svg.querySelector("#ceiling-pendant-light");
+        if (lampEl) lampEl.setAttribute("aria-pressed", String(this.ceilingLightOn));
+
+        // 소등 시 배치된 아로마 캔들 불꽃 표시 보정
+        if (!nextOn) {
+          this.svg.querySelectorAll('[data-part="candle-flame-aroma_candle"]').forEach((fl) => {
+            const root = fl.closest('[data-item-id="aroma_candle"]');
+            const isLit = root?.dataset.lampLit !== "false";
+            if (isLit) fl.style.display = "block";
+          });
         }
       }
 
-      // 소등 시 배치된 조명 소품의 아로마 캔들 불꽃도 함께 켜진 상태로 표시
-      if (!nextOn && this.svg) {
-        this.svg.querySelectorAll('[data-part="candle-flame-aroma_candle"]').forEach((fl) => {
-          fl.style.display = "block";
-        });
-      }
+      this.syncRoomLightingOverlay();
 
       if (!silent && typeof this.onRoomLightChange === "function") {
         this.onRoomLightChange(nextOn);
@@ -1851,70 +1969,151 @@
     }
 
     toggleRoomLights(opts = {}) {
-      this.setRoomLights(!this.roomLightsOn, { animatePull: true, ...opts });
+      this.setRoomLights(!this.roomLightsOn, opts);
       return this.roomLightsOn;
     }
 
-    bindCeilingLightEvents() {
+    setCeilingLight(isOn) {
+      const nextOn = Boolean(isOn);
+      this.ceilingLightOn = nextOn;
+      document.body.classList.toggle("ceiling-light-off", !this.roomLightsOn && !nextOn);
       const lampEl = this.svg?.querySelector("#ceiling-pendant-light");
-      const cordGroup = this.svg?.querySelector("#ceiling-pull-cord-group");
-      if (!lampEl || lampEl.dataset.bound === "true") return;
-      lampEl.dataset.bound = "true";
+      if (lampEl) {
+        lampEl.setAttribute("aria-pressed", String(nextOn));
+      }
+      this.syncRoomLightingOverlay();
+    }
 
-      let pulling = false;
-      let startClientY = 0;
-      let maxPullY = 0;
-      let activePointerId = null;
+    toggleCeilingLight() {
+      if (this.roomLightsOn) return this.ceilingLightOn;
+      this.setCeilingLight(!this.ceilingLightOn);
+      return this.ceilingLightOn;
+    }
 
-      const onPointerDown = (e) => {
-        if (e.button !== undefined && e.button !== 0) return;
-        e.stopPropagation();
-        pulling = true;
-        activePointerId = e.pointerId;
-        startClientY = e.clientY;
-        maxPullY = 0;
-        if (cordGroup) {
-          cordGroup.classList.remove("is-springing");
-        }
-        try {
-          lampEl.setPointerCapture(e.pointerId);
-        } catch (_) {}
-      };
+    syncRoomLightingOverlay() {
+      if (!this.svg) return;
 
-      const onPointerMove = (e) => {
-        if (!pulling || (activePointerId !== null && e.pointerId !== activePointerId)) return;
-        const dy = Math.max(0, Math.min(18, (e.clientY - startClientY) * 0.55));
-        if (dy > maxPullY) maxPullY = dy;
-        if (cordGroup) {
-          cordGroup.style.transform = `translateY(${dy.toFixed(1)}px)`;
-        }
-      };
+      const ceilingMask = this.svg.querySelector("#darkness-mask-ceiling");
+      const ceilingCone = this.svg.querySelector("#ceiling-warm-cone-group");
+      const windowMask = this.svg.querySelector("#darkness-mask-window");
+      const showCeiling = !this.roomLightsOn && this.ceilingLightOn;
+      if (ceilingMask) {
+        ceilingMask.style.display = showCeiling ? "inline" : "none";
+      }
+      if (ceilingCone) {
+        ceilingCone.style.opacity = showCeiling ? "1" : "0";
+      }
+      if (windowMask) {
+        windowMask.style.display = this.currentWindowViewId ? "inline" : "none";
+      }
 
-      const finishPull = (e) => {
-        if (!pulling || (activePointerId !== null && e.pointerId !== activePointerId)) return;
-        pulling = false;
-        activePointerId = null;
-        if (cordGroup) {
-          cordGroup.style.transform = "";
-        }
-        // 원터치 탭 또는 아래로 당겼다 놓기 모두 즉시 점등/소등 전환 + 탄성 스프링
-        this.toggleRoomLights();
-      };
+      const maskLampsGroup = this.svg.querySelector("#darkness-mask-lamps");
+      const warmLampsGroup = this.svg.querySelector("#dynamic-shop-lamp-glows");
+      if (!maskLampsGroup || !warmLampsGroup) return;
 
-      lampEl.addEventListener("pointerdown", onPointerDown);
-      lampEl.addEventListener("pointermove", onPointerMove);
-      lampEl.addEventListener("pointerup", finishPull);
-      lampEl.addEventListener("pointercancel", () => {
-        pulling = false;
-        activePointerId = null;
-        if (cordGroup) cordGroup.style.transform = "";
+      const maskParts = [];
+      const glowParts = [];
+      const lampNodes = this.svg.querySelectorAll('[data-is-lamp="true"]');
+
+      lampNodes.forEach((node) => {
+        if (node.style.display === "none") return;
+        const itemId = node.getAttribute("data-item-id");
+        const spec = LAMP_GLOW_SPECS[itemId];
+        if (!spec) return;
+
+        // 어둠 모드에서 개별 조명이 꺼져있지 않으면 발광 (저장된 상태 우선, 기본 ON)
+        const isLit =
+          node.dataset.lampLit !== undefined
+            ? node.dataset.lampLit !== "false"
+            : appStorage
+              ? appStorage.getLampLit(itemId)
+              : true;
+        if (!isLit) return;
+
+        const tf = node.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return;
+
+        const cx = parseFloat(m[1]);
+        const cy = parseFloat(m[2]) + spec.dy;
+        if (Number.isNaN(cx) || Number.isNaN(cy)) return;
+
+        maskParts.push(
+          `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#shopLampMaskGrad)" />`
+        );
+        glowParts.push(
+          `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#shopLampWarmOverlayGrad)" />`
+        );
       });
-      lampEl.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
+
+      maskLampsGroup.innerHTML = maskParts.join("");
+      warmLampsGroup.innerHTML = glowParts.join("");
+    }
+
+    bindRoomLightControls() {
+      // 1) 벽 스위치: 거실 전체 밝음 ↔ 어둠(웜 다크 오버레이) 전환
+      const switchEl = this.svg?.querySelector("#room-wall-switch");
+      if (switchEl && switchEl.dataset.bound !== "true") {
+        switchEl.dataset.bound = "true";
+        let swDown = false;
+        switchEl.addEventListener("pointerdown", (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.stopPropagation();
+          swDown = true;
+        });
+        switchEl.addEventListener("pointerup", (e) => {
+          if (!swDown) return;
+          swDown = false;
+          e.stopPropagation();
           this.toggleRoomLights();
-        }
-      });
+          try {
+            switchEl.blur();
+          } catch (_) {}
+        });
+        switchEl.addEventListener("pointercancel", () => {
+          swDown = false;
+        });
+        switchEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            this.toggleRoomLights();
+          }
+        });
+      }
+
+      // 2) 중앙 기본 천장등: 어둠 모드 상태에서 천장등 불빛만 개별 ON/OFF
+      const lampEl = this.svg?.querySelector("#ceiling-pendant-light");
+      if (lampEl && lampEl.dataset.bound !== "true") {
+        lampEl.dataset.bound = "true";
+        let lampDown = false;
+        lampEl.addEventListener("pointerdown", (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.stopPropagation();
+          lampDown = true;
+        });
+        lampEl.addEventListener("pointerup", (e) => {
+          if (!lampDown) return;
+          lampDown = false;
+          e.stopPropagation();
+          if (!this.roomLightsOn) {
+            this.toggleCeilingLight();
+          }
+          try {
+            lampEl.blur();
+          } catch (_) {}
+        });
+        lampEl.addEventListener("pointercancel", () => {
+          lampDown = false;
+        });
+        lampEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (!this.roomLightsOn) {
+              this.toggleCeilingLight();
+            }
+          }
+        });
+      }
     }
 
     clientToSvgPoint(clientX, clientY) {
@@ -2264,6 +2463,7 @@
       if (!roots || roots.length === 0) return;
 
       roots.forEach((root) => {
+        root.dataset.lampLit = String(lit);
         if (itemId === "stand_lamp") {
           const glowGroup = root.querySelector('[data-part="lamp-glow-group"]');
           const shadePath = root.querySelector('[data-part="lamp-shade-path"]');
@@ -2296,6 +2496,8 @@
           if (flame) flame.style.display = lit ? "block" : "none";
         }
       });
+
+      this.syncRoomLightingOverlay();
     }
 
     syncAllLightsFromStorage() {
@@ -2486,6 +2688,9 @@
                 "transform",
                 `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`
               );
+              if (LAMP_ITEM_IDS.has(id)) {
+                this.syncRoomLightingOverlay();
+              }
             }
           }
         });
@@ -2738,6 +2943,7 @@
       }
 
       this.renderExtraInstances();
+      this.syncRoomLightingOverlay();
     }
 
     getDuplicateDogMarkup() {
@@ -3075,6 +3281,9 @@
 
           this.updateSnapGuidesVisual(snapped.snappedBar, snapped.x);
           el.setAttribute("transform", `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`);
+          if (LAMP_ITEM_IDS.has(this.dragState.itemId)) {
+            this.syncRoomLightingOverlay();
+          }
         }
       });
 
