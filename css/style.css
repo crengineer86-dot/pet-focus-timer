@@ -4613,15 +4613,19 @@ body.room-lights-off #screen-main .timer-immersion-mini-badge {
 }
 
 body.room-lights-off #screen-main .pill-btn-primary {
-  background-color: #524B44;
-  color: #12100E;
-  border-color: rgba(255, 228, 196, 0.08);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  background-color: rgba(58, 55, 51, 0.94);
+  color: #DCD8D0;
+  border: 1px solid rgba(255, 244, 228, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48);
+}
+
+body.room-lights-off #screen-main .pill-btn-primary:hover {
+  background-color: rgba(70, 66, 61, 0.96);
 }
 
 body.room-lights-off #screen-main .pill-btn-primary .paw-svg-icon,
 body.room-lights-off #screen-main .pill-btn-primary svg {
-  color: #12100E;
+  color: #DCD8D0;
   fill: currentColor;
 }
 
@@ -4638,12 +4642,27 @@ body.room-lights-off .qa-review-btn svg path {
 }
 
 body.room-lights-off #screen-main .focus-serenity-quote {
-  color: #9A9084;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  background-color: rgba(34, 32, 29, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #C8C3BA;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
 }
 
 body.room-lights-off #screen-main .text-btn-giveup {
-  color: #7A7167;
+  background-color: rgba(48, 45, 41, 0.85);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #B8B3AA;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+body.room-lights-off #screen-main .text-btn-giveup:hover {
+  background-color: rgba(62, 58, 53, 0.92);
+  color: #DCD8D0;
 }
 
 body.room-lights-off #screen-main .pet-speech-bubble {

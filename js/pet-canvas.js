@@ -4753,17 +4753,51 @@
       this.bubbleEl.classList.add("visible");
 
       const stageRect = stageEl.getBoundingClientRect();
-      const targetRect = targetSvgEl
-        ? targetSvgEl.getBoundingClientRect()
-        : stageRect;
-
       const bubbleW = this.bubbleEl.offsetWidth || 160;
       const bubbleH = this.bubbleEl.offsetHeight || 36;
 
-      const objCenterX =
-        targetRect.left - stageRect.left + targetRect.width / 2;
-      const objTop = targetRect.top - stageRect.top;
-      const objBottom = targetRect.bottom - stageRect.top;
+      // 투명 히트박스(.prop-touch-hitbox)나 조명 글로우(.lamp-dark-aura / .lamp-light-effect)가
+      // getBoundingClientRect() 상단을 과도하게 밀어올리지 않도록 실제 오브젝트 상단(top) 기준으로 밀착 계산
+      let objCenterX;
+      let objTop;
+      let objBottom;
+
+      const itemId = targetSvgEl?.getAttribute?.("data-item-id") || null;
+      const tf = targetSvgEl?.getAttribute?.("transform") || "";
+      const tfMatch = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+      const ctm = this.svg.getScreenCTM?.();
+
+      if (itemId && tfMatch && ctm) {
+        const svgX = parseFloat(tfMatch[1]);
+        const svgY = parseFloat(tfMatch[2]);
+        const bbox = ITEM_LOCAL_BBOX[itemId] || { top: 24, bottom: 10 };
+        let visualTop = itemId === "wall_wood_branch" ? 12 : bbox.top;
+        let visualBottom = bbox.bottom;
+
+        // 잠자는 강아지 포즈일 때는 높이가 낮아지므로 상단 오프셋 보정
+        if (itemId === "living_room_dog") {
+          const sleepEl = targetSvgEl.querySelector('[data-part="dog-pose-sleep"]');
+          if (sleepEl && sleepEl.style.display !== "none") {
+            visualTop = 14;
+            visualBottom = 14;
+          }
+        }
+
+        const screenCenterX = svgX * ctm.a + ctm.e;
+        const screenTop = (svgY - visualTop) * ctm.d + ctm.f;
+        const screenBottom = (svgY + visualBottom) * ctm.d + ctm.f;
+
+        objCenterX = screenCenterX - stageRect.left;
+        objTop = screenTop - stageRect.top;
+        objBottom = screenBottom - stageRect.top;
+      } else {
+        const targetRect = targetSvgEl
+          ? targetSvgEl.getBoundingClientRect()
+          : stageRect;
+        objCenterX = targetRect.left - stageRect.left + targetRect.width / 2;
+        objTop = targetRect.top - stageRect.top;
+        objBottom = targetRect.bottom - stageRect.top;
+      }
 
       const verticalGap = 10;
 
