@@ -4357,6 +4357,20 @@ body.room-lights-off.ceiling-light-off #ceiling-warm-cone-group {
   mix-blend-mode: screen;
 }
 
+/* 켜진 조명의 아주 미세한 숨쉬기 (5.2초 주기 ±4% 불투명도 변화) */
+body.room-lights-off .lamp-ambient-breathe {
+  animation: lampAmbientBreathe 5.2s ease-in-out infinite;
+}
+
+@keyframes lampAmbientBreathe {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.955;
+  }
+}
+
 /* 중앙 천장등 & 벽 스위치 전환 애니메이션 */
 #ceiling-pendant-light *,
 #room-wall-switch * {
