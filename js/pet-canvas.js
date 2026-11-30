@@ -36,17 +36,17 @@
     "aroma_candle"
   ]);
 
-  // 조명별 절제된 외곽 글로우(+16~19%) + 넓고 부드러운 어둠 마스크(1.75~1.85배) 스펙
+  // 조명별 절제된 외곽 글로우 + 과도한 겹침을 줄인 콤팩트 어둠 마스크 스펙 (딥 블랙 유지)
   const LAMP_GLOW_SPECS = {
     stand_lamp: {
       bodyDy: -34,
       bodyRx: 24,
       bodyRy: 18,
-      ambientDy: -12,
-      maskRx: 118,
-      maskRy: 136,
-      glowRx: 72,
-      glowRy: 84,
+      ambientDy: -14,
+      maskRx: 78,
+      maskRy: 90,
+      glowRx: 68,
+      glowRy: 78,
       directionalDown: true
     },
     cloud_wall_lamp: {
@@ -54,50 +54,50 @@
       bodyRx: 24,
       bodyRy: 17,
       ambientDy: -2,
-      maskRx: 112,
-      maskRy: 92,
-      glowRx: 68,
-      glowRy: 54
+      maskRx: 74,
+      maskRy: 60,
+      glowRx: 64,
+      glowRy: 52
     },
     crescent_mood_lamp: {
       bodyDy: -17,
       bodyRx: 18,
       bodyRy: 18,
       ambientDy: -17,
-      maskRx: 98,
-      maskRy: 98,
-      glowRx: 59,
-      glowRy: 59
+      maskRx: 64,
+      maskRy: 64,
+      glowRx: 56,
+      glowRy: 56
     },
     mushroom_stand_lamp: {
       bodyDy: -18,
       bodyRx: 21,
       bodyRy: 16,
       ambientDy: -14,
-      maskRx: 102,
-      maskRy: 94,
-      glowRx: 61,
-      glowRy: 56
+      maskRx: 66,
+      maskRy: 62,
+      glowRx: 58,
+      glowRy: 54
     },
     starlight_garland: {
       bodyDy: 8,
       bodyRx: 38,
       bodyRy: 16,
       ambientDy: 8,
-      maskRx: 140,
-      maskRy: 80,
-      glowRx: 86,
-      glowRy: 47
+      maskRx: 92,
+      maskRy: 52,
+      glowRx: 80,
+      glowRy: 44
     },
     aroma_candle: {
       bodyDy: -22,
       bodyRx: 14,
       bodyRy: 14,
       ambientDy: -22,
-      maskRx: 84,
-      maskRy: 84,
-      glowRx: 50,
-      glowRy: 50
+      maskRx: 56,
+      maskRy: 56,
+      glowRx: 48,
+      glowRy: 48
     }
   };
 
@@ -1191,19 +1191,19 @@
         <stop offset="100%" stop-color="#C8681C" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 어둠 마스크: 조명 주변 동물과 가구가 또렷이 보이도록 넓고 부드럽게 개방 -->
+      <!-- 어둠 마스크: 각 조명 주변만 아늑하게 개방하고 외곽은 완벽한 딥 블랙 유지 -->
       <radialGradient id="${prefix}ceilingMaskRadialGrad" cx="50%" cy="42%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.48"/>
-        <stop offset="24%" stop-color="#000000" stop-opacity="0.34"/>
-        <stop offset="52%" stop-color="#000000" stop-opacity="0.15"/>
-        <stop offset="78%" stop-color="#000000" stop-opacity="0.035"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.40"/>
+        <stop offset="28%" stop-color="#000000" stop-opacity="0.24"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.08"/>
+        <stop offset="82%" stop-color="#000000" stop-opacity="0.015"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="${prefix}ceilingMaskConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.56"/>
-        <stop offset="28%" stop-color="#000000" stop-opacity="0.36"/>
-        <stop offset="58%" stop-color="#000000" stop-opacity="0.14"/>
-        <stop offset="82%" stop-color="#000000" stop-opacity="0.03"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.48"/>
+        <stop offset="28%" stop-color="#000000" stop-opacity="0.28"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.10"/>
+        <stop offset="84%" stop-color="#000000" stop-opacity="0.02"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </linearGradient>
 
@@ -1230,19 +1230,25 @@
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 상점 조명 넓은 어둠 마스크(동물·가구 가시성 확보) & 절제된 깊은 앰버 잔광 -->
+      <!-- 상점 조명 콤팩트 어둠 마스크 & 깊은 앰버 잔광 (배경 딥 블랙 유지) -->
       <radialGradient id="${prefix}shopLampMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.54"/>
-        <stop offset="28%" stop-color="#000000" stop-opacity="0.32"/>
-        <stop offset="58%" stop-color="#000000" stop-opacity="0.12"/>
-        <stop offset="82%" stop-color="#000000" stop-opacity="0.025"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.44"/>
+        <stop offset="28%" stop-color="#000000" stop-opacity="0.24"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.08"/>
+        <stop offset="82%" stop-color="#000000" stop-opacity="0.015"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampDownMaskGrad" cx="50%" cy="36%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.56"/>
-        <stop offset="28%" stop-color="#000000" stop-opacity="0.34"/>
-        <stop offset="58%" stop-color="#000000" stop-opacity="0.12"/>
-        <stop offset="82%" stop-color="#000000" stop-opacity="0.025"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.46"/>
+        <stop offset="28%" stop-color="#000000" stop-opacity="0.26"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.085"/>
+        <stop offset="82%" stop-color="#000000" stop-opacity="0.015"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <!-- 어둠 속 동물 캐릭터 최소 시인성 보정용 초미세 로컬 마스크 (배경은 어둡게, 동물만 은은하게) -->
+      <radialGradient id="${prefix}petVisibilityMaskGrad" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="54%" stop-color="#000000" stop-opacity="0.11"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampWarmOverlayGrad" cx="50%" cy="50%" r="48%">
@@ -2324,8 +2330,8 @@
               <ellipse cx="190" cy="92" rx="116" ry="102" fill="url(#windowMaskGrad)" />
             </g>
             <g id="darkness-mask-ceiling">
-              <polygon points="176,-8 204,-8 364,432 16,432" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
-              <ellipse cx="190" cy="166" rx="238" ry="264" fill="url(#ceilingMaskRadialGrad)" opacity="0.90" />
+              <polygon points="178,-8 202,-8 298,342 82,342" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+              <ellipse cx="190" cy="122" rx="156" ry="172" fill="url(#ceilingMaskRadialGrad)" opacity="0.88" />
             </g>
             <g id="darkness-mask-lamps"></g>
           </mask>
@@ -2537,14 +2543,10 @@
       maskLampsGroup.innerHTML = maskParts.join("");
       warmLampsGroup.innerHTML = glowParts.join("");
 
-      // 켜진 조명 개수(천장등 + 상점 무드등)에 비례해 전체 어둠 막 농도를 단계적으로 완화
-      // 0개: 0.89 / 1개: 0.83 / 2개: 0.78 / 3개: 0.73 / 4개 이상: 0.69 (하한선 유지)
+      // 어둠 막 기본 불투명도는 조명 개수와 무관하게 딥 블랙(90%)으로 단단하게 고정
       const veilEl = this.svg.querySelector("#room-darkness-veil");
       if (veilEl) {
-        const totalLitCount = (showCeiling ? 1 : 0) + lampIndex;
-        const opacityScale = [0.89, 0.83, 0.78, 0.73, 0.69];
-        const nextOpacity = opacityScale[Math.min(totalLitCount, opacityScale.length - 1)];
-        veilEl.setAttribute("fill", `rgba(10, 9, 8, ${nextOpacity})`);
+        veilEl.setAttribute("fill", "rgba(10, 9, 8, 0.90)");
       }
     }
 
