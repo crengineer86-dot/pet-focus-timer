@@ -963,8 +963,8 @@
     },
     {
       id: "wooden_tea_table",
-      name: "원목 티테이블",
-      shortName: "원목 티테이블",
+      name: "원목 소품 데스크",
+      shortName: "소품 데스크",
       category: "furniture",
       categoryLabel: "💡 가구·조명",
       zoneLabel: "가구·조명",
@@ -974,19 +974,20 @@
       defaultPlaced: false,
       defaultPos: { x: 192, y: 344 },
       badge: "가구",
-      description: "따뜻한 차 한 잔 올리는 원형 탁자",
-      reactionQuote: "따뜻한 허브티가 놓인 아담한 원목 티테이블 ☕ (부스트 +3%)",
+      description: "작은 조명과 소품을 나란히 올리는 원목 장식장",
+      reactionQuote: "작은 조명과 소품을 2~3개 나란히 올려둘 수 있는 원목 소품 데스크 🪵 (부스트 +3%)",
       cardBg: "#F5EDE1",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 62)">
-            <line x1="-12" y1="-16" x2="-16" y2="0" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round"/>
-            <line x1="12" y1="-16" x2="16" y2="0" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round"/>
-            <line x1="0" y1="-15" x2="0" y2="-1" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round"/>
-            <ellipse cx="0" cy="-18" rx="24" ry="7" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.85"/>
-            <ellipse cx="2" cy="-19.5" rx="6" ry="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.4"/>
-            <path d="M-2 -24 L6 -24 L5 -19.5 L-1 -19.5 Z" fill="#F6D5C1" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M1.5 -27 Q2.8 -29.5 1.5 -32" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round"/>
+          <g transform="translate(50, 58)">
+            <ellipse cx="0" cy="2" rx="37" ry="4" fill="rgba(31, 30, 29, 0.08)"/>
+            <line x1="-26" y1="-21" x2="-24" y2="-3" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
+            <line x1="26" y1="-21" x2="24" y2="-3" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
+            <line x1="-28" y1="-9" x2="28" y2="-9" stroke="#CBB597" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="-31" y1="-21" x2="-33" y2="1" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="31" y1="-21" x2="33" y2="1" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round"/>
+            <rect x="-36" y="-26" width="72" height="5.2" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.8"/>
+            <line x1="-22" y1="-23.4" x2="22" y2="-23.4" stroke="#C9B394" stroke-width="1.15" stroke-linecap="round"/>
           </g>
         </svg>
       `

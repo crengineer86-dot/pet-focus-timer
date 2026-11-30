@@ -137,6 +137,24 @@
     "hamster_friend",
     "welsh_corgi"
   ]);
+  // 원목 소품 데스크(wooden_tea_table) 상판 자석 스냅 대상 소품 (탁상 조명·소형 소품류, 대형 바닥 가구·벽걸이·동물 제외)
+  const DESK_TOP_SURFACE_OFFSET = 26;
+  const DESK_SNAP_ELIGIBLE_PROPS = new Set([
+    "mushroom_stand_lamp",
+    "crescent_mood_lamp",
+    "starlight_garland",
+    "aroma_candle",
+    "vintage_turntable",
+    "goldfish_bowl",
+    "mini_cactus_pot",
+    "monstera_pot",
+    "mini_desk_calendar",
+    "sparkle_snow_globe",
+    "yellow_duck_toy",
+    "ceramic_bowl",
+    "yarn_ball",
+    "tennis_ball"
+  ]);
 
   /**
    * 4분할 창문의 3단 가로 창틀 라인 정의 (① 맨 윗틀 y=24, ② 가운데 가로창살 y=92, ③ 아래 창틀·선반 y=160)
@@ -262,7 +280,7 @@
     mushroom_stand_lamp: { top: 28, bottom: 4,  left: 18, right: 18 },
     starlight_garland:   { top: 36, bottom: 4,  left: 14, right: 14 },
     cozy_single_sofa:    { top: 48, bottom: 4,  left: 34, right: 34 },
-    wooden_tea_table:    { top: 32, bottom: 4,  left: 25, right: 25 },
+    wooden_tea_table:    { top: 28, bottom: 5,  left: 48, right: 48 },
     vintage_turntable:   { top: 30, bottom: 4,  left: 23, right: 23 },
     rattan_basket:       { top: 26, bottom: 5,  left: 32, right: 32 },
     mini_cactus_pot:     { top: 40, bottom: 4,  left: 14, right: 14 },
@@ -2319,14 +2337,17 @@
         `;
 
       case "wooden_tea_table":
+        // 원목 소품 데스크 (기존 id wooden_tea_table 호환): 얇고 가벼운 가로형 원목 콘솔 + 상판 자석 스냅 하이라이트
         return `
-          <line x1="-12" y1="-16" x2="-16" y2="0" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-          <line x1="12" y1="-16" x2="16" y2="0" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-          <line x1="0" y1="-15" x2="0" y2="-1" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
-          <ellipse cx="0" cy="-18" rx="24" ry="7" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" />
-          <ellipse cx="2" cy="-19.5" rx="6" ry="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.35" />
-          <path d="M-2 -24 L6 -24 L5 -19.5 L-1 -19.5 Z" fill="#F6D5C1" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
-          <path d="M1.5 -27 Q2.8 -29.5 1.5 -32" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="44" ry="3.8" fill="rgba(31, 30, 29, 0.08)" />
+          <line x1="-32" y1="-21" x2="-30" y2="-3" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+          <line x1="32" y1="-21" x2="30" y2="-3" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+          <line x1="-36" y1="-9" x2="36" y2="-9" stroke="#CBB597" stroke-width="1.4" stroke-linecap="round" />
+          <line x1="-38" y1="-21" x2="-40" y2="0.5" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+          <line x1="38" y1="-21" x2="40" y2="0.5" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+          <rect x="-46" y="-26" width="92" height="5.2" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" />
+          <line x1="-30" y1="-23.4" x2="30" y2="-23.4" stroke="#C9B394" stroke-width="1.1" stroke-linecap="round" />
+          <line data-part="desk-snap-highlight" x1="-45" y1="-26.5" x2="45" y2="-26.5" stroke="#D97736" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" opacity="0" style="pointer-events:none; transition:opacity 0.14s ease;" />
         `;
 
       case "vintage_turntable":
@@ -2607,7 +2628,7 @@
       );
       this.svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
 
-      const FLOOR_MAT_IDS = new Set(["beige_cushion"]);
+      const FLOOR_MAT_IDS = new Set(["beige_cushion", "wooden_tea_table"]);
       const buildPropGroupHtml = (id) => {
         const primaryInstId =
         appStorage && typeof appStorage.getPrimaryInstanceId === "function"
@@ -3375,12 +3396,129 @@
         }
       }
 
+      // 3) 원목 소품 데스크(wooden_tea_table) 상판 자석 스냅 (소형 조명·탁상 소품 2~3개 나란히 안착)
+      let snappedDeskEl = null;
+      if (DESK_SNAP_ELIGIBLE_PROPS.has(itemId) && this.svg) {
+        const deskNodes = this.svg.querySelectorAll('[data-item-id="wooden_tea_table"]');
+        let bestDist = Infinity;
+        deskNodes.forEach((deskNode) => {
+          if (deskNode.style.display === "none") return;
+          const tf = deskNode.getAttribute("transform") || "";
+          const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+          if (!m) return;
+          const deskX = parseFloat(m[1]);
+          const deskY = parseFloat(m[2]);
+          const topY = deskY - DESK_TOP_SURFACE_OFFSET;
+          const dx = Math.abs(x - deskX);
+          const dy = Math.abs(y - topY);
+          if (dx <= 46 && dy <= 28) {
+            const d = Math.hypot(dx, dy);
+            if (d < bestDist) {
+              bestDist = d;
+              snappedDeskEl = deskNode;
+              x = Math.max(deskX - 36, Math.min(deskX + 36, x));
+              y = topY;
+            }
+          }
+        });
+      }
+
       const finalClamped = this.clampPositionForItem(x, y, itemId);
       return {
-        x: finalClamped.x,
-        y: snappedToPerch ? y : finalClamped.y,
-        snappedBar
+        x: snappedDeskEl ? x : finalClamped.x,
+        y: snappedToPerch || snappedDeskEl ? y : finalClamped.y,
+        snappedBar,
+        snappedDeskEl
       };
+    }
+
+    // ================= [원목 소품 데스크 자석 스냅 하이라이트 & 동반 이동] =================
+    updateDeskSnapHighlight(activeDeskEl = null) {
+      if (!this.svg) return;
+      this.svg.querySelectorAll('[data-part="desk-snap-highlight"]').forEach((line) => {
+        const owner = line.closest('[data-item-id="wooden_tea_table"]');
+        line.setAttribute("opacity", owner && owner === activeDeskEl ? "0.95" : "0");
+      });
+    }
+
+    getPropsRestingOnDesk(deskX, deskY) {
+      if (!this.svg) return [];
+      const topY = deskY - DESK_TOP_SURFACE_OFFSET;
+      const attached = [];
+      const seen = new Set();
+
+      const inspectNode = (node, isExtra) => {
+        if (!node || node.style.display === "none") return;
+        const itemId = node.getAttribute("data-item-id");
+        if (!itemId || !DESK_SNAP_ELIGIBLE_PROPS.has(itemId)) return;
+        const instanceId = node.getAttribute("data-instance-id") || null;
+        const key = isExtra ? `extra:${instanceId}` : `primary:${itemId}`;
+        if (seen.has(key)) return;
+
+        const tf = node.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return;
+        const px = parseFloat(m[1]);
+        const py = parseFloat(m[2]);
+        if (Math.abs(px - deskX) <= 44 && Math.abs(py - topY) <= 6) {
+          seen.add(key);
+          attached.push({
+            el: node,
+            itemId,
+            instanceId,
+            isExtra,
+            dx: px - deskX,
+            dy: py - deskY
+          });
+        }
+      };
+
+      DESK_SNAP_ELIGIBLE_PROPS.forEach((pid) => {
+        if (this.placedItems.has(pid)) {
+          inspectNode(this.svg.querySelector(`#prop-${pid}`), false);
+        }
+      });
+      this.svg.querySelectorAll(".extra-instance-prop").forEach((node) => {
+        inspectNode(node, true);
+      });
+
+      return attached;
+    }
+
+    moveAttachedDeskProps(attachedList, deskX, deskY, persist = false) {
+      if (!Array.isArray(attachedList) || attachedList.length === 0) return;
+      let movedAnyLamp = false;
+
+      attachedList.forEach((p) => {
+        const nextX = deskX + p.dx;
+        const nextY = deskY + p.dy;
+        p.el.setAttribute("transform", `translate(${nextX.toFixed(1)}, ${nextY.toFixed(1)})`);
+
+        if (!p.isExtra && this.animals[p.itemId]) {
+          this.animals[p.itemId].x = nextX;
+          this.animals[p.itemId].y = nextY;
+        } else if (p.isExtra && p.instanceId && this.extraAnimalStates.has(p.instanceId)) {
+          const st = this.extraAnimalStates.get(p.instanceId);
+          st.x = nextX;
+          st.y = nextY;
+        }
+
+        if (persist && appStorage) {
+          if (p.isExtra && p.instanceId) {
+            appStorage.setInstancePosition(p.instanceId, nextX, nextY);
+          } else {
+            appStorage.setItemPosition(p.itemId, nextX, nextY);
+          }
+        }
+
+        if (LAMP_ITEM_IDS.has(p.itemId)) {
+          movedAnyLamp = true;
+        }
+      });
+
+      if (movedAnyLamp) {
+        this.syncRoomLightingOverlay();
+      }
     }
 
     /**
@@ -3793,6 +3931,12 @@
             } else if (this.cotOccupantKey === this.dragState.itemId) {
               this.releasePetCot(this.dragState.itemId);
             }
+            if (this.dragState.itemId === "wooden_tea_table") {
+              this.dragState.attachedDeskProps = this.getPropsRestingOnDesk(
+                this.dragState.originX,
+                this.dragState.originY
+              );
+            }
             if (this.dragState.itemId === "living_room_dog") {
               this.releaseLadder(this.dog);
             } else if (this.animals[this.dragState.itemId]) {
@@ -3817,6 +3961,7 @@
             this.dragState.snappedBar = snapped.snappedBar;
 
             this.updateSnapGuidesVisual(snapped.snappedBar, snapped.x);
+            this.updateDeskSnapHighlight(snapped.snappedDeskEl || null);
 
             const id = this.dragState.itemId;
             if (id === "living_room_dog") {
@@ -3853,6 +3998,9 @@
                 "transform",
                 `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`
               );
+              if (this.dragState.attachedDeskProps && this.dragState.attachedDeskProps.length > 0) {
+                this.moveAttachedDeskProps(this.dragState.attachedDeskProps, snapped.x, snapped.y, false);
+              }
               if (LAMP_ITEM_IDS.has(id)) {
                 this.syncRoomLightingOverlay();
               }
@@ -3873,6 +4021,7 @@
           this.dragState = null;
 
           this.updateSnapGuidesVisual(null, 0);
+          this.updateDeskSnapHighlight(null);
 
           try {
             el.releasePointerCapture(e.pointerId);
@@ -3942,6 +4091,9 @@
               }
             } else {
               appStorage.setItemPosition(state.itemId, state.currentX, state.currentY);
+              if (state.attachedDeskProps && state.attachedDeskProps.length > 0) {
+                this.moveAttachedDeskProps(state.attachedDeskProps, state.currentX, state.currentY, true);
+              }
             }
           } else {
             if (state.itemId === "living_room_dog") {
@@ -4213,7 +4365,7 @@
       const furnitureLayer = this.svg?.querySelector("#extra-furniture-layer") || petLayer;
       if (!petLayer || !appStorage || typeof appStorage.getPlacedInstances !== "function") return;
 
-      const FLOOR_MAT_IDS = new Set(["beige_cushion"]);
+      const FLOOR_MAT_IDS = new Set(["beige_cushion", "wooden_tea_table"]);
       const getTargetLayer = (itemId) => {
         if (FLOOR_MAT_IDS.has(itemId)) return floorLayer;
         if (ALL_LIVING_PETS.has(itemId)) return petLayer;
@@ -4470,6 +4622,12 @@
           this.dragState.isDragging = true;
           el.classList.add("is-dragging");
           this.hideSpeechBubble();
+          if (this.dragState.itemId === "wooden_tea_table") {
+            this.dragState.attachedDeskProps = this.getPropsRestingOnDesk(
+              this.dragState.originX,
+              this.dragState.originY
+            );
+          }
         }
 
         if (this.dragState.isDragging) {
@@ -4497,7 +4655,11 @@
           }
 
           this.updateSnapGuidesVisual(snapped.snappedBar, snapped.x);
+          this.updateDeskSnapHighlight(snapped.snappedDeskEl || null);
           el.setAttribute("transform", `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`);
+          if (this.dragState.attachedDeskProps && this.dragState.attachedDeskProps.length > 0) {
+            this.moveAttachedDeskProps(this.dragState.attachedDeskProps, snapped.x, snapped.y, false);
+          }
           if (LAMP_ITEM_IDS.has(this.dragState.itemId)) {
             this.syncRoomLightingOverlay();
           }
@@ -4518,6 +4680,7 @@
         this.dragState = null;
 
         this.updateSnapGuidesVisual(null, 0);
+        this.updateDeskSnapHighlight(null);
         try {
           el.releasePointerCapture(e.pointerId);
         } catch (_) {}
@@ -4546,6 +4709,9 @@
             appStorage.setInstancePosition(state.instanceId, landPos.x, landPos.y);
           } else {
             appStorage.setInstancePosition(state.instanceId, state.currentX, state.currentY);
+            if (state.attachedDeskProps && state.attachedDeskProps.length > 0) {
+              this.moveAttachedDeskProps(state.attachedDeskProps, state.currentX, state.currentY, true);
+            }
           }
         } else {
           if (state.itemId === "living_room_dog") {

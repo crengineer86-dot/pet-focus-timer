@@ -1398,13 +1398,13 @@ button {
   transform: scale(0.98);
 }
 
-/* 카테고리 탭 (카테고리 바 전용 스코프 + 가로 오버플로우 차단) */
+/* 카테고리 탭 (6개 버튼 한 줄 맞춤 — 내부 중앙 정렬 유지, 가로 여백만 미세 축소) */
 .category-tabs {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.35rem;
+  justify-content: space-between;
+  gap: 3px;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -1423,17 +1423,17 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
   flex: 0 0 auto;
   flex-shrink: 0;
-  height: 34px;
-  padding: 0 12px;
+  height: 32px;
+  padding: 0 7px;
   white-space: nowrap;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   background-color: var(--bg-card-soft);
   color: var(--ink-muted);
   border: 1px solid transparent;
@@ -1447,7 +1447,7 @@ button {
   justify-content: center;
   width: 1em;
   height: 1em;
-  font-size: 0.82rem;
+  font-size: 0.74rem;
   line-height: 1;
   flex-shrink: 0;
   transform: translateY(-0.5px);
