@@ -372,6 +372,11 @@
     return "day";
   }
 
+  // 창틀·창문 유리 앞에 걸쳐 있는 실내 동물 판별 (창밖 배경만 어둠 막에서 제외되므로 동물에 실내 어둠 톤 보정)
+  function isInWindowGlassZone(x, y) {
+    return x >= 114 && x <= 266 && y >= WINDOW_TOP_Y + 12 && y <= WINDOW_SILL_Y + 4;
+  }
+
   function getActiveWindowViewFromPlaced(placedIds) {
     if (appStorage && typeof appStorage.getActiveWindowViewId === "function") {
       return appStorage.getActiveWindowViewId();
@@ -1478,8 +1483,8 @@
         <stop offset="72%" stop-color="#000000" stop-opacity="0.03"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
-      <filter id="${prefix}ceilingConeBlur" x="-40%" y="-20%" width="180%" height="160%">
-        <feGaussianBlur stdDeviation="16" />
+      <filter id="${prefix}ceilingConeBlur" x="-50%" y="-20%" width="200%" height="160%">
+        <feGaussianBlur stdDeviation="22" />
       </filter>
       <filter id="${prefix}ambientGlowFeather" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="10" />
@@ -2654,7 +2659,7 @@
             </g>
             <g id="darkness-mask-ceiling">
               <ellipse cx="190" cy="-6" rx="46" ry="30" fill="url(#ceilingShadeMaskGrad)" />
-              <polygon points="174,-12 206,-12 316,386 64,386" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+              <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
             </g>
             <g id="darkness-mask-lamps"></g>
           </mask>
@@ -2715,10 +2720,10 @@
         <g id="room-warm-glow-overlay" mask="url(#exclude-window-glow-mask)" style="pointer-events:none;">
           <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
           <g id="ceiling-warm-cone-group" style="pointer-events:none;">
-            <!-- 전구·갓 테두리 부드러운 소형 원형 글로우 + 완벽 좌우 대칭(/ \) 원뿔 빛줄기 -->
+            <!-- 전구·갓 테두리 부드러운 소형 원형 글로우 + 완벽 좌우 대칭(/ \) 원뿔 빛줄기 (하단 확산 폭 +18% 여유 보정) -->
             <g class="lamp-ambient-breathe">
               <ellipse cx="190" cy="-6" rx="44" ry="28" fill="url(#ceilingShadeWarmGrad)" />
-              <polygon points="174,-12 206,-12 316,386 64,386" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
+              <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
             </g>
           </g>
           <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
@@ -6064,6 +6069,13 @@
           "transform",
           `translate(${a.x.toFixed(1)}, ${(a.y + rootOffsetY).toFixed(1)})`
         );
+        const inWinZone =
+          Boolean(this.currentWindowViewId) && isInWindowGlassZone(a.x, a.y + rootOffsetY)
+            ? "true"
+            : "false";
+        if (el.dataset.inWindowZone !== inWinZone) {
+          el.dataset.inWindowZone = inWinZone;
+        }
 
         // 각 동물별 세부 파츠 애니메이션 적용 (해당 인스턴스 DOM 루트 스코프)
         this.applySpeciesDetailAnimation(id, a, elapsedSec, el);
@@ -7043,6 +7055,13 @@
           "transform",
           `translate(${d.x.toFixed(1)}, ${d.y.toFixed(1)})`
         );
+        const inWinZone =
+          Boolean(this.currentWindowViewId) && isInWindowGlassZone(d.x, d.y)
+            ? "true"
+            : "false";
+        if (dogGroup.dataset.inWindowZone !== inWinZone) {
+          dogGroup.dataset.inWindowZone = inWinZone;
+        }
       }
     }
 
@@ -7414,7 +7433,7 @@
         ? `
           <g>
             <ellipse cx="190" cy="-6" rx="46" ry="30" fill="url(#${idPrefix}ceilingShadeMaskGrad)" />
-            <polygon points="174,-12 206,-12 316,386 64,386" fill="url(#${idPrefix}ceilingMaskConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
+            <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#${idPrefix}ceilingMaskConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
           </g>
         `
         : "";
@@ -7422,7 +7441,7 @@
         ? `
           <g style="mix-blend-mode:screen;">
             <ellipse cx="190" cy="-6" rx="44" ry="28" fill="url(#${idPrefix}ceilingShadeWarmGrad)" />
-            <polygon points="174,-12 206,-12 316,386 64,386" fill="url(#${idPrefix}ceilingWarmConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
+            <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#${idPrefix}ceilingWarmConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
           </g>
         `
         : "";
