@@ -1379,18 +1379,20 @@
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="thumbSunnyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FAE2C6"/>
-              <stop offset="65%" stop-color="#FDF0DC"/>
-              <stop offset="100%" stop-color="#FEF8EC"/>
+            <linearGradient id="thumbSunnyGrad" x1="0.8" y1="0" x2="0.2" y2="1">
+              <stop offset="0%" stop-color="#D8EAF5"/>
+              <stop offset="38%" stop-color="#F5E2C8"/>
+              <stop offset="76%" stop-color="#FCEFD9"/>
+              <stop offset="100%" stop-color="#FEF9EE"/>
             </linearGradient>
           </defs>
           <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbSunnyGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
-          <circle cx="65" cy="24" r="6.5" fill="#F8C87A" stroke="#D97736" stroke-width="1.1"/>
-          <line x1="59" y1="29" x2="36" y2="56" stroke="#F8D292" stroke-width="3.2" opacity="0.55" stroke-linecap="round"/>
-          <line x1="65" y1="32" x2="48" y2="62" stroke="#F8D292" stroke-width="2.8" opacity="0.45" stroke-linecap="round"/>
-          <path d="M31 36 C31 32, 36 31, 38 33 C40 29, 47 30, 48 34 C51 34, 52 38, 48 39 L32 39 C29 39, 29 36, 31 36 Z" fill="#FFFFFF" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round"/>
-          <path d="M52 52 C52 49, 56 48, 58 50 C60 47, 65 48, 66 51 C68 51, 69 54, 66 55 L53 55 C51 55, 51 52, 52 52 Z" fill="#FFFFFF" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round"/>
+          <circle cx="65" cy="24" r="11" fill="#FFE69E" opacity="0.42"/>
+          <circle cx="65" cy="24" r="6" fill="#FBD07A" stroke="#E08B3C" stroke-width="0.9"/>
+          <polygon points="62,28 25,52 25,62 65,31" fill="#FFF2C4" opacity="0.45"/>
+          <path d="M24 61 Q44 56 60 60 T76 59 L76 66 L24 66 Z" fill="#E3D7C3" opacity="0.45"/>
+          <path d="M31 36 C31 32, 36 31, 38 33 C40 29, 47 30, 48 34 C51 34, 52 38, 48 39 L32 39 C29 39, 29 36, 31 36 Z" fill="#FFFFFF" stroke="#B8A99A" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M52 52 C52 49, 56 48, 58 50 C60 47, 65 48, 66 51 C68 51, 69 54, 66 55 L53 55 C51 55, 51 52, 52 52 Z" fill="#FFFFFF" stroke="#C2B4A5" stroke-width="0.95" stroke-linejoin="round"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1414,13 +1416,22 @@
       cardBg: "#EEF2F5",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="#EAEFF2" stroke="#1F1E1D" stroke-width="1.9"/>
-          <line x1="36" y1="20" x2="31" y2="33" stroke="#5A6973" stroke-width="1.35" stroke-linecap="round"/>
-          <line x1="46" y1="22" x2="41" y2="35" stroke="#5A6973" stroke-width="1.35" stroke-linecap="round"/>
-          <line x1="62" y1="19" x2="57" y2="32" stroke="#5A6973" stroke-width="1.35" stroke-linecap="round"/>
-          <line x1="70" y1="26" x2="65" y2="38" stroke="#5A6973" stroke-width="1.35" stroke-linecap="round"/>
-          <line x1="39" y1="45" x2="34" y2="58" stroke="#5A6973" stroke-width="1.35" stroke-linecap="round"/>
-          <line x1="60" y1="46" x2="55" y2="59" stroke="#5A6973" stroke-width="1.35" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="thumbRainGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9EB0BD"/>
+              <stop offset="50%" stop-color="#C5D2DA"/>
+              <stop offset="100%" stop-color="#E7EDF0"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbRainGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
+          <path d="M24 60 Q45 55 62 59 T76 58 L76 66 L24 66 Z" fill="#8D9FA9" opacity="0.38"/>
+          <line x1="35" y1="19" x2="30" y2="33" stroke="#4D606C" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="45" y1="22" x2="41" y2="34" stroke="#6B7E8A" stroke-width="0.95" stroke-linecap="round" opacity="0.65"/>
+          <line x1="62" y1="19" x2="57" y2="32" stroke="#4D606C" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="70" y1="25" x2="65" y2="38" stroke="#5D707C" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="39" y1="45" x2="34" y2="58" stroke="#4D606C" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="60" y1="46" x2="55" y2="59" stroke="#5D707C" stroke-width="1.15" stroke-linecap="round"/>
+          <ellipse cx="42" cy="49" rx="1.4" ry="2.1" fill="#FFFFFF" stroke="#6E8290" stroke-width="0.6"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1444,13 +1455,21 @@
       cardBg: "#EFF3F7",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="#E3EBF2" stroke="#1F1E1D" stroke-width="1.9"/>
-          <circle cx="34" cy="24" r="2.6" fill="#FFFFFF" stroke="#7A8A99" stroke-width="0.9"/>
-          <circle cx="43" cy="33" r="2.1" fill="#FFFFFF" stroke="#7A8A99" stroke-width="0.9"/>
-          <circle cx="62" cy="25" r="2.8" fill="#FFFFFF" stroke="#7A8A99" stroke-width="0.9"/>
-          <circle cx="68" cy="35" r="1.9" fill="#FFFFFF" stroke="#7A8A99" stroke-width="0.9"/>
-          <circle cx="37" cy="52" r="2.5" fill="#FFFFFF" stroke="#7A8A99" stroke-width="0.9"/>
-          <circle cx="61" cy="54" r="2.3" fill="#FFFFFF" stroke="#7A8A99" stroke-width="0.9"/>
+          <defs>
+            <linearGradient id="thumbSnowGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#B9CDE0"/>
+              <stop offset="58%" stop-color="#DCE7F2"/>
+              <stop offset="100%" stop-color="#F7FAFC"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbSnowGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
+          <path d="M24 62 Q38 58 52 61 Q64 58 76 61 L76 66 L24 66 Z" fill="#FFFFFF"/>
+          <circle cx="34" cy="24" r="2.7" fill="#FFFFFF" stroke="#8C9FB0" stroke-width="0.7"/>
+          <circle cx="43" cy="33" r="1.8" fill="#FFFFFF" opacity="0.78"/>
+          <circle cx="62" cy="25" r="2.8" fill="#FFFFFF" stroke="#8C9FB0" stroke-width="0.7"/>
+          <circle cx="69" cy="35" r="1.7" fill="#FFFFFF" opacity="0.75"/>
+          <circle cx="37" cy="51" r="2.5" fill="#FFFFFF" stroke="#8C9FB0" stroke-width="0.7"/>
+          <circle cx="61" cy="53" r="2.3" fill="#FFFFFF" stroke="#8C9FB0" stroke-width="0.7"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1474,13 +1493,22 @@
       cardBg: "#ECEAF0",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="#3A3A44" stroke="#1F1E1D" stroke-width="1.9"/>
-          <path d="M62 21 C57 22, 56 29, 62 32 C58 31, 58 24, 62 21 Z" fill="#F6E2A8" stroke="#F6E2A8" stroke-width="1.2" stroke-linejoin="round"/>
-          <circle cx="35" cy="25" r="1.4" fill="#FFF8DC"/>
-          <circle cx="43" cy="31" r="1.1" fill="#FFF8DC"/>
-          <circle cx="37" cy="51" r="1.3" fill="#FFF8DC"/>
+          <defs>
+            <linearGradient id="thumbNightGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#13182A"/>
+              <stop offset="55%" stop-color="#222942"/>
+              <stop offset="100%" stop-color="#3E4663"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbNightGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
+          <circle cx="61" cy="26" r="10" fill="#F6E2A8" opacity="0.24"/>
+          <path d="M63 20 C57 21, 56 29, 63 32 C59 31, 59 23, 63 20 Z" fill="#FFF3CA"/>
+          <line x1="46" y1="21" x2="36" y2="27" stroke="#FFF8DE" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="36" cy="27" r="1.1" fill="#FFFDF0"/>
+          <circle cx="35" cy="50" r="1.2" fill="#FFF8DC"/>
           <circle cx="65" cy="52" r="1.2" fill="#FFF8DC"/>
-          <path d="M32 34 L33 36 L35 37 L33 38 L32 40 L31 38 L29 37 L31 36 Z" fill="#F6E2A8"/>
+          <path d="M32 32 L33 34 L35 35 L33 36 L32 38 L31 36 L29 35 L31 34 Z" fill="#F6E2A8"/>
+          <path d="M24 61 Q44 56 62 60 T76 59 L76 66 L24 66 Z" fill="#121624" opacity="0.85"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.6"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.6"/>
         </svg>
@@ -1506,15 +1534,18 @@
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="thumbDawnGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F6DADF"/>
-              <stop offset="58%" stop-color="#FBE7D8"/>
-              <stop offset="100%" stop-color="#FEF6E8"/>
+              <stop offset="0%" stop-color="#C8BBE0"/>
+              <stop offset="38%" stop-color="#EFAFC2"/>
+              <stop offset="72%" stop-color="#FBD4B8"/>
+              <stop offset="100%" stop-color="#FEF2DC"/>
             </linearGradient>
           </defs>
           <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbDawnGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
-          <path d="M30 31 Q37 27 44 31" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M55 27 Q63 24 70 28" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M35 53 Q46 49 58 53" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="62" cy="58" r="10" fill="#FFF2D0" opacity="0.65"/>
+          <path d="M33 22 L33.8 23.6 L35.4 24.4 L33.8 25.2 L33 26.8 L32.2 25.2 L30.6 24.4 L32.2 23.6 Z" fill="#FFFDF5"/>
+          <path d="M30 33 Q38 29 46 33" stroke="#FFF7F0" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M55 29 Q63 26 70 30" stroke="#FFF7F0" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M24 61 Q44 56 60 60 T76 59 L76 66 L24 66 Z" fill="#9E7E94" opacity="0.42"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1538,13 +1569,22 @@
       cardBg: "#EEF5EA",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="#F4F9F0" stroke="#1F1E1D" stroke-width="1.9"/>
-          <path d="M25 18 Q36 22 43 32" stroke="#536B42" stroke-width="1.3" stroke-linecap="round"/>
-          <ellipse cx="32" cy="23" rx="5.5" ry="3" transform="rotate(24 32 23)" fill="#C6DFB3" stroke="#1F1E1D" stroke-width="1.1"/>
-          <ellipse cx="41" cy="29" rx="5" ry="2.7" transform="rotate(-14 41 29)" fill="#D6E9C5" stroke="#1F1E1D" stroke-width="1.1"/>
-          <path d="M75 17 Q66 23 60 32" stroke="#536B42" stroke-width="1.3" stroke-linecap="round"/>
-          <ellipse cx="68" cy="23" rx="5.5" ry="3" transform="rotate(-24 68 23)" fill="#C6DFB3" stroke="#1F1E1D" stroke-width="1.1"/>
-          <ellipse cx="60" cy="30" rx="4.8" ry="2.5" transform="rotate(18 60 30)" fill="#D6E9C5" stroke="#1F1E1D" stroke-width="1.05"/>
+          <defs>
+            <linearGradient id="thumbSummerGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#BEE0EC"/>
+              <stop offset="48%" stop-color="#E4F3E7"/>
+              <stop offset="100%" stop-color="#FCFBF3"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbSummerGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
+          <circle cx="42" cy="28" r="4.5" fill="#FFF7C8" opacity="0.55"/>
+          <path d="M25 18 Q36 22 44 33" stroke="#4F6B40" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="32" cy="23" rx="5.5" ry="3" transform="rotate(24 32 23)" fill="#BBD9A6" stroke="#3B5231" stroke-width="0.95"/>
+          <ellipse cx="41" cy="29" rx="5" ry="2.7" transform="rotate(-14 41 29)" fill="#D2E8BE" stroke="#3B5231" stroke-width="0.95"/>
+          <path d="M75 17 Q66 23 60 33" stroke="#4F6B40" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="68" cy="23" rx="5.5" ry="3" transform="rotate(-24 68 23)" fill="#BBD9A6" stroke="#3B5231" stroke-width="0.95"/>
+          <ellipse cx="60" cy="30" rx="4.8" ry="2.5" transform="rotate(18 60 30)" fill="#D2E8BE" stroke="#3B5231" stroke-width="0.95"/>
+          <path d="M24 61 Q44 57 62 60 T76 59 L76 66 L24 66 Z" fill="#B5D4A3" opacity="0.45"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1568,12 +1608,20 @@
       cardBg: "#FCF1F4",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="#FDF5F7" stroke="#1F1E1D" stroke-width="1.9"/>
-          <ellipse cx="35" cy="25" rx="3.4" ry="2" transform="rotate(-24 35 25)" fill="#F4BDCB" stroke="#1F1E1D" stroke-width="1"/>
-          <ellipse cx="44" cy="34" rx="2.8" ry="1.7" transform="rotate(18 44 34)" fill="#F7CBD6" stroke="#1F1E1D" stroke-width="0.95"/>
-          <ellipse cx="63" cy="24" rx="3.3" ry="1.9" transform="rotate(-15 63 24)" fill="#F4BDCB" stroke="#1F1E1D" stroke-width="1"/>
-          <ellipse cx="38" cy="52" rx="3.1" ry="1.8" transform="rotate(28 38 52)" fill="#F4BDCB" stroke="#1F1E1D" stroke-width="1"/>
-          <ellipse cx="63" cy="53" rx="3.3" ry="1.9" transform="rotate(-22 63 53)" fill="#F7CBD6" stroke="#1F1E1D" stroke-width="1"/>
+          <defs>
+            <linearGradient id="thumbBlossomGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D4E8F6"/>
+              <stop offset="44%" stop-color="#F6E1EB"/>
+              <stop offset="100%" stop-color="#FFF9FB"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbBlossomGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
+          <path d="M24 19 Q34 22 43 28" stroke="#7A5B52" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="31" cy="21" r="4.2" fill="#F9CDD9"/>
+          <circle cx="38" cy="24" r="3.8" fill="#FCE0E8"/>
+          <ellipse cx="63" cy="25" rx="3.2" ry="1.8" transform="rotate(-18 63 25)" fill="#F5B8C8" stroke="#C9879A" stroke-width="0.7"/>
+          <ellipse cx="38" cy="52" rx="3.1" ry="1.7" transform="rotate(26 38 52)" fill="#F2AEC1" stroke="#C9879A" stroke-width="0.7"/>
+          <ellipse cx="63" cy="53" rx="3.3" ry="1.8" transform="rotate(-22 63 53)" fill="#F9D0DC" stroke="#C9879A" stroke-width="0.7"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1599,16 +1647,18 @@
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="thumbAutumnGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F5D3B3"/>
-              <stop offset="62%" stop-color="#FAE6CC"/>
-              <stop offset="100%" stop-color="#FEF4E4"/>
+              <stop offset="0%" stop-color="#5E4B6B"/>
+              <stop offset="36%" stop-color="#C96A48"/>
+              <stop offset="72%" stop-color="#F0A25C"/>
+              <stop offset="100%" stop-color="#FCE0A6"/>
             </linearGradient>
           </defs>
           <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbAutumnGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
-          <path d="M36 22 L38 26 L35 28 L33 25 Z" fill="#D97736" stroke="#1F1E1D" stroke-width="1"/>
-          <path d="M62 25 L65 29 L61 31 L59 27 Z" fill="#C95F38" stroke="#1F1E1D" stroke-width="1"/>
-          <path d="M40 50 L43 54 L39 56 L37 52 Z" fill="#E39B4F" stroke="#1F1E1D" stroke-width="1"/>
-          <path d="M63 51 L66 55 L62 57 L60 53 Z" fill="#D97736" stroke="#1F1E1D" stroke-width="1"/>
+          <circle cx="44" cy="54" r="8" fill="#FFF1C6" opacity="0.88"/>
+          <path d="M24 60 Q46 55 62 59 T76 58 L76 66 L24 66 Z" fill="#4E2928" opacity="0.72"/>
+          <path d="M36 22 L38 26 L35 28 L33 25 Z" fill="#D96634" stroke="#592818" stroke-width="0.8"/>
+          <path d="M62 25 L65 29 L61 31 L59 27 Z" fill="#E6A84C" stroke="#592818" stroke-width="0.8"/>
+          <path d="M63 50 L66 54 L62 56 L60 52 Z" fill="#C94E32" stroke="#592818" stroke-width="0.8"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1632,12 +1682,23 @@
       cardBg: "#F3F6FA",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="#F2F7FB" stroke="#1F1E1D" stroke-width="1.9"/>
-          <path d="M27 52 A24 24 0 0 1 73 52" stroke="#F0B9B9" stroke-width="3" fill="none"/>
-          <path d="M30 52 A21 21 0 0 1 70 52" stroke="#F6D7A8" stroke-width="3" fill="none"/>
-          <path d="M33 52 A18 18 0 0 1 67 52" stroke="#CBE0BC" stroke-width="3" fill="none"/>
-          <path d="M36 52 A15 15 0 0 1 64 52" stroke="#BBD7EA" stroke-width="3" fill="none"/>
-          <path d="M31 54 C31 51, 35 50, 37 52 C39 49, 44 50, 45 53 C47 53, 48 56, 45 57 L32 57 C30 57, 30 54, 31 54 Z" fill="#FFFFFF" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="thumbRainbowSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#B9DCF2"/>
+              <stop offset="55%" stop-color="#E4F2FA"/>
+              <stop offset="100%" stop-color="#FDFBF6"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbRainbowSky)" stroke="#1F1E1D" stroke-width="1.9"/>
+          <g opacity="0.78">
+            <path d="M27 54 A24 24 0 0 1 73 54" stroke="#F6B2B8" stroke-width="2.4" fill="none"/>
+            <path d="M29.4 54 A21.6 21.6 0 0 1 70.6 54" stroke="#FACCA4" stroke-width="2.4" fill="none"/>
+            <path d="M31.8 54 A19.2 19.2 0 0 1 68.2 54" stroke="#FBF0A6" stroke-width="2.4" fill="none"/>
+            <path d="M34.2 54 A16.8 16.8 0 0 1 65.8 54" stroke="#C5E6BC" stroke-width="2.4" fill="none"/>
+            <path d="M36.6 54 A14.4 14.4 0 0 1 63.4 54" stroke="#AEE0F2" stroke-width="2.4" fill="none"/>
+            <path d="M39 54 A12 12 0 0 1 61 54" stroke="#D7C4F0" stroke-width="2.2" fill="none"/>
+          </g>
+          <path d="M30 55 C30 51, 35 50, 37 52 C39 49, 45 50, 46 53 C48 53, 49 56, 46 57 L31 57 C29 57, 29 55, 30 55 Z" fill="#FFFFFF" stroke="#C5C9CC" stroke-width="0.9" stroke-linejoin="round"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1661,15 +1722,23 @@
       cardBg: "#E6ECEA",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="#2A3835" stroke="#1F1E1D" stroke-width="1.9"/>
-          <circle cx="36" cy="28" r="4" fill="#FDE68A" opacity="0.32"/>
-          <circle cx="36" cy="28" r="1.8" fill="#FEF08A"/>
-          <circle cx="62" cy="24" r="4.5" fill="#FDE68A" opacity="0.3"/>
-          <circle cx="62" cy="24" r="1.9" fill="#FEF08A"/>
-          <circle cx="42" cy="52" r="4.2" fill="#FDE68A" opacity="0.32"/>
-          <circle cx="42" cy="52" r="1.8" fill="#FEF08A"/>
-          <circle cx="65" cy="50" r="3.8" fill="#FDE68A" opacity="0.28"/>
-          <circle cx="65" cy="50" r="1.6" fill="#FEF08A"/>
+          <defs>
+            <linearGradient id="thumbFireflySky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0E1924"/>
+              <stop offset="55%" stop-color="#1A2E38"/>
+              <stop offset="100%" stop-color="#2B4642"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbFireflySky)" stroke="#1F1E1D" stroke-width="1.9"/>
+          <path d="M24 58 Q36 50 48 56 Q62 49 76 56 L76 66 L24 66 Z" fill="#0F1D1C" opacity="0.88"/>
+          <circle cx="36" cy="28" r="4.5" fill="#ECFA84" opacity="0.34"/>
+          <circle cx="36" cy="28" r="1.8" fill="#EFFC92"/>
+          <circle cx="62" cy="25" r="4.8" fill="#ECFA84" opacity="0.32"/>
+          <circle cx="62" cy="25" r="1.9" fill="#EFFC92"/>
+          <circle cx="42" cy="50" r="4.2" fill="#ECFA84" opacity="0.34"/>
+          <circle cx="42" cy="50" r="1.7" fill="#EFFC92"/>
+          <circle cx="65" cy="49" r="3.8" fill="#ECFA84" opacity="0.3"/>
+          <circle cx="65" cy="49" r="1.6" fill="#EFFC92"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.6"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.6"/>
         </svg>
