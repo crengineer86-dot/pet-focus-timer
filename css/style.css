@@ -4347,6 +4347,10 @@ button {
 }
 
 /* 어둠 막 & 따뜻한 발광 오버레이 페이드 전환 */
+#room-darkness-veil {
+  transition: fill 0.45s ease;
+}
+
 #room-darkness-overlay,
 #room-warm-glow-overlay {
   opacity: 0;

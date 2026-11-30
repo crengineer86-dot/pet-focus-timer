@@ -36,17 +36,17 @@
     "aroma_candle"
   ]);
 
-  // 조명별 절제된 외곽 확산광(기존 대비 ~45% 축소) + 본체 타이트 마스킹 스펙
+  // 조명별 절제된 외곽 글로우(+16~19%) + 넓고 부드러운 어둠 마스크(1.75~1.85배) 스펙
   const LAMP_GLOW_SPECS = {
     stand_lamp: {
       bodyDy: -34,
       bodyRx: 24,
       bodyRy: 18,
-      ambientDy: -16,
-      maskRx: 66,
-      maskRy: 76,
-      glowRx: 62,
-      glowRy: 72,
+      ambientDy: -12,
+      maskRx: 118,
+      maskRy: 136,
+      glowRx: 72,
+      glowRy: 84,
       directionalDown: true
     },
     cloud_wall_lamp: {
@@ -54,50 +54,50 @@
       bodyRx: 24,
       bodyRy: 17,
       ambientDy: -2,
-      maskRx: 62,
-      maskRy: 50,
-      glowRx: 58,
-      glowRy: 46
+      maskRx: 112,
+      maskRy: 92,
+      glowRx: 68,
+      glowRy: 54
     },
     crescent_mood_lamp: {
       bodyDy: -17,
       bodyRx: 18,
       bodyRy: 18,
       ambientDy: -17,
-      maskRx: 54,
-      maskRy: 54,
-      glowRx: 50,
-      glowRy: 50
+      maskRx: 98,
+      maskRy: 98,
+      glowRx: 59,
+      glowRy: 59
     },
     mushroom_stand_lamp: {
       bodyDy: -18,
       bodyRx: 21,
       bodyRy: 16,
       ambientDy: -14,
-      maskRx: 56,
-      maskRy: 52,
-      glowRx: 52,
-      glowRy: 48
+      maskRx: 102,
+      maskRy: 94,
+      glowRx: 61,
+      glowRy: 56
     },
     starlight_garland: {
       bodyDy: 8,
       bodyRx: 38,
       bodyRy: 16,
       ambientDy: 8,
-      maskRx: 80,
-      maskRy: 44,
-      glowRx: 74,
-      glowRy: 40
+      maskRx: 140,
+      maskRy: 80,
+      glowRx: 86,
+      glowRy: 47
     },
     aroma_candle: {
       bodyDy: -22,
       bodyRx: 14,
       bodyRy: 14,
       ambientDy: -22,
-      maskRx: 46,
-      maskRy: 46,
-      glowRx: 42,
-      glowRy: 42
+      maskRx: 84,
+      maskRy: 84,
+      glowRx: 50,
+      glowRy: 50
     }
   };
 
@@ -893,19 +893,19 @@
         <stop offset="100%" stop-color="#C8681C" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 어둠 마스크: 딥 블랙 배경을 해치지 않도록 절제된 강도로 바로 주변만 은은하게 개방 -->
+      <!-- 어둠 마스크: 조명 주변 동물과 가구가 또렷이 보이도록 넓고 부드럽게 개방 -->
       <radialGradient id="${prefix}ceilingMaskRadialGrad" cx="50%" cy="42%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.34"/>
-        <stop offset="22%" stop-color="#000000" stop-opacity="0.24"/>
-        <stop offset="48%" stop-color="#000000" stop-opacity="0.11"/>
-        <stop offset="74%" stop-color="#000000" stop-opacity="0.03"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.48"/>
+        <stop offset="24%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="52%" stop-color="#000000" stop-opacity="0.15"/>
+        <stop offset="78%" stop-color="#000000" stop-opacity="0.035"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="${prefix}ceilingMaskConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.42"/>
-        <stop offset="24%" stop-color="#000000" stop-opacity="0.28"/>
-        <stop offset="52%" stop-color="#000000" stop-opacity="0.12"/>
-        <stop offset="78%" stop-color="#000000" stop-opacity="0.03"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.56"/>
+        <stop offset="28%" stop-color="#000000" stop-opacity="0.36"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.14"/>
+        <stop offset="82%" stop-color="#000000" stop-opacity="0.03"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </linearGradient>
 
@@ -932,19 +932,19 @@
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 상점 조명 절제된 외곽 마스크 & 깊은 앰버 잔광 (최대 불투명도 0.22 이하) -->
+      <!-- 상점 조명 넓은 어둠 마스크(동물·가구 가시성 확보) & 절제된 깊은 앰버 잔광 -->
       <radialGradient id="${prefix}shopLampMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.38"/>
-        <stop offset="26%" stop-color="#000000" stop-opacity="0.22"/>
-        <stop offset="56%" stop-color="#000000" stop-opacity="0.08"/>
-        <stop offset="80%" stop-color="#000000" stop-opacity="0.018"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.54"/>
+        <stop offset="28%" stop-color="#000000" stop-opacity="0.32"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.12"/>
+        <stop offset="82%" stop-color="#000000" stop-opacity="0.025"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampDownMaskGrad" cx="50%" cy="36%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.40"/>
-        <stop offset="28%" stop-color="#000000" stop-opacity="0.22"/>
-        <stop offset="58%" stop-color="#000000" stop-opacity="0.075"/>
-        <stop offset="82%" stop-color="#000000" stop-opacity="0.015"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.56"/>
+        <stop offset="28%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.12"/>
+        <stop offset="82%" stop-color="#000000" stop-opacity="0.025"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampWarmOverlayGrad" cx="50%" cy="50%" r="48%">
@@ -972,7 +972,7 @@
         <feGaussianBlur stdDeviation="16" />
       </filter>
       <filter id="${prefix}ambientGlowFeather" x="-40%" y="-40%" width="180%" height="180%">
-        <feGaussianBlur stdDeviation="5" />
+        <feGaussianBlur stdDeviation="8" />
       </filter>
       <!-- 천장등 전선 위쪽 자연스러운 페이드아웃 그라데이션 (상단 UI 영역 침범 방지) -->
       <linearGradient id="${prefix}ceilingWireFadeGrad" gradientUnits="userSpaceOnUse" x1="190" y1="-72" x2="190" y2="-25">
@@ -2026,8 +2026,8 @@
               <ellipse cx="190" cy="92" rx="116" ry="102" fill="url(#windowMaskGrad)" />
             </g>
             <g id="darkness-mask-ceiling">
-              <polygon points="178,-8 202,-8 286,320 94,320" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
-              <ellipse cx="190" cy="108" rx="142" ry="156" fill="url(#ceilingMaskRadialGrad)" opacity="0.88" />
+              <polygon points="176,-8 204,-8 364,432 16,432" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+              <ellipse cx="190" cy="166" rx="238" ry="264" fill="url(#ceilingMaskRadialGrad)" opacity="0.90" />
             </g>
             <g id="darkness-mask-lamps"></g>
           </mask>
@@ -2083,10 +2083,10 @@
         <g id="room-warm-glow-overlay" style="pointer-events:none;">
           <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
           <g id="ceiling-warm-cone-group" style="pointer-events:none;">
-            <!-- 절제된 하향 앰버 확산광 (갓 아래 공간만 은은하게 조명 · 중심 흰색 핫스팟 제거) -->
+            <!-- 절제된 하향 앰버 확산광 (+16% 미세 확장 · 중심 흰색 핫스팟 제거) -->
             <g class="lamp-ambient-breathe">
-              <polygon points="178,-8 202,-8 280,310 100,310" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
-              <ellipse cx="190" cy="104" rx="126" ry="138" fill="url(#ceilingAmbientHaloGrad)" />
+              <polygon points="178,-8 202,-8 296,348 84,348" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
+              <ellipse cx="190" cy="118" rx="146" ry="160" fill="url(#ceilingAmbientHaloGrad)" />
             </g>
           </g>
           <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
@@ -2238,6 +2238,16 @@
 
       maskLampsGroup.innerHTML = maskParts.join("");
       warmLampsGroup.innerHTML = glowParts.join("");
+
+      // 켜진 조명 개수(천장등 + 상점 무드등)에 비례해 전체 어둠 막 농도를 단계적으로 완화
+      // 0개: 0.89 / 1개: 0.83 / 2개: 0.78 / 3개: 0.73 / 4개 이상: 0.69 (하한선 유지)
+      const veilEl = this.svg.querySelector("#room-darkness-veil");
+      if (veilEl) {
+        const totalLitCount = (showCeiling ? 1 : 0) + lampIndex;
+        const opacityScale = [0.89, 0.83, 0.78, 0.73, 0.69];
+        const nextOpacity = opacityScale[Math.min(totalLitCount, opacityScale.length - 1)];
+        veilEl.setAttribute("fill", `rgba(10, 9, 8, ${nextOpacity})`);
+      }
     }
 
     bindRoomLightControls() {
