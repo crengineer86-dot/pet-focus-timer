@@ -2526,6 +2526,8 @@
 
       this.dragState = null;
       this.cotOccupantKey = null; // 포근한 펫 코트 1마리 전용 점유 상태
+      this.ladderOccupantEntity = null; // 고정 원목 사다리 1마리 전용 점유 상태
+      this.perchOccupants = new Map(); // 새 횃대/나뭇가지별 동적 자리 점유(최대 2마리)
       this.initializedAnimalPositions = new Set();
       this.extraAnimalStates = new Map();
       this.toyRollStates = new Map();
@@ -3795,6 +3797,12 @@
             } else if (this.cotOccupantKey === this.dragState.itemId) {
               this.releasePetCot(this.dragState.itemId);
             }
+            if (this.dragState.itemId === "living_room_dog") {
+              this.releaseLadder(this.dog);
+            } else if (this.animals[this.dragState.itemId]) {
+              this.releaseLadder(this.animals[this.dragState.itemId]);
+              this.leavePerch(this.animals[this.dragState.itemId]);
+            }
           }
 
           if (this.dragState.isDragging) {
@@ -4128,6 +4136,9 @@
           this.releasePetCot(this.cotOccupantKey);
         }
       }
+
+      // 배치 해제된 횃대/나뭇가지의 점유 상태 안전 초기화
+      this.cleanupUnplacedPerches();
 
       this.renderExtraInstances();
       this.syncRoomLightingOverlay();
@@ -5195,9 +5206,181 @@
       return this.clampPositionForItem(nextX, nextY, itemId);
     }
 
+    // ================= [원목 사다리 1마리 전용 점유 제어] =================
+    isLadderOccupiedByOther(entity) {
+      if (!this.ladderOccupantEntity || this.ladderOccupantEntity === entity) return false;
+      const occ = this.ladderOccupantEntity;
+      const stillClimbingOrQueued =
+        occ.state === "climb_ladder" ||
+        (Array.isArray(occ.pathQueue) && occ.pathQueue.some((s) => s.mode === "climb_ladder"));
+      if (!stillClimbingOrQueued) {
+        this.ladderOccupantEntity = null;
+        return false;
+      }
+      return true;
+    }
+
+    claimLadder(entity) {
+      if (!entity) return false;
+      if (this.isLadderOccupiedByOther(entity)) return false;
+      this.ladderOccupantEntity = entity;
+      return true;
+    }
+
+    releaseLadder(entity = null) {
+      if (!entity || this.ladderOccupantEntity === entity) {
+        this.ladderOccupantEntity = null;
+      }
+    }
+
+    // ================= [새 횃대/나뭇가지 동적 자리 배치 (1마리 중앙 ↔ 2마리 좌우 양보)] =================
+    getAllActivePerches() {
+      const list = [];
+      this.getAllPlacedInstancesOf("wall_wood_branch").forEach((bp, idx) => {
+        list.push({
+          key: `wall_wood_branch:${bp.instanceId || idx}`,
+          type: "wall_wood_branch",
+          centerX: bp.x - 3,
+          barY: bp.y - 5.5,
+          halfSpan: 13.5
+        });
+      });
+      this.getAllPlacedInstancesOf("wooden_bird_perch").forEach((pp, idx) => {
+        list.push({
+          key: `wooden_bird_perch:${pp.instanceId || idx}`,
+          type: "wooden_bird_perch",
+          centerX: pp.x,
+          barY: pp.y - 53.5,
+          halfSpan: 12.5
+        });
+      });
+      return list;
+    }
+
+    getPerchInfoByKey(perchKey) {
+      if (!perchKey) return null;
+      return this.getAllActivePerches().find((p) => p.key === perchKey) || null;
+    }
+
+    cleanupUnplacedPerches() {
+      if (!this.perchOccupants) return;
+      const activeKeys = new Set(this.getAllActivePerches().map((p) => p.key));
+      Array.from(this.perchOccupants.keys()).forEach((key) => {
+        if (!activeKeys.has(key)) {
+          const birds = this.perchOccupants.get(key) || [];
+          birds.forEach((b) => {
+            if (b && b.assignedPerchKey === key) {
+              b.assignedPerchKey = null;
+              b.perchFaceDir = null;
+            }
+          });
+          this.perchOccupants.delete(key);
+        }
+      });
+    }
+
+    syncPerchSlotLayout(perchKey) {
+      if (!perchKey || !this.perchOccupants) return;
+      const perch = this.getPerchInfoByKey(perchKey);
+      const rawList = this.perchOccupants.get(perchKey) || [];
+      const list = rawList.filter((b) => b && b.assignedPerchKey === perchKey);
+
+      if (!perch) {
+        list.forEach((b) => {
+          b.assignedPerchKey = null;
+          b.perchFaceDir = null;
+        });
+        this.perchOccupants.delete(perchKey);
+        return;
+      }
+
+      if (list.length === 0) {
+        this.perchOccupants.delete(perchKey);
+        return;
+      }
+
+      this.perchOccupants.set(perchKey, list);
+
+      if (list.length === 1) {
+        // 1마리만 남으면 횃대 정중앙으로 부드럽게 옮겨 앉아 균형 유지
+        const bird = list[0];
+        bird.perchTargetX = perch.centerX;
+        bird.perchTargetY = perch.barY;
+        bird.perchFaceDir = null;
+        if (bird.state !== "fly" && Math.abs(bird.x - perch.centerX) > 1.8) {
+          bird.targetX = perch.centerX;
+          bird.targetY = perch.barY;
+          bird.moveDir = perch.centerX >= bird.x ? 1 : -1;
+          bird.nextActionAfterWalk = "perch_settle";
+          bird.state = "walk";
+        }
+        return;
+      }
+
+      // 2마리가 함께 앉을 때: 먼저 있던 새(b0)가 한쪽으로 쫑쫑 비켜주고, 새로 온 새(b1)가 반대편에 나란히 안착
+      const b0 = list[0];
+      const b1 = list[1];
+      const leftX = perch.centerX - perch.halfSpan;
+      const rightX = perch.centerX + perch.halfSpan;
+      const b0GoesLeft = b0.x <= perch.centerX;
+      const slot0X = b0GoesLeft ? leftX : rightX;
+      const slot1X = b0GoesLeft ? rightX : leftX;
+
+      b0.perchTargetX = slot0X;
+      b0.perchTargetY = perch.barY;
+      b0.perchFaceDir = slot1X >= slot0X ? 1 : -1;
+
+      b1.perchTargetX = slot1X;
+      b1.perchTargetY = perch.barY;
+      b1.perchFaceDir = slot0X >= slot1X ? 1 : -1;
+
+      if (b0.state !== "fly" && Math.abs(b0.x - slot0X) > 1.5) {
+        b0.targetX = slot0X;
+        b0.targetY = perch.barY;
+        b0.moveDir = slot0X >= b0.x ? 1 : -1;
+        b0.nextActionAfterWalk = "perch_settle";
+        b0.state = "walk";
+      }
+    }
+
+    joinPerch(birdEntity, perchInfo) {
+      if (!birdEntity || !perchInfo) return null;
+      if (birdEntity.assignedPerchKey && birdEntity.assignedPerchKey !== perchInfo.key) {
+        this.leavePerch(birdEntity);
+      }
+      const existing = (this.perchOccupants.get(perchInfo.key) || []).filter(
+        (b) => b && b !== birdEntity && b.assignedPerchKey === perchInfo.key
+      );
+      if (existing.length >= 2) return null;
+
+      existing.push(birdEntity);
+      birdEntity.assignedPerchKey = perchInfo.key;
+      this.perchOccupants.set(perchInfo.key, existing);
+      this.syncPerchSlotLayout(perchInfo.key);
+      return {
+        x: birdEntity.perchTargetX ?? perchInfo.centerX,
+        y: birdEntity.perchTargetY ?? perchInfo.barY
+      };
+    }
+
+    leavePerch(birdEntity) {
+      if (!birdEntity || !birdEntity.assignedPerchKey) return;
+      const oldKey = birdEntity.assignedPerchKey;
+      birdEntity.assignedPerchKey = null;
+      birdEntity.perchFaceDir = null;
+      const existing = (this.perchOccupants.get(oldKey) || []).filter((b) => b && b !== birdEntity);
+      if (existing.length > 0) {
+        this.perchOccupants.set(oldKey, existing);
+      } else {
+        this.perchOccupants.delete(oldKey);
+      }
+      this.syncPerchSlotLayout(oldKey);
+    }
+
     /**
      * 1층 바닥 ↔ 2층 창틀 가로선 사이를 고정 원목 사다리(LADDER_X)를 통해
      * [사다리 앞까지 걷기 → 사다리 한 칸씩 오르내리기 → 창틀/바닥 걸어서 목적지 이동] 경로로 연결
+     * - 1마리 전용 점유 체크: 다른 동물이 사다리를 이용 중이면 현재 층에서 대기/보행으로 자연스럽게 전환
      */
     startLadderPath(entity, itemId, targetX, targetY, finalAction = null, isDog = false) {
       const bottomOffset = ITEM_BOTTOM_OFFSET[itemId] || 0;
@@ -5218,6 +5401,23 @@
 
       const curIsUpper = curY + bottomOffset <= WINDOW_SILL_Y + 12;
       const targetIsUpper = targetY + bottomOffset <= WINDOW_SILL_Y + 12;
+      const needsLadder = (!curIsUpper && targetIsUpper) || (curIsUpper && !targetIsUpper);
+
+      if (needsLadder && !this.claimLadder(entity)) {
+        // 이미 다른 동물이 사다리를 이용 중이면 겹쳐 진입하지 않고 현재 층에서 잠시 대기하거나 주변을 걸음
+        entity.pathQueue = [];
+        entity.finalActionAfterPath = null;
+        entity.nextActionAfterWalk = null;
+        if (Math.random() < 0.55) {
+          entity.state = "idle";
+          entity.stateTimer = 1.6 + Math.random() * 1.4;
+        } else {
+          const sameFloorTarget = this.pickGroundWalkTarget(curX, curY, itemId);
+          entity.pathQueue = [{ mode: "walk", x: sameFloorTarget.x, y: sameFloorTarget.y }];
+          this.advanceEntityPath(entity, isDog);
+        }
+        return;
+      }
 
       const steps = [];
       if (!curIsUpper && targetIsUpper) {
@@ -5260,6 +5460,14 @@
       const curY = isDog ? entity.baseY : entity.y;
 
       if (nextStep.mode === "climb_ladder") {
+        if (!this.claimLadder(entity)) {
+          entity.pathQueue = [];
+          entity.finalActionAfterPath = null;
+          entity.nextActionAfterWalk = null;
+          entity.state = "idle";
+          entity.stateTimer = 1.6;
+          return false;
+        }
         entity.targetX = nextStep.x;
         entity.targetY = nextStep.y;
         entity.state = "climb_ladder";
@@ -5480,42 +5688,20 @@
       if (FLYER_PETS.has(itemId)) {
         const birdFootOffset = ITEM_BOTTOM_OFFSET[itemId] || 1.5;
         const curBar = this.getCurrentWindowBar(a.x, a.y, itemId);
+        const activePerches = this.getAllActivePerches();
+        const assignedPerch = a.assignedPerchKey ? this.getPerchInfoByKey(a.assignedPerchKey) : null;
+        const onAssignedPerch =
+          Boolean(assignedPerch) &&
+          Math.abs(a.y - assignedPerch.barY) <= 10 &&
+          Math.abs(a.x - assignedPerch.centerX) <= 28;
 
-        const hasPerch = this.placedItems.has("wooden_bird_perch");
-        const perchPos = hasPerch ? this.getCurrentItemPosition("wooden_bird_perch") : null;
-        // 왕관앵무 발끝(y=+1.5)이 원목 새 횃대 가로 막대 윗선(y=-52)에 정확히 맞닿도록 y - 53.5 보정
-        const perchBarY = perchPos ? perchPos.y - 53.5 : null;
-        const onPerch =
-          hasPerch &&
-          perchPos &&
-          Math.abs(a.y - perchBarY) <= 8 &&
-          Math.abs(a.x - (perchPos.x - 3)) <= 20;
-
-        const hasBranch = this.placedItems.has("wall_wood_branch");
-        const branchPos = hasBranch ? this.getCurrentItemPosition("wall_wood_branch") : null;
-        // 왕관앵무 발끝(y=+1.5)이 벽면 나뭇가지 윗면 선(y=-4)에 정확히 맞닿도록 y - 5.5 보정
-        const branchBarY = branchPos ? branchPos.y - 5.5 : null;
-        const onBranch =
-          hasBranch &&
-          branchPos &&
-          Math.abs(a.y - branchBarY) <= 8 &&
-          Math.abs(a.x - (branchPos.x - 3)) <= 22;
-
-        // 이미 원목 새 횃대 또는 벽면 나뭇가지 위에 앉아 있을 때: 위에서 종종걸음하거나 고개를 갸웃거리며 쉬어감
-        if ((onPerch || onBranch) && roll < 0.60) {
-          const baseCenterX = onPerch ? perchPos.x - 3 : branchPos.x - 3;
-          const baseBarY = onPerch ? perchBarY : branchBarY;
-          if (Math.random() < 0.42) {
-            a.state = "walk";
-            const clampedX = this.clampPositionForItem(
-              baseCenterX + (Math.random() - 0.5) * 16,
-              baseBarY,
-              itemId
-            ).x;
-            a.targetX = clampedX;
-            a.targetY = baseBarY;
-            a.moveDir = a.targetX >= a.x ? 1 : -1;
-          } else if (Math.random() < 0.72) {
+        // 이미 횃대/나뭇가지 위에 앉아 있을 때: 1마리면 정중앙 유지, 2마리면 서로 마주보며 여유롭게 쉬기
+        if (onAssignedPerch && roll < 0.56) {
+          this.syncPerchSlotLayout(assignedPerch.key);
+          if (a.perchFaceDir) {
+            a.moveDir = a.perchFaceDir;
+          }
+          if (Math.random() < 0.58) {
             a.state = "play"; // 고개 갸웃거리기 & 깃털 고르기
             a.playType = Math.random() < 0.65 ? 1 : 0;
             a.stateTimer = 3.2 + Math.random() * 2.5;
@@ -5526,7 +5712,7 @@
           return;
         }
 
-        if (roll < 0.26 && curBar) {
+        if (roll < 0.24 && curBar && !onAssignedPerch) {
           // 현재 앉아있는 4각 창틀 가로선 위에서 종종걸음으로 걷기 (발끝이 창틀 선에 정확히 맞닿음)
           a.state = "walk";
           a.targetX = curBar.walkMinX + Math.random() * (curBar.walkMaxX - curBar.walkMinX);
@@ -5534,52 +5720,52 @@
           a.moveDir = a.targetX >= a.x ? 1 : -1;
           return;
         }
-        if (roll < 0.66) {
-          // 날개를 퍼덕이며 부드럽게 비행 이동 -> 모든 중복 배치 벽면 나뭇가지·원목 새 횃대 중 빈 자리 우선 착지!
-          const specialPerches = [];
-          this.getAllPlacedInstancesOf("wall_wood_branch").forEach((bp) => {
-            const by = bp.y - 5.5;
-            if (Math.hypot(a.x - (bp.x - 3), a.y - by) > 22) {
-              specialPerches.push({
-                x: bp.x - 3 + (Math.random() - 0.5) * 14,
-                y: by,
-                isPerchSurface: true
-              });
-            }
-          });
-          this.getAllPlacedInstancesOf("wooden_bird_perch").forEach((pp) => {
-            const py = pp.y - 53.5;
-            if (Math.hypot(a.x - (pp.x - 3), a.y - py) > 22) {
-              specialPerches.push({
-                x: pp.x - 3 + (Math.random() - 0.5) * 12,
-                y: py,
-                isPerchSurface: true
-              });
-            }
+
+        if (roll < 0.68) {
+          // 기존 횃대를 떠나 새 자리로 비행 (남은 새가 있으면 즉시 중앙으로 자동 복귀)
+          const prevPerchKey = a.assignedPerchKey;
+          this.leavePerch(a);
+
+          // 최대 2마리 미만으로 여유가 있는 횃대 후보 수집 (다른 횃대 또는 1마리 앉아있는 횃대 합류 가능)
+          const openPerches = activePerches.filter((p) => {
+            if (p.key === prevPerchKey) return false;
+            const occ = (this.perchOccupants.get(p.key) || []).filter(
+              (b) => b && b.assignedPerchKey === p.key
+            );
+            return occ.length < 2;
           });
 
-          let rawPick = null;
-          if (specialPerches.length > 0 && Math.random() < 0.74) {
-            rawPick = this.pickAvailableTargetSpot(specialPerches, a, 16);
-          } else {
-            // 비행 그룹(앵무새): 횃대·벽면 나뭇가지·창문 상단 프레임(WINDOW_TOP_Y)·중간 가로대(WINDOW_MID_Y) 등 높은 곳 위주 비행 착지
-            const flySpots = [
-              { x: 148, y: WINDOW_TOP_Y - birdFootOffset },
-              { x: 190, y: WINDOW_TOP_Y - birdFootOffset },
-              { x: 232, y: WINDOW_TOP_Y - birdFootOffset },
-              { x: 156, y: WINDOW_MID_Y - birdFootOffset },
-              { x: 224, y: WINDOW_MID_Y - birdFootOffset }
-            ];
-            specialPerches.forEach((sp) => flySpots.push(sp));
-            rawPick = flySpots[Math.floor(Math.random() * flySpots.length)];
+          if (openPerches.length > 0 && Math.random() < 0.72) {
+            const chosenPerch = openPerches[Math.floor(Math.random() * openPerches.length)];
+            const slot = this.joinPerch(a, chosenPerch);
+            if (slot) {
+              const clampedX = this.clampPositionForItem(slot.x, slot.y, itemId).x;
+              a.startX = a.x;
+              a.startY = a.y;
+              a.targetX = clampedX;
+              a.targetY = slot.y;
+              a.moveDir = clampedX >= a.x ? 1 : -1;
+              a.jumpProgress = 0;
+              a.jumpDuration = 0.95 + Math.random() * 0.35;
+              a.state = "fly";
+              return;
+            }
           }
 
+          // 창문 상단 프레임(WINDOW_TOP_Y)·중간 가로대(WINDOW_MID_Y) 등 높은 곳으로 비행
+          const flySpots = [
+            { x: 148, y: WINDOW_TOP_Y - birdFootOffset },
+            { x: 190, y: WINDOW_TOP_Y - birdFootOffset },
+            { x: 232, y: WINDOW_TOP_Y - birdFootOffset },
+            { x: 156, y: WINDOW_MID_Y - birdFootOffset },
+            { x: 224, y: WINDOW_MID_Y - birdFootOffset }
+          ];
+          const rawPick = flySpots[Math.floor(Math.random() * flySpots.length)];
           const clamped = this.clampPositionForItem(rawPick.x, rawPick.y, itemId);
-          const finalY = rawPick.isPerchSurface ? rawPick.y : clamped.y;
           a.startX = a.x;
           a.startY = a.y;
           a.targetX = clamped.x;
-          a.targetY = finalY;
+          a.targetY = clamped.y;
           a.moveDir = clamped.x >= a.x ? 1 : -1;
           a.jumpProgress = 0;
           a.jumpDuration = 0.95 + Math.random() * 0.35;
@@ -6301,6 +6487,13 @@
                 a.state = "wheel_run";
                 a.stateTimer = 3.4 + Math.random() * 2.6; // 3.4~6초 동안 쳇바퀴 안에서 신나게 달리기
                 this.wheelSpinTimer = Math.max(this.wheelSpinTimer, a.stateTimer);
+              } else if (a.nextActionAfterWalk === "perch_settle") {
+                a.nextActionAfterWalk = null;
+                if (a.perchFaceDir) {
+                  a.moveDir = a.perchFaceDir;
+                }
+                a.state = "idle";
+                a.stateTimer = 3.2 + Math.random() * 2.4;
               } else if (a.nextActionAfterWalk === "rest_on_cot") {
                 a.nextActionAfterWalk = null;
                 a.state = "rest";
@@ -6320,18 +6513,20 @@
               }
             }
           } else if (a.state === "climb_ladder") {
-            // 고정 원목 사다리를 한 칸씩 오르내리는 등반 모션
+            // 원래 모습·3단계 크기 그대로 유지하며 사다리 칸을 영차영차 리듬감 있게 오르내림
             const dy = a.targetY - a.y;
             const dist = Math.abs(dy);
-            const climbSpeed = 34;
-            if (dist > 2.2) {
-              a.x = LADDER_X + Math.sin((a.climbPhase || 0) * 1.4) * 1.6;
-              a.y += Math.sign(dy) * climbSpeed * dt;
-              a.climbPhase = (a.climbPhase || 0) + dt * 11;
-              a.walkPhase += dt * 12;
+            const climbSpeed = 28;
+            if (dist > 2.4) {
+              a.climbPhase = (a.climbPhase || 0) + dt * 7.8;
+              const stepPulse = 0.72 + 0.56 * Math.abs(Math.sin(a.climbPhase));
+              a.x = LADDER_X;
+              a.y += Math.sign(dy) * climbSpeed * stepPulse * dt;
+              a.walkPhase += dt * 8.5;
             } else {
               a.x = LADDER_X;
               a.y = a.targetY;
+              this.releaseLadder(a);
               if (!this.advanceEntityPath(a, false)) {
                 a.state = "idle";
                 a.stateTimer = 2.4 + Math.random() * 2.5;
@@ -6376,6 +6571,9 @@
             if (a.jumpProgress >= 1) {
               a.x = a.targetX;
               a.y = a.targetY;
+              if (a.perchFaceDir) {
+                a.moveDir = a.perchFaceDir;
+              }
               if (this.advanceEntityPath(a, false)) {
                 // 사다리 하강 등 다음 경로 스텝으로 이어짐
               } else if (a.nextActionAfterJump === "cat_tower_perch") {
@@ -6448,7 +6646,8 @@
     }
 
     /**
-     * 동물이 사다리를 오르내릴 때 옆모습 평지 포즈를 숨기고 뒷모습 + 앞·뒷발 교대 디딤 전용 포즈로 전환
+     * 동물이 사다리를 오르내릴 때 공용 뒷모습으로 변형하지 않고
+     * 원래 모습·3단계 크기를 그대로 유지한 채 영차영차 좌우 ±6° 갸웃임 + 미세 바운스 모션만 적용
      */
     syncAnimalClimbPose(rootEl, itemId, isClimbing, climbPhase = 0, isGoingUp = true) {
       if (!rootEl) return;
@@ -6456,63 +6655,26 @@
         rootEl.querySelector(".prop-drag-visual") ||
         rootEl.querySelector(".extra-instance-inner") ||
         rootEl;
-      let climbGroup = container.querySelector('[data-part="climb-pose"]');
+      const legacyClimb = container.querySelector('[data-part="climb-pose"]');
+      if (legacyClimb) legacyClimb.remove();
 
       if (!isClimbing) {
-        if (climbGroup) climbGroup.style.display = "none";
-        Array.from(container.children).forEach((child) => {
-          if (child.getAttribute("data-part") !== "climb-pose") {
-            if (child.dataset.hiddenForClimb === "1") {
-              child.style.display = child.dataset.prevDisplay || "";
-              delete child.dataset.hiddenForClimb;
-              delete child.dataset.prevDisplay;
-            }
-          }
-        });
+        if (container.dataset.climbWobbleActive === "1") {
+          container.removeAttribute("transform");
+          delete container.dataset.climbWobbleActive;
+        }
         return;
       }
 
-      if (!climbGroup) {
-        const SVG_NS = "http://www.w3.org/2000/svg";
-        climbGroup = document.createElementNS(SVG_NS, "g");
-        climbGroup.setAttribute("data-part", "climb-pose");
-        climbGroup.innerHTML = getAnimalClimbPoseMarkup(itemId);
-        container.appendChild(climbGroup);
-      }
-
-      Array.from(container.children).forEach((child) => {
-        if (child !== climbGroup && child.dataset.hiddenForClimb !== "1") {
-          child.dataset.prevDisplay = child.style.display || "";
-          child.dataset.hiddenForClimb = "1";
-          child.style.display = "none";
-        }
-      });
-
-      climbGroup.style.display = "inline";
-
-      // 앞발·뒷발 번갈아 딛는 등반 애니메이션 + 미세한 몸통 좌우 흔들림 + 꼬리 살랑임
-      const dirSign = isGoingUp ? 1 : -1;
-      const step = Math.sin(climbPhase);
-      const liftL = step * 3.8 * dirSign;
-      const liftR = -step * 3.8 * dirSign;
-      const swayDeg = step * 4.5;
-
-      const body = climbGroup.querySelector('[data-part="climb-body"]');
-      const pawTL = climbGroup.querySelector('[data-part="climb-paw-tl"]');
-      const pawTR = climbGroup.querySelector('[data-part="climb-paw-tr"]');
-      const pawBL = climbGroup.querySelector('[data-part="climb-paw-bl"]');
-      const pawBR = climbGroup.querySelector('[data-part="climb-paw-br"]');
-      const tail = climbGroup.querySelector('[data-part="climb-tail"]');
-
-      if (body) body.setAttribute("transform", `rotate(${swayDeg.toFixed(1)} 0 -8)`);
-      if (pawTL) pawTL.setAttribute("cy", (-15 - liftL).toFixed(1));
-      if (pawTR) pawTR.setAttribute("cy", (-15 - liftR).toFixed(1));
-      if (pawBL) pawBL.setAttribute("cy", (2 - liftR).toFixed(1));
-      if (pawBR) pawBR.setAttribute("cy", (2 - liftL).toFixed(1));
-      if (tail) {
-        const wagX = Math.sin(climbPhase * 1.3) * 3.4;
-        tail.setAttribute("d", `M0 4 Q${wagX.toFixed(1)} 10 ${(wagX * 0.7).toFixed(1)} 15`);
-      }
+      const stepWave = Math.sin(climbPhase);
+      const tiltDeg = stepWave * 6.0;
+      const hopY = -Math.abs(stepWave) * 2.2;
+      const pivotY = itemId === "living_room_dog" ? -4 : -12;
+      container.setAttribute(
+        "transform",
+        `translate(0, ${hopY.toFixed(2)}) rotate(${tiltDeg.toFixed(2)} 0 ${pivotY})`
+      );
+      container.dataset.climbWobbleActive = "1";
     }
 
     /**
@@ -7315,26 +7477,28 @@
               this.setDogLegs(Math.sin(d.walkCycle) * 4.8, dogGroup);
             }
           } else if (d.state === "climb_ladder") {
-            // 강아지가 사다리를 한 칸씩 오르내리는 등반 모션
+            // 강아지가 원래 모습 그대로 사다리 칸을 영차영차 리듬감 있게 오르내림
             if (bodyAnimWrap) bodyAnimWrap.setAttribute("transform", "translate(0, 0)");
             if (dogHead) dogHead.setAttribute("transform", "translate(18, -14)");
             const dy = d.targetY - d.baseY;
             const dist = Math.abs(dy);
-            const climbSpeed = 34;
+            const climbSpeed = 28;
             if (dist <= 2.4) {
               d.x = LADDER_X;
               d.baseY = d.targetY;
+              this.releaseLadder(d);
               if (!this.advanceEntityPath(d, true)) {
                 d.state = "idle";
                 d.stateTimer = 2.6 + Math.random() * 2.4;
                 this.setDogLegs(0, dogGroup);
               }
             } else {
-              d.x = LADDER_X + Math.sin((d.climbPhase || 0) * 1.4) * 1.6;
-              d.baseY += Math.sign(dy) * climbSpeed * dt;
-              d.climbPhase = (d.climbPhase || 0) + dt * 11;
-              d.walkCycle += dt * 12;
-              this.setDogLegs(Math.sin(d.walkCycle) * 4.2, dogGroup);
+              d.climbPhase = (d.climbPhase || 0) + dt * 7.8;
+              const stepPulse = 0.72 + 0.56 * Math.abs(Math.sin(d.climbPhase));
+              d.x = LADDER_X;
+              d.baseY += Math.sign(dy) * climbSpeed * stepPulse * dt;
+              d.walkCycle += dt * 8.5;
+              this.setDogLegs(Math.sin(d.walkCycle) * 3.6, dogGroup);
             }
           } else if (d.state === "play" || d.state === "react") {
             if (d.playSubMode === "patter" && d.state !== "react") {
