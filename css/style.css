@@ -4410,8 +4410,8 @@ body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-sha
 }
 
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-bulb-fill {
-  fill: #FFD670;
-  filter: drop-shadow(0 0 8px rgba(255, 176, 68, 0.95));
+  fill: #F2C46D;
+  filter: drop-shadow(0 0 5px rgba(242, 168, 68, 0.58));
 }
 
 /* 어둠 모드 + 중앙 천장등 OFF (딥 블랙 실루엣 · 상점 조명만 무드등 감성) */
@@ -4584,13 +4584,13 @@ body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="
 }
 
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) .lamp-shade-path {
-  fill: #FFD985 !important;
-  filter: drop-shadow(0 0 8px rgba(255, 178, 72, 0.85));
+  fill: #F4CB7C !important;
+  filter: drop-shadow(0 0 5px rgba(242, 168, 68, 0.52));
 }
 
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) [data-part="light-bulbs-starlight_garland"] circle {
-  fill: #FFDC78 !important;
-  filter: drop-shadow(0 0 6px rgba(255, 186, 76, 0.92));
+  fill: #F4CC72 !important;
+  filter: drop-shadow(0 0 4px rgba(242, 174, 72, 0.58));
 }
 
 /* 소등 시 창밖 배경 은은한 주변 빛 번짐 */

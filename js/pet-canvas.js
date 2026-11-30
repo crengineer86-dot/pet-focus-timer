@@ -36,12 +36,12 @@
     "aroma_candle"
   ]);
 
-  // 조명별 2중 발광(코어 + 1.6~2배 넓은 외곽 확산광) 및 방향성(스탠드 하향 확산 등) 스펙
+  // 조명별 2중 발광(부드럽게 확장된 코어 + 넓은 외곽 확산광) 및 방향성(스탠드 하향 확산 등) 스펙
   const LAMP_GLOW_SPECS = {
     stand_lamp: {
-      coreDy: -26,
-      coreRx: 28,
-      coreRy: 24,
+      coreDy: -24,
+      coreRx: 40,
+      coreRy: 36,
       ambientDy: -6, // 갓 아래 바닥 방향으로 살짝 더 넓게 퍼지는 하향 확산
       maskRx: 148,
       maskRy: 162,
@@ -51,8 +51,8 @@
     },
     cloud_wall_lamp: {
       coreDy: -2,
-      coreRx: 26,
-      coreRy: 20,
+      coreRx: 40,
+      coreRy: 32,
       ambientDy: -2,
       maskRx: 136,
       maskRy: 112,
@@ -61,8 +61,8 @@
     },
     crescent_mood_lamp: {
       coreDy: -17,
-      coreRx: 22,
-      coreRy: 22,
+      coreRx: 34,
+      coreRy: 34,
       ambientDy: -17,
       maskRx: 124,
       maskRy: 124,
@@ -70,9 +70,9 @@
       glowRy: 118
     },
     mushroom_stand_lamp: {
-      coreDy: -16,
-      coreRx: 24,
-      coreRy: 20,
+      coreDy: -15,
+      coreRx: 36,
+      coreRy: 32,
       ambientDy: -10,
       maskRx: 128,
       maskRy: 120,
@@ -81,8 +81,8 @@
     },
     starlight_garland: {
       coreDy: 8,
-      coreRx: 42,
-      coreRy: 20,
+      coreRx: 58,
+      coreRy: 30,
       ambientDy: 10,
       maskRx: 164,
       maskRy: 98,
@@ -91,8 +91,8 @@
     },
     aroma_candle: {
       coreDy: -22,
-      coreRx: 18,
-      coreRy: 18,
+      coreRx: 28,
+      coreRy: 28,
       ambientDy: -20,
       maskRx: 106,
       maskRy: 106,
@@ -878,11 +878,11 @@
         <stop offset="100%" stop-color="#D97724" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}lampCoreGlowGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#FFF2BE" stop-opacity="0.92"/>
-        <stop offset="28%" stop-color="#FFD478" stop-opacity="0.54"/>
-        <stop offset="60%" stop-color="#FFB245" stop-opacity="0.16"/>
-        <stop offset="84%" stop-color="#FF9F38" stop-opacity="0.03"/>
-        <stop offset="100%" stop-color="#FF9F38" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#FFD07C" stop-opacity="0.44"/>
+        <stop offset="26%" stop-color="#FFBE5E" stop-opacity="0.34"/>
+        <stop offset="56%" stop-color="#F29E3E" stop-opacity="0.14"/>
+        <stop offset="82%" stop-color="#E08228" stop-opacity="0.03"/>
+        <stop offset="100%" stop-color="#D97724" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}lampDarkAuraGrad" cx="50%" cy="50%" r="48%">
         <stop offset="0%" stop-color="#FFD882" stop-opacity="0.42"/>
@@ -929,11 +929,11 @@
         <stop offset="100%" stop-color="#C9681B" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}ceilingBulbHaloGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#FFF0BC" stop-opacity="0.94"/>
-        <stop offset="18%" stop-color="#FFE6A8" stop-opacity="0.64"/>
-        <stop offset="40%" stop-color="#FFB852" stop-opacity="0.26"/>
-        <stop offset="66%" stop-color="#E88428" stop-opacity="0.07"/>
-        <stop offset="86%" stop-color="#D97724" stop-opacity="0.015"/>
+        <stop offset="0%" stop-color="#FFD282" stop-opacity="0.42"/>
+        <stop offset="25%" stop-color="#FFBC5E" stop-opacity="0.34"/>
+        <stop offset="50%" stop-color="#F29B3C" stop-opacity="0.18"/>
+        <stop offset="74%" stop-color="#E08026" stop-opacity="0.055"/>
+        <stop offset="90%" stop-color="#D97724" stop-opacity="0.012"/>
         <stop offset="100%" stop-color="#D97724" stop-opacity="0"/>
       </radialGradient>
 
@@ -971,10 +971,10 @@
         <stop offset="100%" stop-color="#C9681B" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampJewelCoreGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#FFF2C2" stop-opacity="0.88"/>
-        <stop offset="22%" stop-color="#FFE6A8" stop-opacity="0.56"/>
-        <stop offset="48%" stop-color="#FFB652" stop-opacity="0.20"/>
-        <stop offset="74%" stop-color="#E88428" stop-opacity="0.045"/>
+        <stop offset="0%" stop-color="#FFC978" stop-opacity="0.36"/>
+        <stop offset="26%" stop-color="#FFB658" stop-opacity="0.30"/>
+        <stop offset="52%" stop-color="#F0983A" stop-opacity="0.15"/>
+        <stop offset="76%" stop-color="#DE7D24" stop-opacity="0.04"/>
         <stop offset="100%" stop-color="#D97724" stop-opacity="0"/>
       </radialGradient>
 
@@ -2104,8 +2104,8 @@
               <polygon points="176,-8 204,-8 366,434 14,434" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
               <ellipse cx="190" cy="172" rx="236" ry="258" fill="url(#ceilingAmbientHaloGrad)" />
             </g>
-            <!-- 2) 전구 본체 코어 빛 -->
-            <ellipse cx="190" cy="-4" rx="58" ry="42" fill="url(#ceilingBulbHaloGrad)" />
+            <!-- 2) 전구 본체 코어 빛 (부드럽게 확장된 차분한 앰버 코어) -->
+            <ellipse cx="190" cy="-2" rx="74" ry="54" fill="url(#ceilingBulbHaloGrad)" />
           </g>
           <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
         </g>
