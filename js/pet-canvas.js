@@ -1034,8 +1034,10 @@
 
   function getFixedWoodenLadderMarkup() {
     // 거실 우측 1층 바닥(y=248)과 2층 창틀 가로선(y=160)을 잇는 미니멀 선화 원목 사다리
+    // 상단 기둥이 선반 가로선(y=160) 위로 튀어나오지 않도록 선반 아래에 깔끔하게 맞물림 마감
     const xL = LADDER_X - 8.5; // 282.5
     const xR = LADDER_X + 8.5; // 299.5
+    const topFlushY = LADDER_TOP_Y + 0.8;
     const rungsY = [176, 193, 210, 227, 241];
     const rungsHtml = rungsY
       .map(
@@ -1045,14 +1047,71 @@
       .join("");
     return `
       <g id="fixed-wooden-ladder" style="pointer-events:none;">
-        <!-- 창틀 선반에 걸리는 상단 원목 고리 -->
-        <path class="ladder-hook" d="M${xL + 1.5} ${LADDER_TOP_Y} L${xL + 1.5} ${LADDER_TOP_Y - 2.5} Q${xL + 1.5} ${LADDER_TOP_Y - 4.2} ${xL + 3.2} ${LADDER_TOP_Y - 4.2}" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-        <path class="ladder-hook" d="M${xR - 1.5} ${LADDER_TOP_Y} L${xR - 1.5} ${LADDER_TOP_Y - 2.5} Q${xR - 1.5} ${LADDER_TOP_Y - 4.2} ${xR - 3.2} ${LADDER_TOP_Y - 4.2}" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+        <!-- 선반 라인 바로 아래 깔끔하게 맞물리는 상단 마감 바 -->
+        <rect class="ladder-rung" x="${xL - 1.5}" y="${topFlushY}" width="${xR - xL + 3}" height="2.8" rx="0.8" fill="#D8C3A5" stroke="#1F1E1D" stroke-width="1.3" />
         <!-- 가로 발판 5단 -->
         ${rungsHtml}
-        <!-- 좌·우 원목 기둥 -->
-        <rect class="ladder-rail" x="${xL - 1.5}" y="${LADDER_TOP_Y}" width="3.4" height="${LADDER_BOTTOM_Y - LADDER_TOP_Y}" rx="1.4" fill="#E5D2B5" stroke="#1F1E1D" stroke-width="1.45" />
-        <rect class="ladder-rail" x="${xR - 1.9}" y="${LADDER_TOP_Y}" width="3.4" height="${LADDER_BOTTOM_Y - LADDER_TOP_Y}" rx="1.4" fill="#E5D2B5" stroke="#1F1E1D" stroke-width="1.45" />
+        <!-- 좌·우 원목 기둥 (선반 위 돌출 없이 상단 플랫 마감) -->
+        <path class="ladder-rail" d="M${xL - 1.5} ${topFlushY} L${xL + 1.9} ${topFlushY} L${xL + 1.9} ${LADDER_BOTTOM_Y - 1.4} Q${xL + 1.9} ${LADDER_BOTTOM_Y} ${xL + 0.5} ${LADDER_BOTTOM_Y} L${xL - 0.1} ${LADDER_BOTTOM_Y} Q${xL - 1.5} ${LADDER_BOTTOM_Y} ${xL - 1.5} ${LADDER_BOTTOM_Y - 1.4} Z" fill="#E5D2B5" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+        <path class="ladder-rail" d="M${xR - 1.9} ${topFlushY} L${xR + 1.5} ${topFlushY} L${xR + 1.5} ${LADDER_BOTTOM_Y - 1.4} Q${xR + 1.5} ${LADDER_BOTTOM_Y} ${xR + 0.1} ${LADDER_BOTTOM_Y} L${xR - 0.5} ${LADDER_BOTTOM_Y} Q${xR - 1.9} ${LADDER_BOTTOM_Y} ${xR - 1.9} ${LADDER_BOTTOM_Y - 1.4} Z" fill="#E5D2B5" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+      </g>
+    `;
+  }
+
+  /**
+   * 동물이 사다리를 오르내릴 때 표시하는 뒷모습 + 앞·뒷발 교대 디딤 전용 SVG 포즈
+   */
+  function getAnimalClimbPoseMarkup(itemId) {
+    const palettes = {
+      living_room_dog: { body: "#FEF9F1", ear: "#EAE0D0", accent: "#D97736", earType: "floppy" },
+      window_cat: { body: "#FEF9F1", ear: "#F2C69B", accent: "#E6A972", earType: "pointy" },
+      tuxedo_cat: { body: "#2F2D2B", ear: "#2F2D2B", accent: "#FEF9F1", earType: "pointy" },
+      welsh_corgi: { body: "#E8AE74", ear: "#D99252", accent: "#FEF9F1", earType: "pointy" },
+      hamster_friend: { body: "#F7DFC2", ear: "#E8C39E", accent: "#FEF9F1", earType: "round" },
+      white_rabbit: { body: "#FEF9F1", ear: "#F5D0C5", accent: "#FEF9F1", earType: "long" },
+      hedgehog_friend: { body: "#B89B82", ear: "#E9DAC6", accent: "#6E5A4B", earType: "round" },
+      little_turtle: { body: "#9CB983", ear: "#CFE0BC", accent: "#6F8C58", earType: "shell" }
+    };
+    const p = palettes[itemId] || palettes.living_room_dog;
+
+    let earsMarkup = "";
+    if (p.earType === "pointy") {
+      earsMarkup = `
+        <path d="M-8 -22 L-10 -31 L-3 -25 Z" fill="${p.ear}" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+        <path d="M8 -22 L10 -31 L3 -25 Z" fill="${p.ear}" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+      `;
+    } else if (p.earType === "long") {
+      earsMarkup = `
+        <ellipse cx="-4.5" cy="-32" rx="2.7" ry="7.2" transform="rotate(-8 -4.5 -32)" fill="${p.body}" stroke="#1F1E1D" stroke-width="1.4" />
+        <ellipse cx="4.5" cy="-32" rx="2.7" ry="7.2" transform="rotate(8 4.5 -32)" fill="${p.body}" stroke="#1F1E1D" stroke-width="1.4" />
+      `;
+    } else if (p.earType === "round") {
+      earsMarkup = `
+        <circle cx="-7" cy="-24" r="2.8" fill="${p.ear}" stroke="#1F1E1D" stroke-width="1.35" />
+        <circle cx="7" cy="-24" r="2.8" fill="${p.ear}" stroke="#1F1E1D" stroke-width="1.35" />
+      `;
+    } else if (p.earType === "floppy") {
+      earsMarkup = `
+        <path d="M-7 -22 C-12 -21, -13 -13, -9 -11 C-6 -10, -5 -16, -6 -21 Z" fill="${p.ear}" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M7 -22 C12 -21, 13 -13, 9 -11 C6 -10, 5 -16, 6 -21 Z" fill="${p.ear}" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
+      `;
+    }
+
+    return `
+      <g data-part="climb-body">
+        <!-- 사다리 가로대를 교대로 붙잡는 앞발 (좌·우) -->
+        <ellipse data-part="climb-paw-tl" cx="-8.5" cy="-15" rx="3.2" ry="2.4" fill="${p.body}" stroke="#1F1E1D" stroke-width="1.45" />
+        <ellipse data-part="climb-paw-tr" cx="8.5" cy="-15" rx="3.2" ry="2.4" fill="${p.body}" stroke="#1F1E1D" stroke-width="1.45" />
+        <!-- 사다리 발판을 교대로 딛는 뒷발 (좌·우) -->
+        <ellipse data-part="climb-paw-bl" cx="-7.5" cy="2" rx="3.2" ry="2.5" fill="${p.body}" stroke="#1F1E1D" stroke-width="1.45" />
+        <ellipse data-part="climb-paw-br" cx="7.5" cy="2" rx="3.2" ry="2.5" fill="${p.body}" stroke="#1F1E1D" stroke-width="1.45" />
+        <!-- 뒷모습 몸통 -->
+        <ellipse cx="0" cy="-6" rx="9.2" ry="11.5" fill="${p.body}" stroke="#1F1E1D" stroke-width="1.65" />
+        <!-- 꼬리 -->
+        <path data-part="climb-tail" d="M0 4 Q3 11 0 15" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
+        <!-- 뒷모습 머리 & 귀 -->
+        ${earsMarkup}
+        <circle cx="0" cy="-19" r="8.2" fill="${p.body}" stroke="#1F1E1D" stroke-width="1.6" />
       </g>
     `;
   }
@@ -1492,9 +1551,11 @@
 
       case "yarn_ball":
         return `
-          <circle cx="0" cy="0" r="11" fill="#F5C7B0" stroke="#1F1E1D" stroke-width="1.55" />
-          <path d="M-8 -4 C-2 -6, 4 -2, 7 4" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
-          <path d="M-8 3 C-2 0, 4 3, 6 8" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+          <g data-part="ball-body">
+            <circle cx="0" cy="0" r="11" fill="#F5C7B0" stroke="#1F1E1D" stroke-width="1.55" />
+            <path d="M-8 -4 C-2 -6, 4 -2, 7 4" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M-8 3 C-2 0, 4 3, 6 8" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+          </g>
           <path d="M8 7 C13 10, 17 7, 21 10" fill="none" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
         `;
 
@@ -1865,6 +1926,7 @@
       this.dragState = null;
       this.initializedAnimalPositions = new Set();
       this.extraAnimalStates = new Map();
+      this.toyRollStates = new Map();
       this.ballBounce = 0;
       this.duckSqueakTimer = 0;
       this.wheelSpinTimer = 0;
@@ -1946,8 +2008,11 @@
         const isLit = appStorage ? appStorage.getLampLit(id) : true;
         const lampAttr = LAMP_ITEM_IDS.has(id) ? ' data-is-lamp="true"' : "";
         return `
-          <g id="prop-${id}" class="draggable-prop" data-item-id="${id}"${lampAttr} style="cursor:grab; display:none; touch-action:none; pointer-events:auto;">
-            ${getItemLocalSVGMarkup(id, true, isLit)}
+          <g id="prop-${id}" class="draggable-prop" data-item-id="${id}"${lampAttr} style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
+            <circle class="prop-touch-hitbox" cx="0" cy="-10" r="28" fill="rgba(0,0,0,0)" pointer-events="all" />
+            <g class="prop-drag-visual">
+              ${getItemLocalSVGMarkup(id, true, isLit)}
+            </g>
           </g>
         `;
       };
@@ -2019,8 +2084,11 @@
 
         <!-- ================= [레이어 3: 살아있는 동물 친구들(1번 원본 + 중복 개체) — 항상 소품·가구 위 렌더링] ================= -->
         ${livingPetsHtml}
-        <g id="dog-character" class="draggable-prop" data-item-id="living_room_dog" style="cursor:grab; display:none; touch-action:none; pointer-events:auto;">
-          ${this.getDuplicateDogMarkup()}
+        <g id="dog-character" class="draggable-prop" data-item-id="living_room_dog" style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
+          <circle class="prop-touch-hitbox" cx="0" cy="-6" r="28" fill="rgba(0,0,0,0)" pointer-events="all" />
+          <g class="prop-drag-visual">
+            ${this.getDuplicateDogMarkup()}
+          </g>
         </g>
         <g id="extra-instances-layer"></g>
 
@@ -2365,7 +2433,7 @@
 
     snapAndClampSvgPosition(rawX, rawY, itemId) {
       const clamped = this.clampPositionForItem(rawX, rawY, itemId);
-      const x = clamped.x;
+      let x = clamped.x;
       let y = clamped.y;
       let snappedBar = null;
 
@@ -2383,6 +2451,18 @@
             snappedBar = bar;
             break;
           }
+        }
+      }
+
+      // 사다리 바로 위 선반 출입구(x = LADDER_X ± 26, y ≈ WINDOW_SILL_Y)에는 소품이 겹쳐 배치되지 않도록 예외 처리
+      if (itemId && !ALL_LIVING_PETS.has(itemId)) {
+        const bottomOffset = ITEM_BOTTOM_OFFSET[itemId] || 0;
+        const objectBottomY = y + bottomOffset;
+        if (
+          Math.abs(objectBottomY - WINDOW_SILL_Y) <= 18 &&
+          Math.abs(x - LADDER_X) < 26
+        ) {
+          x = x < LADDER_X ? LADDER_X - 26 : LADDER_X + 26;
         }
       }
 
@@ -2724,6 +2804,7 @@
       this.svg.querySelectorAll(".draggable-prop:not(.extra-instance-prop)").forEach((el) => {
         el.addEventListener("pointerdown", (e) => {
           if (e.button && e.button !== 0) return;
+          e.preventDefault();
           e.stopPropagation();
 
           const itemId = el.getAttribute("data-item-id");
@@ -2771,8 +2852,9 @@
             e.clientY - this.dragState.startClientY
           );
 
-          if (!this.dragState.isDragging && distPx >= 5) {
+          if (!this.dragState.isDragging && distPx >= 4) {
             this.dragState.isDragging = true;
+            el.classList.add("is-dragging");
             this.hideSpeechBubble();
           }
 
@@ -2852,6 +2934,7 @@
           try {
             el.releasePointerCapture(e.pointerId);
           } catch (_) {}
+          el.classList.remove("is-dragging");
           el.style.cursor = "grab";
 
           if (state.isDragging) {
@@ -3198,6 +3281,7 @@
 
       extraInstances.forEach(({ inst, copyIndex }) => {
         const isPet = ALL_LIVING_PETS.has(inst.itemId);
+        const isAnimatedEntity = isPet || inst.itemId === "goldfish_bowl";
         const isMovingPet = isPet && inst.itemId !== "goldfish_bowl";
         const isLit = appStorage.getLampLit(inst.itemId);
         const isCurrentlyDragging =
@@ -3252,12 +3336,12 @@
         groupEl.style.pointerEvents = "all";
         groupEl.dataset.lampLit = String(isLit);
 
-        // 모바일 손가락 터치 시 얇은 선화 소품도 안정적으로 잡히도록 투명 히트 영역 추가
+        // 모바일 손가락 터치 시 얇은 선화 소품도 안정적으로 잡히도록 넉넉한 투명 히트 영역 추가
         const hitAreaEl = document.createElementNS(SVG_NS, "circle");
         hitAreaEl.setAttribute("class", "extra-hit-area");
         hitAreaEl.setAttribute("cx", "0");
-        hitAreaEl.setAttribute("cy", "-6");
-        hitAreaEl.setAttribute("r", "22");
+        hitAreaEl.setAttribute("cy", "-10");
+        hitAreaEl.setAttribute("r", "28");
         hitAreaEl.setAttribute("fill", "rgba(0,0,0,0)");
         hitAreaEl.setAttribute("pointer-events", "all");
 
@@ -3270,8 +3354,8 @@
         getTargetLayer(inst.itemId).appendChild(groupEl);
         this.bindExtraInstanceDrag(groupEl);
 
-        // 복제 동물(이동형·고정형 전 종 포함) 고유 instanceId 기반 독립 상태 초기화
-        if (isPet && !this.extraAnimalStates.has(inst.instanceId)) {
+        // 복제 동물(이동형·어항 포함 전 종) 고유 instanceId 기반 독립 상태 초기화
+        if (isAnimatedEntity && !this.extraAnimalStates.has(inst.instanceId)) {
           if (inst.itemId === "goldfish_bowl") {
             this.extraAnimalStates.set(inst.instanceId, {
               itemId: "goldfish_bowl",
@@ -3279,10 +3363,10 @@
               x: initPos.x,
               y: initPos.y,
               state: "walk",
-              stateTimer: 1.8 + copyIndex * 1.1 + Math.random() * 2.5,
+              stateTimer: 1.6 + copyIndex * 1.15 + Math.random() * 2.2,
               swimPhase: Math.random() * Math.PI * 2 + copyIndex * 2.1,
               bubbleTimer: 0,
-              animSeed: Math.random() * Math.PI * 2,
+              animSeed: Math.random() * Math.PI * 2 + copyIndex * 1.85,
               el: groupEl,
               innerEl
             });
@@ -3337,6 +3421,7 @@
 
       el.addEventListener("pointerdown", (e) => {
         if (e.button && e.button !== 0) return;
+        e.preventDefault();
         e.stopPropagation();
 
         const itemId = el.getAttribute("data-item-id");
@@ -3390,8 +3475,9 @@
           e.clientY - this.dragState.startClientY
         );
 
-        if (!this.dragState.isDragging && distPx >= 5) {
+        if (!this.dragState.isDragging && distPx >= 4) {
           this.dragState.isDragging = true;
+          el.classList.add("is-dragging");
           this.hideSpeechBubble();
         }
 
@@ -3444,6 +3530,7 @@
         try {
           el.releasePointerCapture(e.pointerId);
         } catch (_) {}
+        el.classList.remove("is-dragging");
         el.style.cursor = "grab";
 
         if (state.isDragging) {
@@ -3606,18 +3693,29 @@
 
         case "goldfish_bowl": {
           audioEngine.playPetReactionSound("bark");
-          this.animals.goldfish_bowl.bubbleTimer = 1.8;
-          this.animals.goldfish_bowl.state = "play";
-          this.animals.goldfish_bowl.stateTimer = 2.2;
+          const clickedInstanceId = el?.getAttribute("data-instance-id");
+          const gfTarget =
+            (clickedInstanceId && this.extraAnimalStates.get(clickedInstanceId)) ||
+            this.animals.goldfish_bowl;
+          if (gfTarget) {
+            gfTarget.bubbleTimer = 1.8;
+            gfTarget.state = "play";
+            gfTarget.stateTimer = 2.2;
+          }
           this.showSmartSpeechBubble("뻐끔... 집중력이 맑아져요 🐠 (부스트 +3%)", el);
           break;
         }
 
-        case "tennis_ball": {
-          this.ballBounce = 1.0;
+        case "tennis_ball":
+        case "yarn_ball": {
+          if (propId === "tennis_ball") this.ballBounce = 1.0;
+          this.kickToyElement(el, propId);
           audioEngine.playPetReactionSound("bark");
           this.showSmartSpeechBubble(
-            item?.reactionQuote || "통통! 공놀이 제일 좋아해요 🎾",
+            item?.reactionQuote ||
+              (propId === "yarn_ball"
+                ? "데굴데굴~ 실타래 굴리기 놀이! 🧶"
+                : "통통! 공놀이 제일 좋아해요 🎾"),
             el
           );
           break;
@@ -4727,6 +4825,196 @@
     }
 
     /**
+     * 바닥 장난감(테니스공·실타래)에 굴림 충격 부여 (동물 발길질 또는 유저 탭)
+     */
+    kickToyElement(el, itemId, preferredDir = 0) {
+      if (!el || (itemId !== "tennis_ball" && itemId !== "yarn_ball")) return null;
+      const tf = el.getAttribute("transform") || "";
+      const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+      if (!m) return null;
+      const x = parseFloat(m[1]);
+      const y = parseFloat(m[2]);
+      if (Number.isNaN(x) || Number.isNaN(y) || y < FLOOR_MIN_Y - 14) return null;
+
+      const instanceId = el.getAttribute("data-instance-id") || null;
+      const key = instanceId || `primary:${itemId}`;
+      const existing = this.toyRollStates.get(key) || {
+        el,
+        itemId,
+        instanceId,
+        x,
+        y,
+        vx: 0,
+        angle: 0,
+        cooldown: 0
+      };
+      existing.el = el;
+      existing.x = x;
+      existing.y = y;
+
+      let dir = preferredDir;
+      if (!dir) {
+        if (x < 100) dir = 1;
+        else if (x > 280) dir = -1;
+        else dir = Math.random() < 0.5 ? 1 : -1;
+      }
+      const speed = 95 + Math.random() * 48;
+      existing.vx = dir * speed;
+      existing.cooldown = 3.2 + Math.random() * 2.0;
+      this.toyRollStates.set(key, existing);
+      return existing;
+    }
+
+    /**
+     * 바닥에 배치된 테니스공·실타래 굴림 물리 & 강아지·고양이 등 지상 동물 추격 놀이 상호작용
+     */
+    updateToyPlayInteractions(dt) {
+      if (!this.svg) return;
+      const TOY_MIN_X = 34;
+      const TOY_MAX_X = 346;
+      const toyNodes = this.svg.querySelectorAll(
+        '[data-item-id="tennis_ball"], [data-item-id="yarn_ball"]'
+      );
+      if (!toyNodes || toyNodes.length === 0) return;
+
+      // 1) 현재 굴러가는 장난감 위치·회전 물리 업데이트 및 화면 밖 이탈 방지
+      toyNodes.forEach((el) => {
+        if (el.style.display === "none" || !el.isConnected) return;
+        const itemId = el.getAttribute("data-item-id");
+        const instanceId = el.getAttribute("data-instance-id") || null;
+        const key = instanceId || `primary:${itemId}`;
+
+        const isDraggingThis =
+          Boolean(this.dragState) &&
+          this.dragState.isDragging &&
+          this.dragState.el === el;
+        if (isDraggingThis) {
+          this.toyRollStates.delete(key);
+          return;
+        }
+
+        let st = this.toyRollStates.get(key);
+        if (st) {
+          st.el = el;
+          if (st.cooldown > 0) st.cooldown = Math.max(0, st.cooldown - dt);
+
+          if (Math.abs(st.vx) > 3.2) {
+            st.x += st.vx * dt;
+            if (st.x < TOY_MIN_X) {
+              st.x = TOY_MIN_X;
+              st.vx = Math.abs(st.vx) * 0.62;
+            } else if (st.x > TOY_MAX_X) {
+              st.x = TOY_MAX_X;
+              st.vx = -Math.abs(st.vx) * 0.62;
+            }
+            const radius = itemId === "yarn_ball" ? 11 : 10.5;
+            st.angle = (st.angle + ((st.vx * dt) / radius) * (180 / Math.PI)) % 360;
+            st.vx *= Math.pow(0.24, dt);
+
+            el.setAttribute("transform", `translate(${st.x.toFixed(1)}, ${st.y.toFixed(1)})`);
+            const body = el.querySelector('[data-part="ball-body"]');
+            if (body) {
+              body.setAttribute("transform", `rotate(${st.angle.toFixed(1)})`);
+            }
+
+            if (Math.abs(st.vx) <= 3.2) {
+              st.vx = 0;
+              if (appStorage) {
+                if (instanceId) {
+                  appStorage.setInstancePosition(instanceId, st.x, st.y);
+                } else {
+                  appStorage.setItemPosition(itemId, st.x, st.y);
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // 집중 진행 중에는 차분한 휴식 유지 (대기/일시정지 상태에서 활발히 장난감 놀이)
+      if (this.focusMode === "running") return;
+
+      // 2) 바닥에 있는 지상 동물이 장난감 근처로 다가가면 톡톡 쳐서 굴리고 쫓아가기
+      const playfulPets = [];
+      if (this.placedItems.has("living_room_dog") && this.dog && this.dog.state !== "climb_ladder") {
+        playfulPets.push({ entity: this.dog, isDog: true, x: this.dog.x, y: this.dog.baseY });
+      }
+      ["window_cat", "tuxedo_cat", "welsh_corgi", "white_rabbit", "hamster_friend", "hedgehog_friend"].forEach(
+        (pid) => {
+          const a = this.animals[pid];
+          if (this.placedItems.has(pid) && a && a.state !== "climb_ladder" && a.state !== "wheel_run") {
+            playfulPets.push({ entity: a, isDog: false, x: a.x, y: a.y });
+          }
+        }
+      );
+      this.extraAnimalStates?.forEach((a) => {
+        if (
+          a.itemId !== "goldfish_bowl" &&
+          a.itemId !== "cockatiel_bird" &&
+          a.state !== "climb_ladder" &&
+          a.state !== "wheel_run"
+        ) {
+          const isDog = a.itemId === "living_room_dog";
+          playfulPets.push({
+            entity: a,
+            isDog,
+            x: a.x,
+            y: isDog ? a.baseY : a.y
+          });
+        }
+      });
+
+      if (playfulPets.length === 0) return;
+
+      toyNodes.forEach((el) => {
+        if (el.style.display === "none" || !el.isConnected) return;
+        const itemId = el.getAttribute("data-item-id");
+        const instanceId = el.getAttribute("data-instance-id") || null;
+        const key = instanceId || `primary:${itemId}`;
+        const existing = this.toyRollStates.get(key);
+        if (existing && (Math.abs(existing.vx) > 3.2 || existing.cooldown > 0)) return;
+
+        const tf = el.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return;
+        const tx = parseFloat(m[1]);
+        const ty = parseFloat(m[2]);
+        if (Number.isNaN(tx) || Number.isNaN(ty) || ty < FLOOR_MIN_Y - 14) return;
+
+        for (const p of playfulPets) {
+          if (p.y < FLOOR_MIN_Y - 14) continue;
+          if (p.entity.state === "rest" || p.entity.state === "react") continue;
+          const dist = Math.hypot(p.x - tx, p.y - ty);
+          if (dist <= 36 && Math.random() < dt * 1.45) {
+            // 동물이 발로 톡 쳐서 반대편/넓은 방향으로 굴림
+            let dir = tx >= p.x ? 1 : -1;
+            if (tx < 85) dir = 1;
+            else if (tx > 295) dir = -1;
+
+            const rolled = this.kickToyElement(el, itemId, dir);
+            if (rolled) {
+              // 예상 정지 지점으로 동물이 신나게 쫓아가며 장난치기
+              const chaseX = Math.max(
+                44,
+                Math.min(336, tx + dir * (58 + Math.random() * 34))
+              );
+              p.entity.moveDir = dir;
+              p.entity.targetX = chaseX;
+              p.entity.targetY = Math.max(FLOOR_MIN_Y + 6, Math.min(402, ty));
+              p.entity.state = "walk";
+              p.entity.stateTimer = 2.6;
+              p.entity.nextActionAfterWalk = "play";
+              if (p.isDog) {
+                p.entity.playSubMode = "patter";
+              }
+            }
+            break;
+          }
+        }
+      });
+    }
+
+    /**
      * 중복 배치된 복제 동물(#2/#3 전 종) 고유 instanceId 기반 통합 세부 행동·애니메이션 루프
      * - 1번 원본과 동일한 상태 머신(걷기·눕기·자기·꼬리·날개·헤엄·반응)을 각 개체 DOM 스코프에서 독립 실행
      */
@@ -4863,6 +5151,10 @@
                 a.nextActionAfterWalk = null;
                 a.state = "rest";
                 a.stateTimer = 5.0 + Math.random() * 3.5; // 방석 위에서 편안하게 낮잠
+              } else if (a.nextActionAfterWalk === "play") {
+                a.nextActionAfterWalk = null;
+                a.state = "play";
+                a.stateTimer = 2.6 + Math.random() * 1.8; // 장난감 옆에서 신나게 놀기
               } else {
                 a.nextActionAfterWalk = null;
                 a.state = "idle";
@@ -4998,11 +5290,84 @@
     }
 
     /**
+     * 동물이 사다리를 오르내릴 때 옆모습 평지 포즈를 숨기고 뒷모습 + 앞·뒷발 교대 디딤 전용 포즈로 전환
+     */
+    syncAnimalClimbPose(rootEl, itemId, isClimbing, climbPhase = 0, isGoingUp = true) {
+      if (!rootEl) return;
+      const container =
+        rootEl.querySelector(".prop-drag-visual") ||
+        rootEl.querySelector(".extra-instance-inner") ||
+        rootEl;
+      let climbGroup = container.querySelector('[data-part="climb-pose"]');
+
+      if (!isClimbing) {
+        if (climbGroup) climbGroup.style.display = "none";
+        Array.from(container.children).forEach((child) => {
+          if (child.getAttribute("data-part") !== "climb-pose") {
+            if (child.dataset.hiddenForClimb === "1") {
+              child.style.display = child.dataset.prevDisplay || "";
+              delete child.dataset.hiddenForClimb;
+              delete child.dataset.prevDisplay;
+            }
+          }
+        });
+        return;
+      }
+
+      if (!climbGroup) {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        climbGroup = document.createElementNS(SVG_NS, "g");
+        climbGroup.setAttribute("data-part", "climb-pose");
+        climbGroup.innerHTML = getAnimalClimbPoseMarkup(itemId);
+        container.appendChild(climbGroup);
+      }
+
+      Array.from(container.children).forEach((child) => {
+        if (child !== climbGroup && child.dataset.hiddenForClimb !== "1") {
+          child.dataset.prevDisplay = child.style.display || "";
+          child.dataset.hiddenForClimb = "1";
+          child.style.display = "none";
+        }
+      });
+
+      climbGroup.style.display = "inline";
+
+      // 앞발·뒷발 번갈아 딛는 등반 애니메이션 + 미세한 몸통 좌우 흔들림 + 꼬리 살랑임
+      const dirSign = isGoingUp ? 1 : -1;
+      const step = Math.sin(climbPhase);
+      const liftL = step * 3.8 * dirSign;
+      const liftR = -step * 3.8 * dirSign;
+      const swayDeg = step * 4.5;
+
+      const body = climbGroup.querySelector('[data-part="climb-body"]');
+      const pawTL = climbGroup.querySelector('[data-part="climb-paw-tl"]');
+      const pawTR = climbGroup.querySelector('[data-part="climb-paw-tr"]');
+      const pawBL = climbGroup.querySelector('[data-part="climb-paw-bl"]');
+      const pawBR = climbGroup.querySelector('[data-part="climb-paw-br"]');
+      const tail = climbGroup.querySelector('[data-part="climb-tail"]');
+
+      if (body) body.setAttribute("transform", `rotate(${swayDeg.toFixed(1)} 0 -8)`);
+      if (pawTL) pawTL.setAttribute("cy", (-15 - liftL).toFixed(1));
+      if (pawTR) pawTR.setAttribute("cy", (-15 - liftR).toFixed(1));
+      if (pawBL) pawBL.setAttribute("cy", (2 - liftR).toFixed(1));
+      if (pawBR) pawBR.setAttribute("cy", (2 - liftL).toFixed(1));
+      if (tail) {
+        const wagX = Math.sin(climbPhase * 1.3) * 3.4;
+        tail.setAttribute("d", `M0 4 Q${wagX.toFixed(1)} 10 ${(wagX * 0.7).toFixed(1)} 15`);
+      }
+    }
+
+    /**
      * 동물 8종별 사실적인 고유 모션 디테일 적용 (방향 전환 Flip + 숨쉬기 + 걸음걸이 + 장난 + 휴식)
      */
     applySpeciesDetailAnimation(id, a, elapsedSec, rootEl = null) {
       const root = rootEl || this.svg?.querySelector(`#prop-${id}`);
       if (!root) return;
+      if (a.state === "climb_ladder") {
+        this.syncAnimalClimbPose(root, id, true, a.climbPhase || 0, (a.targetY || 0) < a.y);
+        return;
+      }
+      this.syncAnimalClimbPose(root, id, false);
       const seed = a.animSeed || 0;
       const scaleX = this.getScaleXForDir(id, a.moveDir);
       // 기본 호흡(idle/rest 시 미세한 상하 호흡)
@@ -5592,8 +5957,11 @@
       // 2. 동물 9종(1번 원본) 상태 머신 및 고유 모션 업데이트
       this.updateCompanionPets(dt, elapsedSec);
 
-      // 2-1. 중복 배치된 복제 동물(#2/#3 전 종) instanceId별 통합 세부 행동·모션 업데이트
+      // 2-1. 중복 배치된 복제 동물(#2/#3 전 종 + 복제 어항 포함) instanceId별 통합 세부 행동·모션 업데이트
       this.updateExtraPets(dt, elapsedSec);
+
+      // 2-2. 바닥 장난감(테니스공·실타래) 굴리기 물리 & 지상 동물 추격 놀이 상호작용
+      this.updateToyPlayInteractions(dt);
 
       // 3. 기본 강아지(1번 원본) 5단계 상태 머신 업데이트
       if (this.placedItems.has("living_room_dog")) {
@@ -5709,6 +6077,11 @@
                 d.state = "rest";
                 d.stateTimer = 5.5 + Math.random() * 3.5; // 베이지 방석 위에서 포근하게 낮잠
                 this.setDogLegs(0, dogGroup);
+              } else if (d.nextActionAfterWalk === "play") {
+                d.nextActionAfterWalk = null;
+                d.state = "play";
+                d.playSubMode = "patter";
+                d.stateTimer = 2.6 + Math.random() * 1.8; // 장난감 옆에서 앞발 꼼지락 신나게 놀기
               } else {
                 d.nextActionAfterWalk = null;
                 d.state = "idle";
@@ -5824,6 +6197,13 @@
       const dogBreathSy = 1 + Math.sin(elapsedSec * 3.2 + seed) * 0.022;
       if (dogVisual) {
         dogVisual.setAttribute("transform", `scale(${dogScaleX}, ${dogBreathSy.toFixed(3)})`);
+      }
+
+      // 사다리 타기 전용 뒷모습 포즈 전환 (평지 걷기 모션과 완전 분리)
+      if (d.state === "climb_ladder") {
+        this.syncAnimalClimbPose(dogGroup, "living_room_dog", true, d.climbPhase || 0, (d.targetY || 0) < d.baseY);
+      } else {
+        this.syncAnimalClimbPose(dogGroup, "living_room_dog", false);
       }
 
       d.y = d.baseY;
