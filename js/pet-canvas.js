@@ -1454,19 +1454,19 @@
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 상점 조명 어둠 마스크: 부모 그룹(opacity 0.72)으로 겹침 상한을 캡핑해 인접 조명 중첩 시 하얗게 날아가지 않고, 단일 조명 중심 밝기도 12~15% 차분하게 조율 -->
+      <!-- 상점 조명 어둠 마스크: 중앙 과투과(하얀 원) 없이 천장등과 동일한 부드러운 단일 방사형 감쇠 (부모 opacity 0.72로 중첩 상한 유지) -->
       <radialGradient id="${prefix}shopLampMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.80"/>
-        <stop offset="32%" stop-color="#000000" stop-opacity="0.54"/>
-        <stop offset="60%" stop-color="#000000" stop-opacity="0.24"/>
-        <stop offset="84%" stop-color="#000000" stop-opacity="0.055"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.78"/>
+        <stop offset="30%" stop-color="#000000" stop-opacity="0.56"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.26"/>
+        <stop offset="84%" stop-color="#000000" stop-opacity="0.06"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampDownMaskGrad" cx="50%" cy="44%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.82"/>
-        <stop offset="32%" stop-color="#000000" stop-opacity="0.56"/>
-        <stop offset="60%" stop-color="#000000" stop-opacity="0.26"/>
-        <stop offset="84%" stop-color="#000000" stop-opacity="0.06"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.80"/>
+        <stop offset="30%" stop-color="#000000" stop-opacity="0.58"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.28"/>
+        <stop offset="84%" stop-color="#000000" stop-opacity="0.065"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <!-- 어둠 속 동물 캐릭터 최소 시인성 보정용 초미세 로컬 마스크 (배경은 어둡게, 동물만 은은하게) -->
@@ -1475,19 +1475,19 @@
         <stop offset="54%" stop-color="#000000" stop-opacity="0.11"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
-      <!-- 상점 조명 확산 잔광: 중앙 천장등과 동일한 웜 앰버 전구색(#FFB054→#E48B38→#B86B29→#96521C)으로 통일 + 본체 위 선화 선명도 유지 -->
+      <!-- 상점 조명 확산 잔광: 중앙부터 외곽까지 경계 없이 부드럽게 이어지는 단일 웜 앰버 전구색 (천장등 톤과 통일) -->
       <radialGradient id="${prefix}shopLampWarmOverlayGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#FFB054" stop-opacity="0.06"/>
-        <stop offset="18%" stop-color="#FFB054" stop-opacity="0.26"/>
-        <stop offset="44%" stop-color="#E48B38" stop-opacity="0.17"/>
-        <stop offset="72%" stop-color="#B86B29" stop-opacity="0.068"/>
+        <stop offset="0%" stop-color="#FFB054" stop-opacity="0.26"/>
+        <stop offset="24%" stop-color="#FFA84C" stop-opacity="0.24"/>
+        <stop offset="50%" stop-color="#E48B38" stop-opacity="0.15"/>
+        <stop offset="76%" stop-color="#B86B29" stop-opacity="0.055"/>
         <stop offset="100%" stop-color="#96521C" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampDownWarmGrad" cx="50%" cy="44%" r="48%">
-        <stop offset="0%" stop-color="#FFB054" stop-opacity="0.06"/>
-        <stop offset="18%" stop-color="#FFB054" stop-opacity="0.28"/>
-        <stop offset="44%" stop-color="#E48B38" stop-opacity="0.18"/>
-        <stop offset="72%" stop-color="#B86B29" stop-opacity="0.072"/>
+        <stop offset="0%" stop-color="#FFB054" stop-opacity="0.28"/>
+        <stop offset="24%" stop-color="#FFA84C" stop-opacity="0.25"/>
+        <stop offset="50%" stop-color="#E48B38" stop-opacity="0.16"/>
+        <stop offset="76%" stop-color="#B86B29" stop-opacity="0.06"/>
         <stop offset="100%" stop-color="#96521C" stop-opacity="0"/>
       </radialGradient>
 
@@ -3107,24 +3107,20 @@
         const breatheDelay = ((lampIndex % 5) * -1.1).toFixed(1);
         lampIndex += 1;
 
-        // 1) 조명 본체만 선명히 드러내는 타이트 마스크 (캡 없이 98% 유지)
-        bodyMaskParts.push(
-          `<ellipse cx="${cx.toFixed(1)}" cy="${bodyY.toFixed(1)}" rx="${spec.bodyRx}" ry="${spec.bodyRy}" fill="url(#shopLampBodyMaskGrad)" />`
-        );
-        // 2) 주변 확산 마스크 (부모 그룹 opacity=0.72로 인접 조명 중첩 시 하얗게 날아감 방지)
+        // 1) 중앙 하얀 원(고불투명도 이중 코어) 없이 천장등과 동일한 부드러운 단일 방사형 확산 마스크
         ambientMaskParts.push(
           `<ellipse cx="${cx.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#${maskGrad})" filter="url(#ambientGlowFeather)" />`
         );
 
-        // 3) 중앙 천장등과 통일된 웜 앰버 전구색 잔광
+        // 2) 중앙 천장등과 통일된 단일 웜 앰버 전구색 잔광
         glowParts.push(
           `<ellipse class="lamp-ambient-breathe" style="animation-delay:${breatheDelay}s;" cx="${cx.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmGrad})" filter="url(#ambientGlowFeather)" />`
         );
       });
 
-      const maskHtml =
-        (ambientMaskParts.length ? `<g opacity="0.72">${ambientMaskParts.join("")}</g>` : "") +
-        bodyMaskParts.join("");
+      const maskHtml = ambientMaskParts.length
+        ? `<g opacity="0.72">${ambientMaskParts.join("")}</g>`
+        : "";
       const glowHtml = glowParts.length ? `<g opacity="0.90">${glowParts.join("")}</g>` : "";
       maskLampsGroup.innerHTML = maskHtml;
       if (indoorMaskLampsGroup) indoorMaskLampsGroup.innerHTML = maskHtml;

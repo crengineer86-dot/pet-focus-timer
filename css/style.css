@@ -4722,13 +4722,13 @@ body.room-lights-off #extra-instances-layer > .extra-instance-prop {
   filter: drop-shadow(0 0 1.8px rgba(255, 240, 215, 0.36));
 }
 
-/* 딥 블랙 어둠 모드 시 상점 조명 본체 자체 발광 강화 (뿌연 외곽 안개 억제) */
+/* 딥 블랙 어둠 모드 시 상점 조명 내부 이중 코어 광점 제거 (단일 웜 앰버 확산으로 천장등과 통일) */
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) .lamp-dark-aura {
-  opacity: 0.14 !important;
+  opacity: 0 !important;
 }
 
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) .lamp-light-effect {
-  opacity: 0.24 !important;
+  opacity: 0 !important;
 }
 
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) .lamp-shade-path {
