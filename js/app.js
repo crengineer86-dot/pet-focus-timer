@@ -259,6 +259,9 @@
       this.calYear = now.getFullYear();
       this.calMonth = now.getMonth(); // 0-indexed
       this.selectedFilterDate = null;
+      this.selectedMonthlyWeekIdx = null;
+      this.currentDisplayedWeek = null;
+      this.currentMonthlyBuckets = [];
 
       this.recordsMainTabsEl = document.getElementById("records-main-tabs");
       this.recordPaneHistoryEl = document.getElementById("record-pane-history");
@@ -700,9 +703,10 @@
         }
       });
 
-      // 날짜 필터 해제 (전체 내역 보기)
+      // 날짜/주차 필터 해제 (주 전체 또는 월 전체 내역 보기)
       this.btnResetDateFilterEl?.addEventListener("click", () => {
         this.selectedFilterDate = null;
+        this.selectedMonthlyWeekIdx = null;
         this.renderReceiptModalContent();
       });
 
@@ -2341,8 +2345,12 @@
       this.vizBodyCalendarEl?.classList.toggle("hidden", !isCal);
       this.vizBodyGraphEl?.classList.toggle("hidden", isCal);
 
-      if (normalized === "monthly") {
+      // 주간·월간 탭 첫 진입 시 기본적으로 해당 주 전체 / 해당 월 전체 내역 표시
+      if (normalized === "weekly" || normalized === "monthly") {
         this.selectedFilterDate = null;
+        this.selectedMonthlyWeekIdx = null;
+      } else {
+        this.selectedMonthlyWeekIdx = null;
       }
       this.renderReceiptModalContent();
     }
@@ -2400,8 +2408,9 @@
 
       this.calYear = nextYear;
       this.calMonth = nextMonth;
-      // 다른 월로 이동하면 기존에 선택되어 있던 일별 필터는 자동으로 해제
+      // 다른 월로 이동하면 기존에 선택되어 있던 일별·주차 필터는 자동으로 해제
       this.selectedFilterDate = null;
+      this.selectedMonthlyWeekIdx = null;
       this.renderReceiptModalContent();
     }
 
@@ -2469,7 +2478,12 @@
         this.statTotalTimeEl.textContent = this.formatHoursAndMinutes(state.totalFocusMinutes);
       }
       if (this.statStreakDaysEl) {
-        this.statStreakDaysEl.textContent = `🔥 ${streakDays}일째`;
+        this.statStreakDaysEl.innerHTML = `
+          <svg class="record-streak-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3.2c1.8 2.8 5 4.9 5 9.1a5 5 0 1 1-10 0c0-2.2 1.1-4.1 2.4-5.4 0 1.5.9 2.4 1.8 2.4.6 0 .8-.9.8-6.1z" />
+          </svg>
+          <span>${streakDays}일째</span>
+        `;
       }
 
       // 2. [탭 1] 달력형 / 그래프형 렌더링
@@ -2595,18 +2609,24 @@
           const startDay = w * 7 + 1;
           const endDay = Math.min(daysInMonth, (w + 1) * 7);
           let mins = 0;
+          const ymdSet = new Set();
           for (let d = startDay; d <= endDay; d++) {
             const ymd = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+            ymdSet.add(ymd);
             mins += dailyMap.get(ymd) || 0;
           }
           totalMonthMins += mins;
           buckets.push({
+            weekIdx: w,
+            weekNum: w + 1,
             label: `${w + 1}주차`,
             rangeTitle: `${month + 1}월 ${startDay}일~${endDay}일`,
             mins,
+            ymdSet,
             isCurrent: isCurrentMonth && w === currentWeekIdx
           });
         }
+        this.currentMonthlyBuckets = buckets;
 
         if (this.historyVizMode === "monthly") {
           if (this.calMonthLabelEl) {
@@ -2616,8 +2636,13 @@
             this.btnCalNextEl.disabled = isCurrentMonth;
           }
         }
-        // 월간 뷰는 하단 'OO월 집중 내역' 헤더에 총 시간이 이미 표시되므로 상단 합계 행은 숨김
-        this.weeklyChartTotalRowEl?.classList.add("hidden");
+        // 월간 그래프 우측 상단에도 주간 탭과 동일하게 '월간 합계 N시간 M분' 표시
+        if (this.weeklyChartTotalRowEl) {
+          this.weeklyChartTotalRowEl.classList.remove("hidden");
+        }
+        if (this.weeklyChartTotalEl) {
+          this.weeklyChartTotalEl.textContent = `월간 합계 ${this.formatHoursAndMinutes(totalMonthMins)}`;
+        }
 
         const periodMax = Math.max(0, ...buckets.map((b) => b.mins));
         const scaleMax = Math.max(30, periodMax);
@@ -2627,9 +2652,11 @@
         this.weeklyBarChartEl.innerHTML = buckets
           .map((b) => {
             const heightPx = b.mins > 0 ? Math.max(12, Math.round((b.mins / scaleMax) * 84)) : 3;
+            const isSelected = this.selectedMonthlyWeekIdx === b.weekIdx;
             return `
               <div
-                class="bar-col non-interactive ${b.mins === 0 ? "zero" : ""} ${b.isCurrent ? "is-current" : ""}"
+                class="bar-col ${b.mins === 0 ? "zero" : ""} ${b.isCurrent ? "is-current" : ""} ${isSelected ? "selected" : ""}"
+                data-month-week-idx="${b.weekIdx}"
                 title="${b.rangeTitle}: ${b.mins}분 집중"
               >
                 <div class="bar-track">
@@ -2641,6 +2668,16 @@
             `;
           })
           .join("");
+
+        this.weeklyBarChartEl.querySelectorAll("[data-month-week-idx]").forEach((col) => {
+          col.addEventListener("click", () => {
+            const idx = Number(col.getAttribute("data-month-week-idx"));
+            if (Number.isNaN(idx)) return;
+            this.selectedMonthlyWeekIdx = this.selectedMonthlyWeekIdx === idx ? null : idx;
+            this.selectedFilterDate = null;
+            this.renderReceiptModalContent();
+          });
+        });
         return;
       }
 
@@ -2671,14 +2708,19 @@
         });
       }
 
+      // 해당 주(월~일)의 목요일 기준 월/주차 계산 (예: 11월 4주) 및 주간 전체 필터 범위 저장
+      const thursday = new Date(monday);
+      thursday.setDate(monday.getDate() + 3);
+      const weekMonth = thursday.getMonth() + 1;
+      const weekOfMonth = Math.floor((thursday.getDate() - 1) / 7) + 1;
+      this.currentDisplayedWeek = {
+        label: `${weekMonth}월 ${weekOfMonth}주`,
+        ymdSet: new Set(days.map((d) => d.ymd))
+      };
+
       if (this.historyVizMode === "weekly") {
-        // 해당 주(월~일)의 목요일 기준 월/주차 계산 (예: 11월 4주)
-        const thursday = new Date(monday);
-        thursday.setDate(monday.getDate() + 3);
-        const weekMonth = thursday.getMonth() + 1;
-        const weekOfMonth = Math.floor((thursday.getDate() - 1) / 7) + 1;
         if (this.calMonthLabelEl) {
-          this.calMonthLabelEl.textContent = `${weekMonth}월 ${weekOfMonth}주`;
+          this.calMonthLabelEl.textContent = this.currentDisplayedWeek.label;
         }
         if (this.btnCalNextEl) {
           this.btnCalNextEl.disabled = this.graphWeekOffset >= 0;
@@ -2756,8 +2798,38 @@
         if (this.timelineFilterTitleEl) {
           this.timelineFilterTitleEl.textContent = `${mNum}월 ${dNum}일 집중 내역`;
         }
-        this.btnResetDateFilterEl?.classList.remove("hidden");
+        if (this.btnResetDateFilterEl) {
+          this.btnResetDateFilterEl.textContent =
+            this.historyVizMode === "weekly" ? "주 전체" : "월 전체";
+          this.btnResetDateFilterEl.classList.remove("hidden");
+        }
         emptyMessage = "선택한 날짜에 집중 기록이 아직 없어요.";
+      } else if (this.historyVizMode === "weekly" && this.currentDisplayedWeek) {
+        filteredLogs = allLogs.filter(
+          (l) => typeof l.date === "string" && this.currentDisplayedWeek.ymdSet.has(l.date)
+        );
+        if (this.timelineFilterTitleEl) {
+          this.timelineFilterTitleEl.textContent = `${this.currentDisplayedWeek.label} 집중 내역`;
+        }
+        this.btnResetDateFilterEl?.classList.add("hidden");
+        emptyMessage = `${this.currentDisplayedWeek.label} 집중 기록이 아직 없어요.`;
+      } else if (
+        this.historyVizMode === "monthly" &&
+        this.selectedMonthlyWeekIdx !== null &&
+        this.currentMonthlyBuckets[this.selectedMonthlyWeekIdx]
+      ) {
+        const bucket = this.currentMonthlyBuckets[this.selectedMonthlyWeekIdx];
+        filteredLogs = allLogs.filter(
+          (l) => typeof l.date === "string" && bucket.ymdSet.has(l.date)
+        );
+        if (this.timelineFilterTitleEl) {
+          this.timelineFilterTitleEl.textContent = `${currentMonthNum}월 ${bucket.label} 집중 내역`;
+        }
+        if (this.btnResetDateFilterEl) {
+          this.btnResetDateFilterEl.textContent = "월 전체";
+          this.btnResetDateFilterEl.classList.remove("hidden");
+        }
+        emptyMessage = `${currentMonthNum}월 ${bucket.label} 집중 기록이 아직 없어요.`;
       } else {
         filteredLogs = allLogs.filter(
           (l) => typeof l.date === "string" && l.date.startsWith(monthPrefix)
@@ -2806,9 +2878,15 @@
             <div class="timeline-log-item">
               <div class="timeline-log-left">
                 <span class="timeline-log-datetime">${md} ${timeStr}</span>
+                <span class="timeline-log-sep" aria-hidden="true"></span>
                 <span class="timeline-log-label">${log.label || `${log.minutes}분 집중 완료`}</span>
               </div>
-              <span class="timeline-log-reward">🦴 +${formatBones(log.reward)}</span>
+              <span class="timeline-log-reward">
+                <svg class="cute-bone-icon timeline-bone-svg" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3.9 7C2.2 6.6 1.8 4.4 3.2 3.1C4.5 1.9 6.7 2.5 7.4 4.6H16.6C17.3 2.5 19.5 1.9 20.8 3.1C22.2 4.4 21.8 6.6 20.1 7C21.8 7.4 22.2 9.6 20.8 10.9C19.5 12.1 17.3 11.5 16.6 9.4H7.4C6.7 11.5 4.5 12.1 3.2 10.9C1.8 9.6 2.2 7.4 3.9 7Z" fill="#FFFDF8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>+${formatBones(log.reward)}</span>
+              </span>
             </div>
           `;
         })

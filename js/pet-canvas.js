@@ -6680,7 +6680,7 @@
     return clampPreviewItemPosition(itemId, best.x, best.y);
   }
 
-  function buildSharedLivingRoomMarkup(placedItemIds = [], idPrefix = "") {
+  function buildSharedLivingRoomMarkup(placedItemIds = [], idPrefix = "", options = null) {
     const set = new Set(placedItemIds);
 
     const branchPreviewPos = set.has("wall_wood_branch")
@@ -6838,12 +6838,81 @@
     }
 
     const activeViewId = getActiveWindowViewFromPlaced(placedItemIds);
+    const isDarkMode = Boolean(options && options.isDarkMode);
+    const ceilingLightOn = options && typeof options.ceilingLightOn === "boolean" ? options.ceilingLightOn : true;
+
+    let darkMaskDef = "";
+    let darkOverlayMarkup = "";
+    if (isDarkMode) {
+      const lampMaskParts = [];
+      const lampGlowParts = [];
+      const allLamps = [];
+      set.forEach((id) => {
+        if (!LAMP_ITEM_IDS.has(id)) return;
+        if (appStorage && !appStorage.getLampLit(id)) return;
+        const p = appStorage ? appStorage.getItemPosition(id) : null;
+        if (p) allLamps.push({ itemId: id, x: p.x, y: p.y });
+      });
+      if (appStorage && typeof appStorage.getExtraPlacedInstances === "function") {
+        appStorage.getExtraPlacedInstances().forEach((inst) => {
+          if (!LAMP_ITEM_IDS.has(inst.itemId)) return;
+          if (!appStorage.getLampLit(inst.itemId)) return;
+          allLamps.push({ itemId: inst.itemId, x: inst.x, y: inst.y });
+        });
+      }
+      allLamps.forEach(({ itemId, x, y }) => {
+        const spec = LAMP_GLOW_SPECS[itemId];
+        if (!spec) return;
+        const ambY = y + spec.ambientDy;
+        const bodyY = y + spec.bodyDy;
+        const maskGrad = spec.directionalDown ? `${idPrefix}shopLampDownMaskGrad` : `${idPrefix}shopLampMaskGrad`;
+        const warmGrad = spec.directionalDown ? `${idPrefix}shopLampDownWarmGrad` : `${idPrefix}shopLampWarmOverlayGrad`;
+        lampMaskParts.push(
+          `<ellipse cx="${x.toFixed(1)}" cy="${bodyY.toFixed(1)}" rx="${spec.bodyRx}" ry="${spec.bodyRy}" fill="url(#${idPrefix}shopLampBodyMaskGrad)" />`,
+          `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#${maskGrad})" filter="url(#${idPrefix}ambientGlowFeather)" />`
+        );
+        lampGlowParts.push(
+          `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmGrad})" filter="url(#${idPrefix}ambientGlowFeather)" />`
+        );
+      });
+
+      const ceilingMaskMarkup = ceilingLightOn
+        ? `
+          <polygon points="178,-8 202,-8 298,342 82,342" fill="url(#${idPrefix}ceilingMaskConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
+          <ellipse cx="190" cy="122" rx="156" ry="172" fill="url(#${idPrefix}ceilingMaskRadialGrad)" opacity="0.88" />
+        `
+        : "";
+      const ceilingWarmMarkup = ceilingLightOn
+        ? `
+          <g style="mix-blend-mode:screen;">
+            <polygon points="178,-8 202,-8 296,348 84,348" fill="url(#${idPrefix}ceilingWarmConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
+            <ellipse cx="190" cy="118" rx="146" ry="160" fill="url(#${idPrefix}ceilingAmbientHaloGrad)" />
+          </g>
+        `
+        : "";
+
+      darkMaskDef = `
+        <mask id="${idPrefix}staticDarkMask" maskUnits="userSpaceOnUse" x="-260" y="-120" width="900" height="720">
+          <rect x="-260" y="-120" width="900" height="720" fill="#FFFFFF" />
+          ${activeViewId ? `<ellipse cx="190" cy="92" rx="116" ry="102" fill="url(#${idPrefix}windowMaskGrad)" />` : ""}
+          ${ceilingMaskMarkup}
+          ${lampMaskParts.join("")}
+        </mask>
+      `;
+      darkOverlayMarkup = `
+        <rect x="-260" y="-120" width="900" height="720" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticDarkMask)" />
+        ${ceilingWarmMarkup}
+        <g style="mix-blend-mode:screen;">${lampGlowParts.join("")}</g>
+      `;
+    }
+
     return `
       <defs>
         ${getSharedLightingDefs(idPrefix)}
         <clipPath id="${idPrefix}windowGlassClip">
           <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" />
         </clipPath>
+        ${darkMaskDef}
       </defs>
       <g clip-path="url(#${idPrefix}windowGlassClip)">
         ${activeViewId ? getWindowViewSVGMarkup(activeViewId, idPrefix, true) : ""}
@@ -6859,13 +6928,62 @@
       ${floorMatChunks.join("")}
       ${furnitureChunks.join("")}
       ${livingPetChunks.join("")}
+      ${darkOverlayMarkup}
+      ${getStaticCeilingAndSwitchMarkup(idPrefix, isDarkMode, ceilingLightOn)}
+    `;
+  }
+
+  function getStaticCeilingAndSwitchMarkup(idPrefix = "", isDarkMode = false, ceilingLightOn = true) {
+    const cx = 190;
+    const sx = 44;
+    const sy = -34;
+    const isLitInDark = isDarkMode && ceilingLightOn;
+    const strokeCol = isDarkMode ? (isLitInDark ? "#1B1510" : "#0F0D0B") : "#1F1E1D";
+    const capFill = isDarkMode ? (isLitInDark ? "#5E4F40" : "#241F1B") : "#EAE0D0";
+    const shadeFill = isDarkMode ? (isLitInDark ? "#F2CE8C" : "#2B2520") : "#FFF7E4";
+    const bulbFill = isDarkMode ? (isLitInDark ? "#F5D59C" : "#231E1A") : "#FFF2C2";
+    const wireOpacity = isDarkMode ? (isLitInDark ? "0.55" : "0.32") : "1";
+
+    const swPlateFill = isDarkMode ? (isLitInDark ? "#352E28" : "#25201C") : "#FFFDF8";
+    const swWellFill = isDarkMode ? (isLitInDark ? "#29231E" : "#1C1815") : "#EFE7D8";
+    const swStroke = isDarkMode ? "#110E0C" : "#1F1E1D";
+    const swScrew = isDarkMode ? "#1C1714" : "#8C8378";
+
+    const swRocker = isDarkMode
+      ? `
+        <rect x="${sx - 3.3}" y="${sy - 6}" width="6.6" height="5.8" rx="1" fill="#4B3E34" />
+        <line x1="${sx - 3.3}" y1="${sy - 0.2}" x2="${sx + 3.3}" y2="${sy - 0.2}" stroke="#231B16" stroke-width="1.05" />
+        <circle cx="${sx}" cy="${sy + 3.3}" r="1.25" fill="#E89B42" />
+      `
+      : `
+        <rect x="${sx - 3.3}" y="${sy + 0.2}" width="6.6" height="5.8" rx="1" fill="#DDD2BF" />
+        <line x1="${sx - 3.3}" y1="${sy + 0.2}" x2="${sx + 3.3}" y2="${sy + 0.2}" stroke="#1F1E1D" stroke-width="1.05" />
+        <circle cx="${sx}" cy="${sy - 3.3}" r="1.15" fill="#D97736" />
+      `;
+
+    return `
+      <!-- 중앙 천장등 (짧은 페이드 전선 + 돔 갓 + 전구) -->
+      <line x1="${cx}" y1="-64" x2="${cx}" y2="-25" stroke="url(#${idPrefix}ceilingWireFadeGrad)" stroke-width="1.45" stroke-linecap="round" opacity="${wireOpacity}" />
+      <g>
+        <rect x="${cx - 3.5}" y="-26" width="7" height="4.2" rx="1.5" fill="${capFill}" stroke="${strokeCol}" stroke-width="1.35" />
+        <circle cx="${cx}" cy="-7.8" r="3.5" fill="${bulbFill}" stroke="${strokeCol}" stroke-width="1.25" />
+        <path d="M${cx - 14.5} -9 C${cx - 14.5} -18.5, ${cx - 7.8} -22, ${cx} -22 C${cx + 7.8} -22, ${cx + 14.5} -18.5, ${cx + 14.5} -9 Z" fill="${shadeFill}" stroke="${strokeCol}" stroke-width="1.5" stroke-linejoin="round" />
+      </g>
+      <!-- 좌측 상단 벽 스위치 -->
+      <g>
+        <rect x="${sx - 8.5}" y="${sy - 12.5}" width="17" height="25" rx="3.2" fill="${swPlateFill}" stroke="${swStroke}" stroke-width="1.45" />
+        <circle cx="${sx}" cy="${sy - 9.3}" r="0.85" fill="${swScrew}" />
+        <circle cx="${sx}" cy="${sy + 9.3}" r="0.85" fill="${swScrew}" />
+        <rect x="${sx - 4}" y="${sy - 6.6}" width="8" height="13.2" rx="1.6" fill="${swWellFill}" stroke="${swStroke}" stroke-width="1.2" />
+        ${swRocker}
+      </g>
     `;
   }
 
   function renderShopMiniPreviewSVG(placedItemIds = []) {
-    // 하단 배치 가구(텐트·소파·책장·방석 등, 최대 y≈497)가 잘리지 않고 거실 전체가 안정적으로 담기도록 viewBox Y 범위(-58 ~ 518, 높이 576) 확보
-    const previewMinY = -58;
-    const previewH = 576;
+    // 상단 중앙 천장등·벽 스위치(-72)부터 하단 배치 가구(최대 y≈518)까지 잘림 없이 안정적으로 담기도록 viewBox 확보
+    const previewMinY = -72;
+    const previewH = 590;
     return `
       <svg viewBox="${VIEWBOX_MIN_X} ${previewMinY} ${VIEWBOX_W} ${previewH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-room-svg" preserveAspectRatio="xMidYMid meet">
         <defs>
@@ -6874,20 +6992,28 @@
           </clipPath>
         </defs>
         <g clip-path="url(#shopMiniRoomClip)">
-          ${buildSharedLivingRoomMarkup(placedItemIds, "shopPreview_")}
+          ${buildSharedLivingRoomMarkup(placedItemIds, "shopPreview_", { isDarkMode: false, ceilingLightOn: true })}
         </g>
       </svg>
     `;
   }
 
-  function renderPolaroidSceneSVG(placedItemIds = []) {
-    // 그림일기 폴라로이드 프레임(및 저장/공유 캡처): 상단 앵무새·창문부터 하단 배치 소품까지 잘림 없이 거실 전체가 여유 있게 담기도록 viewBox Y(-58 ~ 518, 높이 576) 설정
-    const polaroidMinY = -58;
-    const polaroidH = 576;
+  function renderPolaroidSceneSVG(placedItemIds = [], opts = null) {
+    // 그림일기 폴라로이드 프레임(및 저장/공유 캡처): 중앙 천장등·벽 스위치 및 현재 거실 점등/소등 상태 자연스럽게 연동
+    const polaroidMinY = -72;
+    const polaroidH = 590;
+    const isDarkMode =
+      opts && typeof opts.isDarkMode === "boolean"
+        ? opts.isDarkMode
+        : Boolean(document.body?.classList?.contains("room-lights-off"));
+    const ceilingLightOn =
+      opts && typeof opts.ceilingLightOn === "boolean"
+        ? opts.ceilingLightOn
+        : !Boolean(document.body?.classList?.contains("ceiling-light-off"));
     return `
       <svg id="polaroid-scene-svg" viewBox="${VIEWBOX_MIN_X} ${polaroidMinY} ${VIEWBOX_W} ${polaroidH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="polaroid-scene-svg" preserveAspectRatio="xMidYMid meet">
-        <rect x="0" y="${polaroidMinY}" width="${VIEWBOX_W}" height="${polaroidH}" fill="#FEF9F1" />
-        ${buildSharedLivingRoomMarkup(placedItemIds, "polaroid_")}
+        <rect x="-260" y="${polaroidMinY}" width="900" height="${polaroidH}" fill="#FEF9F1" />
+        ${buildSharedLivingRoomMarkup(placedItemIds, "polaroid_", { isDarkMode, ceilingLightOn })}
       </svg>
     `;
   }
