@@ -36,17 +36,17 @@
     "aroma_candle"
   ]);
 
-  // 조명별 선명한 본체 + 어둠을 또렷하게 걷어내는 확산 반경(+10% 미세 보정, 딥 블랙 유지)
+  // 조명별 선명한 본체 + 아담하고 은은하게 주변을 비추는 확산 반경 (기존 대비 20% 축소, 밝기·웜 앰버 톤 유지)
   const LAMP_GLOW_SPECS = {
     stand_lamp: {
       bodyDy: -34,
       bodyRx: 26,
       bodyRy: 20,
-      ambientDy: -4,
-      maskRx: 120,
-      maskRy: 138,
-      glowRx: 104,
-      glowRy: 120,
+      ambientDy: -7,
+      maskRx: 96,
+      maskRy: 110,
+      glowRx: 83,
+      glowRy: 96,
       directionalDown: true
     },
     cloud_wall_lamp: {
@@ -54,41 +54,41 @@
       bodyRx: 26,
       bodyRy: 19,
       ambientDy: -2,
-      maskRx: 114,
-      maskRy: 95,
-      glowRx: 98,
-      glowRy: 82
+      maskRx: 91,
+      maskRy: 76,
+      glowRx: 78,
+      glowRy: 66
     },
     crescent_mood_lamp: {
       bodyDy: -17,
       bodyRx: 20,
       bodyRy: 20,
       ambientDy: -17,
-      maskRx: 98,
-      maskRy: 98,
-      glowRx: 86,
-      glowRy: 86
+      maskRx: 78,
+      maskRy: 78,
+      glowRx: 69,
+      glowRy: 69
     },
     mushroom_stand_lamp: {
       bodyDy: -18,
       bodyRx: 23,
       bodyRy: 18,
       ambientDy: -14,
-      maskRx: 102,
-      maskRy: 96,
-      glowRx: 90,
-      glowRy: 84
+      maskRx: 82,
+      maskRy: 77,
+      glowRx: 72,
+      glowRy: 67
     },
     starlight_garland: {
-      // 빈티지 캠핑 랜턴 (호롱등 — 기존 ID starlight_garland 호환 유지)
-      bodyDy: -16,
-      bodyRx: 18,
-      bodyRy: 22,
-      ambientDy: -14,
-      maskRx: 118,
-      maskRy: 118,
-      glowRx: 102,
-      glowRy: 102
+      // 빈티지 캠핑 랜턴 (거실 0.78 스케일 축소 기준 유리 안쪽 불꽃 중앙 y≈-13에 광원 재정렬)
+      bodyDy: -13,
+      bodyRx: 15,
+      bodyRy: 18,
+      ambientDy: -13,
+      maskRx: 94,
+      maskRy: 94,
+      glowRx: 82,
+      glowRy: 82
     },
     aroma_candle: {
       bodyDy: -22,
@@ -260,7 +260,7 @@
     cloud_wall_lamp:     { top: 18, bottom: 14, left: 24, right: 24 },
     crescent_mood_lamp:  { top: 32, bottom: 4,  left: 15, right: 15 },
     mushroom_stand_lamp: { top: 28, bottom: 4,  left: 18, right: 18 },
-    starlight_garland:   { top: 44, bottom: 4,  left: 16, right: 16 },
+    starlight_garland:   { top: 36, bottom: 4,  left: 14, right: 14 },
     cozy_single_sofa:    { top: 48, bottom: 4,  left: 34, right: 34 },
     wooden_tea_table:    { top: 32, bottom: 4,  left: 25, right: 25 },
     vintage_turntable:   { top: 30, bottom: 4,  left: 23, right: 23 },
@@ -1501,7 +1501,7 @@
         <feGaussianBlur stdDeviation="22" />
       </filter>
       <filter id="${prefix}ambientGlowFeather" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="10" />
+        <feGaussianBlur stdDeviation="9" />
       </filter>
       <!-- 천장등 전선 위쪽 자연스러운 페이드아웃 그라데이션 (상단 UI 영역 침범 방지) -->
       <linearGradient id="${prefix}ceilingWireFadeGrad" gradientUnits="userSpaceOnUse" x1="190" y1="-72" x2="190" y2="-25">
@@ -1696,7 +1696,9 @@
     hedgehog_friend: 0.91,
     welsh_corgi: 0.81,
     hamster_friend: 0.80,
-    little_turtle: 0.94
+    little_turtle: 0.94,
+    // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
+    starlight_garland: 0.78
   };
 
   function applyPetRoomScaleMarkup(itemId, rawMarkup) {
