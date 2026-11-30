@@ -1672,29 +1672,50 @@
         `;
 
       case "window_cat":
-        // 기존 고양이: 사뿐사뿐 걷기 다리 + 앞발 세수(그루밍) + 기지개 + 낮잠 호흡
+        // 창가 고양이: 우아한 S자 꼬리 + 핑크 귀 안쪽 + 수염 3가닥 + 사뿐 걷기 + 그루밍 + 낮잠
         return `
+          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="22" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="wcat-visual">
             <!-- 걷기 상태일 때만 나타나는 사뿐사뿐 네 다리 -->
             <g data-part="wcat-walk-legs" style="display:none;">
-              <line data-part="wcat-leg-fl" x1="-14" y1="-2" x2="-15" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              <line data-part="wcat-leg-fr" x1="-8" y1="-2" x2="-7" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              <line data-part="wcat-leg-bl" x1="10" y1="-2" x2="9" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              <line data-part="wcat-leg-br" x1="16" y1="-2" x2="17" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
+              <line data-part="wcat-leg-fl" x1="-13.5" y1="-2" x2="-14.5" y2="4.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+              <line data-part="wcat-leg-fr" x1="-7.5" y1="-2" x2="-6.5" y2="4.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+              <line data-part="wcat-leg-bl" x1="9.5" y1="-2" x2="8.5" y2="4.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+              <line data-part="wcat-leg-br" x1="15.5" y1="-2" x2="16.5" y2="4.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
             </g>
-            <path d="M-24 0 C-27 -16, -15 -26, 2 -25 C17 -24, 26 -14, 23 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+            <!-- S자로 유연하게 굽은 고양이 꼬리 -->
+            <path data-part="cat-tail-path" d="M21 -3 C29 -1, 31 8, 25 13 C20 16, 17 11, 20 6" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+            <!-- 포근하면서 날렵한 고양이 몸통 + 은은한 오트밀 등 음영 -->
+            <path d="M-23 0 C-26 -14.5, -14.5 -24.5, 2 -23.5 C16.5 -22.5, 25 -13, 22 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+            <path d="M-1 -22.5 C9 -21.5, 17 -16.5, 19.5 -9.5 C13 -11.5, 5 -12.5, -2 -16 Z" fill="#F2E7D8" opacity="0.72" />
+            <!-- 얌전히 모은 앞발 -->
+            <ellipse cx="-14.5" cy="-1.2" rx="4" ry="2.1" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" />
+            <ellipse cx="-7.2" cy="-1.2" rx="3.8" ry="2.1" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" />
             <g data-part="wcat-head">
-              <path d="M-21 -8 C-24 -16, -19 -24, -11 -23 C-4 -23, -1 -16, -3 -8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
-              <path d="M-20 -20 L-23 -29 L-15 -23" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-              <path d="M-10 -23 L-5 -30 L-3 -21" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-              <path d="M-18 -15 Q-15.5 -12.5 -13 -15" fill="none" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
-              <path d="M-11 -15 Q-8.5 -12.5 -6 -15" fill="none" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
-              <line x1="-28" y1="-13" x2="-23" y2="-13" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
-              <line x1="-27" y1="-10" x2="-23" y2="-10.5" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+              <!-- 뾰족한 양쪽 귀 + 연핑크 귀 안쪽 -->
+              <path d="M-20.5 -19.5 L-23.5 -29.5 L-14.5 -23 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <path d="M-20 -21.2 L-21.7 -26.8 L-16.4 -22.8 Z" fill="#F4C7C0" opacity="0.88" />
+              <path d="M-9.5 -22.5 L-4.5 -30 L-2.8 -20 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <path d="M-8.5 -22.8 L-5.6 -27.2 L-4.4 -21.4 Z" fill="#F4C7C0" opacity="0.88" />
+              <!-- 둥근 얼굴 윤곽 -->
+              <path d="M-21.5 -8.5 C-23.5 -16, -18.8 -23.5, -11.5 -23.2 C-4.2 -23, -0.5 -16.5, -2.5 -8.5 C-4.5 -5, -19.5 -5, -21.5 -8.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 평온한 감은 눈 / 눈웃음 -->
+              <path d="M-18.2 -14.8 Q-15.6 -12.4 -13 -14.8" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+              <path d="M-10.8 -14.8 Q-8.2 -12.4 -5.6 -14.8" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+              <!-- 핑크 코 + 입 + 볼터치 -->
+              <polygon points="-13.1,-12.5 -10.7,-12.5 -11.9,-11.1" fill="#EAA39B" />
+              <path d="M-13.8 -10.2 Q-11.9 -8.8 -10 -10.2" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+              <ellipse cx="-18" cy="-11.8" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.72" />
+              <ellipse cx="-5.8" cy="-11.8" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.72" />
+              <!-- 양쪽 섬세한 수염 3가닥 -->
+              <line x1="-27.8" y1="-14.2" x2="-22.4" y2="-13.5" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+              <line x1="-28.2" y1="-11.6" x2="-22.6" y2="-11.6" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+              <line x1="-27.2" y1="-9" x2="-22.2" y2="-9.8" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+              <line x1="-1.5" y1="-13.5" x2="3.5" y2="-14.2" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+              <line x1="-1.3" y1="-11.6" x2="3.8" y2="-11.6" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
             </g>
             <!-- 그루밍(세수)할 때 볼 옆으로 올라오는 앞발 -->
             <ellipse data-part="wcat-groom-paw" cx="-19" cy="-12" rx="3.5" ry="2.3" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45" style="display:none;" />
-            <path data-part="cat-tail-path" d="M21 -3 C29 1, 32 11, 26 15 C21 18, 18 12, 20 7" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
           </g>
           <g data-part="cat-zzz" opacity="0.85">
             <text x="8" y="-33" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
@@ -1703,29 +1724,38 @@
         `;
 
       case "hamster_friend":
-        // 햄스터: 쪼르르 달리는 발 + 해바라기씨 오물오물 먹기 + 볼 닦기 + 웅크려 졸기
+        // 햄스터: 통통한 볼주머니 + 핑크 귀 안쪽 + 해바라기씨 오물오물 + 바닥 그림자
         return `
+          <ellipse class="pet-contact-shadow" cx="0" cy="1.5" rx="11.5" ry="2.6" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="ham-visual">
-            <path d="M-11 0 C-13 -13, -8 -23, 0 -23 C8 -23, 13 -13, 11 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-            <circle cx="-7" cy="-21" r="3.2" fill="#F3E5D0" stroke="#1F1E1D" stroke-width="1.45" />
-            <circle cx="7" cy="-21" r="3.2" fill="#F3E5D0" stroke="#1F1E1D" stroke-width="1.45" />
+            <circle cx="-7.5" cy="-21.2" r="3.4" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.6" />
+            <circle cx="-7.5" cy="-21.2" r="1.6" fill="#F4C7C0" opacity="0.85" />
+            <circle cx="7.5" cy="-21.2" r="3.4" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.6" />
+            <circle cx="7.5" cy="-21.2" r="1.6" fill="#F4C7C0" opacity="0.85" />
+            <path d="M-11.5 0 C-13.5 -12.5, -9 -23.5, 0 -23.5 C9 -23.5, 13.5 -12.5, 11.5 0 Z" fill="#FAF0E2" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+            <!-- 하얀 배 털 무늬 -->
+            <path d="M-7.5 0 C-8.2 -8, -5.2 -13.5, 0 -13.5 C5.2 -13.5, 8.2 -8, 7.5 0 Z" fill="#FFFDF8" />
             <g data-part="ham-eyes-open">
-              <circle cx="-4" cy="-14" r="1.3" fill="#1F1E1D" />
-              <circle cx="4" cy="-14" r="1.3" fill="#1F1E1D" />
+              <circle cx="-4.2" cy="-14.4" r="1.45" fill="#1F1E1D" />
+              <circle cx="-4.6" cy="-14.9" r="0.45" fill="#FFFFFF" />
+              <circle cx="4.2" cy="-14.4" r="1.45" fill="#1F1E1D" />
+              <circle cx="3.8" cy="-14.9" r="0.45" fill="#FFFFFF" />
             </g>
             <g data-part="ham-eyes-closed" style="display:none;">
-              <path d="M-5.8 -14 Q-4 -12.5 -2.2 -14" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" />
-              <path d="M2.2 -14 Q4 -12.5 5.8 -14" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M-6 -14.2 Q-4.2 -12.4 -2.4 -14.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M2.4 -14.2 Q4.2 -12.4 6 -14.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
             </g>
-            <ellipse cx="-6.5" cy="-11.5" rx="2.1" ry="1.25" fill="#F2B8A2" opacity="0.85" />
-            <ellipse cx="6.5" cy="-11.5" rx="2.1" ry="1.25" fill="#F2B8A2" opacity="0.85" />
+            <ellipse cx="-7" cy="-11.6" rx="2.3" ry="1.35" fill="#F2B8A2" opacity="0.86" />
+            <ellipse cx="7" cy="-11.6" rx="2.3" ry="1.35" fill="#F2B8A2" opacity="0.86" />
+            <circle cx="0" cy="-12.5" r="0.95" fill="#E88D7A" />
             <g data-part="ham-hands-seed">
-              <path data-part="ham-seed" d="M-2.2 -7.8 L0 -11.6 L2.2 -7.8 Z" fill="#1F1E1D" />
-              <circle cx="-2.8" cy="-8.5" r="1.7" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.2" />
-              <circle cx="2.8" cy="-8.5" r="1.7" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.2" />
+              <path data-part="ham-seed" d="M-2.2 -7.6 L0 -11.6 L2.2 -7.6 Z" fill="#46423D" stroke="#1F1E1D" stroke-width="0.9" stroke-linejoin="round" />
+              <line x1="0" y1="-10.5" x2="0" y2="-8.2" stroke="#FEF9F1" stroke-width="0.7" stroke-linecap="round" />
+              <circle cx="-3" cy="-8.5" r="1.75" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.25" />
+              <circle cx="3" cy="-8.5" r="1.75" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.25" />
             </g>
-            <ellipse data-part="ham-foot-l" cx="-4.5" cy="0" rx="2.4" ry="1.4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.2" />
-            <ellipse data-part="ham-foot-r" cx="4.5" cy="0" rx="2.4" ry="1.4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.2" />
+            <ellipse data-part="ham-foot-l" cx="-4.6" cy="0" rx="2.5" ry="1.45" fill="#F7E4CE" stroke="#1F1E1D" stroke-width="1.3" />
+            <ellipse data-part="ham-foot-r" cx="4.6" cy="0" rx="2.5" ry="1.45" fill="#F7E4CE" stroke="#1F1E1D" stroke-width="1.3" />
           </g>
           <g data-part="ham-zzz" style="display:none;">
             <text x="9" y="-24" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
@@ -1733,70 +1763,114 @@
         `;
 
       case "cockatiel_bird":
-        // 왕관앵무: 비행 날갯짓 + 창틀/버튼 위 종종걸음 + 깃털 다듬기 + 고개 갸웃
+        // 왕관앵무: 펭귄 느낌 완전 탈피 — 우아한 3가닥 왕관 깃털 + 갈고리 부리 + 또렷한 파스텔 연두 날개 + 횃대 아래로 길게 뻗은 꼬리깃
         return `
+          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="9" ry="2.2" fill="rgba(31, 30, 29, 0.08)" />
           <g data-part="cockatiel-visual">
-            <path d="M2 -6 L7 5 L2 4 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-            <path d="M-8.5 0 C-11.5 -10, -8.5 -21, 0 -21 C7.5 -21, 10.5 -10, 6.8 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-            <path data-part="cockatiel-wing" d="M-2 -15 C4 -14, 7 -7, 3 -2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-            <g data-part="cockatiel-head" transform="translate(-2, -25)">
-              <circle cx="0" cy="0" r="8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" />
-              <path data-part="cockatiel-crest" d="M-1 -8 C-3 -16, 1 -19, 5 -17 M1 -8 C2 -14, 6 -16, 8.5 -14" fill="none" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
-              <circle data-part="cockatiel-eye" cx="-3" cy="-1.2" r="1.4" fill="#1F1E1D" />
-              <circle cx="0.2" cy="1.5" r="2.4" fill="#E8845B" opacity="0.88" />
-              <path d="M-7.8 -1.5 L-12.5 0.5 L-7.8 2 Z" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+            <!-- 횃대 아래로 슬림하게 뻗어 내린 긴 꼬리깃 3갈래 -->
+            <g data-part="cockatiel-tail">
+              <path d="M5 -2.5 L15.5 13.5 C14.5 14.8, 12.2 14.5, 11 12.8 L2.5 -0.5 Z" fill="#C4DBA8" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M3.5 -1.5 L10.2 15.8 C8.8 16.5, 7 15.8, 6.2 14 L1.2 0 Z" fill="#DCECC7" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
             </g>
-            <line data-part="cockatiel-foot-l" x1="-3" y1="0" x2="-3.5" y2="1.5" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
-            <line data-part="cockatiel-foot-r" x1="2.5" y1="0" x2="3" y2="1.5" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
+            <!-- 늘씬하고 자연스럽게 기울어진 앵무새 몸통 (연레몬 크림 톤) -->
+            <path d="M-5.5 -0.5 C-10 -6.5, -9.5 -17.5, -2.5 -21.5 C3 -23, 8.5 -17, 7.8 -7.5 C7.2 -2, 3.5 0.5, -1 0.5 C-3 0.5, -4.5 0.2, -5.5 -0.5 Z" fill="#FFFDF4" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+            <!-- 부드러운 연레몬 가슴 음영 -->
+            <path d="M-7 -6.5 C-8.2 -13, -5.5 -19.2, -1 -20.4 C-2.5 -15, -2.8 -8.5, -1.5 -1.2 C-4.2 -1.2, -6 -3.5, -7 -6.5 Z" fill="#F9F0C8" opacity="0.85" />
+            <!-- 옆으로 겹쳐진 또렷한 날개 라인 (파스텔 연두 포인트 + 깃털 선) -->
+            <g data-part="cockatiel-wing-group">
+              <path data-part="cockatiel-wing" d="M-1.5 -16.5 C4.5 -16.2, 9.2 -10.5, 7.8 -2.5 C5.8 0.5, 1.8 -0.8, 0.2 -4.8 C-1.2 -8.5, -2.5 -13, -1.5 -16.5 Z" fill="#CFE2B6" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M1.2 -11.5 C3.8 -10.2, 5.5 -7.2, 5.2 -3.6" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" opacity="0.6" />
+            </g>
+            <!-- 앵무새 머리: 왕관 깃털(3가닥) + 갈고리형 부리 + 코랄 볼터치 -->
+            <g data-part="cockatiel-head" transform="translate(-3, -24)">
+              <!-- 머리 위 우아하게 휘어진 왕관 깃털(벼슬 3가닥) -->
+              <g data-part="cockatiel-crest">
+                <path d="M-1 -7.2 C-2.5 -15.5, 2.2 -19.8, 6.8 -17.8" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M0.8 -7.2 C1.2 -13.8, 5.5 -16.5, 9.5 -14.2" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M2.2 -6.6 C4 -11.2, 7.4 -12.6, 10.2 -10.8" fill="none" stroke="#E5B94E" stroke-width="1.45" stroke-linecap="round" />
+              </g>
+              <!-- 둥근 레몬 파스텔 머리 -->
+              <path d="M-6.8 -0.5 C-7.2 -5.5, -3.5 -8.2, 1 -7.8 C5.5 -7.4, 7.8 -3.8, 7.2 1 C6.6 5.5, 2.5 7.2, -1.8 6.8 C-5.5 6.4, -6.6 3.2, -6.8 -0.5 Z" fill="#FFF7D6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 아래로 둥글게 굽은 갈고리형 앵무새 부리 (윗부리 + 아랫부리) -->
+              <path d="M-6.4 -2.2 C-10.5 -2.6, -12.8 0.2, -11.6 3.5 C-10.6 1.8, -8.5 1.4, -6.2 1.8 Z" fill="#F2BE63" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+              <path d="M-6.4 1.6 C-8.2 1.8, -9.2 3.1, -8.2 4.1 C-7.2 4.4, -6.2 3.5, -5.8 2.4" fill="#E3A84B" stroke="#1F1E1D" stroke-width="1.3" stroke-linejoin="round" />
+              <!-- 눈 (깜빡임 / 눈웃음 전환 지원) -->
+              <g data-part="cockatiel-eye">
+                <circle cx="-2.4" cy="-1.6" r="1.45" fill="#1F1E1D" />
+                <circle cx="-2.8" cy="-2.1" r="0.45" fill="#FFFFFF" />
+              </g>
+              <path data-part="cockatiel-eye-happy" d="M-4 -1.4 Q-2.4 -3.2 -0.8 -1.4" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
+              <!-- 앵무새 코랄 볼터치 -->
+              <circle cx="0.6" cy="1.4" r="2.35" fill="#F09474" opacity="0.88" />
+            </g>
+            <!-- 횃대를 야무지게 감싸 쥐는 발가락 -->
+            <g data-part="cockatiel-foot-l">
+              <path d="M-3.5 0 L-4 1.8 M-5.2 1.6 L-2.4 1.6" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+            </g>
+            <g data-part="cockatiel-foot-r">
+              <path d="M1.8 0 L2.2 1.8 M0.8 1.6 L3.6 1.6" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+            </g>
           </g>
           <g data-part="cockatiel-zzz" style="display:none;">
-            <text x="8" y="-32" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
+            <text x="8" y="-33" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
           </g>
         `;
 
       case "tuxedo_cat":
-        // 말랑 치즈 고양이 (기존 id tuxedo_cat 유지): 하얀 바탕 + 따뜻한 살구/치즈빛 줄무늬 + 분홍 코
-        // 사뿐사뿐 걷기 다리 + 앞발 세수(그루밍) + 등 말아 기지개 + 식빵 휴식 모션 모두 유지
+        // 말랑 치즈 고양이 (기존 id tuxedo_cat 유지): 포근한 곡선 체형 + 핑크 귀 안쪽 + 수염 + S자 꼬리 + 치즈 줄무늬
         return `
+          <ellipse class="pet-contact-shadow" cx="-1" cy="1.8" rx="20.5" ry="3.6" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="tuxedo-visual">
             <g data-part="tuxedo-body-wrap">
               <!-- 걷기 상태일 때만 나오는 다리 -->
               <g data-part="tuxedo-walk-legs" style="display:none;">
-                <line data-part="tux-leg-fl" x1="-12" y1="-2" x2="-13" y2="4" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-                <line data-part="tux-leg-fr" x1="-5" y1="-2" x2="-4" y2="4" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-                <line data-part="tux-leg-bl" x1="7" y1="-2" x2="6" y2="4" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-                <line data-part="tux-leg-br" x1="13" y1="-2" x2="14" y2="4" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+                <line data-part="tux-leg-fl" x1="-12" y1="-2" x2="-13" y2="4.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+                <line data-part="tux-leg-fr" x1="-5" y1="-2" x2="-4" y2="4.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+                <line data-part="tux-leg-bl" x1="7" y1="-2" x2="6" y2="4.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+                <line data-part="tux-leg-br" x1="13" y1="-2" x2="14" y2="4.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
               </g>
-              <path data-part="tuxedo-tail" d="M18 -4 C27 -4, 30 -13, 25 -17" fill="none" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round" />
-              <rect x="-20" y="-19" width="38" height="19" rx="9" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" />
+              <!-- S자로 유연하게 굽은 치즈 꼬리 -->
+              <path data-part="tuxedo-tail" d="M17 -4 C25 -4, 29 -11, 25 -17 C23 -20, 20 -18, 22 -14" fill="none" stroke="#1F1E1D" stroke-width="1.95" stroke-linecap="round" />
+              <!-- 직사각형 대신 부드러운 고양이 식빵 실루엣 -->
+              <path d="M-20 0 C-22 -12.5, -15 -20.5, -1 -20 C12.5 -19.5, 20.5 -12, 18.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
               <!-- 치즈빛 등 줄무늬 포인트 -->
-              <path d="M-2 -18.5 C-1 -12, 2 -12, 3 -18.5 Z" fill="#F4C392" />
-              <path d="M6 -18.5 C7 -11, 10 -11, 11 -18.5 Z" fill="#F4C392" />
-              <path d="M13 -17 C15 -12, 17 -13, 17 -16 Z" fill="#F4C392" />
+              <path d="M-2 -19.2 C-0.8 -12.5, 2.2 -12.5, 3.2 -19.2 Z" fill="#F2BF8A" />
+              <path d="M6 -18.8 C7.2 -11.5, 10.2 -11.5, 11.2 -18.5 Z" fill="#F2BF8A" />
+              <path d="M13 -16.8 C15 -11.8, 17 -12.8, 17.2 -15.5 Z" fill="#F2BF8A" />
               <path d="M-12 0 C-12 -8.5, -3 -10, 2 0 Z" fill="#FFFDF9" />
-              <ellipse cx="-10" cy="-1" rx="4.2" ry="2.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45" />
-              <ellipse data-part="tuxedo-groom-paw" cx="-1" cy="-1" rx="4.2" ry="2.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45" />
+              <ellipse cx="-10" cy="-1.2" rx="4.2" ry="2.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" />
+              <ellipse data-part="tuxedo-groom-paw" cx="-1" cy="-1.2" rx="4.2" ry="2.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" />
               <g data-part="tuxedo-head" transform="translate(-8, -21)">
+                <!-- 뾰족한 귀 + 핑크 귀 안쪽 -->
+                <path d="M-8.5 -5.5 L-10.8 -14.8 L-2.6 -8.5 Z" fill="#F4C392" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M-8 -7.2 L-9.3 -12.3 L-4.5 -8.6 Z" fill="#F5C4BE" opacity="0.9" />
+                <path d="M8.5 -5.5 L10.8 -14.8 L2.6 -8.5 Z" fill="#F4C392" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M8 -7.2 L9.3 -12.3 L4.5 -8.6 Z" fill="#F5C4BE" opacity="0.9" />
                 <circle cx="0" cy="0" r="10.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" />
-                <path d="M-8.5 -5.5 L-10.5 -14.5 L-2.8 -8.5 Z" fill="#F6CCA2" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-                <path d="M8.5 -5.5 L10.5 -14.5 L2.8 -8.5 Z" fill="#F6CCA2" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
                 <!-- 치즈냥 이마 줄무늬 -->
-                <path d="M-5 -8.5 Q0 -3.5 5 -8.5" fill="#F4C392" />
+                <path d="M-5 -8.5 Q0 -3.5 5 -8.5" fill="#F2BF8A" />
                 <line x1="0" y1="-9.3" x2="0" y2="-5.4" stroke="#D97736" stroke-width="1.35" stroke-linecap="round" />
                 <line x1="-2.5" y1="-8.8" x2="-1.5" y2="-5.8" stroke="#D97736" stroke-width="1.25" stroke-linecap="round" />
                 <line x1="2.5" y1="-8.8" x2="1.5" y2="-5.8" stroke="#D97736" stroke-width="1.25" stroke-linecap="round" />
                 <g data-part="tuxedo-eyes-open">
-                  <circle cx="-3.6" cy="-1.6" r="1.35" fill="#1F1E1D" />
-                  <circle cx="3.6" cy="-1.6" r="1.35" fill="#1F1E1D" />
+                  <circle cx="-3.6" cy="-1.6" r="1.4" fill="#1F1E1D" />
+                  <circle cx="-4" cy="-2.1" r="0.45" fill="#FFFFFF" />
+                  <circle cx="3.6" cy="-1.6" r="1.4" fill="#1F1E1D" />
+                  <circle cx="3.2" cy="-2.1" r="0.45" fill="#FFFFFF" />
                 </g>
                 <g data-part="tuxedo-eyes-closed" style="display:none;">
-                  <line x1="-5.2" y1="-1.6" x2="-2" y2="-1.6" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" />
-                  <line x1="2" y1="-1.6" x2="5.2" y2="-1.6" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" />
+                  <path d="M-5.2 -1.4 Q-3.6 -3.1 -2 -1.4" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+                  <path d="M2 -1.4 Q3.6 -3.1 5.2 -1.4" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
                 </g>
-                <ellipse cx="-5.6" cy="1.2" rx="1.9" ry="1.05" fill="#F2B8A2" opacity="0.85" />
-                <ellipse cx="5.6" cy="1.2" rx="1.9" ry="1.05" fill="#F2B8A2" opacity="0.85" />
-                <polygon points="-1.4,0.5 1.4,0.5 0,2.1" fill="#E8845B" />
-                <path d="M-2 2.6 Q0 4.2 2 2.6" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
+                <ellipse cx="-5.8" cy="1.2" rx="1.95" ry="1.1" fill="#F2B8A2" opacity="0.85" />
+                <ellipse cx="5.8" cy="1.2" rx="1.95" ry="1.1" fill="#F2B8A2" opacity="0.85" />
+                <polygon points="-1.4,0.4 1.4,0.4 0,2" fill="#E88D7A" />
+                <path d="M-2.2 2.5 Q-1.1 3.8 0 2.6 Q1.1 3.8 2.2 2.5" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+                <!-- 섬세한 수염 2가닥씩 -->
+                <line x1="-13.5" y1="0.2" x2="-8.8" y2="0.8" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
+                <line x1="-13" y1="2.6" x2="-8.6" y2="2.2" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
+                <line x1="8.8" y1="0.8" x2="13.5" y2="0.2" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
+                <line x1="8.6" y1="2.2" x2="13" y2="2.6" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
               </g>
             </g>
           </g>
@@ -1806,46 +1880,56 @@
         `;
 
       case "welsh_corgi":
-        // 웰시코기: 짧은 다리 총총 달리기 + 배 보이고 뒤집어져 데굴데굴 장난(play) + 식빵 자세 휴식(rest)
+        // 웰시코기: 둥글고 포근한 코기 체형 + 핑크 귀 안쪽 + 하얀 식빵 엉덩이 + 바닥 그림자
         return `
+          <ellipse class="pet-contact-shadow" cx="-1" cy="1.8" rx="22" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="corgi-visual">
             <!-- [1] 기본 서기 / 달리기 / 식빵 휴식 포즈 -->
             <g data-part="corgi-pose-normal">
               <g data-part="corgi-legs-group">
-                <line data-part="corgi-leg-bl" x1="-15" y1="-6" x2="-16" y2="0" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round" />
-                <line data-part="corgi-leg-br" x1="-9" y1="-6" x2="-9" y2="0" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round" />
-                <line data-part="corgi-leg-fl" x1="9" y1="-6" x2="9" y2="0" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round" />
-                <line data-part="corgi-leg-fr" x1="15" y1="-6" x2="16" y2="0" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round" />
+                <line data-part="corgi-leg-bl" x1="-14.5" y1="-6" x2="-15.5" y2="0.5" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+                <line data-part="corgi-leg-br" x1="-8.5" y1="-6" x2="-8.5" y2="0.5" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+                <line data-part="corgi-leg-fl" x1="8.5" y1="-6" x2="8.5" y2="0.5" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+                <line data-part="corgi-leg-fr" x1="14.5" y1="-6" x2="15.5" y2="0.5" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
               </g>
-              <rect x="-22" y="-19" width="40" height="14" rx="7" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.7" />
+              <!-- 부드러운 곡선 코기 몸통 + 따뜻한 카라멜 등 털 -->
+              <path d="M-21.5 -10.5 C-22.5 -17.5, -15 -20, -2 -19.5 C10 -19, 18.5 -16.5, 18.5 -10.5 C18.5 -5.2, 12.5 -4.5, -2 -4.8 C-14.5 -5, -20.8 -5.5, -21.5 -10.5 Z" fill="#F2D2A9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 하얀 배·가슴 털 -->
+              <path d="M-12 -6.2 C-4 -8.2, 8 -8.2, 15.5 -6.2 C14 -4.8, -8 -4.8, -12 -6.2 Z" fill="#FEF9F1" />
               <g data-part="corgi-rump">
-                <path d="M-22 -12 C-25 -15, -25 -9, -21 -8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
-                <path d="M-17 -10 C-17 -15, -10 -15, -9 -6 L-20 -6 C-22 -7, -20 -10, -17 -10 Z" fill="#FEF9F1" />
+                <path d="M-21.5 -12 C-25.5 -15, -25.2 -8.5, -21 -8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+                <path d="M-17.5 -10.5 C-17.5 -15.2, -10.2 -15, -9.2 -6 L-19.5 -6 C-21.2 -7.2, -20 -10.5, -17.5 -10.5 Z" fill="#FEF9F1" />
               </g>
               <g data-part="corgi-head" transform="translate(17, -21)">
-                <path d="M-7 -6 L-10 -17 L-1 -10 Z" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <path d="M5 -7 L10 -17 L1 -10 Z" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <circle cx="0" cy="-2" r="10.2" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.7" />
-                <path d="M-2 -8 C3 -8, 8 -3, 8 2 C8 6, -1 7, -3 3 Z" fill="#FEF9F1" />
-                <circle data-part="corgi-eye-open" cx="3.5" cy="-3.5" r="1.45" fill="#1F1E1D" />
-                <path data-part="corgi-eye-closed" d="M1.8 -3.5 Q3.5 -2 5.2 -3.5" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
-                <ellipse cx="10.2" cy="-1.5" rx="2" ry="1.4" fill="#1F1E1D" />
-                <ellipse cx="2" cy="1" rx="2.2" ry="1.2" fill="#F2B8A2" opacity="0.8" />
+                <path d="M-7 -6 L-10.5 -17.5 L-0.8 -10 Z" fill="#E8BA84" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M-6.4 -7.5 L-8.6 -14.2 L-2.8 -9.6 Z" fill="#F5C6BE" opacity="0.88" />
+                <path d="M5 -7 L10.2 -17.5 L0.8 -10 Z" fill="#E8BA84" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M4.6 -8 L8.2 -14.4 L2.4 -9.8 Z" fill="#F5C6BE" opacity="0.88" />
+                <path d="M-9.5 -2 C-9.8 -8.5, -4.8 -12, 1 -11.6 C6.5 -11.2, 10 -7.2, 10.5 -3.5 C12.5 -2.8, 12.6 1.5, 9.5 3.5 C6.8 6.8, -2 7.5, -6.5 4.8 C-9.2 3, -9.3 0.5, -9.5 -2 Z" fill="#F2D2A9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M-1.5 -7.5 C3.5 -7.5, 9.5 -3, 10.5 0.5 C9.8 5, 0 6.8, -3 3 Z" fill="#FEF9F1" />
+                <g data-part="corgi-eye-open">
+                  <circle cx="3.2" cy="-3.8" r="1.45" fill="#1F1E1D" />
+                  <circle cx="2.8" cy="-4.3" r="0.45" fill="#FFFFFF" />
+                </g>
+                <path data-part="corgi-eye-closed" d="M1.6 -3.5 Q3.3 -5.2 5 -3.5" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
+                <ellipse cx="11" cy="-1.6" rx="2" ry="1.4" fill="#1F1E1D" />
+                <path d="M7.5 1.8 Q9.4 3.4 11 1.5" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
+                <ellipse cx="2.2" cy="0.8" rx="2.2" ry="1.2" fill="#F2B8A2" opacity="0.8" />
               </g>
             </g>
 
             <!-- [2] 배를 보이고 발라당 뒤집어져 데굴데굴 장난치는 포즈 (play) -->
             <g data-part="corgi-pose-belly" style="display:none;">
-              <rect x="-21" y="-15" width="38" height="14" rx="7" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.7" />
+              <rect x="-21" y="-15" width="38" height="14" rx="7" fill="#F2D2A9" stroke="#1F1E1D" stroke-width="1.65" />
               <path d="M-15 -14 C-6 -16, 6 -16, 12 -14 C12 -9, -15 -9, -15 -14 Z" fill="#FEF9F1" />
-              <line data-part="corgi-paw-up-1" x1="-13" y1="-14" x2="-15" y2="-21" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round" />
-              <line data-part="corgi-paw-up-2" x1="-7" y1="-14" x2="-6" y2="-21" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round" />
-              <line data-part="corgi-paw-up-3" x1="6" y1="-14" x2="5" y2="-21" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round" />
-              <line data-part="corgi-paw-up-4" x1="12" y1="-14" x2="14" y2="-21" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round" />
+              <line data-part="corgi-paw-up-1" x1="-13" y1="-14" x2="-15" y2="-21" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+              <line data-part="corgi-paw-up-2" x1="-7" y1="-14" x2="-6" y2="-21" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+              <line data-part="corgi-paw-up-3" x1="6" y1="-14" x2="5" y2="-21" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+              <line data-part="corgi-paw-up-4" x1="12" y1="-14" x2="14" y2="-21" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
               <g transform="translate(17, -10)">
-                <circle cx="0" cy="0" r="9.5" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.7" />
-                <path d="M-4 6 L-8 13 L0 8 Z" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M4 6 L9 13 L2 8 Z" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <circle cx="0" cy="0" r="9.5" fill="#F2D2A9" stroke="#1F1E1D" stroke-width="1.65" />
+                <path d="M-4 6 L-8 13 L0 8 Z" fill="#E8BA84" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M4 6 L9 13 L2 8 Z" fill="#E8BA84" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
                 <path d="M2 -2 Q3.8 -4 5.5 -2" fill="none" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
                 <ellipse cx="9.5" cy="-1" rx="1.9" ry="1.3" fill="#1F1E1D" />
                 <ellipse cx="2" cy="2" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.8" />
@@ -1858,24 +1942,33 @@
         `;
 
       case "little_turtle":
-        // 꼬마 거북이: 네 발 번갈아 기어가기 + 목 쭉 빼고 두리번거리기(play) + 등껍질 속 휴식(rest)
+        // 꼬마 거북이: 둥근 등껍질 위 은은한 육각형 패턴 + 테두리 림 + 순한 눈매 + 바닥 그림자
         return `
+          <ellipse class="pet-contact-shadow" cx="-0.5" cy="1.4" rx="19" ry="3.2" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="turtle-visual">
             <g data-part="turtle-body-wrap">
               <g data-part="turtle-limbs">
-                <ellipse data-part="turtle-leg-bl" cx="-11.5" cy="-1.8" rx="3.8" ry="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-                <ellipse data-part="turtle-leg-fl" cx="9.5" cy="-1.8" rx="3.8" ry="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-                <path d="M-17.5 -4 L-22.5 -3 L-17.5 -6 Z" fill="#1F1E1D" />
+                <ellipse data-part="turtle-leg-bl" cx="-11.5" cy="-1.6" rx="4" ry="2.2" fill="#EBF0DC" stroke="#1F1E1D" stroke-width="1.6" />
+                <ellipse data-part="turtle-leg-fl" cx="9.5" cy="-1.6" rx="4" ry="2.2" fill="#EBF0DC" stroke="#1F1E1D" stroke-width="1.6" />
+                <path d="M-17.5 -4.2 L-22.2 -3.2 L-17.5 -6.2 Z" fill="#C7D8B0" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
                 <g data-part="turtle-head-group">
-                  <path d="M13.5 -9 C20.5 -12, 23.5 -9, 22.5 -5 C21.5 -2, 15.5 -3, 13.5 -5" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
-                  <circle cx="19.5" cy="-8" r="1.2" fill="#1F1E1D" />
+                  <path d="M13 -8.2 C18.5 -12.6, 24 -10.5, 23.6 -6.2 C23.2 -2.4, 17.5 -2.2, 13.5 -4.2" fill="#EBF0DC" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="19.8" cy="-8.2" r="1.25" fill="#1F1E1D" />
+                  <circle cx="19.5" cy="-8.6" r="0.4" fill="#FFFFFF" />
+                  <path d="M20.4 -5.4 Q21.8 -4.6 22.8 -5.6" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
+                  <ellipse cx="18.6" cy="-6" rx="1.6" ry="0.9" fill="#F2B8A2" opacity="0.72" />
                 </g>
               </g>
-              <path d="M-17.5 -4 C-17.5 -17.5, 15.5 -17.5, 15.5 -4 Z" fill="#DFECC6" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
-              <path d="M-18.5 -4 L16.5 -4" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
-              <path d="M-6 -13.5 L4 -13.5 L7.5 -8 L4 -4 L-6 -4 L-9.5 -8 Z" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linejoin="round" />
-              <line x1="-6" y1="-13.5" x2="-8.8" y2="-16" stroke="#1F1E1D" stroke-width="1.25" />
-              <line x1="4" y1="-13.5" x2="6.8" y2="-16" stroke="#1F1E1D" stroke-width="1.25" />
+              <!-- 둥근 등껍질 + 육각형 무늬 + 테두리 림 -->
+              <path d="M-17.5 -4.4 C-17.8 -18.5, 15.8 -18.5, 15.5 -4.4 Z" fill="#D4E6BC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 중앙 육각형 스큐트 + 좌우 분할선 -->
+              <path d="M-5.8 -13.6 L3.8 -13.6 L7.4 -8.4 L3.8 -4.8 L-5.8 -4.8 L-9.4 -8.4 Z" fill="#BDD6A0" stroke="#4D6640" stroke-width="1.2" stroke-linejoin="round" />
+              <line x1="-5.8" y1="-13.6" x2="-9.2" y2="-16.2" stroke="#4D6640" stroke-width="1.15" stroke-linecap="round" />
+              <line x1="3.8" y1="-13.6" x2="7.2" y2="-16.2" stroke="#4D6640" stroke-width="1.15" stroke-linecap="round" />
+              <line x1="-9.4" y1="-8.4" x2="-15.8" y2="-8.2" stroke="#4D6640" stroke-width="1.15" stroke-linecap="round" />
+              <line x1="7.4" y1="-8.4" x2="13.8" y2="-8.2" stroke="#4D6640" stroke-width="1.15" stroke-linecap="round" />
+              <!-- 등껍질 하단 도톰한 테두리 림 -->
+              <rect x="-18.6" y="-5.6" width="35.2" height="2.6" rx="1.3" fill="#E5EED4" stroke="#1F1E1D" stroke-width="1.5" />
             </g>
           </g>
           <g data-part="turtle-zzz" style="display:none;">
@@ -1884,26 +1977,28 @@
         `;
 
       case "hedgehog_friend":
-        // 고슴도치: 아장아장 발걸음 + 코 킁킁 바닥 탐색(play) + 동그랗게 공처럼 말려 쉬기(rest)
+        // 고슴도치: 부드러운 가시 실루엣 + 포근한 얼굴 + 바닥 그림자
         return `
+          <ellipse class="pet-contact-shadow" cx="0" cy="1.5" rx="17" ry="3.2" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="hedgehog-visual">
             <g data-part="hedgehog-normal">
-              <line data-part="hedge-foot-l" x1="-9" y1="-2" x2="-9" y2="0" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
-              <line data-part="hedge-foot-r" x1="6" y1="-2" x2="6" y2="0" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
-              <path d="M-17 -2 L-20 -7 L-15 -10 L-17 -15 L-11 -16 L-11 -21 L-5 -19 L-2 -23 L3 -19 L8 -21 L9 -15 L14 -13 L11 -7 L17 -5 L12 -2 Z" fill="#E8DEC9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <line data-part="hedge-foot-l" x1="-9" y1="-2" x2="-9" y2="0.4" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+              <line data-part="hedge-foot-r" x1="6" y1="-2" x2="6" y2="0.4" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M-17 -2 L-20 -7 L-15 -10 L-17 -15 L-11 -16 L-11 -21 L-5 -19 L-2 -23 L3 -19 L8 -21 L9 -15 L14 -13 L11 -7 L17 -5 L12 -2 Z" fill="#DFD1BA" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
               <g data-part="hedgehog-snout">
-                <path d="M5 -13 C12 -13, 18 -8, 20 -4 C16 -1, 7 -2, 4 -2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <circle cx="13" cy="-7" r="1.3" fill="#1F1E1D" />
-                <circle cx="20" cy="-4.5" r="1.55" fill="#1F1E1D" />
-                <ellipse cx="11" cy="-4.5" rx="1.8" ry="1" fill="#F2B8A2" opacity="0.8" />
+                <path d="M5 -13.2 C12.2 -13.2, 18.2 -8, 20.2 -4 C16 -1, 7 -2, 4 -2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <circle cx="13" cy="-7.2" r="1.35" fill="#1F1E1D" />
+                <circle cx="12.6" cy="-7.6" r="0.4" fill="#FFFFFF" />
+                <circle cx="20.2" cy="-4.5" r="1.55" fill="#1F1E1D" />
+                <ellipse cx="11.2" cy="-4.5" rx="1.9" ry="1.05" fill="#F2B8A2" opacity="0.82" />
               </g>
-              <line x1="-8" y1="-12" x2="-5" y2="-14" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
-              <line x1="-2" y1="-14" x2="1" y2="-16" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
-              <line x1="-5" y1="-8" x2="-2" y2="-10" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
+              <line x1="-8" y1="-12" x2="-5" y2="-14" stroke="#7A6855" stroke-width="1.25" stroke-linecap="round" />
+              <line x1="-2" y1="-14" x2="1" y2="-16" stroke="#7A6855" stroke-width="1.25" stroke-linecap="round" />
+              <line x1="-5" y1="-8" x2="-2" y2="-10" stroke="#7A6855" stroke-width="1.25" stroke-linecap="round" />
             </g>
             <g data-part="hedgehog-ball" style="display:none;">
-              <path d="M0 -25 L4 -22 L9 -24 L10 -19 L15 -18 L13 -13 L16 -9 L12 -5 L13 -1 L7 -2 L3 0 L0 -3 L-4 0 L-8 -2 L-13 -1 L-12 -6 L-16 -10 L-13 -14 L-15 -19 L-10 -19 L-8 -24 L-4 -22 Z" fill="#E8DEC9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <circle cx="0" cy="-12" r="6" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-dasharray="3 2" />
+              <path d="M0 -25 L4 -22 L9 -24 L10 -19 L15 -18 L13 -13 L16 -9 L12 -5 L13 -1 L7 -2 L3 0 L0 -3 L-4 0 L-8 -2 L-13 -1 L-12 -6 L-16 -10 L-13 -14 L-15 -19 L-10 -19 L-8 -24 L-4 -22 Z" fill="#DFD1BA" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <circle cx="0" cy="-12" r="6" fill="none" stroke="#7A6855" stroke-width="1.25" stroke-dasharray="3 2" />
             </g>
           </g>
           <g data-part="hedgehog-zzz" style="display:none;">
@@ -1912,21 +2007,38 @@
         `;
 
       case "white_rabbit":
-        // 하얀 토끼: 깡총깡총 점프 이동 + 뒷발로 서서 귀 쫑긋(play) + 옆으로 길게 누워 쉬기(rest)
+        // 하얀 토끼: 부드럽게 젖혀진 긴 귀(연핑크 안쪽) + 몽글 솜꼬리 + 통통한 뒷다리·짧은 앞발 + 코 찡긋 + 바닥 그림자
         return `
+          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="16.5" ry="3.3" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="rabbit-visual">
             <g data-part="rabbit-body-group">
-              <circle cx="-15.5" cy="-6" r="4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-              <path d="M-13.5 0 C-15.5 -11.5, -7.5 -19.5, 4 -17.5 C12.5 -16.5, 16.5 -8.5, 13.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
-              <circle cx="8.5" cy="-15.5" r="8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" />
+              <!-- 동글동글한 솜꼬리 -->
+              <path d="M-13.5 -5.5 C-17.2 -7.5, -19.5 -4.2, -17.5 -2 C-18.8 0.5, -15.2 1.8, -13 -0.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- 통통한 뒷다리 + 포근한 몸통 -->
+              <path d="M-13.5 0 C-16.2 -10.5, -8.5 -19, 3 -17.5 C11.5 -16.5, 16 -8.8, 13.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 통통한 뒷다리 허벅지 곡선 & 짧은 앞발 -->
+              <path d="M-9.5 -2.2 C-11.5 -8.5, -5.2 -11.8, -1.5 -7.5 C0 -5.5, -0.5 -1.8, -2.5 -0.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" opacity="0.6" />
+              <ellipse cx="10.2" cy="-1.2" rx="3.2" ry="1.8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" />
+              <!-- 부드럽게 젖혀진 긴 귀 (귀 안쪽 연핑크) -->
               <g data-part="rabbit-ears">
-                <path d="M5 -22 C2 -34, 6 -38, 8 -23" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
-                <path d="M9.8 -22 C11 -35, 15.5 -37, 13.8 -22" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+                <path d="M5.2 -21.5 C0.8 -32.5, 3.8 -38.5, 7.6 -35.5 C9.8 -33.6, 9.2 -26.5, 8.2 -21.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M5.8 -23.5 C3.5 -30.5, 5 -34.2, 6.8 -32.5 C7.8 -31.4, 7.6 -26.8, 7.2 -23.2 Z" fill="#F6CFC8" opacity="0.88" />
+                <path d="M9.6 -21.2 C8.5 -32.8, 12.6 -38.2, 15.8 -34.5 C17.4 -32.5, 15.2 -25.8, 13.2 -21.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M10.8 -23.2 C10.6 -30.4, 12.8 -33.6, 14.2 -31.8 C14.9 -30.8, 13.8 -26.5, 12.5 -23 Z" fill="#F6CFC8" opacity="0.88" />
               </g>
-              <circle data-part="rabbit-eye-open" cx="12" cy="-16.5" r="1.35" fill="#1F1E1D" />
-              <path data-part="rabbit-eye-closed" d="M10.4 -16.5 Q12 -15 13.6 -16.5" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" style="display:none;" />
-              <ellipse cx="10.5" cy="-13.8" rx="1.9" ry="1.05" fill="#F2B8A2" opacity="0.85" />
-              <circle cx="16.5" cy="-15" r="1.15" fill="#E8845B" />
+              <!-- 둥글고 포근한 토끼 머리 -->
+              <path d="M1.2 -14.5 C0.8 -20.5, 5.2 -24, 10 -23.2 C14.8 -22.5, 17.6 -18.2, 16.8 -13.5 C16.2 -9.5, 11.8 -7.8, 7.2 -8.2 C3 -8.6, 1.4 -11, 1.2 -14.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <g data-part="rabbit-eye-open">
+                <circle cx="11.8" cy="-16.5" r="1.4" fill="#1F1E1D" />
+                <circle cx="11.4" cy="-17" r="0.45" fill="#FFFFFF" />
+              </g>
+              <path data-part="rabbit-eye-closed" d="M10.2 -16.2 Q11.8 -17.9 13.4 -16.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
+              <ellipse cx="10.2" cy="-13.6" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.85" />
+              <!-- 찡긋 움직이는 분홍 코 -->
+              <g data-part="rabbit-nose">
+                <ellipse cx="16.6" cy="-14.8" rx="1.3" ry="1" fill="#EA8D7C" />
+                <path d="M14.8 -12.6 Q15.8 -11.5 16.6 -12.6" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
+              </g>
             </g>
           </g>
           <g data-part="rabbit-zzz" style="display:none;">
@@ -2605,7 +2717,8 @@
           <line x1="123.5" y1="${WINDOW_TOP_Y + 1.5}" x2="256.5" y2="${WINDOW_TOP_Y + 1.5}" stroke="rgba(255, 224, 172, 0.42)" stroke-width="1.2" />
         </g>
 
-        <!-- ================= [레이어 5: 중앙 기본 천장등 + 벽 스위치 (항상 어둠 막 위에서 터치 가능)] ================= -->
+        <!-- ================= [레이어 5: 중앙 기본 천장등 + 벽 스위치 + 동물 터치 하트/음표 이펙트] ================= -->
+        <g id="pet-reaction-fx-layer" style="pointer-events:none;"></g>
         ${getCeilingPendantLightMarkup()}
         ${getWallSwitchMarkup()}
       `;
@@ -3713,42 +3826,64 @@
 
     getDuplicateDogMarkup() {
       return `
+        <ellipse class="pet-contact-shadow" cx="1" cy="18.4" rx="22.5" ry="4" fill="rgba(31, 30, 29, 0.085)" />
         <g data-part="dog-visual">
           <!-- [A] 걷기 / 대기 / 배 깔고 앞발 꼼지락 / 기지개 포즈 그룹 -->
           <g data-part="dog-pose-active">
             <g data-part="dog-body-anim-wrap">
-              <line data-part="dog-leg-bl" x1="-12" y1="4" x2="-14" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-              <line data-part="dog-leg-br" x1="-6" y1="4" x2="-4" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-              <line data-part="dog-leg-fl" x1="10" y1="4" x2="8" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-              <line data-part="dog-leg-fr" x1="16" y1="4" x2="18" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+              <!-- 뒷다리 & 앞다리 (둥근 끝처리) -->
+              <line data-part="dog-leg-bl" x1="-12" y1="4.5" x2="-14" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+              <line data-part="dog-leg-br" x1="-6" y1="4.5" x2="-4" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+              <line data-part="dog-leg-fl" x1="10" y1="4.5" x2="8" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+              <line data-part="dog-leg-fr" x1="16" y1="4.5" x2="18" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
 
-              <path data-part="dog-tail" d="M-19 -6 C-27 -12, -29 -19, -23 -21" fill="none" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+              <!-- 살랑이는 곡선 꼬리 -->
+              <path data-part="dog-tail" d="M-19 -6 C-27 -12, -29 -19, -23 -21" fill="none" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
 
-              <path data-part="dog-torso" d="M-20 -4 C-21 -14, -8 -16, 8 -14 C18 -13, 22 -5, 20 3 C18 8, -17 8, -20 -4 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
+              <!-- 포근한 강아지 몸통 + 따뜻한 베이지 등 털 음영 -->
+              <path data-part="dog-torso" d="M-20.5 -3.5 C-21.5 -14, -9 -16.2, 8 -14.5 C18.5 -13.4, 22.5 -5.5, 20 3 C18 7.8, -16.8 8.2, -20.5 -3.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <path d="M-14 -13.2 C-5 -14.8, 5 -14.5, 11.5 -12.5 C10 -6.8, -1 -5.2, -11.5 -6.8 C-14.5 -8.5, -15.5 -11, -14 -13.2 Z" fill="#EFE2CE" opacity="0.72" />
 
+              <!-- 포인트 테라코타 목줄 + 골드 방울 인식표 -->
+              <path d="M9.5 -12.5 C12 -6.2, 16.5 -3.8, 20.5 -5.2" fill="none" stroke="#D97736" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="16.4" cy="-3.8" r="2.5" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.15" />
+              <circle cx="16.4" cy="-3.3" r="0.6" fill="#1F1E1D" />
+
+              <!-- 입체적인 강아지 머리 (둥근 이마 + 통통한 볼 + 귀여운 주둥이 + 부드럽게 처진 귀) -->
               <g data-part="dog-head" transform="translate(18, -14)">
-                <circle cx="2" cy="-2" r="12.5" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" />
-                <path data-part="dog-ear" d="M-5 -10 C-11 -9, -13 1, -7 4 C-3 5, -2 -3, -4 -8" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <circle data-part="dog-eye" cx="7" cy="-4" r="1.7" fill="#1F1E1D" />
-                <ellipse cx="14" cy="-1.5" rx="2.5" ry="1.9" fill="#1F1E1D" />
-                <path d="M10 2.5 Q12 5 14 2.5" fill="none" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
-                <ellipse cx="5" cy="1" rx="2.8" ry="1.6" fill="#F2B8A2" opacity="0.7" />
+                <path d="M-9.8 -2.5 C-10.2 -10.5, -4.5 -15, 2.2 -14.4 C8 -13.8, 11.4 -9.4, 12.2 -5.4 C15.2 -4.8, 16.4 -1.4, 14.5 1.8 C12.8 4.4, 8.8 5.2, 6.2 5.4 C3.2 8.2, -3.5 8.2, -7.2 5 C-9.4 3.2, -9.7 0.4, -9.8 -2.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <!-- 이마·볼 은은한 크림 음영 -->
+                <path d="M-6.5 -11 C-2 -13.8, 4 -13.2, 7.5 -10.2 C4.2 -8.2, -2.5 -8.2, -6.5 -11 Z" fill="#F2E6D4" opacity="0.68" />
+                <!-- 부드럽게 처진 입체 귀 -->
+                <g data-part="dog-ear">
+                  <path d="M-4.5 -10.2 C-11.2 -9.5, -13.5 0.5, -7.8 4.2 C-3.2 5.4, -1.6 -2.5, -3.6 -8.4 Z" fill="#E6D6BE" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M-6.8 -5.8 C-9.2 -3.2, -9.4 0.4, -7.4 1.8" fill="none" stroke="#C7B299" stroke-width="1.1" stroke-linecap="round" />
+                </g>
+                <!-- 눈 (깜빡임 / 터치 눈웃음 전환) -->
+                <g data-part="dog-eye-wrap">
+                  <ellipse data-part="dog-eye" cx="6.2" cy="-4.6" rx="1.6" ry="1.65" fill="#1F1E1D" />
+                  <circle cx="5.7" cy="-5.2" r="0.5" fill="#FFFFFF" />
+                </g>
+                <path data-part="dog-eye-happy" d="M4.2 -4.4 Q6.2 -6.4 8.2 -4.4" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" style="display:none;" />
+                <!-- 작고 반짝이는 코 + 귀여운 주둥이 미소 + 볼터치 -->
+                <ellipse cx="14.2" cy="-2.2" rx="2.3" ry="1.75" fill="#1F1E1D" />
+                <ellipse cx="13.6" cy="-2.7" rx="0.7" ry="0.45" fill="#FFFFFF" opacity="0.65" />
+                <path d="M9.6 1.8 Q11.8 4.2 13.8 1.6" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+                <ellipse cx="4.8" cy="0.6" rx="2.7" ry="1.5" fill="#F2B8A2" opacity="0.78" />
               </g>
-
-              <path d="M10 -12 C12 -6, 16 -4, 19 -5" fill="none" stroke="#D97736" stroke-width="2" stroke-linecap="round" />
-              <circle cx="16" cy="-4" r="2.2" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.1" />
             </g>
           </g>
 
           <!-- [B] 휴식(rest) 및 집중 진행 시 동그랗게 웅크려 잠자는 포즈 그룹 -->
           <g data-part="dog-pose-sleep" style="display:none;">
-            <path d="M-24 12 C-26 -2, -12 -10, 8 -9 C23 -8, 29 2, 25 12 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
-            <path d="M4 12 C2 2, 9 -5, 19 -4 C27 -3, 30 5, 26 12 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" />
-            <path d="M10 -2 C5 0, 5 9, 10 10 C14 10, 14 2, 10 -2 Z" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.6" />
-            <path d="M18 3 Q21 5.5 24 3" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-            <circle cx="27.5" cy="6" r="2" fill="#1F1E1D" />
-            <ellipse cx="18" cy="7" rx="2.8" ry="1.5" fill="#F2B8A2" opacity="0.75" />
-            <path d="M-23 9 C-29 7, -30 2, -25 1" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M-24 12.5 C-26 -2, -12 -10.5, 8 -9.2 C23 -8.2, 29 2, 25 12.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+            <path d="M-15 -7 C-6 -9.2, 5 -8.5, 11 -5.8 C8 -1.2, -4 0, -14 -2 Z" fill="#EFE2CE" opacity="0.68" />
+            <path d="M4 12.5 C2 2, 9 -5.2, 19 -4.2 C27 -3.2, 30 5, 26 12.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+            <path d="M10 -2.2 C5 0, 5 9.2, 10 10.2 C14.2 10.2, 14.2 2, 10 -2.2 Z" fill="#E6D6BE" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M17.8 3.2 Q21 5.6 24.2 3.2" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+            <circle cx="27.5" cy="6" r="1.95" fill="#1F1E1D" />
+            <ellipse cx="18" cy="7.2" rx="2.7" ry="1.45" fill="#F2B8A2" opacity="0.78" />
+            <path d="M-23 9.2 C-29 7.2, -30 2, -25 1" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
           </g>
         </g>
         <g data-part="dog-sleep-zzz" style="display:none;">
@@ -4132,13 +4267,58 @@
       }
     }
 
+    spawnPetTouchEffect(targetEl, kind = "heart") {
+      const fxLayer = this.svg?.querySelector("#pet-reaction-fx-layer");
+      if (!fxLayer || !targetEl) return;
+
+      const tf = targetEl.getAttribute("transform") || "";
+      const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+      if (!m) return;
+
+      const cx = parseFloat(m[1]);
+      const cy = parseFloat(m[2]) - 34;
+      if (Number.isNaN(cx) || Number.isNaN(cy)) return;
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const wrap = document.createElementNS(SVG_NS, "g");
+      wrap.setAttribute("transform", `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`);
+
+      const inner = document.createElementNS(SVG_NS, "g");
+      inner.setAttribute("class", "pet-touch-fx");
+
+      if (kind === "note") {
+        // 미니멀 선화 음표 (앵무새 터치 반응)
+        inner.innerHTML = `
+          <g transform="translate(2, 0)">
+            <path d="M-2 3 L-2 -6.5 L5.5 -8.5 L5.5 0.5" fill="none" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            <ellipse cx="-4.2" cy="3.5" rx="2.6" ry="1.9" transform="rotate(-18 -4.2 3.5)" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.35" />
+            <ellipse cx="3.3" cy="1.2" rx="2.6" ry="1.9" transform="rotate(-18 3.3 1.2)" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.35" />
+          </g>
+        `;
+      } else {
+        // 미니멀 선화 하트 (강아지·고양이·토끼·거북이 등 터치 반응)
+        inner.innerHTML = `
+          <path d="M0 4.8 C-0.5 4.3, -6.4 0.5, -6.4 -2.8 C-6.4 -5.2, -4.4 -6.6, -2.4 -6.4 C-1.1 -6.2, -0.3 -5.3, 0 -4.4 C0.3 -5.3, 1.1 -6.2, 2.4 -6.4 C4.4 -6.6, 6.4 -5.2, 6.4 -2.8 C6.4 0.5, 0.5 4.3, 0 4.8 Z" fill="#F29F88" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
+        `;
+      }
+
+      wrap.appendChild(inner);
+      fxLayer.appendChild(wrap);
+      setTimeout(() => {
+        wrap.remove();
+      }, 980);
+    }
+
     triggerDogInteraction(customText = null, targetEl = null) {
       if (!this.placedItems.has("living_room_dog")) return;
       audioEngine.playPetReactionSound("bark");
 
       const dogEl = targetEl || this.svg?.querySelector("#dog-character");
       const instId = dogEl?.getAttribute?.("data-instance-id") || null;
-      const isPrimaryDog = !instId && (!dogEl || dogEl.id === "dog-character");
+      const extraDogState = instId ? this.extraAnimalStates.get(instId) : null;
+      const isPrimaryDog = !extraDogState;
+
+      this.spawnPetTouchEffect(dogEl, "heart");
 
       if (this.focusMode === "running") {
         const quote =
@@ -4172,10 +4352,10 @@
       const instId = el?.getAttribute?.("data-instance-id") || null;
       const item = getItemById(propId);
 
-      if (instId) {
+      const extraState = instId ? this.extraAnimalStates.get(instId) : null;
+      if (extraState) {
         // 복제 개체 터치 시 해당 instanceId 개체에만 반응 애니메이션 적용
-        const extraState = this.extraAnimalStates.get(instId);
-        if (extraState && propId !== "goldfish_bowl") {
+        if (propId !== "goldfish_bowl") {
           extraState.state = "react";
           extraState.reactTimer = propId === "little_turtle" ? 1.8 : 1.2;
           extraState.stateTimer = extraState.reactTimer + 0.5;
@@ -4187,6 +4367,10 @@
           a.reactTimer = propId === "little_turtle" ? 2.0 : 1.25;
           a.stateTimer = a.reactTimer + 0.5;
         }
+      }
+
+      if (ALL_LIVING_PETS.has(propId) && propId !== "goldfish_bowl") {
+        this.spawnPetTouchEffect(el, propId === "cockatiel_bird" ? "note" : "heart");
       }
 
       switch (propId) {
@@ -6136,7 +6320,10 @@
       if (id === "cockatiel_bird") {
         const visual = root.querySelector('[data-part="cockatiel-visual"]');
         const head = root.querySelector('[data-part="cockatiel-head"]');
-        const wing = root.querySelector('[data-part="cockatiel-wing"]');
+        const crest = root.querySelector('[data-part="cockatiel-crest"]');
+        const wingGroup = root.querySelector('[data-part="cockatiel-wing-group"]');
+        const eyeOpen = root.querySelector('[data-part="cockatiel-eye"]');
+        const eyeHappy = root.querySelector('[data-part="cockatiel-eye-happy"]');
         const footL = root.querySelector('[data-part="cockatiel-foot-l"]');
         const footR = root.querySelector('[data-part="cockatiel-foot-r"]');
         const zzz = root.querySelector('[data-part="cockatiel-zzz"]');
@@ -6145,42 +6332,61 @@
           visual.setAttribute("transform", `scale(${scaleX}, ${breathSy.toFixed(3)})`);
         }
 
-        // 날갯짓 비행 또는 날개 깃털 다듬기
-        if (wing) {
+        // 날갯짓 비행, 깃털 다듬기 또는 가끔 날개 살짝 털기
+        if (wingGroup) {
           if (a.state === "fly") {
-            const flap = Math.sin(elapsedSec * 28) * 7;
-            wing.setAttribute("d", `M-2 -15 C${4 + flap} ${-14 - flap}, 7 -7, 3 -2`);
+            const flap = Math.sin(elapsedSec * 28) * 26;
+            wingGroup.setAttribute("transform", `rotate(${flap.toFixed(1)} 0 -14)`);
           } else if (a.state === "play" && a.playType === 0) {
-            // 날개 깃털 다듬기
-            const preen = Math.abs(Math.sin(elapsedSec * 12)) * 4;
-            wing.setAttribute("d", `M-2 -15 C${4 + preen} ${-13}, ${7 + preen} -6, 3 -2`);
+            const preen = Math.abs(Math.sin(elapsedSec * 13)) * 12;
+            wingGroup.setAttribute("transform", `rotate(${(-preen).toFixed(1)} 0 -14)`);
+          } else if (a.state === "react") {
+            const flutter = Math.sin(elapsedSec * 22) * 10;
+            wingGroup.setAttribute("transform", `rotate(${flutter.toFixed(1)} 0 -14)`);
           } else {
-            wing.setAttribute("d", "M-2 -15 C4 -14, 7 -7, 3 -2");
+            // 평소 가끔 날개 살짝 털기
+            const cycle = (elapsedSec + seed * 1.7) % 7.5;
+            const rustle = cycle < 0.45 ? Math.sin(cycle * 28) * 6 : 0;
+            wingGroup.setAttribute("transform", `rotate(${rustle.toFixed(1)} 0 -14)`);
           }
+        }
+
+        // 왕관 깃털(벼슬) 살랑임
+        if (crest) {
+          const crestFreq = a.state === "react" ? 14 : 3.2;
+          const crestAmp = a.state === "react" ? 7 : 3.2;
+          const crestDeg = Math.sin(elapsedSec * crestFreq + seed) * crestAmp;
+          crest.setAttribute("transform", `rotate(${crestDeg.toFixed(1)} 0 -7)`);
         }
 
         // 고개 갸웃거리기 / 깃털 다듬기 시 고개 돌리기
         if (head) {
           if (a.state === "react" || (a.state === "play" && a.playType === 1)) {
-            const tilt = Math.sin(elapsedSec * 11) * 19;
-            head.setAttribute("transform", `translate(-2, -25) rotate(${tilt.toFixed(1)})`);
+            const tilt = Math.sin(elapsedSec * 10.5) * 17;
+            head.setAttribute("transform", `translate(-3, -24) rotate(${tilt.toFixed(1)})`);
           } else if (a.state === "play" && a.playType === 0) {
-            head.setAttribute("transform", "translate(-1, -24) rotate(22)");
+            head.setAttribute("transform", "translate(-2, -23) rotate(20)");
           } else if (a.state === "rest") {
-            head.setAttribute("transform", "translate(-1.5, -23.5) rotate(8)");
+            head.setAttribute("transform", "translate(-2.2, -22.8) rotate(8)");
           } else {
-            head.setAttribute("transform", "translate(-2, -25)");
+            const idleTilt = Math.sin(elapsedSec * 1.3 + seed) * 5;
+            head.setAttribute("transform", `translate(-3, -24) rotate(${idleTilt.toFixed(1)})`);
           }
         }
 
+        // 눈 깜빡임 및 터치 시 기분 좋은 눈웃음
+        const happyOrClose = a.state === "rest" || a.state === "react" || isBlink;
+        if (eyeOpen) eyeOpen.style.display = happyOrClose ? "none" : "block";
+        if (eyeHappy) eyeHappy.style.display = happyOrClose ? "block" : "none";
+
         // 창틀/집중 버튼 위에서 종종걸음으로 걷기
         if (a.state === "walk") {
-          const step = Math.sin(a.walkPhase * 2.2) * 1.5;
-          footL?.setAttribute("y2", (1.5 - Math.max(0, step)).toFixed(1));
-          footR?.setAttribute("y2", (1.5 - Math.max(0, -step)).toFixed(1));
+          const step = Math.sin(a.walkPhase * 2.2) * 1.4;
+          footL?.setAttribute("transform", `translate(0, ${(-Math.max(0, step)).toFixed(1)})`);
+          footR?.setAttribute("transform", `translate(0, ${(-Math.max(0, -step)).toFixed(1)})`);
         } else {
-          footL?.setAttribute("y2", "1.5");
-          footR?.setAttribute("y2", "1.5");
+          footL?.setAttribute("transform", "translate(0, 0)");
+          footR?.setAttribute("transform", "translate(0, 0)");
         }
 
         if (zzz) zzz.style.display = a.state === "rest" ? "block" : "none";
@@ -6262,7 +6468,7 @@
           if (rump) rump.setAttribute("transform", "translate(0, 0)");
         }
 
-        const closeEye = a.state === "rest" || isBlink;
+        const closeEye = a.state === "rest" || a.state === "react" || isBlink;
         if (eyeOpen) eyeOpen.style.display = closeEye ? "none" : "block";
         if (eyeClosed) eyeClosed.style.display = closeEye ? "block" : "none";
         if (zzz) zzz.style.display = a.state === "rest" ? "block" : "none";
@@ -6413,7 +6619,17 @@
           }
         }
 
-        const closeEye = a.state === "rest" || isBlink;
+        const nose = root.querySelector('[data-part="rabbit-nose"]');
+        if (nose) {
+          if (a.state !== "rest") {
+            const twitchY = Math.sin(elapsedSec * 14 + seed) > 0.55 ? -0.7 : 0;
+            nose.setAttribute("transform", `translate(0, ${twitchY.toFixed(1)})`);
+          } else {
+            nose.setAttribute("transform", "translate(0, 0)");
+          }
+        }
+
+        const closeEye = a.state === "rest" || a.state === "react" || isBlink;
         if (eyeOpen) eyeOpen.style.display = closeEye ? "none" : "block";
         if (eyeClosed) eyeClosed.style.display = closeEye ? "block" : "none";
         if (zzz) zzz.style.display = a.state === "rest" ? "block" : "none";
@@ -6720,10 +6936,29 @@
         }
       }
 
-      // 강아지 눈 깜빡임 (개체별 시드 분산)
-      if (dogEye) {
-        const blink = Math.sin(elapsedSec * 2.1 + seed) > 0.96;
-        dogEye.setAttribute("ry", blink ? "0.35" : "1.7");
+      // 강아지 눈 깜빡임 및 터치(react) 시 기분 좋은 눈웃음 + 귀 쫑긋
+      const dogEyeWrap = dogGroup.querySelector('[data-part="dog-eye-wrap"]');
+      const dogEyeHappy = dogGroup.querySelector('[data-part="dog-eye-happy"]');
+      const dogEar = dogGroup.querySelector('[data-part="dog-ear"]');
+      if (d.state === "react") {
+        if (dogEyeWrap) dogEyeWrap.style.display = "none";
+        if (dogEyeHappy) dogEyeHappy.style.display = "block";
+      } else {
+        if (dogEyeWrap) dogEyeWrap.style.display = "block";
+        if (dogEyeHappy) dogEyeHappy.style.display = "none";
+        if (dogEye) {
+          const blink = Math.sin(elapsedSec * 2.1 + seed) > 0.96;
+          dogEye.setAttribute("ry", blink ? "0.35" : "1.65");
+        }
+      }
+      if (dogEar) {
+        const earPerk =
+          d.state === "react"
+            ? -14 + Math.sin(elapsedSec * 16) * 5
+            : d.state === "play"
+              ? -8 + Math.sin(elapsedSec * 9) * 4
+              : Math.sin(elapsedSec * 2.2 + seed) * 2.5;
+        dogEar.setAttribute("transform", `rotate(${earPerk.toFixed(1)} -4 -9)`);
       }
 
       // 강아지 꼬리 살랑임 (개체별 시드 분산)
@@ -7021,26 +7256,30 @@
       : { x: 196, y: 296 };
     const dogPos = resolvePreviewLandingPosition("living_room_dog", rawDogPos.x, rawDogPos.y, set);
 
+    const staticDogSvg = `
+      <ellipse class="pet-contact-shadow" cx="1" cy="18.4" rx="22.5" ry="4" fill="rgba(31, 30, 29, 0.085)" />
+      <line x1="-12" y1="4.5" x2="-14" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="-6" y1="4.5" x2="-4" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="10" y1="4.5" x2="8" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="16" y1="4.5" x2="18" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M-19 -6 C-27 -12, -29 -19, -23 -21" fill="none" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+      <path d="M-20.5 -3.5 C-21.5 -14, -9 -16.2, 8 -14.5 C18.5 -13.4, 22.5 -5.5, 20 3 C18 7.8, -16.8 8.2, -20.5 -3.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+      <path d="M-14 -13.2 C-5 -14.8, 5 -14.5, 11.5 -12.5 C10 -6.8, -1 -5.2, -11.5 -6.8 C-14.5 -8.5, -15.5 -11, -14 -13.2 Z" fill="#EFE2CE" opacity="0.72" />
+      <path d="M9.5 -12.5 C12 -6.2, 16.5 -3.8, 20.5 -5.2" fill="none" stroke="#D97736" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="16.4" cy="-3.8" r="2.5" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.15" />
+      <g transform="translate(18, -14)">
+        <path d="M-9.8 -2.5 C-10.2 -10.5, -4.5 -15, 2.2 -14.4 C8 -13.8, 11.4 -9.4, 12.2 -5.4 C15.2 -4.8, 16.4 -1.4, 14.5 1.8 C12.8 4.4, 8.8 5.2, 6.2 5.4 C3.2 8.2, -3.5 8.2, -7.2 5 C-9.4 3.2, -9.7 0.4, -9.8 -2.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+        <path d="M-4.5 -10.2 C-11.2 -9.5, -13.5 0.5, -7.8 4.2 C-3.2 5.4, -1.6 -2.5, -3.6 -8.4 Z" fill="#E6D6BE" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+        <ellipse cx="6.2" cy="-4.6" rx="1.6" ry="1.65" fill="#1F1E1D" />
+        <circle cx="5.7" cy="-5.2" r="0.5" fill="#FFFFFF" />
+        <ellipse cx="14.2" cy="-2.2" rx="2.3" ry="1.75" fill="#1F1E1D" />
+        <path d="M9.6 1.8 Q11.8 4.2 13.8 1.6" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+        <ellipse cx="4.8" cy="0.6" rx="2.7" ry="1.5" fill="#F2B8A2" opacity="0.78" />
+      </g>
+    `;
+
     if (set.has("living_room_dog")) {
-      livingPetChunks.push(`
-      <g transform="translate(${dogPos.x}, ${dogPos.y})">
-        <line x1="-12" y1="4" x2="-14" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="-6" y1="4" x2="-4" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="10" y1="4" x2="8" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="16" y1="4" x2="18" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-        <path d="M-19 -6 C-27 -12, -29 -19, -23 -21" fill="none" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-        <path d="M-20 -4 C-21 -14, -8 -16, 8 -14 C18 -13, 22 -5, 20 3 C18 8, -17 8, -20 -4 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
-        <g transform="translate(18, -14)">
-          <circle cx="2" cy="-2" r="12.5" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" />
-          <path d="M-5 -10 C-11 -9, -13 1, -7 4 C-3 5, -2 -3, -4 -8" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-          <circle cx="7" cy="-4" r="1.7" fill="#1F1E1D" />
-          <ellipse cx="14" cy="-1.5" rx="2.5" ry="1.9" fill="#1F1E1D" />
-          <path d="M10 2.5 Q12 5 14 2.5" fill="none" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
-          <ellipse cx="5" cy="1" rx="2.8" ry="1.6" fill="#F2B8A2" opacity="0.7" />
-        </g>
-        <path d="M10 -12 C12 -6, 16 -4, 19 -5" fill="none" stroke="#D97736" stroke-width="2" stroke-linecap="round" />
-        <circle cx="16" cy="-4" r="2.2" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.1" />
-      </g>`);
+      livingPetChunks.push(`<g transform="translate(${dogPos.x}, ${dogPos.y})">${staticDogSvg}</g>`);
     }
 
     // 2~3번째 중복 배치 인스턴스들도 바닥 소품 < 가구 < 동물 레이어 순서로 반영
@@ -7060,24 +7299,7 @@
 
         let markup = "";
         if (inst.itemId === "living_room_dog") {
-          markup = `
-            <line x1="-12" y1="4" x2="-14" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-            <line x1="-6" y1="4" x2="-4" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-            <line x1="10" y1="4" x2="8" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-            <line x1="16" y1="4" x2="18" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M-19 -6 C-27 -12, -29 -19, -23 -21" fill="none" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M-20 -4 C-21 -14, -8 -16, 8 -14 C18 -13, 22 -5, 20 3 C18 8, -17 8, -20 -4 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
-            <g transform="translate(18, -14)">
-              <circle cx="2" cy="-2" r="12.5" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" />
-              <path d="M-5 -10 C-11 -9, -13 1, -7 4 C-3 5, -2 -3, -4 -8" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <circle cx="7" cy="-4" r="1.7" fill="#1F1E1D" />
-              <ellipse cx="14" cy="-1.5" rx="2.5" ry="1.9" fill="#1F1E1D" />
-              <path d="M10 2.5 Q12 5 14 2.5" fill="none" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
-              <ellipse cx="5" cy="1" rx="2.8" ry="1.6" fill="#F2B8A2" opacity="0.7" />
-            </g>
-            <path d="M10 -12 C12 -6, 16 -4, 19 -5" fill="none" stroke="#D97736" stroke-width="2" stroke-linecap="round" />
-            <circle cx="16" cy="-4" r="2.2" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.1" />
-          `;
+          markup = staticDogSvg;
         } else {
           const isLit = appStorage.getLampLit(inst.itemId, inst.instanceId);
           markup = getItemLocalSVGMarkup(inst.itemId, false, isLit);

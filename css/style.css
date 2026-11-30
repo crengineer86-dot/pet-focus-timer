@@ -4422,6 +4422,36 @@ body.room-lights-off #window-view-layer[data-view-tone="night"] {
   filter: none;
 }
 
+/* 동물 발밑 바닥 접지 그림자 & 터치(쓰다듬기) 시 미니멀 선화 하트/음표 떠오름 이펙트 */
+body.room-lights-off .pet-contact-shadow {
+  fill: rgba(0, 0, 0, 0.28);
+}
+
+.pet-touch-fx {
+  animation: petTouchFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes petTouchFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.55);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.06);
+  }
+  72% {
+    opacity: 0.95;
+    transform: translateY(-18px) scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-27px) scale(0.84);
+  }
+}
+
 #ceiling-warm-cone-group {
   transition: opacity 0.4s ease;
   mix-blend-mode: screen;
