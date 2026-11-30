@@ -4363,164 +4363,199 @@ body.room-lights-off.ceiling-light-off #ceiling-warm-cone-group {
   transition: stroke 0.38s ease, fill 0.38s ease, opacity 0.38s ease, filter 0.38s ease;
 }
 
-/* 어둠 모드 + 중앙 천장등 ON (기본 무드등 점등) */
+/* 어둠 모드 + 중앙 천장등 ON (따뜻한 앰버/골드 무드등 점등) */
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-wire,
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-stroke {
-  stroke: #2A2018;
+  stroke: #1B1510;
 }
 
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-cap-fill {
-  fill: #9A8774;
+  fill: #5E4F40;
 }
 
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-shade-fill {
-  fill: #F5E2B8;
+  fill: #E2BA78;
 }
 
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-bulb-fill {
-  fill: #FFE885;
-  filter: drop-shadow(0 0 6px rgba(255, 224, 120, 0.92));
+  fill: #FFD670;
+  filter: drop-shadow(0 0 8px rgba(255, 176, 68, 0.95));
 }
 
-/* 어둠 모드 + 중앙 천장등 OFF (상점 조명만 무드등 감성) */
+/* 어둠 모드 + 중앙 천장등 OFF (딥 블랙 실루엣 · 상점 조명만 무드등 감성) */
 body.room-lights-off.ceiling-light-off #ceiling-pendant-wire,
 body.room-lights-off.ceiling-light-off #ceiling-pendant-light .ceiling-stroke {
-  stroke: #1F1813;
+  stroke: #0F0D0B;
 }
 
 body.room-lights-off.ceiling-light-off #ceiling-pendant-light .ceiling-cap-fill {
-  fill: #493D34;
+  fill: #241F1B;
 }
 
 body.room-lights-off.ceiling-light-off #ceiling-pendant-light .ceiling-shade-fill {
-  fill: #54473D;
+  fill: #2B2520;
 }
 
 body.room-lights-off.ceiling-light-off #ceiling-pendant-light .ceiling-bulb-fill {
-  fill: #453A32;
+  fill: #231E1A;
   filter: none;
 }
 
-/* 벽 스위치 어둠 모드 자연스러운 음영 보정 + 야간 표시 점 */
+/* 벽 스위치 딥 블랙 어둠 모드 음영 보정 + 은은한 앰버 야간 표시 점 */
 body.room-lights-off #room-wall-switch .wall-switch-plate {
-  fill: #66584D;
-  stroke: #241C16;
+  fill: #352E28;
+  stroke: #110E0C;
 }
 
 body.room-lights-off #room-wall-switch .wall-switch-well {
-  fill: #55483E;
-  stroke: #241C16;
+  fill: #29231E;
+  stroke: #110E0C;
 }
 
 body.room-lights-off #room-wall-switch .wall-switch-screw {
-  fill: #3E332B;
+  fill: #1C1714;
 }
 
 body.room-lights-off #room-wall-switch .wall-switch-night-dot {
-  filter: drop-shadow(0 0 3px rgba(242, 174, 87, 0.85));
+  fill: #E89B42;
+  filter: drop-shadow(0 0 4px rgba(232, 155, 66, 0.9));
 }
 
 body.room-lights-off.ceiling-light-off #room-wall-switch .wall-switch-plate {
-  fill: #4E4239;
+  fill: #25201C;
 }
 
 body.room-lights-off.ceiling-light-off #room-wall-switch .wall-switch-well {
-  fill: #3F342D;
+  fill: #1C1815;
 }
 
-/* 어둠 모드 시 메인 화면 UI 요소 선명한 가독성 유지 (어둠 오버레이 위 레이어) */
+/* 어둠 모드 전용 UI 톤 다운 (눈부심 방지 · 차분한 웜 그레이/베이지 톤) */
 body.room-lights-off #screen-main .live-status-text {
-  color: #F3E9DC;
+  color: #8C8378;
+}
+
+body.room-lights-off #screen-main .live-status.is-quiet .live-red-dot {
+  background-color: #677265;
+  opacity: 0.72;
 }
 
 body.room-lights-off #screen-main .line-icon-btn {
-  color: #F3E9DC;
+  color: #948B80;
 }
 
-body.room-lights-off #screen-main .timer-digits,
+body.room-lights-off #screen-main .line-icon-btn:hover {
+  color: #B5ACA0;
+}
+
+body.room-lights-off #screen-main .timer-digits {
+  color: #A69D91;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
 body.room-lights-off #screen-main .timer-step-btn {
-  color: #F7EFE3;
-  text-shadow: 0 1px 10px rgba(15, 10, 6, 0.35);
+  color: #857C71;
 }
 
 body.room-lights-off #screen-main .timer-reward-badge {
-  background-color: rgba(46, 36, 28, 0.78);
-  border-color: rgba(243, 233, 220, 0.22);
-  color: #F3E9DC;
+  background-color: rgba(26, 22, 19, 0.78);
+  border-color: rgba(166, 157, 145, 0.16);
+  color: #9A9186;
+}
+
+body.room-lights-off #screen-main .timer-reward-badge .cute-bone-icon path {
+  fill: #28231F;
+  stroke: #948B80;
 }
 
 body.room-lights-off #screen-main .reward-label-text {
-  color: #D8C9B8;
+  color: #8C8378;
 }
 
 body.room-lights-off #screen-main .reward-amount-text {
-  color: #F4A35A;
+  color: #C98548;
 }
 
 body.room-lights-off #screen-main .badge-chevron-mark {
-  color: #BBA996;
+  color: #70685E;
 }
 
 body.room-lights-off #screen-main .timer-immersion-mini-badge {
-  color: #F4A35A;
+  color: #C98548;
 }
 
 body.room-lights-off #screen-main .pill-btn-primary {
-  background-color: #F2E7D8;
-  color: #221B16;
-  border-color: #F2E7D8;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  background-color: #524B44;
+  color: #12100E;
+  border-color: rgba(255, 228, 196, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 
 body.room-lights-off #screen-main .pill-btn-primary .paw-svg-icon,
 body.room-lights-off #screen-main .pill-btn-primary svg {
-  color: #221B16;
+  color: #12100E;
   fill: currentColor;
 }
 
+body.room-lights-off .qa-review-btn {
+  background: rgba(26, 22, 19, 0.72) !important;
+  border-color: rgba(166, 157, 145, 0.16) !important;
+  color: #847B70 !important;
+  box-shadow: none !important;
+}
+
+body.room-lights-off .qa-review-btn svg path {
+  fill: #2A2420;
+  stroke: #8C8378;
+}
+
 body.room-lights-off #screen-main .focus-serenity-quote {
-  color: #E8D9C6;
-  text-shadow: 0 1px 8px rgba(15, 10, 6, 0.45);
+  color: #9A9084;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
 body.room-lights-off #screen-main .text-btn-giveup {
-  color: #CBBBA8;
+  color: #7A7167;
 }
 
 body.room-lights-off #screen-main .pet-speech-bubble {
-  background-color: rgba(48, 39, 32, 0.96);
-  border-color: rgba(243, 233, 220, 0.18);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+  background-color: rgba(24, 21, 18, 0.94);
+  border-color: rgba(166, 157, 145, 0.16);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
 }
 
 body.room-lights-off #screen-main .pet-speech-bubble .speech-bubble-text {
-  color: #F5EBDD;
+  color: #B2A89C;
 }
 
 body.room-lights-off #screen-main .pet-speech-bubble::after {
-  background-color: rgba(48, 39, 32, 0.96);
-  border-color: rgba(243, 233, 220, 0.18);
+  background-color: rgba(24, 21, 18, 0.94);
+  border-color: rgba(166, 157, 145, 0.16);
 }
 
 @media (min-width: 768px) {
   body.room-lights-off {
-    background-color: #1F1A16;
+    background-color: #080706;
+  }
+  body.room-lights-off .app-shell {
+    background-color: #141210;
+    border-color: rgba(255, 224, 182, 0.10);
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.72);
   }
 }
 
-/* 어둠 모드 시 켜진 상점 조명 소품의 따뜻한 발광 보정 */
+/* 딥 블랙 어둠 모드 시 상점 조명 소품의 보석 같은 따뜻한 앰버 발광 보정 */
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) .lamp-dark-aura {
-  opacity: 0.78 !important;
+  opacity: 0.88 !important;
 }
 
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) .lamp-shade-path {
-  fill: #FFE8A6 !important;
-  filter: drop-shadow(0 0 6px rgba(255, 206, 98, 0.68));
+  fill: #FFD985 !important;
+  filter: drop-shadow(0 0 8px rgba(255, 178, 72, 0.85));
 }
 
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) [data-part="light-bulbs-starlight_garland"] circle {
-  fill: #FFE88E !important;
-  filter: drop-shadow(0 0 5px rgba(255, 214, 102, 0.82));
+  fill: #FFDC78 !important;
+  filter: drop-shadow(0 0 6px rgba(255, 186, 76, 0.92));
 }
 
 /* 소등 시 창밖 배경 은은한 주변 빛 번짐 */

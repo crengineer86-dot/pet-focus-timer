@@ -37,12 +37,12 @@
   ]);
 
   const LAMP_GLOW_SPECS = {
-    stand_lamp: { dy: -26, maskRx: 102, maskRy: 98, glowRx: 86, glowRy: 82 },
-    cloud_wall_lamp: { dy: -2, maskRx: 84, maskRy: 68, glowRx: 70, glowRy: 54 },
-    crescent_mood_lamp: { dy: -17, maskRx: 78, maskRy: 78, glowRx: 64, glowRy: 64 },
-    mushroom_stand_lamp: { dy: -16, maskRx: 80, maskRy: 74, glowRx: 66, glowRy: 60 },
-    starlight_garland: { dy: 8, maskRx: 100, maskRy: 58, glowRx: 84, glowRy: 46 },
-    aroma_candle: { dy: -22, maskRx: 64, maskRy: 64, glowRx: 52, glowRy: 52 }
+    stand_lamp: { dy: -26, maskRx: 88, maskRy: 84, glowRx: 78, glowRy: 74, coreR: 26 },
+    cloud_wall_lamp: { dy: -2, maskRx: 74, maskRy: 60, glowRx: 66, glowRy: 52, coreR: 22 },
+    crescent_mood_lamp: { dy: -17, maskRx: 68, maskRy: 68, glowRx: 60, glowRy: 60, coreR: 20 },
+    mushroom_stand_lamp: { dy: -16, maskRx: 70, maskRy: 64, glowRx: 62, glowRy: 56, coreR: 20 },
+    starlight_garland: { dy: 8, maskRx: 88, maskRy: 50, glowRx: 78, glowRy: 44, coreR: 24 },
+    aroma_candle: { dy: -22, maskRx: 56, maskRy: 56, glowRx: 48, glowRy: 48, coreR: 16 }
   };
 
   // 동물별 이동/휴식 영역 분류
@@ -830,42 +830,47 @@
         <stop offset="100%" stop-color="#D97736" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}ceilingMaskRadialGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.78"/>
-        <stop offset="36%" stop-color="#000000" stop-opacity="0.52"/>
-        <stop offset="70%" stop-color="#000000" stop-opacity="0.16"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.64"/>
+        <stop offset="38%" stop-color="#000000" stop-opacity="0.38"/>
+        <stop offset="72%" stop-color="#000000" stop-opacity="0.12"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="${prefix}ceilingMaskConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.82"/>
-        <stop offset="34%" stop-color="#000000" stop-opacity="0.54"/>
-        <stop offset="68%" stop-color="#000000" stop-opacity="0.18"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
+        <stop offset="34%" stop-color="#000000" stop-opacity="0.46"/>
+        <stop offset="68%" stop-color="#000000" stop-opacity="0.14"/>
         <stop offset="92%" stop-color="#000000" stop-opacity="0"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </linearGradient>
       <linearGradient id="${prefix}ceilingWarmConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#FFEAA8" stop-opacity="0.34"/>
-        <stop offset="30%" stop-color="#FFD480" stop-opacity="0.19"/>
-        <stop offset="66%" stop-color="#FFB95A" stop-opacity="0.06"/>
-        <stop offset="92%" stop-color="#FFA940" stop-opacity="0"/>
-        <stop offset="100%" stop-color="#FFA940" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#FFBE63" stop-opacity="0.48"/>
+        <stop offset="28%" stop-color="#FF9E3D" stop-opacity="0.28"/>
+        <stop offset="62%" stop-color="#E07A22" stop-opacity="0.10"/>
+        <stop offset="90%" stop-color="#B85A14" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#B85A14" stop-opacity="0"/>
       </linearGradient>
       <radialGradient id="${prefix}ceilingBulbHaloGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.82"/>
-        <stop offset="36%" stop-color="#FFD980" stop-opacity="0.34"/>
-        <stop offset="72%" stop-color="#FFB954" stop-opacity="0.10"/>
-        <stop offset="100%" stop-color="#FFA940" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#FFE699" stop-opacity="0.92"/>
+        <stop offset="32%" stop-color="#FFB54C" stop-opacity="0.48"/>
+        <stop offset="68%" stop-color="#E07E24" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#C26018" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.88"/>
-        <stop offset="38%" stop-color="#000000" stop-opacity="0.58"/>
-        <stop offset="72%" stop-color="#000000" stop-opacity="0.18"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.86"/>
+        <stop offset="36%" stop-color="#000000" stop-opacity="0.50"/>
+        <stop offset="70%" stop-color="#000000" stop-opacity="0.13"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampWarmOverlayGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#FFE69B" stop-opacity="0.40"/>
-        <stop offset="38%" stop-color="#FFC460" stop-opacity="0.21"/>
-        <stop offset="72%" stop-color="#E8923A" stop-opacity="0.07"/>
-        <stop offset="100%" stop-color="#D97736" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#FFD074" stop-opacity="0.54"/>
+        <stop offset="34%" stop-color="#FF9F38" stop-opacity="0.30"/>
+        <stop offset="68%" stop-color="#D9721E" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#B85814" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${prefix}shopLampJewelCoreGrad" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#FFF0B5" stop-opacity="0.72"/>
+        <stop offset="48%" stop-color="#FFBA52" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#E58228" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}windowMaskGrad" cx="50%" cy="50%" r="48%">
         <stop offset="0%" stop-color="#000000" stop-opacity="0.38"/>
@@ -1854,8 +1859,8 @@
               <ellipse cx="190" cy="92" rx="116" ry="102" fill="url(#windowMaskGrad)" />
             </g>
             <g id="darkness-mask-ceiling">
-              <polygon points="178,4 202,4 388,430 -8,430" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
-              <ellipse cx="190" cy="148" rx="228" ry="240" fill="url(#ceilingMaskRadialGrad)" opacity="0.92" />
+              <polygon points="178,4 202,4 338,408 42,408" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+              <ellipse cx="190" cy="140" rx="188" ry="205" fill="url(#ceilingMaskRadialGrad)" opacity="0.86" />
             </g>
             <g id="darkness-mask-lamps"></g>
           </mask>
@@ -1901,15 +1906,15 @@
         </g>
         <g id="extra-instances-layer"></g>
 
-        <!-- ================= [레이어 4: 소등(어둠 모드) 반투명 웜 다크 오버레이 막 + 따뜻한 조명 발광 합성] ================= -->
+        <!-- ================= [레이어 4: 소등(어둠 모드) 딥 블랙 오버레이 막 + 따뜻한 앰버 조명 발광 합성] ================= -->
         <g id="room-darkness-overlay" style="pointer-events:none;">
-          <rect id="room-darkness-veil" x="-1000" y="-1000" width="2400" height="2600" fill="rgba(20, 13, 8, 0.78)" mask="url(#room-darkness-mask)" />
+          <rect id="room-darkness-veil" x="-1000" y="-1000" width="2400" height="2600" fill="rgba(10, 9, 8, 0.91)" mask="url(#room-darkness-mask)" />
         </g>
         <g id="room-warm-glow-overlay" style="pointer-events:none;">
           <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
           <g id="ceiling-warm-cone-group" style="pointer-events:none;">
-            <polygon points="177,4 203,4 382,420 -2,420" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
-            <ellipse cx="190" cy="12" rx="52" ry="38" fill="url(#ceilingBulbHaloGrad)" />
+            <polygon points="177,4 203,4 332,398 48,398" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
+            <ellipse cx="190" cy="10" rx="54" ry="40" fill="url(#ceilingBulbHaloGrad)" />
           </g>
           <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
         </g>
@@ -2042,7 +2047,8 @@
           `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#shopLampMaskGrad)" />`
         );
         glowParts.push(
-          `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#shopLampWarmOverlayGrad)" />`
+          `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#shopLampWarmOverlayGrad)" />`,
+          `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${spec.coreR || 20}" fill="url(#shopLampJewelCoreGrad)" />`
         );
       });
 
