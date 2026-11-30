@@ -212,7 +212,8 @@
           mushroom_stand_lamp: true,
           starlight_garland: true,
           aroma_candle: true
-        }
+        },
+        instanceLightStates: {}
       }
     };
   }
@@ -449,6 +450,19 @@
           }
         }
 
+        // 배치 중인 인스턴스 ID만 남기고 오래된 instanceLightStates 정리 (구 데이터 안전 마이그레이션)
+        const activeInstIds = new Set(placedInstances.map((inst) => inst.instanceId));
+        const rawInstLightStates =
+          parsed.settings && typeof parsed.settings.instanceLightStates === "object" && parsed.settings.instanceLightStates
+            ? parsed.settings.instanceLightStates
+            : {};
+        const cleanedInstanceLightStates = {};
+        Object.entries(rawInstLightStates).forEach(([instId, val]) => {
+          if (activeInstIds.has(instId) && typeof val === "boolean") {
+            cleanedInstanceLightStates[instId] = val;
+          }
+        });
+
         return {
           ...defaults,
           ...parsed,
@@ -473,7 +487,8 @@
             lightStates: {
               ...(defaults.settings.lightStates || {}),
               ...(parsed.settings?.lightStates || {})
-            }
+            },
+            instanceLightStates: cleanedInstanceLightStates
           }
         };
       } catch (e) {
@@ -640,20 +655,44 @@
       this.save();
     }
 
-    getLampLit(itemId = "stand_lamp") {
+    getPrimaryInstanceId(itemId) {
+      if (!itemId) return null;
+      const first = this.getPlacedInstancesByItem(itemId)[0];
+      return first ? first.instanceId : null;
+    }
+
+    cleanupInstanceLampState(instanceId) {
+      if (!instanceId || !this.state.settings?.instanceLightStates) return;
+      if (Object.prototype.hasOwnProperty.call(this.state.settings.instanceLightStates, instanceId)) {
+        delete this.state.settings.instanceLightStates[instanceId];
+      }
+    }
+
+    getLampLit(itemId = "stand_lamp", instanceId = null) {
+      const targetInstanceId = instanceId || this.getPrimaryInstanceId(itemId);
+      const instMap = this.state.settings?.instanceLightStates;
+      if (targetInstanceId && instMap && typeof instMap[targetInstanceId] === "boolean") {
+        return instMap[targetInstanceId];
+      }
       if (itemId && this.state.settings?.lightStates && typeof this.state.settings.lightStates[itemId] === "boolean") {
         return this.state.settings.lightStates[itemId];
       }
       return this.state.settings?.lampLit !== false;
     }
 
-    setLampLit(isLit, itemId = "stand_lamp") {
+    setLampLit(isLit, itemId = "stand_lamp", instanceId = null) {
       if (!this.state.settings) this.state.settings = {};
+      if (!this.state.settings.instanceLightStates || typeof this.state.settings.instanceLightStates !== "object") {
+        this.state.settings.instanceLightStates = {};
+      }
       if (!this.state.settings.lightStates || typeof this.state.settings.lightStates !== "object") {
         this.state.settings.lightStates = {};
       }
       const val = Boolean(isLit);
-      if (typeof itemId === "string" && itemId) {
+      const targetInstanceId = instanceId || this.getPrimaryInstanceId(itemId);
+      if (typeof targetInstanceId === "string" && targetInstanceId) {
+        this.state.settings.instanceLightStates[targetInstanceId] = val;
+      } else if (typeof itemId === "string" && itemId) {
         this.state.settings.lightStates[itemId] = val;
         if (itemId === "stand_lamp") {
           this.state.settings.lampLit = val;
@@ -871,6 +910,7 @@
       const idx = this.state.placedInstances.findIndex((inst) => inst.instanceId === instanceId);
       if (idx === -1) return false;
       this.state.placedInstances.splice(idx, 1);
+      this.cleanupInstanceLampState(instanceId);
       this.syncLegacyCollections();
       this.save();
       return true;
@@ -889,7 +929,9 @@
       const list = this.getPlacedInstances();
       for (let i = list.length - 1; i >= 0; i--) {
         if (list[i].itemId === itemId) {
+          const removedId = list[i].instanceId;
           list.splice(i, 1);
+          this.cleanupInstanceLampState(removedId);
           this.syncLegacyCollections();
           this.save();
           return true;
@@ -1005,6 +1047,9 @@
       const prevCount = this.getPlacedInstances().length;
       if (prevCount === 0) return 0;
       this.state.placedInstances = [];
+      if (this.state.settings) {
+        this.state.settings.instanceLightStates = {};
+      }
       this.syncLegacyCollections();
       this.save();
       return prevCount;

@@ -2488,7 +2488,11 @@
 
       const FLOOR_MAT_IDS = new Set(["beige_cushion"]);
       const buildPropGroupHtml = (id) => {
-        const isLit = appStorage ? appStorage.getLampLit(id) : true;
+        const primaryInstId =
+        appStorage && typeof appStorage.getPrimaryInstanceId === "function"
+          ? appStorage.getPrimaryInstanceId(id)
+          : null;
+      const isLit = appStorage ? appStorage.getLampLit(id, primaryInstId) : true;
         const lampAttr = LAMP_ITEM_IDS.has(id) ? ' data-is-lamp="true"' : "";
         return `
           <g id="prop-${id}" class="draggable-prop" data-item-id="${id}"${lampAttr} style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
@@ -2719,12 +2723,13 @@
         const spec = LAMP_GLOW_SPECS[itemId];
         if (!spec) return;
 
-        // 어둠 모드에서 개별 조명이 꺼져있지 않으면 발광 (저장된 상태 우선, 기본 ON)
+        // 어둠 모드에서 개별 조명이 꺼져있지 않으면 발광 (개별 instanceId 기준)
+        const instId = node.getAttribute("data-instance-id") || null;
         const isLit =
           node.dataset.lampLit !== undefined
             ? node.dataset.lampLit !== "false"
             : appStorage
-              ? appStorage.getLampLit(itemId)
+              ? appStorage.getLampLit(itemId, instId)
               : true;
         if (!isLit) return;
 
@@ -3179,58 +3184,72 @@
       }
     }
 
-    applyLampLitVisual(isLit, itemId = "stand_lamp") {
+    applyLampLitVisual(isLit, itemId = "stand_lamp", instanceId = null) {
       const lit = Boolean(isLit);
-      if (itemId === "stand_lamp") {
+      if (itemId === "stand_lamp" && !instanceId) {
         this.lampLit = lit;
       }
       if (!this.svg) return;
 
-      const roots = this.svg.querySelectorAll(`[data-item-id="${itemId}"]`);
-      if (!roots || roots.length === 0) return;
-
-      roots.forEach((root) => {
-        root.dataset.lampLit = String(lit);
-        if (itemId === "stand_lamp") {
-          const glowGroup = root.querySelector('[data-part="lamp-glow-group"]');
-          const shadePath = root.querySelector('[data-part="lamp-shade-path"]');
-          if (glowGroup) glowGroup.style.opacity = lit ? "1" : "0";
-          if (shadePath) shadePath.setAttribute("fill", lit ? "#FFECB8" : "#FEF9F1");
-          return;
+      let targetRoot = null;
+      if (instanceId) {
+        targetRoot = this.svg.querySelector(`[data-instance-id="${instanceId}"]`);
+        if (!targetRoot && appStorage && appStorage.getPrimaryInstanceId?.(itemId) === instanceId) {
+          targetRoot = this.svg.querySelector(`#prop-${itemId}`);
         }
+      } else {
+        targetRoot = this.svg.querySelector(`#prop-${itemId}`);
+      }
+      if (!targetRoot) return;
 
-        const glowEl = root.querySelector(`[data-part="light-glow-${itemId}"]`);
+      targetRoot.dataset.lampLit = String(lit);
+      if (itemId === "stand_lamp") {
+        const glowGroup = targetRoot.querySelector('[data-part="lamp-glow-group"]');
+        const shadePath = targetRoot.querySelector('[data-part="lamp-shade-path"]');
+        if (glowGroup) glowGroup.style.opacity = lit ? "1" : "0";
+        if (shadePath) shadePath.setAttribute("fill", lit ? "#FFECB8" : "#FEF9F1");
+      } else {
+        const glowEl = targetRoot.querySelector(`[data-part="light-glow-${itemId}"]`);
         if (glowEl) {
           glowEl.style.opacity = lit ? "1" : "0";
         }
 
         if (itemId === "cloud_wall_lamp") {
-          const body = root.querySelector('[data-part="light-body-cloud_wall_lamp"]');
+          const body = targetRoot.querySelector('[data-part="light-body-cloud_wall_lamp"]');
           if (body) body.setAttribute("fill", lit ? "#FFF3C8" : "#FEF9F1");
         } else if (itemId === "crescent_mood_lamp") {
-          const body = root.querySelector('[data-part="light-body-crescent_mood_lamp"]');
+          const body = targetRoot.querySelector('[data-part="light-body-crescent_mood_lamp"]');
           if (body) body.setAttribute("fill", lit ? "#FFE79B" : "#FEF9F1");
         } else if (itemId === "mushroom_stand_lamp") {
-          const body = root.querySelector('[data-part="light-body-mushroom_stand_lamp"]');
+          const body = targetRoot.querySelector('[data-part="light-body-mushroom_stand_lamp"]');
           if (body) body.setAttribute("fill", lit ? "#FFECB8" : "#FEF9F1");
         } else if (itemId === "starlight_garland") {
-          const bulbsGroup = root.querySelector('[data-part="light-bulbs-starlight_garland"]');
+          const bulbsGroup = targetRoot.querySelector('[data-part="light-bulbs-starlight_garland"]');
           bulbsGroup?.querySelectorAll(".garland-bulb").forEach((b) => {
             b.setAttribute("fill", lit ? "#FFE688" : "#FEF9F1");
           });
         } else if (itemId === "aroma_candle") {
-          const flame = root.querySelector('[data-part="candle-flame-aroma_candle"]');
+          const flame = targetRoot.querySelector('[data-part="candle-flame-aroma_candle"]');
           if (flame) flame.style.display = lit ? "block" : "none";
         }
-      });
+      }
 
       this.syncRoomLightingOverlay();
     }
 
     syncAllLightsFromStorage() {
       if (!appStorage) return;
+      const placedList = typeof appStorage.getPlacedInstances === "function" ? appStorage.getPlacedInstances() : [];
+      const seenItemIds = new Set();
+      placedList.forEach((inst) => {
+        if (!LAMP_ITEM_IDS.has(inst.itemId)) return;
+        seenItemIds.add(inst.itemId);
+        this.applyLampLitVisual(appStorage.getLampLit(inst.itemId, inst.instanceId), inst.itemId, inst.instanceId);
+      });
       LIGHT_ITEM_IDS.forEach((id) => {
-        this.applyLampLitVisual(appStorage.getLampLit(id), id);
+        if (!seenItemIds.has(id)) {
+          this.applyLampLitVisual(appStorage.getLampLit(id, null), id, null);
+        }
       });
     }
 
@@ -3664,7 +3683,22 @@
       ALL_PROP_IDS.forEach((id) => {
         const el = this.svg.querySelector(`#prop-${id}`);
         if (el) {
-          el.style.display = this.placedItems.has(id) ? "block" : "none";
+          const isPlaced = this.placedItems.has(id);
+          el.style.display = isPlaced ? "block" : "none";
+          if (isPlaced && appStorage && typeof appStorage.getPrimaryInstanceId === "function") {
+            const primaryInstId = appStorage.getPrimaryInstanceId(id);
+            if (primaryInstId) {
+              el.setAttribute("data-instance-id", primaryInstId);
+            } else {
+              el.removeAttribute("data-instance-id");
+            }
+            if (LAMP_ITEM_IDS.has(id)) {
+              const isLit = appStorage.getLampLit(id, primaryInstId);
+              this.applyLampLitVisual(isLit, id, primaryInstId);
+            }
+          } else {
+            el.removeAttribute("data-instance-id");
+          }
         }
       });
 
@@ -3791,7 +3825,7 @@
         const isPet = ALL_LIVING_PETS.has(inst.itemId);
         const isAnimatedEntity = isPet || inst.itemId === "goldfish_bowl";
         const isMovingPet = isPet && inst.itemId !== "goldfish_bowl";
-        const isLit = appStorage.getLampLit(inst.itemId);
+        const isLit = appStorage.getLampLit(inst.itemId, inst.instanceId);
         const isCurrentlyDragging =
           this.dragState &&
           this.dragState.isExtraInstance &&
@@ -4235,11 +4269,18 @@
         case "mushroom_stand_lamp":
         case "starlight_garland":
         case "aroma_candle": {
-          const curLit = appStorage ? appStorage.getLampLit(propId) : true;
+          const instanceId =
+            el?.getAttribute("data-instance-id") ||
+            (appStorage && typeof appStorage.getPrimaryInstanceId === "function"
+              ? appStorage.getPrimaryInstanceId(propId)
+              : null);
+          const curLit = appStorage
+            ? appStorage.getLampLit(propId, instanceId)
+            : el?.dataset.lampLit !== "false";
           const nextLit = !curLit;
-          this.applyLampLitVisual(nextLit, propId);
+          this.applyLampLitVisual(nextLit, propId, instanceId);
           if (appStorage) {
-            appStorage.setLampLit(nextLit, propId);
+            appStorage.setLampLit(nextLit, propId, instanceId);
           }
           const onMessages = {
             stand_lamp: "스탠드 조명을 따뜻하게 켰어요 💡 (부스트 +4%)",
@@ -6954,7 +6995,11 @@
         pos = resolvePreviewLandingPosition(id, pos.x, pos.y, set);
       }
 
-      const isLit = appStorage ? appStorage.getLampLit(id) : true;
+      const primaryInstId =
+        appStorage && typeof appStorage.getPrimaryInstanceId === "function"
+          ? appStorage.getPrimaryInstanceId(id)
+          : null;
+      const isLit = appStorage ? appStorage.getLampLit(id, primaryInstId) : true;
       let markup = getItemLocalSVGMarkup(id, false, isLit);
       if (idPrefix) {
         markup = markup
@@ -7034,7 +7079,7 @@
             <circle cx="16" cy="-4" r="2.2" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.1" />
           `;
         } else {
-          const isLit = appStorage.getLampLit(inst.itemId);
+          const isLit = appStorage.getLampLit(inst.itemId, inst.instanceId);
           markup = getItemLocalSVGMarkup(inst.itemId, false, isLit);
           if (idPrefix) {
             markup = markup
@@ -7065,14 +7110,18 @@
       const allLamps = [];
       set.forEach((id) => {
         if (!LAMP_ITEM_IDS.has(id)) return;
-        if (appStorage && !appStorage.getLampLit(id)) return;
+        const primaryInstId =
+          appStorage && typeof appStorage.getPrimaryInstanceId === "function"
+            ? appStorage.getPrimaryInstanceId(id)
+            : null;
+        if (appStorage && !appStorage.getLampLit(id, primaryInstId)) return;
         const p = appStorage ? appStorage.getItemPosition(id) : null;
         if (p) allLamps.push({ itemId: id, x: p.x, y: p.y });
       });
       if (appStorage && typeof appStorage.getExtraPlacedInstances === "function") {
         appStorage.getExtraPlacedInstances().forEach((inst) => {
           if (!LAMP_ITEM_IDS.has(inst.itemId)) return;
-          if (!appStorage.getLampLit(inst.itemId)) return;
+          if (!appStorage.getLampLit(inst.itemId, inst.instanceId)) return;
           allLamps.push({ itemId: inst.itemId, x: inst.x, y: inst.y });
         });
       }
