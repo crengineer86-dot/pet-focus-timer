@@ -372,11 +372,6 @@
     return "day";
   }
 
-  // 창틀·창문 유리 앞에 걸쳐 있는 실내 동물 판별 (창밖 배경만 어둠 막에서 제외되므로 동물에 실내 어둠 톤 보정)
-  function isInWindowGlassZone(x, y) {
-    return x >= 114 && x <= 266 && y >= WINDOW_TOP_Y + 12 && y <= WINDOW_SILL_Y + 4;
-  }
-
   function getActiveWindowViewFromPlaced(placedIds) {
     if (appStorage && typeof appStorage.getActiveWindowViewId === "function") {
       return appStorage.getActiveWindowViewId();
@@ -2621,6 +2616,25 @@
             </g>
             <g id="darkness-mask-lamps"></g>
           </mask>
+          <!-- 창문 구멍이 없는 순수 실내 조명 마스크 (창문 앞을 지나는 동물·소품 픽셀에만 적용하여 경계 밝기 튐 0% 보장) -->
+          <mask id="room-indoor-lighting-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2400" height="2600">
+            <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
+            <g id="indoor-mask-window-spill" style="display:none;">
+              <ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#windowMaskGrad)" />
+            </g>
+            <g id="indoor-mask-ceiling">
+              <ellipse cx="190" cy="-6" rx="46" ry="30" fill="url(#ceilingShadeMaskGrad)" />
+              <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+            </g>
+            <g id="indoor-mask-lamps"></g>
+          </mask>
+          <!-- 실내 동물·소품의 정확한 픽셀 알파만 추출하는 마스크 (창밖 밤하늘 픽셀은 100% 보존) -->
+          <filter id="indoorAlphaToWhite">
+            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
+          </filter>
+          <mask id="indoor-objects-alpha-mask" maskUnits="userSpaceOnUse" x="122" y="${WINDOW_TOP_Y}" width="136" height="136">
+            <use href="#indoor-foreground-layer" filter="url(#indoorAlphaToWhite)" />
+          </mask>
           <!-- 실내 조명 빛 번짐(Glow)에서 창문 안쪽 유리 영역을 완전히 제외하는 마스크 -->
           <mask id="exclude-window-glow-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2400" height="2600">
             <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
@@ -2653,38 +2667,58 @@
           <circle id="snap-guide-dot" cx="190" cy="${WINDOW_SILL_Y}" r="3.6" fill="#D97736" opacity="0" />
         </g>
 
-        <!-- ================= [레이어 1: 바닥 휴식형 소품(방석·러그 등) — 항상 가구·동물 아래 렌더링] ================= -->
-        ${floorMatsHtml}
-        <g id="extra-floor-mats-layer"></g>
+        <!-- ================= [실내 전경 레이어: 방석·가구·동물 전체 (창문 영역 알파 마스크 참조 대상)] ================= -->
+        <g id="indoor-foreground-layer">
+          <!-- [레이어 1: 바닥 휴식형 소품(방석·러그 등) — 항상 가구·동물 아래 렌더링] -->
+          ${floorMatsHtml}
+          <g id="extra-floor-mats-layer"></g>
 
-        <!-- ================= [레이어 2: 일반 가구·캣타워·횃대·소파·텐트·조명·데코 — 항상 동물 아래 렌더링] ================= -->
-        ${furniturePropsHtml}
-        <g id="extra-furniture-layer"></g>
+          <!-- [레이어 2: 일반 가구·캣타워·횃대·소파·텐트·조명·데코 — 항상 동물 아래 렌더링] -->
+          ${furniturePropsHtml}
+          <g id="extra-furniture-layer"></g>
 
-        <!-- ================= [레이어 3: 살아있는 동물 친구들(1번 원본 + 중복 개체) — 항상 소품·가구 위 렌더링] ================= -->
-        ${livingPetsHtml}
-        <g id="dog-character" class="draggable-prop" data-item-id="living_room_dog" style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
-          <circle class="prop-touch-hitbox" cx="0" cy="-6" r="28" fill="rgba(0,0,0,0)" pointer-events="all" />
-          <g class="prop-drag-visual">
-            ${this.getDuplicateDogMarkup()}
+          <!-- [레이어 3: 살아있는 동물 친구들(1번 원본 + 중복 개체) — 항상 소품·가구 위 렌더링] -->
+          ${livingPetsHtml}
+          <g id="dog-character" class="draggable-prop" data-item-id="living_room_dog" style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
+            <circle class="prop-touch-hitbox" cx="0" cy="-6" r="28" fill="rgba(0,0,0,0)" pointer-events="all" />
+            <g class="prop-drag-visual">
+              ${this.getDuplicateDogMarkup()}
+            </g>
           </g>
+          <g id="extra-instances-layer"></g>
         </g>
-        <g id="extra-instances-layer"></g>
 
         <!-- ================= [레이어 4: 소등(어둠 모드) 딥 블랙 오버레이 막 + 따뜻한 앰버 조명 발광 합성] ================= -->
         <g id="room-darkness-overlay" style="pointer-events:none;">
-          <rect id="room-darkness-veil" x="-1000" y="-1000" width="2400" height="2600" fill="rgba(10, 9, 8, 0.91)" mask="url(#room-darkness-mask)" />
-        </g>
-        <g id="room-warm-glow-overlay" mask="url(#exclude-window-glow-mask)" style="pointer-events:none;">
-          <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
-          <g id="ceiling-warm-cone-group" style="pointer-events:none;">
-            <!-- 전구·갓 테두리 부드러운 소형 원형 글로우 + 완벽 좌우 대칭(/ \) 원뿔 빛줄기 (하단 확산 폭 +18% 여유 보정) -->
-            <g class="lamp-ambient-breathe">
-              <ellipse cx="190" cy="-6" rx="44" ry="28" fill="url(#ceilingShadeWarmGrad)" />
-              <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
-            </g>
+          <!-- 4-A) 벽·바닥·창밖 제외 영역 어둠 막 -->
+          <rect id="room-darkness-veil" x="-1000" y="-1000" width="2400" height="2600" fill="rgba(10, 9, 8, 0.90)" mask="url(#room-darkness-mask)" />
+          <!-- 4-B) 창문 영역 내부의 실내 동물·소품 픽셀에만 창문 구멍 없는 동일 어둠·조명 막 합성 -->
+          <g id="window-indoor-objects-veil-wrap" mask="url(#indoor-objects-alpha-mask)" style="display:none;">
+            <rect id="window-indoor-objects-veil" x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="rgba(10, 9, 8, 0.90)" mask="url(#room-indoor-lighting-mask)" />
           </g>
-          <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
+        </g>
+        <g id="room-warm-glow-overlay" style="pointer-events:none;">
+          <g mask="url(#exclude-window-glow-mask)">
+            <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
+            <g id="ceiling-warm-cone-group" style="pointer-events:none;">
+              <!-- 전구·갓 테두리 부드러운 소형 원형 글로우 + 완벽 좌우 대칭(/ \) 원뿔 빛줄기 (하단 확산 폭 +18% 여유 보정) -->
+              <g class="lamp-ambient-breathe">
+                <ellipse cx="190" cy="-6" rx="44" ry="28" fill="url(#ceilingShadeWarmGrad)" />
+                <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
+              </g>
+            </g>
+            <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
+          </g>
+          <!-- 창문 영역 내부의 실내 동물·소품 픽셀에만 실내 조명 온기 합성 -->
+          <g id="window-indoor-objects-glow-wrap" mask="url(#indoor-objects-alpha-mask)" clip-path="url(#main_windowGlassClip)" style="display:none;">
+            <g id="indoor-ceiling-warm-cone-group" style="mix-blend-mode:screen;">
+              <g class="lamp-ambient-breathe">
+                <ellipse cx="190" cy="-6" rx="44" ry="28" fill="url(#ceilingShadeWarmGrad)" />
+                <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
+              </g>
+            </g>
+            <g id="indoor-dynamic-shop-lamp-glows" style="mix-blend-mode:screen;"></g>
+          </g>
         </g>
 
         <!-- 어둠 모드 시 창유리 프레임 안쪽 가장자리 1.5px 은은한 실내 불빛 반사 하이라이트 -->
@@ -2774,31 +2808,54 @@
       if (!this.svg) return;
 
       const ceilingMask = this.svg.querySelector("#darkness-mask-ceiling");
+      const indoorCeilingMask = this.svg.querySelector("#indoor-mask-ceiling");
       const ceilingCone = this.svg.querySelector("#ceiling-warm-cone-group");
+      const indoorCeilingCone = this.svg.querySelector("#indoor-ceiling-warm-cone-group");
       const windowMask = this.svg.querySelector("#darkness-mask-window");
+      const indoorWindowSpill = this.svg.querySelector("#indoor-mask-window-spill");
+      const windowIndoorVeilWrap = this.svg.querySelector("#window-indoor-objects-veil-wrap");
+      const windowIndoorGlowWrap = this.svg.querySelector("#window-indoor-objects-glow-wrap");
       const glowWindowCutout = this.svg.querySelector("#glow-mask-window-cutout");
       const windowRimHighlight = this.svg.querySelector("#window-indoor-rim-highlight");
       const showCeiling = !this.roomLightsOn && this.ceilingLightOn;
+      const hasWindowView = Boolean(this.currentWindowViewId);
       if (ceilingMask) {
         ceilingMask.style.display = showCeiling ? "inline" : "none";
+      }
+      if (indoorCeilingMask) {
+        indoorCeilingMask.style.display = showCeiling ? "inline" : "none";
       }
       if (ceilingCone) {
         ceilingCone.style.opacity = showCeiling ? "1" : "0";
       }
+      if (indoorCeilingCone) {
+        indoorCeilingCone.style.opacity = showCeiling ? "1" : "0";
+      }
       if (windowMask) {
-        windowMask.style.display = this.currentWindowViewId ? "inline" : "none";
+        windowMask.style.display = hasWindowView ? "inline" : "none";
+      }
+      if (indoorWindowSpill) {
+        indoorWindowSpill.style.display = hasWindowView ? "inline" : "none";
+      }
+      if (windowIndoorVeilWrap) {
+        windowIndoorVeilWrap.style.display = hasWindowView ? "inline" : "none";
+      }
+      if (windowIndoorGlowWrap) {
+        windowIndoorGlowWrap.style.display = hasWindowView ? "inline" : "none";
       }
       if (glowWindowCutout) {
-        glowWindowCutout.style.display = this.currentWindowViewId ? "inline" : "none";
+        glowWindowCutout.style.display = hasWindowView ? "inline" : "none";
       }
       if (windowRimHighlight) {
-        const showRim = !this.roomLightsOn && Boolean(this.currentWindowViewId);
+        const showRim = !this.roomLightsOn && hasWindowView;
         windowRimHighlight.style.display = showRim ? "inline" : "none";
         windowRimHighlight.style.opacity = showCeiling ? "1" : "0.45";
       }
 
       const maskLampsGroup = this.svg.querySelector("#darkness-mask-lamps");
+      const indoorMaskLampsGroup = this.svg.querySelector("#indoor-mask-lamps");
       const warmLampsGroup = this.svg.querySelector("#dynamic-shop-lamp-glows");
+      const indoorWarmLampsGroup = this.svg.querySelector("#indoor-dynamic-shop-lamp-glows");
       if (!maskLampsGroup || !warmLampsGroup) return;
 
       const maskParts = [];
@@ -2849,8 +2906,12 @@
         );
       });
 
-      maskLampsGroup.innerHTML = maskParts.join("");
-      warmLampsGroup.innerHTML = glowParts.join("");
+      const maskHtml = maskParts.join("");
+      const glowHtml = glowParts.join("");
+      maskLampsGroup.innerHTML = maskHtml;
+      if (indoorMaskLampsGroup) indoorMaskLampsGroup.innerHTML = maskHtml;
+      warmLampsGroup.innerHTML = glowHtml;
+      if (indoorWarmLampsGroup) indoorWarmLampsGroup.innerHTML = glowHtml;
 
       // 어둠 막 기본 불투명도는 조명 개수와 무관하게 딥 블랙(90%)으로 단단하게 고정
       const veilEl = this.svg.querySelector("#room-darkness-veil");
@@ -6025,13 +6086,6 @@
           "transform",
           `translate(${a.x.toFixed(1)}, ${(a.y + rootOffsetY).toFixed(1)})`
         );
-        const inWinZone =
-          Boolean(this.currentWindowViewId) && isInWindowGlassZone(a.x, a.y + rootOffsetY)
-            ? "true"
-            : "false";
-        if (el.dataset.inWindowZone !== inWinZone) {
-          el.dataset.inWindowZone = inWinZone;
-        }
 
         // 각 동물별 세부 파츠 애니메이션 적용 (해당 인스턴스 DOM 루트 스코프)
         this.applySpeciesDetailAnimation(id, a, elapsedSec, el);
@@ -7022,13 +7076,6 @@
           "transform",
           `translate(${d.x.toFixed(1)}, ${d.y.toFixed(1)})`
         );
-        const inWinZone =
-          Boolean(this.currentWindowViewId) && isInWindowGlassZone(d.x, d.y)
-            ? "true"
-            : "false";
-        if (dogGroup.dataset.inWindowZone !== inWinZone) {
-          dogGroup.dataset.inWindowZone = inWinZone;
-        }
       }
     }
 
@@ -7425,6 +7472,18 @@
           ${ceilingMaskMarkup}
           ${lampMaskParts.join("")}
         </mask>
+        <mask id="${idPrefix}staticIndoorLightingMask" maskUnits="userSpaceOnUse" x="-260" y="-120" width="900" height="720">
+          <rect x="-260" y="-120" width="900" height="720" fill="#FFFFFF" />
+          ${activeViewId ? `<ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#${idPrefix}windowMaskGrad)" />` : ""}
+          ${ceilingMaskMarkup}
+          ${lampMaskParts.join("")}
+        </mask>
+        <filter id="${idPrefix}indoorAlphaToWhite">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
+        </filter>
+        <mask id="${idPrefix}staticIndoorAlphaMask" maskUnits="userSpaceOnUse" x="122" y="${WINDOW_TOP_Y}" width="136" height="136">
+          <use href="#${idPrefix}indoorForeground" filter="url(#${idPrefix}indoorAlphaToWhite)" />
+        </mask>
         <mask id="${idPrefix}excludeWindowGlowMask" maskUnits="userSpaceOnUse" x="-260" y="-120" width="900" height="720">
           <rect x="-260" y="-120" width="900" height="720" fill="#FFFFFF" />
           ${activeViewId ? `<rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />` : ""}
@@ -7438,12 +7497,24 @@
           </g>
         `
         : "";
+      const staticWindowIndoorDark = activeViewId
+        ? `
+          <g mask="url(#${idPrefix}staticIndoorAlphaMask)">
+            <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticIndoorLightingMask)" />
+          </g>
+          <g mask="url(#${idPrefix}staticIndoorAlphaMask)" clip-path="url(#${idPrefix}windowGlassClip)">
+            ${ceilingWarmMarkup}
+            <g style="mix-blend-mode:screen;">${lampGlowParts.join("")}</g>
+          </g>
+        `
+        : "";
       darkOverlayMarkup = `
         <rect x="-260" y="-120" width="900" height="720" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticDarkMask)" />
         <g mask="url(#${idPrefix}excludeWindowGlowMask)">
           ${ceilingWarmMarkup}
           <g style="mix-blend-mode:screen;">${lampGlowParts.join("")}</g>
         </g>
+        ${staticWindowIndoorDark}
         ${staticRimMarkup}
       `;
     }
@@ -7477,9 +7548,11 @@
       </g>
       ${getFixedWoodenLadderMarkup()}
       ${getWindowSunbeamOverlayMarkup(activeViewId, idPrefix, true)}
-      ${floorMatChunks.join("")}
-      ${furnitureChunks.join("")}
-      ${livingPetChunks.join("")}
+      <g id="${idPrefix}indoorForeground">
+        ${floorMatChunks.join("")}
+        ${furnitureChunks.join("")}
+        ${livingPetChunks.join("")}
+      </g>
       ${darkOverlayMarkup}
       ${getStaticCeilingAndSwitchMarkup(idPrefix, isDarkMode, ceilingLightOn)}
     `;

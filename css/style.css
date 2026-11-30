@@ -4422,19 +4422,6 @@ body.room-lights-off #window-view-layer[data-view-tone="night"] {
   filter: none;
 }
 
-/* 창틀·창문 위에 올라간 실내 동물도 어둠 모드 톤·실내 조명 분위기에 자연스럽게 녹아들도록 보정 (창밖 밤하늘 선명도 유지) */
-#living-room-svg [data-in-window-zone="true"] {
-  transition: filter 0.35s ease;
-}
-
-body.room-lights-off:not(.ceiling-light-off) #living-room-svg [data-in-window-zone="true"] {
-  filter: brightness(0.48) sepia(0.16) saturate(0.92);
-}
-
-body.room-lights-off.ceiling-light-off #living-room-svg [data-in-window-zone="true"] {
-  filter: brightness(0.24) sepia(0.10) saturate(0.85);
-}
-
 /* 동물 발밑 바닥 접지 그림자 & 터치(쓰다듬기) 시 미니멀 선화 하트/음표 떠오름 이펙트 */
 body.room-lights-off .pet-contact-shadow {
   fill: rgba(0, 0, 0, 0.28);
