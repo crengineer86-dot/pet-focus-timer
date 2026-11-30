@@ -42,7 +42,7 @@
       bodyDy: -34,
       bodyRx: 26,
       bodyRy: 20,
-      ambientDy: -14,
+      ambientDy: -4,
       maskRx: 120,
       maskRy: 138,
       glowRx: 104,
@@ -1445,19 +1445,19 @@
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 상점 조명 어둠 마스크: 중심부와 주변 어둠을 한 단계 더 선명하게 걷어내어 동물·바닥 가시성 향상 (외곽 딥 블랙 유지) -->
+      <!-- 상점 조명 어둠 마스크: 부모 그룹(opacity 0.72)으로 겹침 상한을 캡핑해 인접 조명 중첩 시 하얗게 날아가지 않고, 단일 조명 중심 밝기도 12~15% 차분하게 조율 -->
       <radialGradient id="${prefix}shopLampMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.68"/>
-        <stop offset="32%" stop-color="#000000" stop-opacity="0.48"/>
-        <stop offset="60%" stop-color="#000000" stop-opacity="0.22"/>
-        <stop offset="84%" stop-color="#000000" stop-opacity="0.05"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="${prefix}shopLampDownMaskGrad" cx="50%" cy="36%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
-        <stop offset="32%" stop-color="#000000" stop-opacity="0.50"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.80"/>
+        <stop offset="32%" stop-color="#000000" stop-opacity="0.54"/>
         <stop offset="60%" stop-color="#000000" stop-opacity="0.24"/>
         <stop offset="84%" stop-color="#000000" stop-opacity="0.055"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${prefix}shopLampDownMaskGrad" cx="50%" cy="44%" r="48%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.82"/>
+        <stop offset="32%" stop-color="#000000" stop-opacity="0.56"/>
+        <stop offset="60%" stop-color="#000000" stop-opacity="0.26"/>
+        <stop offset="84%" stop-color="#000000" stop-opacity="0.06"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <!-- 어둠 속 동물 캐릭터 최소 시인성 보정용 초미세 로컬 마스크 (배경은 어둡게, 동물만 은은하게) -->
@@ -1466,19 +1466,19 @@
         <stop offset="54%" stop-color="#000000" stop-opacity="0.11"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
-      <!-- 상점 조명 확산 잔광: 중심부(본체 위치)는 뿌연 막을 최소화해 선화를 또렷하게 살리고, 외곽으로 따뜻한 전구빛 확산 -->
+      <!-- 상점 조명 확산 잔광: 중앙 천장등과 동일한 웜 앰버 전구색(#FFB054→#E48B38→#B86B29→#96521C)으로 통일 + 본체 위 선화 선명도 유지 -->
       <radialGradient id="${prefix}shopLampWarmOverlayGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#FFB85C" stop-opacity="0.04"/>
-        <stop offset="18%" stop-color="#FFA84C" stop-opacity="0.16"/>
-        <stop offset="44%" stop-color="#E48D38" stop-opacity="0.11"/>
-        <stop offset="72%" stop-color="#B86B29" stop-opacity="0.04"/>
+        <stop offset="0%" stop-color="#FFB054" stop-opacity="0.06"/>
+        <stop offset="18%" stop-color="#FFB054" stop-opacity="0.26"/>
+        <stop offset="44%" stop-color="#E48B38" stop-opacity="0.17"/>
+        <stop offset="72%" stop-color="#B86B29" stop-opacity="0.068"/>
         <stop offset="100%" stop-color="#96521C" stop-opacity="0"/>
       </radialGradient>
-      <radialGradient id="${prefix}shopLampDownWarmGrad" cx="50%" cy="34%" r="48%">
-        <stop offset="0%" stop-color="#FFB85C" stop-opacity="0.04"/>
-        <stop offset="18%" stop-color="#FFA84C" stop-opacity="0.18"/>
-        <stop offset="44%" stop-color="#E48D38" stop-opacity="0.12"/>
-        <stop offset="72%" stop-color="#B86B29" stop-opacity="0.045"/>
+      <radialGradient id="${prefix}shopLampDownWarmGrad" cx="50%" cy="44%" r="48%">
+        <stop offset="0%" stop-color="#FFB054" stop-opacity="0.06"/>
+        <stop offset="18%" stop-color="#FFB054" stop-opacity="0.28"/>
+        <stop offset="44%" stop-color="#E48B38" stop-opacity="0.18"/>
+        <stop offset="72%" stop-color="#B86B29" stop-opacity="0.072"/>
         <stop offset="100%" stop-color="#96521C" stop-opacity="0"/>
       </radialGradient>
 
@@ -2878,7 +2878,8 @@
       const indoorWarmLampsGroup = this.svg.querySelector("#indoor-dynamic-shop-lamp-glows");
       if (!maskLampsGroup || !warmLampsGroup) return;
 
-      const maskParts = [];
+      const bodyMaskParts = [];
+      const ambientMaskParts = [];
       const glowParts = [];
       const lampNodes = this.svg.querySelectorAll('[data-is-lamp="true"]');
 
@@ -2914,20 +2915,25 @@
         const breatheDelay = ((lampIndex % 5) * -1.1).toFixed(1);
         lampIndex += 1;
 
-        // 1) 조명 본체만 선명히 드러내는 타이트 마스크 + 2) 바로 주변만 은은히 비추는 절제된 외곽 마스크
-        maskParts.push(
-          `<ellipse cx="${cx.toFixed(1)}" cy="${bodyY.toFixed(1)}" rx="${spec.bodyRx}" ry="${spec.bodyRy}" fill="url(#shopLampBodyMaskGrad)" />`,
+        // 1) 조명 본체만 선명히 드러내는 타이트 마스크 (캡 없이 98% 유지)
+        bodyMaskParts.push(
+          `<ellipse cx="${cx.toFixed(1)}" cy="${bodyY.toFixed(1)}" rx="${spec.bodyRx}" ry="${spec.bodyRy}" fill="url(#shopLampBodyMaskGrad)" />`
+        );
+        // 2) 주변 확산 마스크 (부모 그룹 opacity=0.72로 인접 조명 중첩 시 하얗게 날아감 방지)
+        ambientMaskParts.push(
           `<ellipse cx="${cx.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#${maskGrad})" filter="url(#ambientGlowFeather)" />`
         );
 
-        // 딥 앰버 절제된 잔광만 합성 (중심 흰색 핫스팟 제거)
+        // 3) 중앙 천장등과 통일된 웜 앰버 전구색 잔광
         glowParts.push(
           `<ellipse class="lamp-ambient-breathe" style="animation-delay:${breatheDelay}s;" cx="${cx.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmGrad})" filter="url(#ambientGlowFeather)" />`
         );
       });
 
-      const maskHtml = maskParts.join("");
-      const glowHtml = glowParts.join("");
+      const maskHtml =
+        (ambientMaskParts.length ? `<g opacity="0.72">${ambientMaskParts.join("")}</g>` : "") +
+        bodyMaskParts.join("");
+      const glowHtml = glowParts.length ? `<g opacity="0.90">${glowParts.join("")}</g>` : "";
       maskLampsGroup.innerHTML = maskHtml;
       if (indoorMaskLampsGroup) indoorMaskLampsGroup.innerHTML = maskHtml;
       warmLampsGroup.innerHTML = glowHtml;
