@@ -1672,11 +1672,49 @@
   }
 
   /**
+   * 거실 동물 3단계 완만한 체급 차등 스케일 (상점 썸네일은 제외, 거실 렌더링에만 적용)
+   * - 1단계 (100%): 강아지, 낮잠 고양이, 까만 고양이
+   * - 2단계 (90~93%): 하얀 토끼, 왕관앵무, 아기 부엉이
+   * - 3단계 (78~84%): 아기 오리, 해바라기씨 햄스터
+   * - 거북이 (92~95%): 미세 보정
+   */
+  const PET_ROOM_SCALE = {
+    living_room_dog: 1.0,
+    window_cat: 1.0,
+    tuxedo_cat: 1.0,
+    white_rabbit: 0.91,
+    cockatiel_bird: 0.91,
+    hedgehog_friend: 0.91,
+    welsh_corgi: 0.81,
+    hamster_friend: 0.80,
+    little_turtle: 0.94
+  };
+
+  function applyPetRoomScaleMarkup(itemId, rawMarkup) {
+    const scale = PET_ROOM_SCALE[itemId];
+    if (!scale || scale === 1 || !rawMarkup) return rawMarkup;
+    // 축소 시 크로키 외곽선 두께가 가늘어지지 않도록 stroke-width를 스케일 역수로 보정
+    const compensated = rawMarkup.replace(
+      /stroke-width="([0-9.]+)"/g,
+      (_, w) => `stroke-width="${(parseFloat(w) / scale).toFixed(2)}"`
+    );
+    // 모든 동물의 로컬 원점 (0, 0)은 하단 중앙 접지점(bottom center)이므로 바닥·창틀·횃대에 뜨지 않고 정확히 안착됨
+    return `<g data-part="pet-size-scale" transform="scale(${scale})">${compensated}</g>`;
+  }
+
+  /**
    * 각 아이템(18종 + 강아지)의 로컬 (0,0) 중심 SVG 마크업 생성기
    * 동물 캐릭터는 내부 비주얼 래퍼(#<id>-visual)를 통해 좌우 방향 반전(Flip) 및
    * 걷기/숨쉬기/장난(play)/휴식(rest) 애니메이션을 수행합니다.
    */
   function getItemLocalSVGMarkup(itemId, isInteractiveMain = false, isLampLit = true) {
+    return applyPetRoomScaleMarkup(
+      itemId,
+      getRawItemLocalSVGMarkup(itemId, isInteractiveMain, isLampLit)
+    );
+  }
+
+  function getRawItemLocalSVGMarkup(itemId, isInteractiveMain = false, isLampLit = true) {
     switch (itemId) {
       case "monstera_pot":
         return `
@@ -1693,17 +1731,10 @@
         `;
 
       case "window_cat":
-        // 기존 고양이: 원래 외형 유지 + 바닥 접지 그림자 + 사뿐사뿐 걷기 다리 + 그루밍 + 낮잠 호흡
+        // 기존 고양이: 원래 외형 유지 + 바닥 접지 그림자 + 이동 시 발 숨김(통통 바운스·까딱임) + 그루밍 + 낮잠 호흡
         return `
           <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="22" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="wcat-visual">
-            <!-- 걷기 상태일 때만 나타나는 사뿐사뿐 네 다리 -->
-            <g data-part="wcat-walk-legs" style="display:none;">
-              <line data-part="wcat-leg-fl" x1="-14" y1="-2" x2="-15" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              <line data-part="wcat-leg-fr" x1="-8" y1="-2" x2="-7" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              <line data-part="wcat-leg-bl" x1="10" y1="-2" x2="9" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              <line data-part="wcat-leg-br" x1="16" y1="-2" x2="17" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-            </g>
             <path d="M-24 0 C-27 -16, -15 -26, 2 -25 C17 -24, 26 -14, 23 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
             <g data-part="wcat-head">
               <path d="M-21 -8 C-24 -16, -19 -24, -11 -23 C-4 -23, -1 -16, -3 -8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
@@ -1818,17 +1849,10 @@
         `;
 
       case "tuxedo_cat":
-        // 새근새근 까만 고양이 (기존 id tuxedo_cat 호환): 하얀 낮잠 고양이(window_cat)와 100% 동일한 조형·눈·귀·꼬리, 털 색상만 검은색으로 변경
+        // 새근새근 까만 고양이 (기존 id tuxedo_cat 호환): 하얀 낮잠 고양이(window_cat)와 100% 동일한 조형·눈·귀·꼬리 + 이동 시 발 숨김
         return `
           <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="22" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="tuxedo-visual">
-            <!-- 걷기 상태일 때만 나타나는 사뿐사뿐 네 다리 -->
-            <g data-part="tuxedo-walk-legs" style="display:none;">
-              <line data-part="tux-leg-fl" x1="-14" y1="-2" x2="-15" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              <line data-part="tux-leg-fr" x1="-8" y1="-2" x2="-7" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              <line data-part="tux-leg-bl" x1="10" y1="-2" x2="9" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-              <line data-part="tux-leg-br" x1="16" y1="-2" x2="17" y2="4" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-            </g>
             <path d="M-24 0 C-27 -16, -15 -26, 2 -25 C17 -24, 26 -14, 23 0 Z" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
             <g data-part="tuxedo-head">
               <path d="M-21 -8 C-24 -16, -19 -24, -11 -23 C-4 -23, -1 -16, -3 -8" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
@@ -6222,21 +6246,31 @@
           sy = 1 + p * 0.14;
         }
 
-        if (visual) {
-          visual.setAttribute("transform", `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
-        }
+        const shadow = root.querySelector(".pet-contact-shadow");
 
-        // 사뿐사뿐 걷기 다리
-        if (legs) {
+        if (visual) {
           if (a.state === "walk") {
-            legs.style.display = "block";
-            const s = Math.sin(a.walkPhase * 1.6) * 2.8;
-            root.querySelector('[data-part="wcat-leg-fl"]')?.setAttribute("x2", String(-14 + s));
-            root.querySelector('[data-part="wcat-leg-fr"]')?.setAttribute("x2", String(-8 - s));
-            root.querySelector('[data-part="wcat-leg-bl"]')?.setAttribute("x2", String(10 - s));
-            root.querySelector('[data-part="wcat-leg-br"]')?.setAttribute("x2", String(16 + s));
+            const stepWave = Math.sin(a.walkPhase * 1.45);
+            const lift = Math.abs(stepWave);
+            const bounceY = -lift * 2.2;
+            const tiltDeg = stepWave * 2.6;
+            const hopSx = sx * (1 - lift * 0.02);
+            const hopSy = sy * (1 + lift * 0.035);
+            visual.setAttribute(
+              "transform",
+              `translate(0, ${bounceY.toFixed(2)}) rotate(${tiltDeg.toFixed(2)}) scale(${hopSx.toFixed(3)}, ${hopSy.toFixed(3)})`
+            );
+            if (shadow) {
+              shadow.setAttribute("rx", (22 - lift * 2.4).toFixed(1));
+              shadow.setAttribute("opacity", (1 - lift * 0.25).toFixed(2));
+            }
           } else {
-            legs.style.display = "none";
+            visual.setAttribute("transform", `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
+            if (shadow) {
+              const breathShadowRx = 22 + Math.sin(elapsedSec * 2.1) * 0.45;
+              shadow.setAttribute("rx", breathShadowRx.toFixed(1));
+              shadow.setAttribute("opacity", "1");
+            }
           }
         }
 
@@ -6254,8 +6288,10 @@
         }
 
         if (tail) {
-          const tailSpeed = a.state === "rest" ? 1.8 : 3.6;
-          const tailSway = Math.sin(elapsedSec * tailSpeed) * 3.2;
+          const tailSway =
+            a.state === "walk"
+              ? Math.sin(a.walkPhase * 1.45) * 4.6
+              : Math.sin(elapsedSec * (a.state === "rest" ? 1.8 : 3.6)) * 3.2;
           tail.setAttribute(
             "d",
             `M21 -3 C29 ${1 + tailSway}, 32 ${11 + tailSway}, 26 15 C21 18, 18 12, 20 7`
@@ -6270,14 +6306,12 @@
         return;
       }
 
-      // 2) 턱시도 고양이 (tuxedo_cat)
+      // 2) 까만 고양이 (tuxedo_cat) — 하얀 낮잠 고양이와 동일한 발 숨김 + 바운스·까딱임·꼬리 살랑임
       if (id === "tuxedo_cat") {
         const visual = root.querySelector('[data-part="tuxedo-visual"]');
-        const legs = root.querySelector('[data-part="tuxedo-walk-legs"]');
+        const shadow = root.querySelector(".pet-contact-shadow");
         const groomPaw = root.querySelector('[data-part="tuxedo-groom-paw"]');
         const head = root.querySelector('[data-part="tuxedo-head"]');
-        const eyesOpen = root.querySelector('[data-part="tuxedo-eyes-open"]');
-        const eyesClosed = root.querySelector('[data-part="tuxedo-eyes-closed"]');
         const tail = root.querySelector('[data-part="tuxedo-tail"]');
         const zzz = root.querySelector('[data-part="tuxedo-zzz"]');
 
@@ -6295,28 +6329,34 @@
         }
 
         if (visual) {
-          visual.setAttribute("transform", `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
-        }
-
-        const isMovingLegs = a.state === "walk" || a.state === "jump_arc";
-        if (legs) {
-          if (isMovingLegs) {
-            legs.style.display = "block";
-            if (a.state === "walk") {
-              const s = Math.sin(a.walkPhase * 1.6) * 2.6;
-              root.querySelector('[data-part="tux-leg-fl"]')?.setAttribute("x2", String(-14 + s));
-              root.querySelector('[data-part="tux-leg-fr"]')?.setAttribute("x2", String(-8 - s));
-              root.querySelector('[data-part="tux-leg-bl"]')?.setAttribute("x2", String(10 - s));
-              root.querySelector('[data-part="tux-leg-br"]')?.setAttribute("x2", String(16 + s));
+          if (a.state === "walk") {
+            const stepWave = Math.sin(a.walkPhase * 1.45);
+            const lift = Math.abs(stepWave);
+            const bounceY = -lift * 2.2;
+            const tiltDeg = stepWave * 2.6;
+            const hopSx = sx * (1 - lift * 0.02);
+            const hopSy = sy * (1 + lift * 0.035);
+            visual.setAttribute(
+              "transform",
+              `translate(0, ${bounceY.toFixed(2)}) rotate(${tiltDeg.toFixed(2)}) scale(${hopSx.toFixed(3)}, ${hopSy.toFixed(3)})`
+            );
+            if (shadow) {
+              shadow.setAttribute("rx", (22 - lift * 2.4).toFixed(1));
+              shadow.setAttribute("opacity", (1 - lift * 0.25).toFixed(2));
             }
           } else {
-            legs.style.display = "none";
+            visual.setAttribute("transform", `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
+            if (shadow) {
+              const breathShadowRx = 22 + Math.sin(elapsedSec * 2.1) * 0.45;
+              shadow.setAttribute("rx", breathShadowRx.toFixed(1));
+              shadow.setAttribute("opacity", "1");
+            }
           }
         }
 
         // 앞발로 얼굴 닦기(그루밍) — window_cat과 동일하게 그루밍할 때만 표시
         if (groomPaw && head) {
-          if (!isMovingLegs && a.state === "play" && a.playType === 0) {
+          if (a.state === "play" && a.playType === 0) {
             groomPaw.style.display = "block";
             const rubY = -12 + Math.sin(elapsedSec * 12) * 2.5;
             groomPaw.setAttribute("cy", rubY.toFixed(1));
@@ -6327,12 +6367,11 @@
           }
         }
 
-        const shouldCloseEyes = a.state === "rest" || a.state === "react" || isBlink;
-        if (eyesOpen) eyesOpen.style.display = shouldCloseEyes ? "none" : "block";
-        if (eyesClosed) eyesClosed.style.display = shouldCloseEyes ? "block" : "none";
-
         if (tail) {
-          const sway = Math.sin(elapsedSec * (a.state === "rest" ? 1.8 : 3.6)) * 3.2;
+          const sway =
+            a.state === "walk"
+              ? Math.sin(a.walkPhase * 1.45) * 4.6
+              : Math.sin(elapsedSec * (a.state === "rest" ? 1.8 : 3.6)) * 3.2;
           tail.setAttribute("d", `M21 -3 C29 ${1 + sway}, 32 ${11 + sway}, 26 15 C21 18, 18 12, 20 7`);
         }
 
