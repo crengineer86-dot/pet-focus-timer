@@ -357,6 +357,21 @@
     "view_firefly_night"
   ];
 
+  // 어둠 모드 시 창밖 배경 명도 보정용 톤 분류 (밤·노을 테마는 본래 색감 100% 유지)
+  const NIGHT_OR_SUNSET_WINDOW_VIEWS = new Set([
+    "view_starry_night",
+    "view_firefly_night",
+    "view_autumn_sunset"
+  ]);
+  const TWILIGHT_WINDOW_VIEWS = new Set(["view_pink_dawn"]);
+
+  function getWindowViewTone(viewId) {
+    if (!viewId) return "none";
+    if (NIGHT_OR_SUNSET_WINDOW_VIEWS.has(viewId)) return "night";
+    if (TWILIGHT_WINDOW_VIEWS.has(viewId)) return "twilight";
+    return "day";
+  }
+
   function getActiveWindowViewFromPlaced(placedIds) {
     if (appStorage && typeof appStorage.getActiveWindowViewId === "function") {
       return appStorage.getActiveWindowViewId();
@@ -2518,12 +2533,18 @@
             <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
             <g id="darkness-mask-window" style="display:none;">
               <ellipse cx="190" cy="92" rx="116" ry="102" fill="url(#windowMaskGrad)" />
+              <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />
             </g>
             <g id="darkness-mask-ceiling">
               <polygon points="178,-8 202,-8 298,342 82,342" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
               <ellipse cx="190" cy="122" rx="156" ry="172" fill="url(#ceilingMaskRadialGrad)" opacity="0.88" />
             </g>
             <g id="darkness-mask-lamps"></g>
+          </mask>
+          <!-- 실내 조명 빛 번짐(Glow)에서 창문 안쪽 유리 영역을 완전히 제외하는 마스크 -->
+          <mask id="exclude-window-glow-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2400" height="2600">
+            <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
+            <rect id="glow-mask-window-cutout" x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" style="display:none;" />
           </mask>
         </defs>
 
@@ -2574,7 +2595,7 @@
         <g id="room-darkness-overlay" style="pointer-events:none;">
           <rect id="room-darkness-veil" x="-1000" y="-1000" width="2400" height="2600" fill="rgba(10, 9, 8, 0.91)" mask="url(#room-darkness-mask)" />
         </g>
-        <g id="room-warm-glow-overlay" style="pointer-events:none;">
+        <g id="room-warm-glow-overlay" mask="url(#exclude-window-glow-mask)" style="pointer-events:none;">
           <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
           <g id="ceiling-warm-cone-group" style="pointer-events:none;">
             <!-- 절제된 하향 앰버 확산광 (+16% 미세 확장 · 중심 흰색 핫스팟 제거) -->
@@ -2584,6 +2605,12 @@
             </g>
           </g>
           <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
+        </g>
+
+        <!-- 어둠 모드 시 창유리 프레임 안쪽 가장자리 1.5px 은은한 실내 불빛 반사 하이라이트 -->
+        <g id="window-indoor-rim-highlight" style="pointer-events:none; display:none;">
+          <rect x="123" y="${WINDOW_TOP_Y + 1}" width="134" height="134" fill="none" stroke="rgba(255, 206, 134, 0.34)" stroke-width="1.5" />
+          <line x1="123.5" y1="${WINDOW_TOP_Y + 1.5}" x2="256.5" y2="${WINDOW_TOP_Y + 1.5}" stroke="rgba(255, 224, 172, 0.42)" stroke-width="1.2" />
         </g>
 
         <!-- ================= [레이어 5: 중앙 기본 천장등 + 벽 스위치 (항상 어둠 막 위에서 터치 가능)] ================= -->
@@ -2668,6 +2695,8 @@
       const ceilingMask = this.svg.querySelector("#darkness-mask-ceiling");
       const ceilingCone = this.svg.querySelector("#ceiling-warm-cone-group");
       const windowMask = this.svg.querySelector("#darkness-mask-window");
+      const glowWindowCutout = this.svg.querySelector("#glow-mask-window-cutout");
+      const windowRimHighlight = this.svg.querySelector("#window-indoor-rim-highlight");
       const showCeiling = !this.roomLightsOn && this.ceilingLightOn;
       if (ceilingMask) {
         ceilingMask.style.display = showCeiling ? "inline" : "none";
@@ -2677,6 +2706,14 @@
       }
       if (windowMask) {
         windowMask.style.display = this.currentWindowViewId ? "inline" : "none";
+      }
+      if (glowWindowCutout) {
+        glowWindowCutout.style.display = this.currentWindowViewId ? "inline" : "none";
+      }
+      if (windowRimHighlight) {
+        const showRim = !this.roomLightsOn && Boolean(this.currentWindowViewId);
+        windowRimHighlight.style.display = showRim ? "inline" : "none";
+        windowRimHighlight.style.opacity = showCeiling ? "1" : "0.45";
       }
 
       const maskLampsGroup = this.svg.querySelector("#darkness-mask-lamps");
@@ -3623,6 +3660,7 @@
       if (this.currentWindowViewId !== activeViewId || (darkGlowLayer && !darkGlowLayer.innerHTML)) {
         this.currentWindowViewId = activeViewId;
         if (viewLayer) {
+          viewLayer.setAttribute("data-view-tone", getWindowViewTone(activeViewId));
           viewLayer.innerHTML = activeViewId
             ? getWindowViewSVGMarkup(activeViewId, "main_", true)
             : "";
@@ -7084,17 +7122,47 @@
       darkMaskDef = `
         <mask id="${idPrefix}staticDarkMask" maskUnits="userSpaceOnUse" x="-260" y="-120" width="900" height="720">
           <rect x="-260" y="-120" width="900" height="720" fill="#FFFFFF" />
-          ${activeViewId ? `<ellipse cx="190" cy="92" rx="116" ry="102" fill="url(#${idPrefix}windowMaskGrad)" />` : ""}
+          ${
+            activeViewId
+              ? `<ellipse cx="190" cy="92" rx="116" ry="102" fill="url(#${idPrefix}windowMaskGrad)" />
+                 <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />`
+              : ""
+          }
           ${ceilingMaskMarkup}
           ${lampMaskParts.join("")}
         </mask>
+        <mask id="${idPrefix}excludeWindowGlowMask" maskUnits="userSpaceOnUse" x="-260" y="-120" width="900" height="720">
+          <rect x="-260" y="-120" width="900" height="720" fill="#FFFFFF" />
+          ${activeViewId ? `<rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />` : ""}
+        </mask>
       `;
+      const staticRimMarkup = activeViewId
+        ? `
+          <g opacity="${ceilingLightOn ? "1" : "0.45"}">
+            <rect x="123" y="${WINDOW_TOP_Y + 1}" width="134" height="134" fill="none" stroke="rgba(255, 206, 134, 0.34)" stroke-width="1.5" />
+            <line x1="123.5" y1="${WINDOW_TOP_Y + 1.5}" x2="256.5" y2="${WINDOW_TOP_Y + 1.5}" stroke="rgba(255, 224, 172, 0.42)" stroke-width="1.2" />
+          </g>
+        `
+        : "";
       darkOverlayMarkup = `
         <rect x="-260" y="-120" width="900" height="720" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticDarkMask)" />
-        ${ceilingWarmMarkup}
-        <g style="mix-blend-mode:screen;">${lampGlowParts.join("")}</g>
+        <g mask="url(#${idPrefix}excludeWindowGlowMask)">
+          ${ceilingWarmMarkup}
+          <g style="mix-blend-mode:screen;">${lampGlowParts.join("")}</g>
+        </g>
+        ${staticRimMarkup}
       `;
     }
+
+    const staticWindowTone = getWindowViewTone(activeViewId);
+    const staticWindowFilter =
+      isDarkMode && activeViewId
+        ? staticWindowTone === "day"
+          ? ' style="filter:brightness(0.82) contrast(1.03);"'
+          : staticWindowTone === "twilight"
+            ? ' style="filter:brightness(0.92) contrast(1.02);"'
+            : ""
+        : "";
 
     return `
       <defs>
@@ -7104,7 +7172,7 @@
         </clipPath>
         ${darkMaskDef}
       </defs>
-      <g clip-path="url(#${idPrefix}windowGlassClip)">
+      <g clip-path="url(#${idPrefix}windowGlassClip)"${staticWindowFilter}>
         ${activeViewId ? getWindowViewSVGMarkup(activeViewId, idPrefix, true) : ""}
       </g>
       <g>

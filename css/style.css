@@ -4405,6 +4405,23 @@ body.room-lights-off #room-warm-glow-overlay {
   opacity: 1;
 }
 
+/* 어둠 모드 시 창밖 배경 명도 보정 (뿌연 막 없이 밝은 낮 테마만 은은히 톤 다운, 밤·노을은 선명도 유지) */
+#window-view-layer {
+  transition: filter 0.42s ease;
+}
+
+body.room-lights-off #window-view-layer[data-view-tone="day"] {
+  filter: brightness(0.82) contrast(1.03);
+}
+
+body.room-lights-off #window-view-layer[data-view-tone="twilight"] {
+  filter: brightness(0.92) contrast(1.02);
+}
+
+body.room-lights-off #window-view-layer[data-view-tone="night"] {
+  filter: none;
+}
+
 #ceiling-warm-cone-group {
   transition: opacity 0.4s ease;
   mix-blend-mode: screen;
