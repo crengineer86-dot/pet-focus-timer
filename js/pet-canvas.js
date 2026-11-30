@@ -990,6 +990,13 @@
       <filter id="${prefix}ambientGlowFeather" x="-40%" y="-40%" width="180%" height="180%">
         <feGaussianBlur stdDeviation="9" />
       </filter>
+      <!-- 천장등 전선 위쪽 자연스러운 페이드아웃 그라데이션 (상단 UI 영역 침범 방지) -->
+      <linearGradient id="${prefix}ceilingWireFadeGrad" gradientUnits="userSpaceOnUse" x1="190" y1="-72" x2="190" y2="-25">
+        <stop offset="0%" stop-color="#1F1E1D" stop-opacity="0"/>
+        <stop offset="32%" stop-color="#1F1E1D" stop-opacity="0.42"/>
+        <stop offset="76%" stop-color="#1F1E1D" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#1F1E1D" stop-opacity="1"/>
+      </linearGradient>
       <radialGradient id="${prefix}sunbeamGrad" cx="50%" cy="30%" r="60%">
         <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.6"/>
         <stop offset="100%" stop-color="#FEF9F1" stop-opacity="0"/>
@@ -1051,20 +1058,21 @@
   }
 
   function getCeilingPendantLightMarkup() {
-    // 창문 정중앙 최상단(cx=190)에 배치된 미니멀 펜던트 기본 천장등 (당김줄 없음 · 어둠 모드 시 개별 ON/OFF)
+    // 창문 정중앙 위쪽 여유 공간(cx=190, y=-22~-9)에 배치된 미니멀 펜던트 기본 천장등
+    // 상단 UI 영역을 침범하지 않도록 등 본체 위로 약 47유닛(~50px)만 올라가며 위쪽으로 자연스럽게 페이드아웃
     const cx = 190;
     return `
-      <!-- 천장 연결 얇은 전선 (클릭 히트박스에 영향을 주지 않도록 분리) -->
-      <line id="ceiling-pendant-wire" class="ceiling-stroke" x1="${cx}" y1="${VIEWBOX_MIN_Y - 320}" x2="${cx}" y2="-13" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" style="pointer-events:none;" />
+      <!-- 천장 연결 짧은 페이드 전선 (클릭 히트박스에 영향을 주지 않도록 분리) -->
+      <line id="ceiling-pendant-wire" x1="${cx}" y1="-72" x2="${cx}" y2="-25" stroke="url(#ceilingWireFadeGrad)" stroke-width="1.45" stroke-linecap="round" style="pointer-events:none;" />
       <g id="ceiling-pendant-light" role="button" tabindex="0" aria-label="중앙 천장등 켜기/끄기" aria-pressed="true" style="cursor:pointer; touch-action:none; pointer-events:auto; outline:none; -webkit-tap-highlight-color:transparent;">
         <!-- 소켓 캡 -->
-        <rect class="ceiling-stroke ceiling-cap-fill" x="${cx - 3.5}" y="-14" width="7" height="4.2" rx="1.5" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.35" />
+        <rect class="ceiling-stroke ceiling-cap-fill" x="${cx - 3.5}" y="-26" width="7" height="4.2" rx="1.5" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.35" />
         <!-- 전구 알 -->
-        <circle class="ceiling-stroke ceiling-bulb-fill" cx="${cx}" cy="4.2" r="3.5" fill="#FFF2C2" stroke="#1F1E1D" stroke-width="1.25" />
+        <circle class="ceiling-stroke ceiling-bulb-fill" cx="${cx}" cy="-7.8" r="3.5" fill="#FFF2C2" stroke="#1F1E1D" stroke-width="1.25" />
         <!-- 미니멀 돔 갓 -->
-        <path class="ceiling-stroke ceiling-shade-fill" d="M${cx - 14.5} 3 C${cx - 14.5} -6.5, ${cx - 7.8} -10, ${cx} -10 C${cx + 7.8} -10, ${cx + 14.5} -6.5, ${cx + 14.5} 3 Z" fill="#FFF7E4" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+        <path class="ceiling-stroke ceiling-shade-fill" d="M${cx - 14.5} -9 C${cx - 14.5} -18.5, ${cx - 7.8} -22, ${cx} -22 C${cx + 7.8} -22, ${cx + 14.5} -18.5, ${cx + 14.5} -9 Z" fill="#FFF7E4" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
         <!-- 터치 편의를 위한 투명 히트 영역 -->
-        <rect x="${cx - 24}" y="-20" width="48" height="34" fill="transparent" />
+        <rect x="${cx - 24}" y="-34" width="48" height="36" fill="transparent" />
       </g>
     `;
   }
@@ -1969,8 +1977,8 @@
               <ellipse cx="190" cy="92" rx="116" ry="102" fill="url(#windowMaskGrad)" />
             </g>
             <g id="darkness-mask-ceiling">
-              <polygon points="176,4 204,4 376,448 4,448" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
-              <ellipse cx="190" cy="176" rx="262" ry="286" fill="url(#ceilingMaskRadialGrad)" opacity="0.86" />
+              <polygon points="176,-8 204,-8 378,448 2,448" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+              <ellipse cx="190" cy="170" rx="262" ry="292" fill="url(#ceilingMaskRadialGrad)" opacity="0.86" />
             </g>
             <g id="darkness-mask-lamps"></g>
           </mask>
@@ -2025,11 +2033,11 @@
           <g id="ceiling-warm-cone-group" style="pointer-events:none;">
             <!-- 1) 외곽 하향 확산광 (원뿔 + 부드러운 타원 확산) -->
             <g class="lamp-ambient-breathe">
-              <polygon points="176,4 204,4 364,434 16,434" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
-              <ellipse cx="190" cy="178" rx="236" ry="252" fill="url(#ceilingAmbientHaloGrad)" />
+              <polygon points="176,-8 204,-8 366,434 14,434" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
+              <ellipse cx="190" cy="172" rx="236" ry="258" fill="url(#ceilingAmbientHaloGrad)" />
             </g>
             <!-- 2) 전구 본체 코어 빛 -->
-            <ellipse cx="190" cy="8" rx="58" ry="42" fill="url(#ceilingBulbHaloGrad)" />
+            <ellipse cx="190" cy="-4" rx="58" ry="42" fill="url(#ceilingBulbHaloGrad)" />
           </g>
           <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
         </g>

@@ -4378,9 +4378,12 @@ body.room-lights-off .lamp-ambient-breathe {
 }
 
 /* 어둠 모드 + 중앙 천장등 ON (따뜻한 앰버/골드 무드등 점등) */
-body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-wire,
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-stroke {
   stroke: #1B1510;
+}
+
+body.room-lights-off #ceiling-pendant-wire {
+  opacity: 0.55;
 }
 
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-cap-fill {
@@ -4397,9 +4400,12 @@ body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-bul
 }
 
 /* 어둠 모드 + 중앙 천장등 OFF (딥 블랙 실루엣 · 상점 조명만 무드등 감성) */
-body.room-lights-off.ceiling-light-off #ceiling-pendant-wire,
 body.room-lights-off.ceiling-light-off #ceiling-pendant-light .ceiling-stroke {
   stroke: #0F0D0B;
+}
+
+body.room-lights-off.ceiling-light-off #ceiling-pendant-wire {
+  opacity: 0.32;
 }
 
 body.room-lights-off.ceiling-light-off #ceiling-pendant-light .ceiling-cap-fill {
