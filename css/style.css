@@ -1418,16 +1418,17 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.22rem;
+  gap: 0.24rem;
   flex: 0 1 auto;
   min-width: 0;
+  height: 2rem;
+  padding: 0 0.5rem;
   white-space: nowrap;
-  padding: 0.48rem 0.46rem;
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1;
+  letter-spacing: -0.02em;
   background-color: var(--bg-card-soft);
   color: var(--ink-muted);
   border: 1px solid transparent;
@@ -1435,9 +1436,21 @@ button {
 }
 
 .cat-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 0.76rem;
   line-height: 1;
   flex-shrink: 0;
+  transform: translateY(-0.5px);
+}
+
+.cat-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transform: translateY(0.5px);
 }
 
 .cat-tab.active {
@@ -1446,9 +1459,12 @@ button {
 }
 
 .tab-cnt {
+  display: inline-flex;
+  align-items: center;
   font-size: 0.65rem;
+  line-height: 1;
   opacity: 0.9;
-  margin-left: 0.04rem;
+  transform: translateY(0.5px);
 }
 
 .collection-header-row {
