@@ -1078,9 +1078,9 @@
   }
 
   function getWallSwitchMarkup() {
-    // 창문 우측 여유 벽면(x=277, y=124)의 미니멀 똑딱이 벽 스위치 (거실 전체 밝음/어둠 전환)
-    const sx = 277;
-    const sy = 124;
+    // 집중 보상 배지 바로 아래 좌측 상단 벽면 여백(x=44, y=-34)의 미니멀 똑딱이 벽 스위치
+    const sx = 44;
+    const sy = -34;
     return `
       <g id="room-wall-switch" role="button" tabindex="0" aria-label="거실 조명 벽 스위치" aria-pressed="true" style="cursor:pointer; touch-action:none; pointer-events:auto; outline:none; -webkit-tap-highlight-color:transparent;">
         <!-- 스위치 외곽 플레이트 -->
