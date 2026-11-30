@@ -21,10 +21,10 @@
   const WINDOW_SILL_Y = 160;
   const FLOOR_MIN_Y = 188;
 
-  // 거실 우측 창틀(2층) ↔ 바닥(1층) 연결 고정 원목 사다리 좌표
+  // 거실 우측 창틀(2층) ↔ 바닥(1층) 연결 고정 원목 사다리 좌표 (기존 대비 약 57% 콤팩트 길이)
   const LADDER_X = 291;
   const LADDER_TOP_Y = WINDOW_SILL_Y; // 160
-  const LADDER_BOTTOM_Y = 248;
+  const LADDER_BOTTOM_Y = 210;
 
   // 소등 시 어둠 오버레이 속에서 따뜻한 원형 발광을 연출하는 상점 조명 소품
   const LAMP_ITEM_IDS = new Set([
@@ -1022,7 +1022,7 @@
     const xL = LADDER_X - 8.5; // 282.5
     const xR = LADDER_X + 8.5; // 299.5
     const topFlushY = LADDER_TOP_Y + 0.8;
-    const rungsY = [176, 193, 210, 227, 241];
+    const rungsY = [174, 188, 202];
     const rungsHtml = rungsY
       .map(
         (ry) =>
