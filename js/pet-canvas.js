@@ -21,8 +21,8 @@
   const WINDOW_SILL_Y = 160;
   const FLOOR_MIN_Y = 188;
 
-  // 거실 우측 창틀(2층) ↔ 바닥(1층) 연결 고정 원목 사다리 좌표 (기존 대비 약 57% 콤팩트 길이)
-  const LADDER_X = 291;
+  // 창문 오른쪽 세로 프레임(x=258) 바로 바깥쪽(6px 간격)에 맞춘 고정 원목 사다리 좌표 (3칸 콤팩트)
+  const LADDER_X = 274;
   const LADDER_TOP_Y = WINDOW_SILL_Y; // 160
   const LADDER_BOTTOM_Y = 210;
 
@@ -1019,8 +1019,8 @@
   function getFixedWoodenLadderMarkup() {
     // 거실 우측 1층 바닥(y=248)과 2층 창틀 가로선(y=160)을 잇는 미니멀 선화 원목 사다리
     // 상단 기둥이 선반 가로선(y=160) 위로 튀어나오지 않도록 선반 아래에 깔끔하게 맞물림 마감
-    const xL = LADDER_X - 8.5; // 282.5
-    const xR = LADDER_X + 8.5; // 299.5
+    const xL = LADDER_X - 8.5; // 265.5 (외곽선 264, 창틀 우측 258과 6px 간격)
+    const xR = LADDER_X + 8.5; // 282.5
     const topFlushY = LADDER_TOP_Y + 0.8;
     const rungsY = [174, 188, 202];
     const rungsHtml = rungsY
