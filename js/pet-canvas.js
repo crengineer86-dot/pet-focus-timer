@@ -101,21 +101,26 @@
     }
   };
 
-  // 동물별 이동/휴식 영역 분류
-  const GROUND_ONLY_PETS = new Set([
+  // 동물별 이동/휴식 영역 4그룹 분류
+  // 1) 바닥 전용 고정: 거북이 (사다리·창틀 선반·창문 위 절대 진입 금지)
+  const FLOOR_ONLY_PETS = new Set(["little_turtle"]);
+  // 2) 지상 + 사다리↔창틀 선반 그룹: 강아지, 웰시코기, 토끼, 햄스터, 고슴도치
+  const GROUND_LADDER_PETS = new Set([
     "living_room_dog",
     "welsh_corgi",
     "white_rabbit",
-    "little_turtle",
+    "hamster_friend",
     "hedgehog_friend"
   ]);
+  // 3) 고양이 그룹: 바닥 + 사다리/창틀 선반 + 점프로 창문 중간 가로대·상단 프레임·캣타워
   const CLIMBER_PETS = new Set([
     "window_cat",
-    "tuxedo_cat",
-    "hamster_friend"
+    "tuxedo_cat"
   ]);
+  // 4) 비행 그룹: 왕관앵무 (횃대·벽면 나뭇가지·창문 상단/중간 프레임 등 높은 곳 위주)
   const ALL_LIVING_PETS = new Set([
-    ...GROUND_ONLY_PETS,
+    ...FLOOR_ONLY_PETS,
+    ...GROUND_LADDER_PETS,
     ...CLIMBER_PETS,
     "cockatiel_bird"
   ]);
@@ -3099,11 +3104,13 @@
       let y = clamped.y;
       let snappedBar = null;
 
-      if (itemId && SILL_SNAP_ENABLED_ITEMS.has(itemId)) {
+      if (itemId && SILL_SNAP_ENABLED_ITEMS.has(itemId) && !FLOOR_ONLY_PETS.has(itemId)) {
         const bottomOffset = ITEM_BOTTOM_OFFSET[itemId] || 0;
         const objectBottomY = y + bottomOffset;
+        const sillOnly = GROUND_LADDER_PETS.has(itemId);
 
         for (const bar of WINDOW_HORIZONTAL_BARS) {
+          if (sillOnly && bar.y !== WINDOW_SILL_Y) continue;
           if (
             x >= bar.minX &&
             x <= bar.maxX &&
@@ -3187,12 +3194,12 @@
       const cushionPos = hasCushion ? this.getCurrentItemPosition("beige_cushion") : null;
 
       // -----------------------------------------------------------------------
-      // [1] 지상 전용 동물 (강아지, 웰시코기, 토끼, 거북이, 고슴도치):
-      //     창틀 선 아래 바닥 영역과 베이지 방석 위에서만 착지·휴식 허용
+      // [1-A] 바닥 전용 고정 동물 (거북이):
+      //       사다리·창틀 선반·창문 위로 절대 올라가지 않고 거실 바닥 및 바닥 방석 위에서만 이동·휴식
       // -----------------------------------------------------------------------
-      if (GROUND_ONLY_PETS.has(itemId)) {
+      if (FLOOR_ONLY_PETS.has(itemId)) {
         if (cushionPos && cushionPos.y >= 168) {
-          const cushY = itemId === "living_room_dog" ? cushionPos.y - 10 : cushionPos.y - 2;
+          const cushY = cushionPos.y - 2;
           const cushX = Math.max(cushionPos.x - 22, Math.min(cushionPos.x + 22, clamped.x));
           if (Math.hypot(clamped.x - cushX, clamped.y - cushY) <= 36) {
             return { x: cushX, y: cushY };
@@ -3200,6 +3207,46 @@
         }
         const floorY = Math.max(minFloorAnchorY, Math.min(maxFloorAnchorY, clamped.y));
         return this.clampPositionForItem(clamped.x, floorY, itemId);
+      }
+
+      // -----------------------------------------------------------------------
+      // [1-B] 지상 + 사다리↔창틀 선반 그룹 (강아지, 웰시코기, 토끼, 햄스터, 고슴도치):
+      //       거실 바닥·방석(및 햄스터 쳇바퀴) + 창틀 선반(WINDOW_SILL_Y) 라인에서만 안정적으로 안착
+      // -----------------------------------------------------------------------
+      if (GROUND_LADDER_PETS.has(itemId)) {
+        const candidates = [];
+        const sillBar = WINDOW_HORIZONTAL_BARS.find((b) => b.y === WINDOW_SILL_Y);
+        if (sillBar) {
+          const sx = Math.max(sillBar.walkMinX, Math.min(sillBar.walkMaxX, clamped.x));
+          candidates.push({ x: sx, y: WINDOW_SILL_Y - bottomOffset });
+        }
+        if (itemId === "hamster_friend" && this.placedItems.has("hamster_wheel")) {
+          this.getAllPlacedInstancesOf("hamster_wheel").forEach((wp) => {
+            if (Math.hypot(clamped.x - wp.x, clamped.y - (wp.y - 13)) <= 32) {
+              candidates.push({ x: wp.x, y: wp.y - 13 });
+            }
+          });
+        }
+        if (cushionPos && cushionPos.y >= 168) {
+          const cushY = itemId === "living_room_dog" ? cushionPos.y - 10 : cushionPos.y - 2;
+          const cushX = Math.max(cushionPos.x - 22, Math.min(cushionPos.x + 22, clamped.x));
+          if (Math.hypot(clamped.x - cushX, clamped.y - cushY) <= 36) {
+            candidates.push({ x: cushX, y: cushY });
+          }
+        }
+        const floorY = Math.max(minFloorAnchorY, Math.min(maxFloorAnchorY, clamped.y));
+        candidates.push({ x: clamped.x, y: floorY });
+
+        let best = candidates[0];
+        let bestDist = Infinity;
+        for (const c of candidates) {
+          const d = Math.hypot(c.x - clamped.x, c.y - clamped.y);
+          if (d < bestDist) {
+            bestDist = d;
+            best = c;
+          }
+        }
+        return this.clampPositionForItem(best.x, best.y, itemId);
       }
 
       // -----------------------------------------------------------------------
@@ -4876,8 +4923,12 @@
       const bounds = this.getStageSvgBounds();
       const btn = this.getFocusButtonSvgMetrics();
       const bottomOffset = ITEM_BOTTOM_OFFSET[itemId] || 0;
-      const allowWindowBar = CLIMBER_PETS.has(itemId) || GROUND_ONLY_PETS.has(itemId) || itemId === "cockatiel_bird";
-      const curBar = allowWindowBar ? this.getCurrentWindowBar(curX, curY, itemId) : null;
+      const allowWindowBar =
+        !FLOOR_ONLY_PETS.has(itemId) &&
+        (CLIMBER_PETS.has(itemId) || GROUND_LADDER_PETS.has(itemId) || itemId === "cockatiel_bird");
+      const rawBar = allowWindowBar ? this.getCurrentWindowBar(curX, curY, itemId) : null;
+      const curBar =
+        rawBar && GROUND_LADDER_PETS.has(itemId) && rawBar.y !== WINDOW_SILL_Y ? null : rawBar;
 
       if (curBar) {
         // 현재 있는 4각 창틀 가로 선 위를 따라 좌우로만 보행 (바닥면이 창틀 선에 정확히 맞닿음)
@@ -4907,6 +4958,16 @@
       const curY = isDog ? entity.baseY : entity.y;
       const sillY = WINDOW_SILL_Y - bottomOffset;
       const ladderFootY = LADDER_BOTTOM_Y - bottomOffset;
+
+      // 거북이(FLOOR_ONLY_PETS)는 사다리·창틀 진입 불가 → 항상 바닥 내 직접 보행
+      if (FLOOR_ONLY_PETS.has(itemId)) {
+        const minFloorY = FLOOR_MIN_Y - bottomOffset;
+        const safeY = Math.max(minFloorY, targetY);
+        entity.pathQueue = [{ mode: "walk", x: targetX, y: safeY }];
+        entity.finalActionAfterPath = finalAction;
+        this.advanceEntityPath(entity, isDog);
+        return;
+      }
 
       const curIsUpper = curY + bottomOffset <= WINDOW_SILL_Y + 12;
       const targetIsUpper = targetY + bottomOffset <= WINDOW_SILL_Y + 12;
@@ -5176,18 +5237,16 @@
           });
 
           let rawPick = null;
-          if (specialPerches.length > 0 && Math.random() < 0.68) {
+          if (specialPerches.length > 0 && Math.random() < 0.74) {
             rawPick = this.pickAvailableTargetSpot(specialPerches, a, 16);
           } else {
-            // 4각 창문 맨 윗틀(y=24) 비중을 높이고, 중간 창살(y=92)·아래 창틀(y=160)까지 발끝 정확히 맞춤 (허공/버튼 좌표 제거)
+            // 비행 그룹(앵무새): 횃대·벽면 나뭇가지·창문 상단 프레임(WINDOW_TOP_Y)·중간 가로대(WINDOW_MID_Y) 등 높은 곳 위주 비행 착지
             const flySpots = [
-              { x: 152, y: WINDOW_TOP_Y - birdFootOffset },
+              { x: 148, y: WINDOW_TOP_Y - birdFootOffset },
               { x: 190, y: WINDOW_TOP_Y - birdFootOffset },
-              { x: 228, y: WINDOW_TOP_Y - birdFootOffset },
+              { x: 232, y: WINDOW_TOP_Y - birdFootOffset },
               { x: 156, y: WINDOW_MID_Y - birdFootOffset },
-              { x: 224, y: WINDOW_MID_Y - birdFootOffset },
-              { x: 82, y: WINDOW_SILL_Y - birdFootOffset },
-              { x: 296, y: WINDOW_SILL_Y - birdFootOffset }
+              { x: 224, y: WINDOW_MID_Y - birdFootOffset }
             ];
             specialPerches.forEach((sp) => flySpots.push(sp));
             rawPick = flySpots[Math.floor(Math.random() * flySpots.length)];
@@ -5419,65 +5478,36 @@
           return;
         }
 
-        // 1층 바닥 ↔ 2층 창틀(사다리 경로) 및 창틀 내부 오르내리기
-        if (roll >= 0.44 && roll < 0.56) {
-          const curBar = this.getCurrentWindowBar(a.x, a.y, itemId);
-          let candidates = [];
-          if (curBar) {
-            if (curBar.y === WINDOW_TOP_Y) {
-              candidates = [
-                { x: 156, y: WINDOW_MID_Y - hamOffset },
-                { x: 224, y: WINDOW_MID_Y - hamOffset }
-              ];
-            } else if (curBar.y === WINDOW_MID_Y) {
-              candidates = [
-                { x: 190, y: WINDOW_TOP_Y - hamOffset },
-                { x: 156, y: WINDOW_SILL_Y - hamOffset },
-                { x: 224, y: WINDOW_SILL_Y - hamOffset }
-              ];
-            } else {
-              candidates = [
-                { x: 156, y: WINDOW_MID_Y - hamOffset },
-                { x: 224, y: WINDOW_MID_Y - hamOffset },
-                { x: Math.max(70, Math.min(260, 80 + Math.random() * 180)), y: 248 }
-              ];
-            }
+        // 1층 바닥 ↔ 2층 창틀 선반(WINDOW_SILL_Y)만 사다리를 통해 이동 (창문 중간·상단 프레임 제외)
+        if (roll >= 0.44 && roll < 0.58) {
+          const hamOnSill = a.y + hamOffset <= WINDOW_SILL_Y + 12;
+          if (hamOnSill) {
+            const floorTarget = this.clampPositionForItem(
+              Math.max(70, Math.min(280, 76 + Math.random() * 200)),
+              248 + Math.random() * 64,
+              itemId
+            );
+            this.startLadderPath(a, itemId, floorTarget.x, floorTarget.y, null, false);
           } else {
-            candidates = [
-              { x: 105, y: WINDOW_SILL_Y - hamOffset },
-              { x: 156, y: WINDOW_SILL_Y - hamOffset },
-              { x: 224, y: WINDOW_SILL_Y - hamOffset }
-            ];
-          }
-          const rawPick = candidates[Math.floor(Math.random() * candidates.length)];
-          const clamped = this.clampPositionForItem(rawPick.x, rawPick.y, itemId);
-          const curIsUpper = a.y + hamOffset <= WINDOW_SILL_Y + 12;
-          const targetIsUpper = clamped.y + hamOffset <= WINDOW_SILL_Y + 12;
-          if (curIsUpper !== targetIsUpper) {
-            this.startLadderPath(a, itemId, clamped.x, clamped.y, null, false);
-          } else {
-            a.pathQueue = [];
-            a.startX = a.x;
-            a.startY = a.y;
-            a.targetX = clamped.x;
-            a.targetY = clamped.y;
-            a.moveDir = clamped.x >= a.x ? 1 : -1;
-            a.nextActionAfterJump = null;
-            a.jumpProgress = 0;
-            a.jumpDuration = 0.42;
-            a.state = "jump_arc";
+            const sillSpots = [92, 156, 224, 290];
+            const pickX = sillSpots[Math.floor(Math.random() * sillSpots.length)];
+            const sillTarget = this.clampPositionForItem(
+              pickX,
+              WINDOW_SILL_Y - hamOffset,
+              itemId
+            );
+            this.startLadderPath(a, itemId, sillTarget.x, sillTarget.y, null, false);
           }
           return;
         }
       }
 
       // -----------------------------------------------------------------------
-      // [D] 지상 전용 보행 동물 (웰시코기, 햄스터, 거북이, 고슴도치, 토끼):
-      // 방석·소파·텐트(중복 배치 전 인스턴스 포함) 중 비어 있는 곳을 우선 선택해 낮잠(rest)
+      // [D] 지상 보행 동물 (지상+사다리 그룹 vs 바닥 전용 거북이):
+      //     - 거북이(FLOOR_ONLY_PETS)는 사다리/창틀 선반 절대 이용 금지
+      //     - 지상 그룹(웰시코기, 토끼, 햄스터, 고슴도치)은 사다리를 타고 2층 창틀 선반 ↔ 1층 바닥 왕복
       // -----------------------------------------------------------------------
-        // [D] 지상 보행 동물 (웰시코기, 햄스터, 거북이, 고슴도치, 토끼):
-        // 사다리를 통해 2층 창틀 구경 ↔ 1층 바닥 복귀도 자연스럽게 이동
-        if (GROUND_ONLY_PETS.has(itemId) && roll >= 0.28 && roll < 0.40) {
+        if (GROUND_LADDER_PETS.has(itemId) && !FLOOR_ONLY_PETS.has(itemId) && roll >= 0.28 && roll < 0.42) {
           const petBottomOffset = ITEM_BOTTOM_OFFSET[itemId] || 0;
           const petOnSill = a.y + petBottomOffset <= WINDOW_SILL_Y + 12;
           if (petOnSill) {
@@ -5488,7 +5518,7 @@
             );
             this.startLadderPath(a, itemId, floorTarget.x, floorTarget.y, null, false);
           } else {
-            const sillSpots = [86, 156, 224, 258];
+            const sillSpots = [86, 156, 224, 296];
             const pickX = sillSpots[Math.floor(Math.random() * sillSpots.length)];
             const sillTarget = this.clampPositionForItem(
               pickX,
@@ -7149,10 +7179,10 @@
       return clampPreviewItemPosition(pid, p.x, p.y);
     };
 
-    if (GROUND_ONLY_PETS.has(itemId)) {
+    if (FLOOR_ONLY_PETS.has(itemId)) {
       if (placedSet.has("beige_cushion")) {
         const cp = getStoredPreviewPos("beige_cushion", 190, 355);
-        const cy = itemId === "living_room_dog" ? cp.y - 10 : cp.y - 2;
+        const cy = cp.y - 2;
         const cx = Math.max(cp.x - 22, Math.min(cp.x + 22, clamped.x));
         if (cp.y >= 168 && Math.hypot(clamped.x - cx, clamped.y - cy) <= 36) {
           return { x: cx, y: cy };
@@ -7163,6 +7193,39 @@
         clamped.x,
         Math.max(minFloorY, Math.min(maxFloorY, clamped.y))
       );
+    }
+
+    if (GROUND_LADDER_PETS.has(itemId)) {
+      const candidates = [];
+      const sillBar = WINDOW_HORIZONTAL_BARS.find((b) => b.y === WINDOW_SILL_Y);
+      if (sillBar) {
+        candidates.push({
+          x: Math.max(sillBar.walkMinX, Math.min(sillBar.walkMaxX, clamped.x)),
+          y: WINDOW_SILL_Y - bottomOffset
+        });
+      }
+      if (placedSet.has("beige_cushion")) {
+        const cp = getStoredPreviewPos("beige_cushion", 190, 355);
+        const cy = itemId === "living_room_dog" ? cp.y - 10 : cp.y - 2;
+        const cx = Math.max(cp.x - 22, Math.min(cp.x + 22, clamped.x));
+        if (cp.y >= 168 && Math.hypot(clamped.x - cx, clamped.y - cy) <= 36) {
+          candidates.push({ x: cx, y: cy });
+        }
+      }
+      candidates.push({
+        x: clamped.x,
+        y: Math.max(minFloorY, Math.min(maxFloorY, clamped.y))
+      });
+      let best = candidates[0];
+      let bestDist = Infinity;
+      for (const c of candidates) {
+        const d = Math.hypot(c.x - clamped.x, c.y - clamped.y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = c;
+        }
+      }
+      return clampPreviewItemPosition(itemId, best.x, best.y);
     }
 
     if (itemId === "cockatiel_bird") {
