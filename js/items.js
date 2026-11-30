@@ -182,8 +182,8 @@
     },
     {
       id: "tuxedo_cat",
-      name: "말랑 치즈 고양이",
-      shortName: "치즈 고양이",
+      name: "새근새근 턱시도 고양이",
+      shortName: "턱시도 고양이",
       category: "pet",
       categoryLabel: "🐾 동물",
       zoneLabel: "반려동물",
@@ -193,34 +193,29 @@
       defaultPlaced: false,
       defaultPos: { x: 224, y: 160 },
       badge: "인기",
-      description: "살구빛 줄무늬가 귀여운 치즈냥",
-      reactionQuote: "골골골... 말랑한 식빵 굽고 있어요 🐱 (부스트 +5%)",
-      cardBg: "#FAF1E6",
+      description: "하얀 배와 차콜 털이 포근한 턱시도냥",
+      reactionQuote: "골골골... 턱시도 입고 새근새근 쉬고 있어요 🐱 (부스트 +5%)",
+      cardBg: "#F3F1EE",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 60)">
-            <path d="M18 -4 C27 -4, 30 -13, 25 -17" fill="none" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round"/>
-            <rect x="-20" y="-19" width="38" height="19" rx="9" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.8"/>
-            <path d="M-2 -18.5 C-1 -12, 2 -12, 3 -18.5 Z" fill="#F4C392"/>
-            <path d="M6 -18.5 C7 -11, 10 -11, 11 -18.5 Z" fill="#F4C392"/>
-            <path d="M13 -17 C15 -12, 17 -13, 17 -16 Z" fill="#F4C392"/>
-            <path d="M-12 0 C-12 -8.5, -3 -10, 2 0 Z" fill="#FFFDF9"/>
-            <ellipse cx="-10" cy="-1" rx="4.2" ry="2.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5"/>
-            <ellipse cx="-1" cy="-1" rx="4.2" ry="2.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5"/>
-            <g transform="translate(-8, -21)">
-              <circle cx="0" cy="0" r="10.4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75"/>
-              <path d="M-8.8 -5.5 L-10.8 -14.8 L-2.8 -8.8 Z" fill="#F6CCA2" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round"/>
-              <path d="M8.8 -5.5 L10.8 -14.8 L2.8 -8.8 Z" fill="#F6CCA2" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round"/>
-              <path d="M-5 -8.5 Q0 -3.5 5 -8.5" fill="#F4C392"/>
-              <line x1="0" y1="-9.5" x2="0" y2="-5.5" stroke="#D97736" stroke-width="1.4" stroke-linecap="round"/>
-              <line x1="-2.6" y1="-9" x2="-1.6" y2="-6" stroke="#D97736" stroke-width="1.3" stroke-linecap="round"/>
-              <line x1="2.6" y1="-9" x2="1.6" y2="-6" stroke="#D97736" stroke-width="1.3" stroke-linecap="round"/>
-              <circle cx="-3.8" cy="-1.6" r="1.4" fill="#1F1E1D"/>
-              <circle cx="3.8" cy="-1.6" r="1.4" fill="#1F1E1D"/>
-              <ellipse cx="-5.8" cy="1.2" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.85"/>
-              <ellipse cx="5.8" cy="1.2" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.85"/>
-              <polygon points="-1.5,0.6 1.5,0.6 0,2.2" fill="#E8845B"/>
-              <path d="M-2 2.8 Q0 4.3 2 2.8" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round"/>
+          <g transform="translate(50, 58)">
+            <path d="M21 -3 C29 1, 32 11, 26 15 C21 18, 18 12, 20 7" fill="none" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M-24 0 C-27 -16, -15 -26, 2 -25 C17 -24, 26 -14, 23 0 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M-14 0 C-14 -9, -1 -11, 10 -8 C15 -6, 17 -2, 16 0 Z" fill="#FEF9F1"/>
+            <ellipse cx="-14" cy="-1.2" rx="3.8" ry="2.1" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45"/>
+            <ellipse cx="-6.5" cy="-1.2" rx="3.6" ry="2.1" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45"/>
+            <g>
+              <path d="M-20 -20 L-23 -29 L-15 -23 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round"/>
+              <path d="M-10 -23 L-5 -30 L-3 -21 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round"/>
+              <path d="M-21.5 -8 C-24 -16, -19 -24, -11 -23 C-4 -23, -1 -16, -3 -8 C-5 -5, -19.5 -5, -21.5 -8 Z" fill="#3E3C3B" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-19 -8.5 C-18 -13.5, -14 -14.5, -12 -12 C-10 -14.5, -6 -13.5, -5 -8.5 C-7 -5.8, -17 -5.8, -19 -8.5 Z" fill="#FEF9F1"/>
+              <path d="M-18 -15.2 Q-15.5 -12.8 -13 -15.2" fill="none" stroke="#FEF9F1" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M-11 -15.2 Q-8.5 -12.8 -6 -15.2" fill="none" stroke="#FEF9F1" stroke-width="1.4" stroke-linecap="round"/>
+              <polygon points="-13.1,-11.5 -10.9,-11.5 -12,-10.2" fill="#F09E96"/>
+              <ellipse cx="-17.5" cy="-11.5" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.82"/>
+              <ellipse cx="-6.5" cy="-11.5" rx="2" ry="1.1" fill="#F2B8A2" opacity="0.82"/>
+              <line x1="-28" y1="-13" x2="-22.5" y2="-13" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="-27" y1="-10" x2="-22.5" y2="-10.5" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round"/>
             </g>
           </g>
         </svg>
@@ -292,8 +287,8 @@
     },
     {
       id: "welsh_corgi",
-      name: "총총걸음 웰시코기",
-      shortName: "웰시코기",
+      name: "뒤뚱뒤뚱 아기 오리",
+      shortName: "아기 오리",
       category: "pet",
       categoryLabel: "🐾 동물",
       zoneLabel: "반려동물",
@@ -303,27 +298,23 @@
       defaultPlaced: false,
       defaultPos: { x: 135, y: 350 },
       badge: "인기",
-      description: "짧은 다리로 총총 걷는 웰시코기",
-      reactionQuote: "멍! 물 한 잔 마실 시간! 🐶 (부스트 +5%)",
-      cardBg: "#F9EFE3",
+      description: "물갈퀴 발로 뒤뚱뒤뚱 걷는 포근한 아기 오리",
+      reactionQuote: "꽥꽥! 같이 천천히 집중해 봐요 🐥 (부스트 +5%)",
+      cardBg: "#FBF5DF",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(48, 58)">
-            <line x1="-15" y1="-6" x2="-16" y2="0" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="-9" y1="-6" x2="-9" y2="0" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="9" y1="-6" x2="9" y2="0" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="15" y1="-6" x2="16" y2="0" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round"/>
-            <rect x="-22" y="-19" width="40" height="14" rx="7" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.8"/>
-            <path d="M-22 -12 C-25 -15, -25 -9, -21 -8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M-17 -10 C-17 -15, -10 -15, -9 -6 L-20 -6 C-22 -7, -20 -10, -17 -10 Z" fill="#FEF9F1"/>
-            <g transform="translate(17, -21)">
-              <path d="M-7 -6 L-10 -17 L-1 -10 Z" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M5 -7 L10 -17 L1 -10 Z" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
-              <circle cx="0" cy="-2" r="10.5" fill="#F6E6CE" stroke="#1F1E1D" stroke-width="1.8"/>
-              <path d="M-2 -8 C3 -8, 8 -3, 8 2 C8 6, -1 7, -3 3 Z" fill="#FEF9F1"/>
-              <circle cx="3.5" cy="-3.5" r="1.5" fill="#1F1E1D"/>
-              <ellipse cx="10.5" cy="-1.5" rx="2.1" ry="1.5" fill="#1F1E1D"/>
-              <ellipse cx="2" cy="1" rx="2.2" ry="1.2" fill="#F2B8A2" opacity="0.8"/>
+          <g transform="translate(50, 58)">
+            <path d="M-6 0 L-8 3 M-10 3 L-4 3" stroke="#E08B43" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5 0 L6 3 M3 3 L9 3" stroke="#E08B43" stroke-width="2" stroke-linecap="round"/>
+            <path d="M-15 -7 C-19 -11, -18 -14, -13 -12 C-9 -17, 6 -18, 12 -11 C16 -5, 13 0, 2 0 C-9 0, -14 -2, -15 -7 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M-6 -10 C1 -11, 6 -7, 4 -3 C0 -1, -6 -3, -6 -10 Z" fill="#F5DA82" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round"/>
+            <g transform="translate(9, -20)">
+              <path d="M-1 -8.5 C-1 -12, 2 -12.5, 2.5 -9.5" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="8.8" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.75"/>
+              <path d="M7.8 -1.5 C12.8 -2.2, 14.2 0.2, 13.5 1.8 C12.5 3.4, 8.2 3.2, 7.2 1.8 Z" fill="#F0A054" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="3.2" cy="-1.6" r="1.45" fill="#1F1E1D"/>
+              <circle cx="2.8" cy="-2.1" r="0.45" fill="#FFFFFF"/>
+              <ellipse cx="1.2" cy="1.8" rx="2.1" ry="1.15" fill="#F2B8A2" opacity="0.85"/>
             </g>
           </g>
         </svg>
@@ -364,8 +355,8 @@
     },
     {
       id: "hedgehog_friend",
-      name: "동글동글 고슴도치",
-      shortName: "고슴도치",
+      name: "밤샘 아기 부엉이",
+      shortName: "아기 부엉이",
       category: "pet",
       categoryLabel: "🐾 동물",
       zoneLabel: "반려동물",
@@ -373,24 +364,32 @@
       boostPercent: 4,
       defaultOwned: false,
       defaultPlaced: false,
-      defaultPos: { x: 86, y: 365 },
+      defaultPos: { x: 224, y: 22.5 },
       badge: "동물 친구",
-      description: "아장아장 걷는 동글한 고슴도치",
-      reactionQuote: "따끔! 딴짓 금지야 🦔 (부스트 +4%)",
-      cardBg: "#F5EFE6",
+      description: "높은 창틀에서 밤새 함께 지켜주는 아기 부엉이",
+      reactionQuote: "부엉~ 오늘 집중도 응원할게요 🦉 (부스트 +4%)",
+      cardBg: "#F3EDE4",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 56)">
-            <line x1="-9" y1="-2" x2="-9" y2="0" stroke="#1F1E1D" stroke-width="1.9" stroke-linecap="round"/>
-            <line x1="6" y1="-2" x2="6" y2="0" stroke="#1F1E1D" stroke-width="1.9" stroke-linecap="round"/>
-            <path d="M-17 -2 L-20 -7 L-15 -10 L-17 -15 L-11 -16 L-11 -21 L-5 -19 L-2 -23 L3 -19 L8 -21 L9 -15 L14 -13 L11 -7 L18 -5 L12 -2 Z" fill="#E8DEC9" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="M5 -13 C12 -13, 18 -8, 20 -4 C16 -1, 7 -2, 4 -2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
-            <circle cx="13" cy="-7" r="1.3" fill="#1F1E1D"/>
-            <circle cx="20" cy="-4.5" r="1.6" fill="#1F1E1D"/>
-            <ellipse cx="11" cy="-4.5" rx="1.8" ry="1" fill="#F2B8A2" opacity="0.8"/>
-            <line x1="-8" y1="-12" x2="-5" y2="-14" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round"/>
-            <line x1="-2" y1="-14" x2="1" y2="-16" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round"/>
-            <line x1="-5" y1="-8" x2="-2" y2="-10" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round"/>
+          <g transform="translate(50, 58)">
+            <path d="M-4.5 0 L-5 2.5 M-6.5 2.2 L-3 2.2" stroke="#D89D52" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M4.5 0 L5 2.5 M3 2.2 L6.5 2.2" stroke="#D89D52" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M-11 -20 L-13 -28 L-6 -24 Z" fill="#CDB498" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M11 -20 L13 -28 L6 -24 Z" fill="#CDB498" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M-13.5 -9 C-14.5 -20, -8.5 -26.5, 0 -26.5 C8.5 -26.5, 14.5 -20, 13.5 -9 C12.8 -1.5, 7.5 0.5, 0 0.5 C-7.5 0.5, -12.8 -1.5, -13.5 -9 Z" fill="#D8C2A8" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M-8.5 -3.5 C-9.5 -10.5, -5.5 -14, 0 -14 C5.5 -14, 9.5 -10.5, 8.5 -3.5 C7.5 -0.2, -7.5 -0.2, -8.5 -3.5 Z" fill="#FEF9F1"/>
+            <path d="M-3.5 -9.5 Q-2 -8 -0.5 -9.5 M1 -9.5 Q2.5 -8 4 -9.5 M-1.5 -5.8 Q0 -4.3 1.5 -5.8" fill="none" stroke="#B69B7F" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M-13.2 -13 C-16.5 -9, -15.5 -3.5, -11.5 -2.5" fill="#C4AA8D" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round"/>
+            <path d="M13.2 -13 C16.5 -9, 15.5 -3.5, 11.5 -2.5" fill="#C4AA8D" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round"/>
+            <circle cx="-4.8" cy="-17.5" r="4.6" fill="#FAF2E4" stroke="#1F1E1D" stroke-width="1.4"/>
+            <circle cx="4.8" cy="-17.5" r="4.6" fill="#FAF2E4" stroke="#1F1E1D" stroke-width="1.4"/>
+            <circle cx="-4.6" cy="-17.5" r="1.8" fill="#1F1E1D"/>
+            <circle cx="-5.1" cy="-18.1" r="0.55" fill="#FFFFFF"/>
+            <circle cx="4.6" cy="-17.5" r="1.8" fill="#1F1E1D"/>
+            <circle cx="4.1" cy="-18.1" r="0.55" fill="#FFFFFF"/>
+            <polygon points="-2,-14.8 2,-14.8 0,-12.2" fill="#EBA64B" stroke="#1F1E1D" stroke-width="1.1" stroke-linejoin="round"/>
+            <ellipse cx="-8.2" cy="-13.6" rx="1.7" ry="0.95" fill="#F2B8A2" opacity="0.8"/>
+            <ellipse cx="8.2" cy="-13.6" rx="1.7" ry="0.95" fill="#F2B8A2" opacity="0.8"/>
           </g>
         </svg>
       `
@@ -693,8 +692,8 @@
     },
     {
       id: "yellow_duck_toy",
-      name: "노란 오리 삑삑이",
-      shortName: "오리 삑삑이",
+      name: "미니 곰돌이 애착 인형",
+      shortName: "미니 곰돌이",
       category: "pet_goods",
       categoryLabel: "🧸 펫 용품",
       zoneLabel: "펫 용품",
@@ -703,18 +702,31 @@
       defaultOwned: false,
       defaultPlaced: false,
       defaultPos: { x: 162, y: 160 },
-      badge: "장난감",
-      description: "누르면 삑삑 소리 나는 귀여운 오리",
-      reactionQuote: "삑삑! 말랑말랑 귀여운 노란 오리 장난감 🐤 (부스트 +2%)",
-      cardBg: "#FAF2DC",
+      badge: "애착인형",
+      description: "포근하게 품에 쏙 안기는 미니 곰돌이 인형",
+      reactionQuote: "폭신폭신~ 포근한 미니 곰돌이 애착 인형 🧸 (부스트 +2%)",
+      cardBg: "#F6EFE5",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 56)">
-            <path d="M-11 0 C-14 0, -16 -9, -9 -12 C-3 -13, 8 -13, 12 -8 C15 -4, 12 0, 8 0 Z" fill="#F9E07F" stroke="#1F1E1D" stroke-width="1.85" stroke-linejoin="round"/>
-            <circle cx="5" cy="-15.5" r="7" fill="#F9E07F" stroke="#1F1E1D" stroke-width="1.85"/>
-            <circle cx="7.2" cy="-17" r="1.35" fill="#1F1E1D"/>
-            <path d="M11.5 -16 L16.5 -14.5 L11.5 -13 Z" fill="#E8845B" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M-5 -6 C-1 -8, 4 -7, 3 -4" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
+          <g transform="translate(50, 60)">
+            <circle cx="-8.5" cy="-28.5" r="3.8" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.65"/>
+            <circle cx="-8.5" cy="-28.5" r="1.7" fill="#F2E2CE"/>
+            <circle cx="8.5" cy="-28.5" r="3.8" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.65"/>
+            <circle cx="8.5" cy="-28.5" r="1.7" fill="#F2E2CE"/>
+            <ellipse cx="-8.5" cy="-3.2" rx="4.2" ry="3.2" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.6"/>
+            <ellipse cx="8.5" cy="-3.2" rx="4.2" ry="3.2" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.6"/>
+            <path d="M-9 -14 C-11 -6, -8 0, 0 0 C8 0, 11 -6, 9 -14 Z" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
+            <ellipse cx="0" cy="-6.5" rx="4.6" ry="4.2" fill="#F4E7D7"/>
+            <path d="M-9.5 -12.5 C-13.5 -10.5, -13.5 -6, -9.5 -6.5" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round"/>
+            <path d="M9.5 -12.5 C13.5 -10.5, 13.5 -6, 9.5 -6.5" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round"/>
+            <circle cx="0" cy="-22" r="9.4" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.7"/>
+            <ellipse cx="0" cy="-19" rx="4.2" ry="3.1" fill="#F7EDE0"/>
+            <circle cx="-3.6" cy="-23.2" r="1.25" fill="#1F1E1D"/>
+            <circle cx="3.6" cy="-23.2" r="1.25" fill="#1F1E1D"/>
+            <ellipse cx="0" cy="-20.2" rx="1.5" ry="1.05" fill="#1F1E1D"/>
+            <path d="M-1.8 -18 Q0 -16.6 1.8 -18" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round"/>
+            <ellipse cx="-5.6" cy="-20.4" rx="1.6" ry="0.9" fill="#F2B8A2" opacity="0.8"/>
+            <ellipse cx="5.6" cy="-20.4" rx="1.6" ry="0.9" fill="#F2B8A2" opacity="0.8"/>
           </g>
         </svg>
       `
@@ -896,8 +908,8 @@
     },
     {
       id: "starlight_garland",
-      name: "별빛 가랜드 조명",
-      shortName: "별빛 가랜드",
+      name: "빈티지 캠핑 랜턴",
+      shortName: "캠핑 랜턴",
       category: "furniture",
       categoryLabel: "💡 가구·조명",
       zoneLabel: "가구·조명",
@@ -905,25 +917,24 @@
       boostPercent: 4,
       defaultOwned: false,
       defaultPlaced: false,
-      defaultPos: { x: 190, y: -8 },
-      badge: "줄조명",
-      description: "반짝반짝 감성을 더하는 줄조명",
-      reactionQuote: "별빛 가랜드 전구들이 반짝반짝 빛나요 ✨ (부스트 +4%)",
+      defaultPos: { x: 310, y: 365 },
+      badge: "무드등",
+      description: "따뜻한 심지 불빛이 아늑한 클래식 캠핑 랜턴",
+      reactionQuote: "빈티지 캠핑 랜턴에 따뜻한 호롱 불빛이 켜졌어요 🏮 (부스트 +4%)",
       cardBg: "#FAF1E1",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 32)">
-            <path d="M-36 -6 Q0 10 36 -6" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round"/>
-            <circle cx="-36" cy="-6" r="2" fill="#1F1E1D"/>
-            <circle cx="36" cy="-6" r="2" fill="#1F1E1D"/>
-            <line x1="-22" y1="-1" x2="-22" y2="6" stroke="#1F1E1D" stroke-width="1.3"/>
-            <line x1="-8" y1="2" x2="-8" y2="10" stroke="#1F1E1D" stroke-width="1.3"/>
-            <line x1="8" y1="2" x2="8" y2="10" stroke="#1F1E1D" stroke-width="1.3"/>
-            <line x1="22" y1="-1" x2="22" y2="6" stroke="#1F1E1D" stroke-width="1.3"/>
-            <circle cx="-22" cy="9" r="3.4" fill="#FFE688" stroke="#1F1E1D" stroke-width="1.5"/>
-            <circle cx="-8" cy="13" r="3.6" fill="#FFE688" stroke="#1F1E1D" stroke-width="1.5"/>
-            <circle cx="8" cy="13" r="3.6" fill="#FFE688" stroke="#1F1E1D" stroke-width="1.5"/>
-            <circle cx="22" cy="9" r="3.4" fill="#FFE688" stroke="#1F1E1D" stroke-width="1.5"/>
+          <g transform="translate(50, 64)">
+            <path d="M-9 -34 C-9 -44, 9 -44, 9 -34" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
+            <circle cx="0" cy="-35.5" r="2.2" fill="#D49A5A" stroke="#1F1E1D" stroke-width="1.4"/>
+            <path d="M-12 -28 C-10 -34, 10 -34, 12 -28 Z" fill="#D8A774" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
+            <rect x="-10" y="-28" width="20" height="20" rx="3" fill="#FFF4D1" stroke="#1F1E1D" stroke-width="1.65"/>
+            <line x1="-10" y1="-28" x2="-10" y2="-8" stroke="#1F1E1D" stroke-width="1.5"/>
+            <line x1="10" y1="-28" x2="10" y2="-8" stroke="#1F1E1D" stroke-width="1.5"/>
+            <line x1="0" y1="-12" x2="0" y2="-8" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M0 -22.5 C3.5 -18.5, 4 -13.5, 0 -12.5 C-4 -13.5, -3.5 -18.5, 0 -22.5 Z" fill="#F4A84B" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round"/>
+            <path d="M0 -19.5 C1.6 -17.2, 1.8 -14.5, 0 -14 C-1.8 -14.5, -1.6 -17.2, 0 -19.5 Z" fill="#FFF3B8"/>
+            <path d="M-13 -8 L13 -8 L11 0 L-11 0 Z" fill="#C9925D" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
           </g>
         </svg>
       `
@@ -1020,8 +1031,8 @@
     },
     {
       id: "rattan_basket",
-      name: "라탄 수납 바구니",
-      shortName: "라탄 바구니",
+      name: "포근한 1인 빈백 쿠션",
+      shortName: "1인 빈백 쿠션",
       category: "furniture",
       categoryLabel: "💡 가구·조명",
       zoneLabel: "가구·조명",
@@ -1029,20 +1040,18 @@
       boostPercent: 2,
       defaultOwned: false,
       defaultPlaced: false,
-      defaultPos: { x: 325, y: 365 },
-      badge: "수납",
-      description: "소품을 담아두는 내추럴 라탄 바구니",
-      reactionQuote: "포근한 담요가 쏙 담긴 내추럴 라탄 바구니 🧺 (부스트 +2%)",
+      defaultPos: { x: 316, y: 375 },
+      badge: "휴식",
+      description: "푹신하게 몸을 감싸주는 감성 1인 빈백 쿠션",
+      reactionQuote: "폭신폭신~ 몸이 사르르 녹는 1인 빈백 쿠션 🛋️ (부스트 +2%)",
       cardBg: "#F5EDE1",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(50, 62)">
-            <path d="M-8 -18 C-4 -25, 10 -24, 12 -18 Z" fill="#F6D5C1" stroke="#1F1E1D" stroke-width="1.6"/>
-            <path d="M-16 -18 L16 -18 L13 0 L-13 0 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.85" stroke-linejoin="round"/>
-            <path d="M-14 -18 C-14 -23, -8 -23, -8 -18" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M8 -18 C8 -23, 14 -23, 14 -18" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round"/>
-            <line x1="-14.5" y1="-12" x2="14.5" y2="-12" stroke="#1F1E1D" stroke-width="1.3"/>
-            <line x1="-13.5" y1="-6" x2="13.5" y2="-6" stroke="#1F1E1D" stroke-width="1.3"/>
+            <path d="M-21 -3 C-23 -14, -15 -26, -3 -32 C3 -35, 9 -32, 11 -26 C18 -20, 23 -11, 21 -3 C19 1, -19 1, -21 -3 Z" fill="#EFE4D4" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M-12 -24 C-10 -15, -4 -9, 6 -7" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+            <path d="M-15 -10 C-7 -12, 4 -11, 13 -6" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" opacity="0.55"/>
+            <path d="M-2 -31 C0 -27, 4 -25, 8 -25" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" opacity="0.55"/>
           </g>
         </svg>
       `
@@ -1144,8 +1153,8 @@
     },
     {
       id: "tulip_glass_vase",
-      name: "튤립 유리 화병",
-      shortName: "튤립 유리 화병",
+      name: "행잉 아이비 화분",
+      shortName: "행잉 아이비",
       category: "decor",
       categoryLabel: "🪴 식물·데코",
       zoneLabel: "식물·데코",
@@ -1153,20 +1162,27 @@
       boostPercent: 3,
       defaultOwned: false,
       defaultPlaced: false,
-      defaultPos: { x: 228, y: 160 },
-      badge: "플라워",
-      description: "산뜻한 튤립이 꽂힌 투명 유리병",
-      reactionQuote: "투명한 유리병 속 산뜻한 튤립 두 송이 🌷 (부스트 +3%)",
-      cardBg: "#F9ECE8",
+      defaultPos: { x: 86, y: 58 },
+      badge: "식물",
+      description: "벽면에 걸려 초록 잎사귀가 늘어지는 행잉 아이비",
+      reactionQuote: "초록빛 아이비 줄기가 산들바람에 살랑여요 🌿 (부스트 +3%)",
+      cardBg: "#EFF5EB",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 62)">
-            <path d="M-4 -8 C-4 -19, -7 -26, -8 -31" fill="none" stroke="#4F6F33" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M2 -8 C2 -20, 5 -28, 7 -34" fill="none" stroke="#4F6F33" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M-7 -20 L7 -20 L10 -4 C10 -1, -10 -1, -10 -4 Z" fill="#F3FAFD" fill-opacity="0.82" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
-            <path d="M-8.5 -10 Q0 -11.5 8.5 -10" fill="none" stroke="#689EB3" stroke-width="1.25" stroke-linecap="round"/>
-            <path d="M-12 -31 C-12 -37, -4 -37, -4 -31 C-4 -27, -12 -27, -12 -31 Z" fill="#E99A7E" stroke="#1F1E1D" stroke-width="1.6"/>
-            <path d="M3 -34 C3 -40, 11 -40, 11 -34 C11 -30, 3 -30, 3 -34 Z" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.6"/>
+          <g transform="translate(50, 42)">
+            <circle cx="0" cy="-24" r="2.2" fill="#1F1E1D"/>
+            <line x1="0" y1="-22" x2="-9" y2="-8" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round"/>
+            <line x1="0" y1="-22" x2="9" y2="-8" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M-11 -8 L11 -8 L8 5 C7 7, -7 7, -8 5 Z" fill="#E6C9B0" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M-8 -7 C-14 2, -16 14, -12 24" fill="none" stroke="#4D6B3B" stroke-width="1.45" stroke-linecap="round"/>
+            <path d="M0 -6 C-2 5, 2 16, 0 26" fill="none" stroke="#4D6B3B" stroke-width="1.45" stroke-linecap="round"/>
+            <path d="M8 -7 C14 3, 15 13, 11 22" fill="none" stroke="#4D6B3B" stroke-width="1.45" stroke-linecap="round"/>
+            <ellipse cx="-14" cy="4" rx="4.5" ry="2.6" transform="rotate(-24 -14 4)" fill="#C3DCA9" stroke="#1F1E1D" stroke-width="1.25"/>
+            <ellipse cx="-12" cy="15" rx="4.2" ry="2.4" transform="rotate(20 -12 15)" fill="#D3E8BC" stroke="#1F1E1D" stroke-width="1.25"/>
+            <ellipse cx="2" cy="11" rx="4.4" ry="2.5" transform="rotate(-18 2 11)" fill="#C3DCA9" stroke="#1F1E1D" stroke-width="1.25"/>
+            <ellipse cx="-1" cy="21" rx="4" ry="2.3" transform="rotate(18 -1 21)" fill="#D3E8BC" stroke="#1F1E1D" stroke-width="1.25"/>
+            <ellipse cx="14" cy="5" rx="4.4" ry="2.5" transform="rotate(26 14 5)" fill="#D3E8BC" stroke="#1F1E1D" stroke-width="1.25"/>
+            <ellipse cx="11" cy="16" rx="4" ry="2.3" transform="rotate(-20 11 16)" fill="#C3DCA9" stroke="#1F1E1D" stroke-width="1.25"/>
           </g>
         </svg>
       `

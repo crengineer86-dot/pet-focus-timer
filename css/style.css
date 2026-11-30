@@ -2241,11 +2241,12 @@ button {
 }
 
 .giveup-modal-desc {
-  font-size: 0.7812rem;
+  font-size: 0.72rem;
   color: var(--ink-muted);
-  line-height: 1.5;
+  line-height: 1.45;
   margin-bottom: 1.125rem;
-  word-break: keep-all;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 
 .giveup-modal-desc strong {

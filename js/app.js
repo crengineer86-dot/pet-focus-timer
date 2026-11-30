@@ -2636,12 +2636,9 @@
             this.btnCalNextEl.disabled = isCurrentMonth;
           }
         }
-        // 월간 그래프 우측 상단에도 주간 탭과 동일하게 '월간 합계 N시간 M분' 표시
+        // 상단 중복 합계 텍스트는 제거됨 (하단 내역 헤더 합계만 유지)
         if (this.weeklyChartTotalRowEl) {
-          this.weeklyChartTotalRowEl.classList.remove("hidden");
-        }
-        if (this.weeklyChartTotalEl) {
-          this.weeklyChartTotalEl.textContent = `월간 합계 ${this.formatHoursAndMinutes(totalMonthMins)}`;
+          this.weeklyChartTotalRowEl.classList.add("hidden");
         }
 
         const periodMax = Math.max(0, ...buckets.map((b) => b.mins));
@@ -2727,10 +2724,7 @@
         }
       }
       if (this.weeklyChartTotalRowEl) {
-        this.weeklyChartTotalRowEl.classList.remove("hidden");
-      }
-      if (this.weeklyChartTotalEl) {
-        this.weeklyChartTotalEl.textContent = `주간 합계 ${this.formatHoursAndMinutes(totalWeekMins)}`;
+        this.weeklyChartTotalRowEl.classList.add("hidden");
       }
 
       const periodMax = Math.max(0, ...days.map((d) => d.mins));
