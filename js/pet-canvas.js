@@ -700,17 +700,21 @@
 
       case "view_cherry_blossom": {
         const petals = [
-          { startX: -14, endX: 96, s: 1.05, dur: 6.4, begin: -1.0, fill: "#F5B8C8", far: false },
-          { startX: 18, endX: 138, s: 0.78, dur: 8.6, begin: -4.2, fill: "#F9D0DC", far: true },
-          { startX: 48, endX: 158, s: 1.0, dur: 6.9, begin: -2.6, fill: "#F2AEC1", far: false },
-          { startX: -20, endX: 78, s: 0.72, dur: 9.2, begin: -5.5, fill: "#FAD6E0", far: true },
-          { startX: 76, endX: 166, s: 0.96, dur: 6.1, begin: -3.1, fill: "#F5B8C8", far: false },
-          { startX: 6, endX: 122, s: 0.85, dur: 7.4, begin: -6.1, fill: "#F7C5D3", far: false },
-          { startX: 34, endX: 148, s: 0.7, dur: 9.5, begin: -0.4, fill: "#FAD6E0", far: true },
+          { startX: -14, startY: -14, endX: 96, s: 1.05, dur: 6.4, begin: -1.0, fill: "#F5B8C8", far: false },
+          { startX: 18, startY: -14, endX: 138, s: 0.78, dur: 8.6, begin: -4.2, fill: "#F9D0DC", far: true },
+          { startX: 48, startY: -14, endX: 158, s: 1.0, dur: 6.9, begin: -2.6, fill: "#F2AEC1", far: false },
+          { startX: -20, startY: -14, endX: 78, s: 0.72, dur: 9.2, begin: -5.5, fill: "#FAD6E0", far: true },
+          { startX: 76, startY: -14, endX: 166, s: 0.96, dur: 6.1, begin: -3.1, fill: "#F5B8C8", far: false },
+          { startX: 6, startY: -14, endX: 122, s: 0.85, dur: 7.4, begin: -6.1, fill: "#F7C5D3", far: false },
+          { startX: 34, startY: -14, endX: 148, s: 0.7, dur: 9.5, begin: -0.4, fill: "#FAD6E0", far: true },
+          // 추가된 좌·우측 벚꽃 가지에서 흩날리는 꽃잎
+          { startX: 92, startY: 22, endX: 146, s: 0.94, dur: 6.6, begin: -1.5, fill: "#F9CDD9", far: false },
+          { startX: 112, startY: 16, endX: 154, s: 0.76, dur: 8.1, begin: -4.7, fill: "#FCE0E8", far: true },
+          { startX: 14, startY: 48, endX: 98, s: 0.86, dur: 6.2, begin: -3.4, fill: "#F5B8C8", far: false },
           // 주기적 '꽃바람' 순간 추가 꽃잎
-          { startX: -24, endX: 144, s: 0.92, dur: 5.2, begin: -1.8, fill: "#F4B4C6", gust: true },
-          { startX: -10, endX: 154, s: 0.84, dur: 5.4, begin: -2.1, fill: "#F9D0DC", gust: true },
-          { startX: 4, endX: 160, s: 1.02, dur: 5.0, begin: -2.4, fill: "#F2AEC1", gust: true }
+          { startX: -24, startY: -14, endX: 144, s: 0.92, dur: 5.2, begin: -1.8, fill: "#F4B4C6", gust: true },
+          { startX: -10, startY: -14, endX: 154, s: 0.84, dur: 5.4, begin: -2.1, fill: "#F9D0DC", gust: true },
+          { startX: 4, startY: -14, endX: 160, s: 1.02, dur: 5.0, begin: -2.4, fill: "#F2AEC1", gust: true }
         ];
         const petalsMarkup = petals
           .map((p, idx) => {
@@ -721,9 +725,14 @@
               animated && p.gust
                 ? `<animate attributeName="opacity" values="0;0;0.92;0.88;0;0" keyTimes="0;0.58;0.66;0.86;0.95;1" dur="12.5s" begin="${p.begin}s" repeatCount="indefinite"/>`
                 : "";
+            const branchFadeAnim =
+              animated && !p.gust && p.startY > 0
+                ? `<animate attributeName="opacity" values="0;${baseOp};${baseOp};0" keyTimes="0;0.1;0.86;1" dur="${p.dur}s" begin="${p.begin}s" repeatCount="indefinite"/>`
+                : "";
             return `
               <g transform="translate(${x}, ${y})" opacity="${p.gust && animated ? 0 : baseOp}">
                 ${gustAnim}
+                ${branchFadeAnim}
                 <g ${animated ? "" : `transform="translate(${staticX}, ${staticY})"`}>
                   <g>
                     <g>
@@ -735,7 +744,7 @@
                     </g>
                     ${animated ? `<animateTransform attributeName="transform" type="translate" values="-6 0; 6 0; -6 0" dur="${(2.8 + (idx % 3) * 0.6).toFixed(1)}s" begin="${p.begin}s" repeatCount="indefinite"/>` : ""}
                   </g>
-                  ${animated ? `<animateTransform attributeName="transform" type="translate" from="${p.startX} -14" to="${p.endX} 150" dur="${p.dur}s" begin="${p.begin}s" repeatCount="indefinite"/>` : ""}
+                  ${animated ? `<animateTransform attributeName="transform" type="translate" from="${p.startX} ${p.startY}" to="${p.endX} 150" dur="${p.dur}s" begin="${p.begin}s" repeatCount="indefinite"/>` : ""}
                 </g>
               </g>
             `;
@@ -752,9 +761,38 @@
           </defs>
           <!-- 1) 맑은 봄 파스텔 스카이블루→핑크 하늘 -->
           <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${prefix}wvBlossomGrad)" />
+
+          <!-- 1-2) 원경 파스텔 핑크 벚꽃나무 실루엣(몽글몽글한 수관 3그루) + 봄 언덕 -->
+          <g transform="translate(${x}, ${y})">
+            <!-- 가장 먼 중앙 벚꽃나무 수관 (아주 은은하게) -->
+            <g opacity="0.46">
+              <path d="M68 134 L68 117" stroke="#B79298" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="59" cy="114" r="9.5" fill="#F5C9D7"/>
+              <circle cx="69" cy="109" r="11" fill="#F9DAE4"/>
+              <circle cx="79" cy="114" r="8.8" fill="#F5C9D7"/>
+            </g>
+            <!-- 좌측 원경 벚꽃나무 -->
+            <g opacity="0.62">
+              <path d="M26 136 L26 113 M26 121 L20 115" stroke="#A68287" stroke-width="1.9" stroke-linecap="round"/>
+              <circle cx="14" cy="112" r="10.5" fill="#F2BFD0"/>
+              <circle cx="24" cy="104" r="12.5" fill="#F7D0DC"/>
+              <circle cx="36" cy="109" r="11" fill="#FADCE6"/>
+              <circle cx="29" cy="115" r="9.5" fill="#F4C5D4"/>
+            </g>
+            <!-- 우측 원경 벚꽃나무 -->
+            <g opacity="0.64">
+              <path d="M111 136 L111 112 M111 120 L117 114" stroke="#A68287" stroke-width="1.9" stroke-linecap="round"/>
+              <circle cx="99" cy="110" r="10.8" fill="#F4C5D4"/>
+              <circle cx="111" cy="102" r="13" fill="#FADCE6"/>
+              <circle cx="123" cy="109" r="11.2" fill="#F2BFD0"/>
+              <circle cx="107" cy="115" r="9.2" fill="#F7D0DC"/>
+            </g>
+          </g>
           <!-- 원경 은은한 봄 언덕 -->
-          <path d="M122 ${y + 124} Q158 ${y + 114} 198 ${y + 122} T258 ${y + 119} L258 ${y + 136} L122 ${y + 136} Z" fill="#F0CED9" opacity="0.45" />
-          <!-- 2) 창가 좌측 상단 모서리에 살짝 걸친 연분홍 벚꽃 가지 -->
+          <path d="M122 ${y + 125} Q158 ${y + 116} 198 ${y + 123} T258 ${y + 120} L258 ${y + 136} L122 ${y + 136} Z" fill="#F0CED9" opacity="0.52" />
+
+          <!-- 2) 풍성한 근경 벚꽃 가지 4종 (중앙 시야는 시원하게 개방) -->
+          <!-- 2-A) 좌측 상단 메인 벚꽃 가지 -->
           <g transform="translate(${x}, ${y})">
             <g>
               <path d="M-2 10 Q22 16 44 30 M16 15 Q26 6 38 4" fill="none" stroke="#7A5B52" stroke-width="1.5" stroke-linecap="round"/>
@@ -770,6 +808,51 @@
               ${animated ? '<animateTransform attributeName="transform" type="rotate" values="-2.5 0 10; 2.8 0 10; -2.5 0 10" dur="5.2s" repeatCount="indefinite"/>' : ""}
             </g>
           </g>
+
+          <!-- 2-B) 우측 상단 메인 벚꽃 가지 (안쪽으로 우아하게 드리움) -->
+          <g transform="translate(${x}, ${y})">
+            <g>
+              <path d="M138 13 Q114 19 90 34 M120 18 Q109 9 96 7 M110 24 Q118 31 124 38" fill="none" stroke="#7A5B52" stroke-width="1.45" stroke-linecap="round"/>
+              <circle cx="124" cy="15" r="6.6" fill="#F9CDD9" opacity="0.93"/>
+              <circle cx="113" cy="12" r="5.9" fill="#FCE0E8" opacity="0.95"/>
+              <circle cx="101" cy="9" r="5.1" fill="#F7C2D1" opacity="0.9"/>
+              <circle cx="106" cy="23" r="6.3" fill="#F9CDD9" opacity="0.92"/>
+              <circle cx="93" cy="31" r="5.5" fill="#FCE0E8" opacity="0.93"/>
+              <circle cx="121" cy="27" r="5.3" fill="#F7C2D1" opacity="0.9"/>
+              <circle cx="124" cy="36" r="4.6" fill="#FCE0E8" opacity="0.88"/>
+              <circle cx="124" cy="15" r="1.4" fill="#E397A8"/>
+              <circle cx="106" cy="23" r="1.3" fill="#E397A8"/>
+              <circle cx="93" cy="31" r="1.2" fill="#E397A8"/>
+              ${animated ? '<animateTransform attributeName="transform" type="rotate" values="2.6 138 13; -2.4 138 13; 2.6 138 13" dur="5.8s" begin="-1.6s" repeatCount="indefinite"/>' : ""}
+            </g>
+          </g>
+
+          <!-- 2-C) 좌측 가장자리 작은 서브 벚꽃 가지 -->
+          <g transform="translate(${x}, ${y})">
+            <g>
+              <path d="M-2 52 Q12 48 25 56" fill="none" stroke="#7A5B52" stroke-width="1.25" stroke-linecap="round"/>
+              <circle cx="8" cy="49" r="5.2" fill="#FCE0E8" opacity="0.92"/>
+              <circle cx="16" cy="52" r="4.9" fill="#F9CDD9" opacity="0.9"/>
+              <circle cx="24" cy="56" r="4.4" fill="#F7C2D1" opacity="0.9"/>
+              <circle cx="12" cy="58" r="4.1" fill="#FCE0E8" opacity="0.86"/>
+              <circle cx="16" cy="52" r="1.15" fill="#E397A8"/>
+              ${animated ? '<animateTransform attributeName="transform" type="rotate" values="-2.8 0 52; 3.0 0 52; -2.8 0 52" dur="4.7s" begin="-0.9s" repeatCount="indefinite"/>' : ""}
+            </g>
+          </g>
+
+          <!-- 2-D) 우측 가장자리 작은 서브 벚꽃 가지 -->
+          <g transform="translate(${x}, ${y})">
+            <g>
+              <path d="M138 60 Q124 56 113 63" fill="none" stroke="#7A5B52" stroke-width="1.25" stroke-linecap="round"/>
+              <circle cx="129" cy="58" r="5.0" fill="#F9CDD9" opacity="0.92"/>
+              <circle cx="121" cy="60" r="4.8" fill="#FCE0E8" opacity="0.92"/>
+              <circle cx="114" cy="63" r="4.3" fill="#F7C2D1" opacity="0.88"/>
+              <circle cx="125" cy="66" r="4.0" fill="#FCE0E8" opacity="0.86"/>
+              <circle cx="121" cy="60" r="1.15" fill="#E397A8"/>
+              ${animated ? '<animateTransform attributeName="transform" type="rotate" values="2.8 138 60; -2.6 138 60; 2.8 138 60" dur="5.1s" begin="-2.4s" repeatCount="indefinite"/>' : ""}
+            </g>
+          </g>
+
           <!-- 3) 3D 뒤집힘 벚꽃잎 + 주기적 꽃바람 -->
           ${petalsMarkup}
           ${glassSheen(0.14)}
@@ -854,7 +937,125 @@
         `;
       }
 
-      case "view_summer_leaves":
+      case "view_summer_leaves": {
+        const driftingLeaves = [
+          // 근경 선명한 나뭇잎 3개 (상단 좌·중앙·우 가지에서 바람을 타고 곡선 활공)
+          {
+            path: "28 24; 56 44; 82 68; 112 96; 144 128",
+            swayX: 8,
+            swayY: 3,
+            swayDur: 3.1,
+            flipDur: 2.3,
+            rotVals: "-26; 32; -18; 38; -26",
+            rotDur: 4.4,
+            dur: 8.6,
+            begin: -1.4,
+            s: 1.04,
+            fill: "#C5E2AE",
+            stroke: "#3B5231",
+            far: false,
+            staticX: 54,
+            staticY: 56
+          },
+          {
+            path: "66 18; 48 44; 76 74; 58 106; 94 142",
+            swayX: 7,
+            swayY: 2.5,
+            swayDur: 3.5,
+            flipDur: 2.7,
+            rotVals: "24; -34; 22; -28; 24",
+            rotDur: 4.8,
+            dur: 9.4,
+            begin: -4.8,
+            s: 0.96,
+            fill: "#B6D89B",
+            stroke: "#3B5231",
+            far: false,
+            staticX: 78,
+            staticY: 76
+          },
+          {
+            path: "108 28; 84 52; 54 78; 28 108; -6 138",
+            swayX: 8.5,
+            swayY: 2.8,
+            swayDur: 3.3,
+            flipDur: 2.5,
+            rotVals: "30; -26; 36; -20; 30",
+            rotDur: 4.6,
+            dur: 8.9,
+            begin: -7.1,
+            s: 1.0,
+            fill: "#CFE8BA",
+            stroke: "#3B5231",
+            far: false,
+            staticX: 98,
+            staticY: 64
+          },
+          // 원경 작고 연한 나뭇잎 2개 (깊이감 레이어)
+          {
+            path: "16 14; 44 42; 74 72; 102 104; 134 142",
+            swayX: 6,
+            swayY: 2,
+            swayDur: 3.9,
+            flipDur: 3.0,
+            rotVals: "-20; 28; -24; 22; -20",
+            rotDur: 5.4,
+            dur: 11.2,
+            begin: -3.2,
+            s: 0.72,
+            fill: "#A2C98F",
+            stroke: "#4D6E42",
+            far: true,
+            staticX: 38,
+            staticY: 88
+          },
+          {
+            path: "98 16; 72 46; 46 78; 24 110; -4 144",
+            swayX: 5.5,
+            swayY: 2,
+            swayDur: 4.2,
+            flipDur: 3.2,
+            rotVals: "22; -30; 18; -24; 22",
+            rotDur: 5.6,
+            dur: 11.8,
+            begin: -8.6,
+            s: 0.68,
+            fill: "#B3D59E",
+            stroke: "#4D6E42",
+            far: true,
+            staticX: 106,
+            staticY: 96
+          }
+        ];
+        const driftingLeavesMarkup = driftingLeaves
+          .map((lf, idx) => {
+            const baseOp = lf.far ? 0.58 : 0.92;
+            const strokeW = lf.far ? "0.55" : "0.75";
+            const veinOp = lf.far ? "0.35" : "0.55";
+            return `
+              <g transform="translate(${x}, ${y})" opacity="${animated ? 0 : baseOp}">
+                ${animated ? `<animate attributeName="opacity" values="0;${baseOp};${baseOp};${(baseOp * 0.75).toFixed(2)};0" keyTimes="0;0.1;0.74;0.88;1" dur="${lf.dur}s" begin="${lf.begin}s" repeatCount="indefinite"/>` : ""}
+                <g ${animated ? "" : `transform="translate(${lf.staticX}, ${lf.staticY})"`}>
+                  <g>
+                    <g>
+                      <!-- 3D 바람결 뒤집힘(scaleY) + 잎맥 디테일 -->
+                      <g transform="scale(${lf.s})">
+                        <path d="M-5.4 0 C-3.2 -3.1, 2.4 -3.1, 5.4 0 C2.4 3.1, -3.2 3.1, -5.4 0 Z" fill="${lf.fill}" stroke="${lf.stroke}" stroke-width="${strokeW}" stroke-linejoin="round"/>
+                        <line x1="-4.2" y1="0" x2="3.8" y2="0" stroke="${lf.stroke}" stroke-width="0.55" stroke-linecap="round" opacity="${veinOp}"/>
+                        ${animated ? `<animateTransform attributeName="transform" type="scale" values="${lf.s} ${lf.s}; ${lf.s} ${(lf.s * 0.28).toFixed(2)}; ${lf.s} ${lf.s}" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" dur="${lf.flipDur}s" begin="${lf.begin}s" repeatCount="indefinite"/>` : ""}
+                      </g>
+                      ${animated ? `<animateTransform attributeName="transform" type="rotate" values="${lf.rotVals}" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1" dur="${lf.rotDur}s" begin="${lf.begin}s" repeatCount="indefinite"/>` : `transform="rotate(${idx % 2 === 0 ? -18 : 24})"`}
+                    </g>
+                    <!-- 사인파(Sine wave) 살랑거림 -->
+                    ${animated ? `<animateTransform attributeName="transform" type="translate" values="${-lf.swayX} ${-lf.swayY}; ${lf.swayX} ${lf.swayY}; ${-lf.swayX} ${-lf.swayY}" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" dur="${lf.swayDur}s" begin="${lf.begin}s" repeatCount="indefinite"/>` : ""}
+                  </g>
+                  <!-- 대각선/곡선 바람결 활공 경로 -->
+                  ${animated ? `<animateTransform attributeName="transform" type="translate" values="${lf.path}" dur="${lf.dur}s" begin="${lf.begin}s" repeatCount="indefinite"/>` : ""}
+                </g>
+              </g>
+            `;
+          })
+          .join("");
         return `
           <defs>
             <linearGradient id="${prefix}wvSummerGrad" x1="0" y1="0" x2="0" y2="1">
@@ -934,22 +1135,11 @@
             </g>
           </g>
 
-          <!-- 4) 포인트 액션: 가끔 나뭇잎 1개가 바람을 타고 천천히 날아감 -->
-          ${
-            animated
-              ? `<g transform="translate(${x + 34}, ${y + 34})" opacity="0">
-                  <g>
-                    <ellipse cx="0" cy="0" rx="5.2" ry="2.6" fill="#C4E0AE" stroke="#3B5231" stroke-width="0.75">
-                      <animateTransform attributeName="transform" type="rotate" values="-22; 38; -18; 28; -22" dur="4.2s" repeatCount="indefinite"/>
-                    </ellipse>
-                    <animateTransform attributeName="transform" type="translate" values="0 0; 24 22; 52 38; 86 78; 118 108" dur="11.5s" begin="-2.5s" repeatCount="indefinite"/>
-                    <animate attributeName="opacity" values="0;0.92;0.92;0.75;0;0" keyTimes="0;0.08;0.58;0.74;0.82;1" dur="11.5s" begin="-2.5s" repeatCount="indefinite"/>
-                  </g>
-                </g>`
-              : ""
-          }
+          <!-- 4) 바람을 타고 날아가는 근경·원경 나뭇잎 5개 (사인파 살랑거림 + 회전 + 3D 뒤집힘) -->
+          ${driftingLeavesMarkup}
           ${glassSheen(0.14)}
         `;
+      }
 
       case "view_after_rain_rainbow":
         return `
