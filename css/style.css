@@ -737,7 +737,6 @@ button {
 .draggable-prop.is-dragging > .prop-drag-visual,
 .extra-instance-prop.is-dragging > .extra-instance-inner {
   transform: translateY(-4px) scale(1.07);
-  filter: drop-shadow(0 8px 14px rgba(31, 30, 29, 0.22));
 }
 
 .lamp-light-effect {
@@ -4461,11 +4460,7 @@ body.room-lights-off #window-view-layer[data-view-tone="night"] {
   filter: none;
 }
 
-/* 동물 발밑 바닥 접지 그림자 & 터치(쓰다듬기) 시 미니멀 선화 하트/음표 떠오름 이펙트 */
-body.room-lights-off .pet-contact-shadow {
-  fill: rgba(0, 0, 0, 0.28);
-}
-
+/* 동물 터치(쓰다듬기) 시 미니멀 선화 하트/음표 떠오름 이펙트 */
 .pet-touch-fx {
   animation: petTouchFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   transform-box: fill-box;

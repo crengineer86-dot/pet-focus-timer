@@ -980,7 +980,6 @@
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(50, 58)">
-            <ellipse cx="0" cy="2" rx="37" ry="4" fill="rgba(31, 30, 29, 0.08)"/>
             <line x1="-26" y1="-21" x2="-24" y2="-3" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
             <line x1="26" y1="-21" x2="24" y2="-3" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
             <line x1="-28" y1="-9" x2="28" y2="-9" stroke="#CBB597" stroke-width="1.5" stroke-linecap="round"/>
@@ -1041,7 +1040,6 @@
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(50, 56)">
-            <ellipse cx="0" cy="2" rx="31" ry="4" fill="rgba(31, 30, 29, 0.08)"/>
             <line x1="-22" y1="-11" x2="-22" y2="-2" stroke="#1F1E1D" stroke-width="1.9" stroke-linecap="round"/>
             <line x1="22" y1="-11" x2="22" y2="-2" stroke="#1F1E1D" stroke-width="1.9" stroke-linecap="round"/>
             <path d="M-28 -8 L-22 -18 L22 -18 L28 -8 Z" fill="#EFE5D6" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>

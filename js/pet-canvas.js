@@ -27,6 +27,14 @@
   const LADDER_BOTTOM_Y = 210;
 
   // 소등 시 어둠 오버레이 속에서 따뜻한 원형 발광을 연출하는 상점 조명 소품
+  // 상점 조명 5종 (기본적으로 방석·소품·가구·동물 뒤 레이어에 배치, 원목 소품 데스크 자석 스냅 시 예외적으로 상판 위 배치)
+  const SHOP_LAMP_BACK_IDS = new Set([
+    "stand_lamp",
+    "cloud_wall_lamp",
+    "crescent_mood_lamp",
+    "mushroom_stand_lamp",
+    "starlight_garland"
+  ]);
   const LAMP_ITEM_IDS = new Set([
     "stand_lamp",
     "cloud_wall_lamp",
@@ -1762,7 +1770,6 @@
       case "window_cat":
         // 기존 고양이: 원래 외형 유지 + 바닥 접지 그림자 + 이동 시 발 숨김(통통 바운스·까딱임) + 그루밍 + 낮잠 호흡
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="22" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="wcat-visual">
             <path d="M-24 0 C-27 -16, -15 -26, 2 -25 C17 -24, 26 -14, 23 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
             <g data-part="wcat-head">
@@ -1787,7 +1794,6 @@
       case "hamster_friend":
         // 햄스터: 통통한 볼주머니 + 핑크 귀 안쪽 + 해바라기씨 오물오물 + 바닥 그림자
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="1.5" rx="11.5" ry="2.6" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="ham-visual">
             <circle cx="-7.5" cy="-21.2" r="3.4" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.6" />
             <circle cx="-7.5" cy="-21.2" r="1.6" fill="#F4C7C0" opacity="0.85" />
@@ -1826,7 +1832,6 @@
       case "cockatiel_bird":
         // 왕관앵무: 펭귄 느낌 완전 탈피 — 우아한 3가닥 왕관 깃털 + 갈고리 부리 + 또렷한 파스텔 연두 날개 + 횃대 아래로 길게 뻗은 꼬리깃
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="9" ry="2.2" fill="rgba(31, 30, 29, 0.08)" />
           <g data-part="cockatiel-visual">
             <!-- 횃대 아래로 슬림하게 뻗어 내린 긴 꼬리깃 3갈래 -->
             <g data-part="cockatiel-tail">
@@ -1880,7 +1885,6 @@
       case "tuxedo_cat":
         // 새근새근 까만 고양이 (기존 id tuxedo_cat 호환): 하얀 낮잠 고양이(window_cat)와 100% 동일한 조형·눈·귀·꼬리 + 이동 시 발 숨김
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="22" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="tuxedo-visual">
             <path d="M-24 0 C-27 -16, -15 -26, 2 -25 C17 -24, 26 -14, 23 0 Z" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
             <g data-part="tuxedo-head">
@@ -1905,7 +1909,6 @@
       case "welsh_corgi":
         // 뒤뚱뒤뚱 아기 오리 (기존 id welsh_corgi 호환): 둥근 머리·작은 주둥이·날개·물갈퀴 발
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="2.2" rx="15.5" ry="3.2" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="corgi-visual">
             <g data-part="duck-body-wrap">
               <!-- 물갈퀴 발 (휴식/수면 시 깔끔하게 접혀 숨김) -->
@@ -1943,7 +1946,6 @@
       case "little_turtle":
         // 꼬마 거북이: 원래 외형 유지 + 바닥 접지 그림자 + 네 발 기어가기 + 목 빼고 두리번거리기 + 등껍질 휴식
         return `
-          <ellipse class="pet-contact-shadow" cx="-0.5" cy="1.4" rx="19" ry="3.2" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="turtle-visual">
             <g data-part="turtle-body-wrap">
               <g data-part="turtle-limbs">
@@ -1970,7 +1972,6 @@
       case "hedgehog_friend":
         // 밤샘 아기 부엉이 (기존 id hedgehog_friend 호환): 둥글고 포근한 몸통 + 큰 눈 + 작은 부리 + 귀깃 + 비행 날개
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="11.5" ry="2.6" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="hedgehog-visual">
             <g data-part="owl-body-group">
               <g data-part="owl-foot-l">
@@ -2017,7 +2018,6 @@
       case "white_rabbit":
         // 하얀 토끼: 원래 외형 유지 + 바닥 접지 그림자 + 깡총 점프 + 귀 쫑긋 + 코 찡긋 + 옆으로 누워 쉬기
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="16.5" ry="3.3" fill="rgba(31, 30, 29, 0.085)" />
           <g data-part="rabbit-visual">
             <g data-part="rabbit-body-group">
               <circle cx="-15.5" cy="-6" r="4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
@@ -2339,7 +2339,6 @@
       case "wooden_tea_table":
         // 원목 소품 데스크 (기존 id wooden_tea_table 호환): 얇고 가벼운 가로형 원목 콘솔 + 상판 자석 스냅 하이라이트
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="44" ry="3.8" fill="rgba(31, 30, 29, 0.08)" />
           <line x1="-32" y1="-21" x2="-30" y2="-3" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
           <line x1="32" y1="-21" x2="30" y2="-3" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
           <line x1="-36" y1="-9" x2="36" y2="-9" stroke="#CBB597" stroke-width="1.4" stroke-linecap="round" />
@@ -2369,7 +2368,6 @@
         // 포근한 펫 코트 (쿠션 얹은 도그 코트 — 기존 id rattan_basket 호환)
         // 바닥에서 짧은 프레임 다리로 떠 있고, 한쪽에 미니 쿠션이 얹혀 있으며 앞쪽 턱을 낮게 그려 동물이 올라가 누웠을 때 가리지 않음
         return `
-          <ellipse class="pet-contact-shadow" cx="0" cy="1.8" rx="30" ry="3.8" fill="rgba(31, 30, 29, 0.085)" />
           <line x1="-22" y1="-11" x2="-22" y2="-2" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
           <line x1="22" y1="-11" x2="22" y2="-2" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
           <path d="M-28 -8 L-22 -18 L22 -18 L28 -8 Z" fill="#EFE5D6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
@@ -2646,11 +2644,14 @@
         `;
       };
 
+      const shopLampsBackHtml = ALL_PROP_IDS.filter((id) => SHOP_LAMP_BACK_IDS.has(id))
+        .map(buildPropGroupHtml)
+        .join("");
       const floorMatsHtml = ALL_PROP_IDS.filter((id) => FLOOR_MAT_IDS.has(id))
         .map(buildPropGroupHtml)
         .join("");
       const furniturePropsHtml = ALL_PROP_IDS.filter(
-        (id) => !FLOOR_MAT_IDS.has(id) && !ALL_LIVING_PETS.has(id)
+        (id) => !SHOP_LAMP_BACK_IDS.has(id) && !FLOOR_MAT_IDS.has(id) && !ALL_LIVING_PETS.has(id)
       )
         .map(buildPropGroupHtml)
         .join("");
@@ -2664,9 +2665,21 @@
           <clipPath id="main_windowGlassClip">
             <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" />
           </clipPath>
+          <!-- 실내 동물·소품 및 점등 조명 본체의 정확한 픽셀 알파만 추출하는 필터 -->
+          <filter id="indoorAlphaToWhite">
+            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
+          </filter>
+          <filter id="indoorAlphaToBlack">
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+          </filter>
           <!-- 어둠 모드 시 천장등·상점 조명·창문 빛이 어둠 막을 자연스럽게 뚫고 나오는 동적 마스크 -->
+          <!-- 점등(ON) 조명 본체 실루엣만 어둠 막을 100% 걷어내어 천장등 수준의 선명도를 확보하되, 앞쪽 소품·동물 가림 순서는 100% 보존 -->
           <mask id="room-darkness-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2400" height="2600">
             <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
+            <g id="darkness-mask-back-lit-lamps" filter="url(#indoorAlphaToBlack)"></g>
+            <use href="#front-occluders-layer" filter="url(#indoorAlphaToWhite)" />
+            <g id="darkness-mask-desk-lit-lamps" filter="url(#indoorAlphaToBlack)"></g>
+            <use href="#living-pets-occluder-group" filter="url(#indoorAlphaToWhite)" />
             <g id="darkness-mask-window" style="display:none;">
               <ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#windowMaskGrad)" />
               <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />
@@ -2680,6 +2693,10 @@
           <!-- 창문 구멍이 없는 순수 실내 조명 마스크 (창문 앞을 지나는 동물·소품 픽셀에만 적용하여 경계 밝기 튐 0% 보장) -->
           <mask id="room-indoor-lighting-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2400" height="2600">
             <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
+            <g id="indoor-mask-back-lit-lamps" filter="url(#indoorAlphaToBlack)"></g>
+            <use href="#front-occluders-layer" filter="url(#indoorAlphaToWhite)" />
+            <g id="indoor-mask-desk-lit-lamps" filter="url(#indoorAlphaToBlack)"></g>
+            <use href="#living-pets-occluder-group" filter="url(#indoorAlphaToWhite)" />
             <g id="indoor-mask-window-spill" style="display:none;">
               <ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#windowMaskGrad)" />
             </g>
@@ -2689,10 +2706,6 @@
             </g>
             <g id="indoor-mask-lamps"></g>
           </mask>
-          <!-- 실내 동물·소품의 정확한 픽셀 알파만 추출하는 마스크 (창밖 밤하늘 픽셀은 100% 보존) -->
-          <filter id="indoorAlphaToWhite">
-            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
-          </filter>
           <mask id="indoor-objects-alpha-mask" maskUnits="userSpaceOnUse" x="122" y="${WINDOW_TOP_Y}" width="136" height="136">
             <use href="#indoor-foreground-layer" filter="url(#indoorAlphaToWhite)" />
           </mask>
@@ -2728,25 +2741,39 @@
           <circle id="snap-guide-dot" cx="190" cy="${WINDOW_SILL_Y}" r="3.6" fill="#D97736" opacity="0" />
         </g>
 
-        <!-- ================= [실내 전경 레이어: 방석·가구·동물 전체 (창문 영역 알파 마스크 참조 대상)] ================= -->
+        <!-- ================= [실내 전경 레이어: 조명 뒤 레이어 < 방석·데스크·데스크 위 조명·가구·동물 (창문 영역 알파 마스크 참조 대상)] ================= -->
         <g id="indoor-foreground-layer">
-          <!-- [레이어 1: 바닥 휴식형 소품(방석·러그 등) — 항상 가구·동물 아래 렌더링] -->
-          ${floorMatsHtml}
-          <g id="extra-floor-mats-layer"></g>
+          <!-- [레이어 0: 상점 조명 5종 기본 뒤 레이어 — 방석·소품·가구·동물 뒤로 자연스럽게 배치] -->
+          <g id="shop-lamps-back-layer">
+            ${shopLampsBackHtml}
+            <g id="extra-shop-lamps-back-layer"></g>
+          </g>
 
-          <!-- [레이어 2: 일반 가구·캣타워·횃대·소파·텐트·조명·데코 — 항상 동물 아래 렌더링] -->
-          ${furniturePropsHtml}
-          <g id="extra-furniture-layer"></g>
+          <!-- [앞쪽 가림 레이어: 방석·데스크·가구·동물 (뒤 레이어 조명을 자연스럽게 가림)] -->
+          <g id="front-occluders-layer">
+            <!-- [레이어 1: 바닥 휴식형 소품(방석) & 원목 소품 데스크] -->
+            ${floorMatsHtml}
+            <g id="extra-floor-mats-layer"></g>
 
-          <!-- [레이어 3: 살아있는 동물 친구들(1번 원본 + 중복 개체) — 항상 소품·가구 위 렌더링] -->
-          ${livingPetsHtml}
-          <g id="dog-character" class="draggable-prop" data-item-id="living_room_dog" style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
-            <circle class="prop-touch-hitbox" cx="0" cy="-6" r="28" fill="rgba(0,0,0,0)" pointer-events="all" />
-            <g class="prop-drag-visual">
-              ${this.getDuplicateDogMarkup()}
+            <!-- [레이어 1.5: 원목 소품 데스크 상판 자석 스냅 조명 전용 예외 레이어 (데스크 위, 동물 아래)] -->
+            <g id="desk-snapped-lamps-layer"></g>
+
+            <!-- [레이어 2: 일반 가구·캣타워·횃대·소파·텐트·데코 — 항상 동물 아래 렌더링] -->
+            ${furniturePropsHtml}
+            <g id="extra-furniture-layer"></g>
+
+            <!-- [레이어 3: 살아있는 동물 친구들(1번 원본 + 중복 개체) — 항상 소품·가구 위 렌더링] -->
+            <g id="living-pets-occluder-group">
+              ${livingPetsHtml}
+              <g id="dog-character" class="draggable-prop" data-item-id="living_room_dog" style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
+                <circle class="prop-touch-hitbox" cx="0" cy="-6" r="28" fill="rgba(0,0,0,0)" pointer-events="all" />
+                <g class="prop-drag-visual">
+                  ${this.getDuplicateDogMarkup()}
+                </g>
+              </g>
+              <g id="extra-instances-layer"></g>
             </g>
           </g>
-          <g id="extra-instances-layer"></g>
         </g>
 
         <!-- ================= [레이어 4: 소등(어둠 모드) 딥 블랙 오버레이 막 + 따뜻한 앰버 조명 발광 합성] ================= -->
@@ -3087,11 +3114,19 @@
 
       const maskLampsGroup = this.svg.querySelector("#darkness-mask-lamps");
       const indoorMaskLampsGroup = this.svg.querySelector("#indoor-mask-lamps");
+      const backLitMaskGroup = this.svg.querySelector("#darkness-mask-back-lit-lamps");
+      const indoorBackLitMaskGroup = this.svg.querySelector("#indoor-mask-back-lit-lamps");
+      const deskLitMaskGroup = this.svg.querySelector("#darkness-mask-desk-lit-lamps");
+      const indoorDeskLitMaskGroup = this.svg.querySelector("#indoor-mask-desk-lit-lamps");
       const warmLampsGroup = this.svg.querySelector("#dynamic-shop-lamp-glows");
       const indoorWarmLampsGroup = this.svg.querySelector("#indoor-dynamic-shop-lamp-glows");
       if (!maskLampsGroup || !warmLampsGroup) return;
 
-      const bodyMaskParts = [];
+      // 상점 조명 5종 레이어(방석 등 일반 소품 뒤 vs 원목 소품 데스크 상판 위) 최신 동기화
+      this.syncLampDeskLayerOrder();
+
+      const backLitUseParts = [];
+      const deskLitUseParts = [];
       const ambientMaskParts = [];
       const glowParts = [];
       const lampNodes = this.svg.querySelectorAll('[data-is-lamp="true"]');
@@ -3122,11 +3157,20 @@
         if (Number.isNaN(cx) || Number.isNaN(baseY)) return;
 
         const ambY = baseY + spec.ambientDy;
-        const bodyY = baseY + spec.bodyDy;
         const maskGrad = spec.directionalDown ? "shopLampDownMaskGrad" : "shopLampMaskGrad";
         const warmGrad = spec.directionalDown ? "shopLampDownWarmGrad" : "shopLampWarmOverlayGrad";
         const breatheDelay = ((lampIndex % 5) * -1.1).toFixed(1);
         lampIndex += 1;
+
+        // 0) 점등(ON)된 상점 조명 본체 정확한 실루엣만 어둠 막에서 제외 (앞쪽 소품 가림은 마스크 순서로 100% 보존, 하얀 코어 원 0%)
+        if (node.id && SHOP_LAMP_BACK_IDS.has(itemId)) {
+          const onDeskLayer = Boolean(node.closest("#desk-snapped-lamps-layer"));
+          if (onDeskLayer) {
+            deskLitUseParts.push(`<use href="#${node.id}" />`);
+          } else {
+            backLitUseParts.push(`<use href="#${node.id}" />`);
+          }
+        }
 
         // 1) 중앙 하얀 원(고불투명도 이중 코어) 없이 천장등과 동일한 부드러운 단일 방사형 확산 마스크
         ambientMaskParts.push(
@@ -3138,6 +3182,13 @@
           `<ellipse class="lamp-ambient-breathe" style="animation-delay:${breatheDelay}s;" cx="${cx.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmGrad})" filter="url(#ambientGlowFeather)" />`
         );
       });
+
+      const backLitHtml = backLitUseParts.join("");
+      const deskLitHtml = deskLitUseParts.join("");
+      if (backLitMaskGroup) backLitMaskGroup.innerHTML = backLitHtml;
+      if (indoorBackLitMaskGroup) indoorBackLitMaskGroup.innerHTML = backLitHtml;
+      if (deskLitMaskGroup) deskLitMaskGroup.innerHTML = deskLitHtml;
+      if (indoorDeskLitMaskGroup) indoorDeskLitMaskGroup.innerHTML = deskLitHtml;
 
       const maskHtml = ambientMaskParts.length
         ? `<g opacity="0.72">${ambientMaskParts.join("")}</g>`
@@ -3432,7 +3483,53 @@
       };
     }
 
-    // ================= [원목 소품 데스크 자석 스냅 하이라이트 & 동반 이동] =================
+    // ================= [원목 소품 데스크 자석 스냅 하이라이트 · 동반 이동 · 조명 레이어 동적 정렬] =================
+    syncLampDeskLayerOrder() {
+      if (!this.svg) return;
+      const backLayer = this.svg.querySelector("#shop-lamps-back-layer");
+      const extraBackLayer = this.svg.querySelector("#extra-shop-lamps-back-layer");
+      const deskLayer = this.svg.querySelector("#desk-snapped-lamps-layer");
+      if (!backLayer || !deskLayer) return;
+
+      // 현재 배치·표시 중인 모든 원목 소품 데스크 좌표 수집
+      const activeDesks = [];
+      this.svg.querySelectorAll('[data-item-id="wooden_tea_table"]').forEach((deskNode) => {
+        if (deskNode.style.display === "none") return;
+        const tf = deskNode.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return;
+        activeDesks.push({ x: parseFloat(m[1]), y: parseFloat(m[2]) });
+      });
+
+      const isOnAnyDesk = (lampNode) => {
+        if (activeDesks.length === 0 || lampNode.style.display === "none") return false;
+        const itemId = lampNode.getAttribute("data-item-id");
+        if (!DESK_SNAP_ELIGIBLE_PROPS.has(itemId)) return false;
+        const tf = lampNode.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return false;
+        const lx = parseFloat(m[1]);
+        const ly = parseFloat(m[2]);
+        return activeDesks.some(
+          (d) => Math.abs(lx - d.x) <= 44 && Math.abs(ly - (d.y - DESK_TOP_SURFACE_OFFSET)) <= 6
+        );
+      };
+
+      this.svg.querySelectorAll('[data-is-lamp="true"]').forEach((lampNode) => {
+        const itemId = lampNode.getAttribute("data-item-id");
+        if (!SHOP_LAMP_BACK_IDS.has(itemId)) return;
+        const isExtra = lampNode.classList.contains("extra-instance-prop");
+        const targetParent = isOnAnyDesk(lampNode)
+          ? deskLayer
+          : isExtra && extraBackLayer
+            ? extraBackLayer
+            : backLayer;
+        if (lampNode.parentNode !== targetParent) {
+          targetParent.appendChild(lampNode);
+        }
+      });
+    }
+
     updateDeskSnapHighlight(activeDeskEl = null) {
       if (!this.svg) return;
       this.svg.querySelectorAll('[data-part="desk-snap-highlight"]').forEach((line) => {
@@ -4094,6 +4191,9 @@
               if (state.attachedDeskProps && state.attachedDeskProps.length > 0) {
                 this.moveAttachedDeskProps(state.attachedDeskProps, state.currentX, state.currentY, true);
               }
+              if (SHOP_LAMP_BACK_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
+                this.syncRoomLightingOverlay();
+              }
             }
           } else {
             if (state.itemId === "living_room_dog") {
@@ -4294,7 +4394,6 @@
 
     getDuplicateDogMarkup() {
       return `
-        <ellipse class="pet-contact-shadow" cx="1" cy="18.4" rx="22.5" ry="4" fill="rgba(31, 30, 29, 0.085)" />
         <g data-part="dog-visual">
           <!-- [A] 걷기 / 대기 / 배 깔고 앞발 꼼지락 / 기지개 포즈 그룹 -->
           <g data-part="dog-pose-active">
@@ -4363,10 +4462,13 @@
       const petLayer = this.svg?.querySelector("#extra-instances-layer");
       const floorLayer = this.svg?.querySelector("#extra-floor-mats-layer") || petLayer;
       const furnitureLayer = this.svg?.querySelector("#extra-furniture-layer") || petLayer;
+      const lampBackLayer = this.svg?.querySelector("#extra-shop-lamps-back-layer") || furnitureLayer;
+      const deskSnappedLayer = this.svg?.querySelector("#desk-snapped-lamps-layer") || furnitureLayer;
       if (!petLayer || !appStorage || typeof appStorage.getPlacedInstances !== "function") return;
 
       const FLOOR_MAT_IDS = new Set(["beige_cushion", "wooden_tea_table"]);
       const getTargetLayer = (itemId) => {
+        if (SHOP_LAMP_BACK_IDS.has(itemId)) return lampBackLayer;
         if (FLOOR_MAT_IDS.has(itemId)) return floorLayer;
         if (ALL_LIVING_PETS.has(itemId)) return petLayer;
         return furnitureLayer;
@@ -4384,11 +4486,14 @@
         }
       });
 
-      // 기존 DOM 노드를 3개 레이어 전체에서 불변 instanceId 키로 인덱싱해 애니메이션 초기화 방지
+      // 기존 DOM 노드를 모든 레이어 전체에서 불변 instanceId 키로 인덱싱해 애니메이션 초기화 방지
       const existingById = new Map();
-      const uniqueLayers = Array.from(new Set([floorLayer, furnitureLayer, petLayer]));
+      const uniqueLayers = Array.from(
+        new Set([lampBackLayer, floorLayer, deskSnappedLayer, furnitureLayer, petLayer])
+      );
       uniqueLayers.forEach((lyr) => {
         Array.from(lyr.children).forEach((child) => {
+          if (!child.classList.contains("extra-instance-prop")) return;
           const id = child.getAttribute("data-instance-id");
           if (id) existingById.set(id, child);
         });
@@ -4467,6 +4572,7 @@
           : { x: inst.x, y: inst.y };
 
         const groupEl = document.createElementNS(SVG_NS, "g");
+        groupEl.setAttribute("id", `extra-prop-${inst.instanceId}`);
         groupEl.setAttribute("class", "draggable-prop extra-instance-prop");
         groupEl.setAttribute("data-item-id", inst.itemId);
         groupEl.setAttribute("data-instance-id", inst.instanceId);
@@ -4711,6 +4817,9 @@
             appStorage.setInstancePosition(state.instanceId, state.currentX, state.currentY);
             if (state.attachedDeskProps && state.attachedDeskProps.length > 0) {
               this.moveAttachedDeskProps(state.attachedDeskProps, state.currentX, state.currentY, true);
+            }
+            if (SHOP_LAMP_BACK_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
+              this.syncRoomLightingOverlay();
             }
           }
         } else {
@@ -8067,7 +8176,6 @@
     const dogPos = resolvePreviewLandingPosition("living_room_dog", rawDogPos.x, rawDogPos.y, set);
 
     const staticDogSvg = `
-      <ellipse class="pet-contact-shadow" cx="1" cy="18.4" rx="22.5" ry="4" fill="rgba(31, 30, 29, 0.085)" />
       <line x1="-12" y1="4.5" x2="-14" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
       <line x1="-6" y1="4.5" x2="-4" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
       <line x1="10" y1="4.5" x2="8" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
