@@ -22,8 +22,13 @@
     return item && item.category === "window_view" ? 1 : 3;
   }
 
+  let instanceSeqCounter = 0;
   function createInstanceId(itemId) {
-    return `inst_${itemId}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    instanceSeqCounter += 1;
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+      return `inst_${itemId}_${crypto.randomUUID().slice(0, 8)}_${instanceSeqCounter}`;
+    }
+    return `inst_${itemId}_${Date.now().toString(36)}_${instanceSeqCounter}_${Math.random().toString(36).slice(2, 6)}`;
   }
 
   const STORAGE_KEY = "pet_focus_timer_state_v3";
@@ -406,7 +411,7 @@
               typeof entry.instanceId === "string" && entry.instanceId.trim()
                 ? entry.instanceId.trim()
                 : `inst_${id}_${curCount + 1}`;
-            if (usedInstanceIds.has(instId)) {
+            while (usedInstanceIds.has(instId)) {
               instId = createInstanceId(id);
             }
             usedInstanceIds.add(instId);

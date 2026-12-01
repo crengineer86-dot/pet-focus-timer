@@ -4466,6 +4466,19 @@ body.room-lights-off #window-view-layer[data-view-tone="night"] {
   animation: petTouchFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   transform-box: fill-box;
   transform-origin: center;
+  pointer-events: none !important;
+}
+
+/* 장식용 오버레이(zZ·물방울·글로우·텐트 앞면 커튼)가 주변 개체 터치·드래그를 가로채지 않도록 원천 차단 */
+#living-room-svg [data-part*="zzz"],
+#living-room-svg [data-part="goldfish-bubbles"],
+#living-room-svg [data-part="goldfish-splash-fx"],
+#living-room-svg [data-part="bowl-drink-fx"],
+#living-room-svg .lamp-dark-aura,
+#living-room-svg .lamp-light-effect,
+#living-room-svg .ceiling-day-glow,
+#living-room-svg .tent-front-overlay {
+  pointer-events: none !important;
 }
 
 /* 동물 터치 시 제자리에서 가볍게 폴짝 반응 (위치·점유·클리핑 비파괴) */

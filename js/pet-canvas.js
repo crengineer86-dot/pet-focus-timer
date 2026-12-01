@@ -2798,6 +2798,33 @@
       this.svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
 
       const FLOOR_MAT_IDS = new Set(["beige_cushion", "wooden_tea_table"]);
+      const getHitboxRadius = (id) => {
+        if (
+          id === "hamster_friend" ||
+          id === "lovebird_pair" ||
+          id === "lovebird_pair_mate" ||
+          id === "little_turtle" ||
+          id === "tennis_ball" ||
+          id === "yarn_ball" ||
+          id === "ceramic_bowl" ||
+          id === "aroma_candle" ||
+          id === "mini_cactus_pot" ||
+          id === "yellow_duck_toy"
+        ) {
+          return 15;
+        }
+        if (
+          id === "cozy_tent_house" ||
+          id === "beige_cushion" ||
+          id === "cozy_armchair" ||
+          id === "mini_cat_tower" ||
+          id === "wooden_tea_table" ||
+          id === "rattan_basket"
+        ) {
+          return 23;
+        }
+        return 19;
+      };
       const buildPropGroupHtml = (id) => {
         const primaryInstId =
         appStorage && typeof appStorage.getPrimaryInstanceId === "function"
@@ -2805,9 +2832,10 @@
           : null;
       const isLit = appStorage ? appStorage.getLampLit(id, primaryInstId) : true;
         const lampAttr = LAMP_ITEM_IDS.has(id) ? ' data-is-lamp="true"' : "";
+        const hitR = getHitboxRadius(id);
         return `
           <g id="prop-${id}" class="draggable-prop" data-item-id="${id}"${lampAttr} style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
-            <circle class="prop-touch-hitbox" cx="0" cy="-10" r="28" fill="rgba(0,0,0,0)" pointer-events="all" />
+            <circle class="prop-touch-hitbox" cx="0" cy="-10" r="${hitR}" fill="rgba(0,0,0,0)" pointer-events="all" />
             <g class="prop-drag-visual">
               ${getItemLocalSVGMarkup(id, true, isLit)}
             </g>
@@ -2944,7 +2972,7 @@
             <g id="living-pets-occluder-group">
               ${livingPetsHtml}
               <g id="dog-character" class="draggable-prop" data-item-id="living_room_dog" style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
-                <circle class="prop-touch-hitbox" cx="0" cy="-6" r="28" fill="rgba(0,0,0,0)" pointer-events="all" />
+                <circle class="prop-touch-hitbox" cx="0" cy="-6" r="20" fill="rgba(0,0,0,0)" pointer-events="all" />
                 <g class="prop-drag-visual">
                   ${this.getDuplicateDogMarkup()}
                 </g>
@@ -4427,6 +4455,8 @@
     }
 
     syncTentAndPetDepthOrder(activeTents = null) {
+      // 드래그 진행 중 DOM 순서 재배치(insertBefore)가 setPointerCapture를 끊지 않도록 드래그 중에는 일시 보류
+      if (this.dragState) return;
       const depthLayer = this.svg?.querySelector("#living-pets-occluder-group");
       if (!depthLayer) return;
       const tents = activeTents || this.getActiveTeepeeTents();
@@ -5027,11 +5057,23 @@
               : this.placedItems.has(itemId);
           if (!itemId || !isPlacedNow) return;
 
+          // 이전 드래그 상태가 남아있다면 즉시 정리해 엉뚱한 개체 간섭 차단
+          if (this.dragState && this.dragState.el && this.dragState.el !== el) {
+            this.dragState.el.classList.remove("is-dragging");
+            this.dragState.el.style.cursor = "grab";
+            this.dragState = null;
+          }
+
           try {
             el.setPointerCapture(e.pointerId);
           } catch (_) {}
 
-          const curPos = this.getCurrentItemPosition(itemId);
+          // 실제 렌더링된 DOM 좌표 우선 사용으로 잡는 순간 순간이동 방지
+          const tfStr = el.getAttribute("transform") || "";
+          const tfMatch = tfStr.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+          const curPos = tfMatch
+            ? { x: parseFloat(tfMatch[1]), y: parseFloat(tfMatch[2]) }
+            : this.getCurrentItemPosition(itemId);
           const startSvg = this.clientToSvgPoint(e.clientX, e.clientY);
 
           this.dragState = {
@@ -5291,6 +5333,7 @@
 
         el.addEventListener("pointerup", finishPointer);
         el.addEventListener("pointercancel", finishPointer);
+        el.addEventListener("lostpointercapture", finishPointer);
       });
     }
 
@@ -5714,12 +5757,32 @@
         groupEl.style.pointerEvents = "all";
         groupEl.dataset.lampLit = String(isLit);
 
-        // 모바일 손가락 터치 시 얇은 선화 소품도 안정적으로 잡히도록 넉넉한 투명 히트 영역 추가
+        // 모바일 손가락 터치 시 주변 개체를 덮지 않도록 아이템 크기에 비례한 타이트한 투명 히트 영역 적용
+        const extraHitR =
+          inst.itemId === "hamster_friend" ||
+          inst.itemId === "lovebird_pair" ||
+          inst.itemId === "lovebird_pair_mate" ||
+          inst.itemId === "little_turtle" ||
+          inst.itemId === "tennis_ball" ||
+          inst.itemId === "yarn_ball" ||
+          inst.itemId === "ceramic_bowl" ||
+          inst.itemId === "aroma_candle" ||
+          inst.itemId === "mini_cactus_pot" ||
+          inst.itemId === "yellow_duck_toy"
+            ? 15
+            : inst.itemId === "cozy_tent_house" ||
+                inst.itemId === "beige_cushion" ||
+                inst.itemId === "cozy_armchair" ||
+                inst.itemId === "mini_cat_tower" ||
+                inst.itemId === "wooden_tea_table" ||
+                inst.itemId === "rattan_basket"
+              ? 23
+              : 19;
         const hitAreaEl = document.createElementNS(SVG_NS, "circle");
         hitAreaEl.setAttribute("class", "extra-hit-area");
         hitAreaEl.setAttribute("cx", "0");
         hitAreaEl.setAttribute("cy", "-10");
-        hitAreaEl.setAttribute("r", "28");
+        hitAreaEl.setAttribute("r", String(extraHitR));
         hitAreaEl.setAttribute("fill", "rgba(0,0,0,0)");
         hitAreaEl.setAttribute("pointer-events", "all");
 
@@ -5806,14 +5869,24 @@
         const instanceId = el.getAttribute("data-instance-id");
         if (!itemId || !instanceId) return;
 
+        if (this.dragState && this.dragState.el && this.dragState.el !== el) {
+          this.dragState.el.classList.remove("is-dragging");
+          this.dragState.el.style.cursor = "grab";
+          this.dragState = null;
+        }
+
         try {
           el.setPointerCapture(e.pointerId);
         } catch (_) {}
 
         const liveState = this.extraAnimalStates.get(instanceId);
-        const curPos = liveState
-          ? { x: liveState.x, y: liveState.y }
-          : appStorage.getInstancePosition(instanceId);
+        const tfStr = el.getAttribute("transform") || "";
+        const tfMatch = tfStr.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        const curPos = tfMatch
+          ? { x: parseFloat(tfMatch[1]), y: parseFloat(tfMatch[2]) }
+          : liveState
+            ? { x: liveState.x, y: liveState.y }
+            : appStorage.getInstancePosition(instanceId);
         const startSvg = this.clientToSvgPoint(e.clientX, e.clientY);
 
         this.dragState = {
@@ -5864,7 +5937,11 @@
             this.evictFishbowlOccupant(this.getPropKey(el, "goldfish_bowl"));
           }
           const dragLiveState = this.extraAnimalStates.get(this.dragState.instanceId);
-          if (dragLiveState?.activeFishbowlKey) {
+          if (dragLiveState) {
+            this.releaseLadder(dragLiveState);
+            this.leavePerch(dragLiveState);
+            this.releaseBowl(dragLiveState);
+            this.releaseTent(dragLiveState);
             this.releaseFishbowl(dragLiveState);
           }
           if (this.dragState.itemId === "wooden_tea_table") {
@@ -5971,6 +6048,10 @@
             if (state.attachedDeskProps && state.attachedDeskProps.length > 0) {
               this.moveAttachedDeskProps(state.attachedDeskProps, state.currentX, state.currentY, true);
             }
+            if (state.itemId === "cozy_tent_house") {
+              this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), state.currentX, state.currentY, true);
+              this.syncTentFrontOverlays(performance.now() / 1000);
+            }
             if (SHOP_LAMP_BACK_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
               this.syncRoomLightingOverlay();
             }
@@ -5986,6 +6067,7 @@
 
       el.addEventListener("pointerup", finishExtraPointer);
       el.addEventListener("pointercancel", finishExtraPointer);
+      el.addEventListener("lostpointercapture", finishExtraPointer);
     }
 
     setFocusMode(mode) {
@@ -8122,7 +8204,6 @@
         const isThisDragging =
           Boolean(this.dragState) &&
           this.dragState.isExtraInstance &&
-          this.dragState.isDragging &&
           this.dragState.instanceId === instanceId;
 
         if (a.itemId === "goldfish_bowl") {
@@ -8140,7 +8221,7 @@
      */
     updateCompanionPets(dt, elapsedSec) {
       const isDraggingId =
-        this.dragState && this.dragState.isDragging && !this.dragState.isExtraInstance
+        this.dragState && !this.dragState.isExtraInstance
           ? this.dragState.itemId
           : null;
 
@@ -9330,8 +9411,7 @@
         const isPrimaryDogDragging =
           Boolean(this.dragState) &&
           !this.dragState.isExtraInstance &&
-          this.dragState.itemId === "living_room_dog" &&
-          this.dragState.isDragging;
+          this.dragState.itemId === "living_room_dog";
         this.updateDogInstance(dogGroup, this.dog, dt, elapsedSec, isPrimaryDogDragging);
       }
     }
