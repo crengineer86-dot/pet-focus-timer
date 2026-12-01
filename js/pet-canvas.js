@@ -7879,8 +7879,8 @@
             a.state = "rest"; // 식빵 굽기 & 낮잠
             a.stateTimer = 5.0 + Math.random() * 3.5;
           } else {
-            a.state = "play"; // 앞발 세수(그루밍) 또는 기지개
-            a.playType = Math.random() < 0.7 ? 0 : 1;
+            a.state = "play"; // 앞발 세수(그루밍)만 선택 (기지개 playType=1 비활성화)
+            a.playType = 0;
             a.stateTimer = 3.5 + Math.random() * 2.5;
           }
           return;
@@ -8007,8 +8007,8 @@
           return;
         }
         if (roll < 0.75) {
-          a.state = "play"; // 그루밍 / 기지개
-          a.playType = Math.random() < 0.5 ? 0 : 1;
+          a.state = "play"; // 앞발 세수(그루밍)만 선택 (기지개 playType=1 비활성화)
+          a.playType = 0;
           a.stateTimer = 3.0 + Math.random() * 2.5;
           return;
         }
@@ -8934,11 +8934,6 @@
         if (a.state === "crouch_jump") {
           sx = scaleX * 1.12;
           sy = 0.82;
-        } else if (a.state === "play" && a.playType === 1) {
-          // 등을 둥글게 말아 기지개 쭉 켜기
-          const stretch = Math.sin(elapsedSec * 3.5) * 0.12;
-          sx = scaleX * (1 - stretch * 0.6);
-          sy = 1 + stretch;
         } else if (a.state === "react") {
           const p = Math.sin(a.reactTimer * Math.PI);
           sy = 1 + p * 0.14;
@@ -9041,11 +9036,9 @@
         if (a.state === "crouch_jump") {
           sx = scaleX * 1.12;
           sy = 0.82;
-        } else if ((a.state === "play" && a.playType === 1) || a.state === "react") {
-          // 등을 둥글게 말아 기지개 쭉 켜기
-          const stretch = Math.sin(elapsedSec * 4) * 0.14;
-          sx = scaleX * (1 + stretch);
-          sy = 1 - stretch * 0.7;
+        } else if (a.state === "react") {
+          const p = Math.sin(a.reactTimer * Math.PI);
+          sy = 1 + p * 0.14;
         }
 
         if (visual) {
