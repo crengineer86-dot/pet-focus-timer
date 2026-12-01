@@ -961,47 +961,79 @@
               <line x1="2" y1="2" x2="22" y2="22" />
             </svg>
           </div>
-          <h3 class="diary-modal-title" id="dnd-modal-title">방해금지 설정</h3>
+          <h3 class="diary-modal-title" id="dnd-modal-title">알림 · 방해금지</h3>
         </div>
 
-        <div class="dnd-options-box">
-          <!-- ① 첫 번째 토글: 모든 알림·전화 차단 -->
-          <div class="dnd-option-row main" id="dnd-main-row">
-            <div class="dnd-option-text">
-              <strong class="dnd-option-title">모든 알림·전화 차단</strong>
-            </div>
+        <!-- 섹션 1: 앱 효과음 · 진동 3단계 세그먼트 -->
+        <div class="dnd-section-group">
+          <div class="dnd-section-label">앱 효과음 · 진동</div>
+          <div class="feedback-mode-segment" id="feedback-mode-segment" role="radiogroup" aria-label="앱 효과음 및 진동 모드">
             <button
               type="button"
-              role="switch"
-              aria-checked="false"
-              class="custom-switch"
-              id="btn-dnd-main-switch"
-              aria-label="모든 알림·전화 차단 토글"
-            >
-              <span class="switch-knob"></span>
-            </button>
-          </div>
-
-          <div class="dnd-option-divider"></div>
-
-          <!-- ② 두 번째 토글: 반복 전화 허용 -->
-          <div class="dnd-option-row sub disabled" id="dnd-repeat-row">
-            <div class="dnd-sub-branch" aria-hidden="true">└</div>
-            <div class="dnd-option-text">
-              <strong class="dnd-option-title">반복 전화 허용</strong>
-              <span class="dnd-option-badge">2회 이상</span>
-            </div>
-            <button
-              type="button"
-              role="switch"
+              role="radio"
               aria-checked="true"
-              class="custom-switch on"
-              id="btn-dnd-repeat-switch"
-              aria-label="반복 전화 허용 토글"
-              disabled
-            >
-              <span class="switch-knob"></span>
-            </button>
+              class="feedback-mode-btn active"
+              data-feedback-mode="sound_vibrate"
+            >소리 + 진동</button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              class="feedback-mode-btn"
+              data-feedback-mode="vibrate_only"
+            >진동만</button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              class="feedback-mode-btn"
+              data-feedback-mode="silent"
+            >완전 무음</button>
+          </div>
+        </div>
+
+        <!-- 섹션 2: 방해금지 설정 (기존 토글 2개 및 동작 로직 그대로 유지) -->
+        <div class="dnd-section-group">
+          <div class="dnd-section-label">방해금지 설정</div>
+          <div class="dnd-options-box">
+            <!-- ① 첫 번째 토글: 모든 알림·전화 차단 -->
+            <div class="dnd-option-row main" id="dnd-main-row">
+              <div class="dnd-option-text">
+                <strong class="dnd-option-title">모든 알림·전화 차단</strong>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked="false"
+                class="custom-switch"
+                id="btn-dnd-main-switch"
+                aria-label="모든 알림·전화 차단 토글"
+              >
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+
+            <div class="dnd-option-divider"></div>
+
+            <!-- ② 두 번째 토글: 반복 전화 허용 -->
+            <div class="dnd-option-row sub disabled" id="dnd-repeat-row">
+              <div class="dnd-sub-branch" aria-hidden="true">└</div>
+              <div class="dnd-option-text">
+                <strong class="dnd-option-title">반복 전화 허용</strong>
+                <span class="dnd-option-badge">2회 이상</span>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked="true"
+                class="custom-switch on"
+                id="btn-dnd-repeat-switch"
+                aria-label="반복 전화 허용 토글"
+                disabled
+              >
+                <span class="switch-knob"></span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1030,6 +1062,7 @@
   <script src="./js/items.js"></script>
   <script src="./js/storage.js"></script>
   <script src="./js/audio.js"></script>
+  <script src="./js/feedback-engine.js"></script>
   <script src="./js/animal-sounds.js"></script>
   <script src="./js/pet-canvas.js"></script>
   <script src="./js/app.js"></script>

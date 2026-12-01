@@ -3300,6 +3300,9 @@
 
     toggleRoomLights(opts = {}) {
       this.setRoomLights(!this.roomLightsOn, opts);
+      if (!opts || !opts.silent) {
+        PetFocus.playFeedback?.(this.roomLightsOn ? "light_on" : "light_off");
+      }
       return this.roomLightsOn;
     }
 
@@ -3316,6 +3319,7 @@
 
     toggleCeilingLight() {
       this.setCeilingLight(!this.ceilingLightOn);
+      PetFocus.playFeedback?.(this.ceilingLightOn ? "light_on" : "light_off");
       return this.ceilingLightOn;
     }
 
@@ -4237,20 +4241,63 @@
       }
     }
 
-    claimTent(tentKey, entity) {
-      if (!tentKey || !entity) return false;
+    isEntitySleepingInTent(entity) {
+      if (!entity || !entity.activeTentKey) return false;
+      const occ = this.tentOccupants.get(entity.activeTentKey);
+      if (occ !== entity) return false;
+      return entity.tentInsidePhase === "inside" || entity.state === "rest";
+    }
+
+    isTentOccupied(tentKey, excludeEntity = null) {
+      if (!tentKey) return false;
+      const isEntityActivelyUsingTent = (ent) => {
+        if (!ent || ent.activeTentKey !== tentKey) return false;
+        const hasTentPath =
+          Array.isArray(ent.pathQueue) && ent.pathQueue.some((s) => s && "tentPhase" in s);
+        return (
+          ent.state === "rest" ||
+          ent.tentInsidePhase === "entering" ||
+          ent.tentInsidePhase === "inside" ||
+          ent.tentInsidePhase === "exiting" ||
+          ent.nextActionAfterWalk === "rest_in_tent" ||
+          ent.nextActionAfterWalk === "exit_tent_done" ||
+          ent.finalActionAfterPath === "rest_in_tent" ||
+          ent.finalActionAfterPath === "exit_tent_done" ||
+          hasTentPath
+        );
+      };
+
       const cur = this.tentOccupants.get(tentKey);
-      if (cur && cur !== entity) {
-        const stillUsing =
-          cur.activeTentKey === tentKey &&
-          (cur.state === "rest" ||
-            cur.nextActionAfterWalk === "rest_in_tent" ||
-            cur.nextActionAfterWalk === "exit_tent_done" ||
-            cur.finalActionAfterPath === "rest_in_tent" ||
-            cur.finalActionAfterPath === "exit_tent_done");
-        if (stillUsing) return false;
+      if (cur && cur !== excludeEntity) {
+        if (isEntityActivelyUsingTent(cur)) return true;
         this.tentOccupants.delete(tentKey);
       }
+
+      // 방어적 전수 검사: 등록 누락된 다른 개체(강아지·기본 동물·중복 배치 동물)가 동일 텐트를 점유 중인지 확인
+      const allEntities = [];
+      if (this.dog) allEntities.push(this.dog);
+      if (this.animals) {
+        Object.values(this.animals).forEach((ent) => {
+          if (ent) allEntities.push(ent);
+        });
+      }
+      if (this.extraAnimals) {
+        this.extraAnimals.forEach((ent) => {
+          if (ent) allEntities.push(ent);
+        });
+      }
+      for (const ent of allEntities) {
+        if (ent !== excludeEntity && isEntityActivelyUsingTent(ent)) {
+          this.tentOccupants.set(tentKey, ent);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    claimTent(tentKey, entity) {
+      if (!tentKey || !entity) return false;
+      if (this.isTentOccupied(tentKey, entity)) return false;
       if (entity.activeTentKey && entity.activeTentKey !== tentKey) {
         this.releaseTent(entity);
       }
@@ -4631,7 +4678,7 @@
     }
 
     inviteNearestPetToTent(tent) {
-      if (!tent || this.tentOccupants.get(tent.key)) return null;
+      if (!tent || this.isTentOccupied(tent.key)) return null;
       const picked = this.findNearestEligibleFloorPet(tent.x, tent.y);
       if (!picked || !this.claimTent(tent.key, picked.entity)) return null;
       this.startTentEntryPath(picked.entity, picked.id, tent, picked.isDog);
@@ -6387,6 +6434,7 @@
           if (appStorage) {
             appStorage.setLampLit(nextLit, propId, instanceId);
           }
+          PetFocus.playFeedback?.(nextLit ? "light_on" : "light_off");
           const onMessages = {
             stand_lamp: "스탠드 조명을 따뜻하게 켰어요 💡 (부스트 +4%)",
             cloud_wall_lamp: "몽글 구름 벽조명을 포근하게 켰어요 ☁️ (부스트 +4%)",
@@ -7314,7 +7362,7 @@
       // 티피 텐트(cozy_tent_house): 바닥에 빈 텐트가 있으면 정면 입구 앞 경유 후 안으로 들어가 빼꼼 휴식
       if (!dogOnSillInit && roll >= 0.16 && roll < 0.30) {
         const freeTents = this.getActiveTeepeeTents().filter(
-          (t) => t.y >= FLOOR_MIN_Y - 12 && !this.tentOccupants.get(t.key)
+          (t) => t.y >= FLOOR_MIN_Y - 12 && !this.isTentOccupied(t.key, d)
         );
         if (freeTents.length > 0) {
           const tent = freeTents[Math.floor(Math.random() * freeTents.length)];
@@ -7351,16 +7399,14 @@
         }
       }
 
-      // 거실에 방석·소파·텐트가 있으면 중복 배치된 모든 인스턴스 중 비어 있는 곳을 우선 선택해 낮잠(rest)
+      // 거실에 방석·소파가 있으면 중복 배치된 모든 인스턴스 중 비어 있는 곳을 우선 선택해 낮잠(rest)
+      // (티피 텐트는 전용 1마리 점유 잠금 claimTent 경로로만 입실)
       const restFurnitureSpots = [];
       this.getAllPlacedInstancesOf("beige_cushion").forEach((p) => {
         restFurnitureSpots.push({ x: p.x, y: p.y - 10, instanceId: p.instanceId });
       });
       this.getAllPlacedInstancesOf("cozy_single_sofa").forEach((p) => {
         restFurnitureSpots.push({ x: p.x, y: p.y - 16, instanceId: p.instanceId });
-      });
-      this.getAllPlacedInstancesOf("cozy_tent_house").forEach((p) => {
-        restFurnitureSpots.push({ x: p.x, y: p.y - 4, instanceId: p.instanceId });
       });
 
       if (restFurnitureSpots.length > 0 && roll < 0.30) {
@@ -7491,7 +7537,7 @@
         }
         if (onFloor && roll >= 0.16 && roll < 0.30) {
           const freeTents = this.getActiveTeepeeTents().filter(
-            (t) => t.y >= FLOOR_MIN_Y - 12 && !this.tentOccupants.get(t.key)
+            (t) => t.y >= FLOOR_MIN_Y - 12 && !this.isTentOccupied(t.key, a)
           );
           if (freeTents.length > 0) {
             const tent = freeTents[Math.floor(Math.random() * freeTents.length)];
@@ -7719,16 +7765,13 @@
           }
         }
 
-        // 2) 방석·소파·텐트(중복 포함) 중 비어 있는 곳으로 이동해 낮잠(rest)
+        // 2) 방석·소파(중복 포함) 중 비어 있는 곳으로 이동해 낮잠(rest) — 티피 텐트는 전용 claimTent 경로만 사용
         const catRestSpots = [];
         this.getAllPlacedInstancesOf("beige_cushion").forEach((p) => {
           if (p.y >= 168) catRestSpots.push({ x: p.x, y: p.y - 2, instanceId: p.instanceId });
         });
         this.getAllPlacedInstancesOf("cozy_single_sofa").forEach((p) => {
           catRestSpots.push({ x: p.x, y: p.y - 16, instanceId: p.instanceId });
-        });
-        this.getAllPlacedInstancesOf("cozy_tent_house").forEach((p) => {
-          catRestSpots.push({ x: p.x, y: p.y - 2, instanceId: p.instanceId });
         });
 
         if (catRestSpots.length > 0 && roll < 0.54 && roll >= 0.34) {
@@ -7926,9 +7969,6 @@
       });
       this.getAllPlacedInstancesOf("cozy_single_sofa").forEach((p) => {
         floorRestSpots.push({ x: p.x, y: p.y - 16, instanceId: p.instanceId });
-      });
-      this.getAllPlacedInstancesOf("cozy_tent_house").forEach((p) => {
-        floorRestSpots.push({ x: p.x, y: p.y - 2, instanceId: p.instanceId });
       });
 
       if (floorRestSpots.length > 0 && roll < 0.28) {
@@ -8473,9 +8513,15 @@
               } else if (a.nextActionAfterWalk === "rest_in_tent") {
                 a.nextActionAfterWalk = null;
                 a.finalActionAfterPath = null;
-                a.tentInsidePhase = "inside";
-                a.state = "rest";
-                a.stateTimer = 10.0 + Math.random() * 8.0; // 티피 텐트 안에서 10~18초 포근히 빼꼼 휴식
+                if (a.activeTentKey && this.tentOccupants.get(a.activeTentKey) === a) {
+                  a.tentInsidePhase = "inside";
+                  a.state = "rest";
+                  a.stateTimer = 10.0 + Math.random() * 8.0; // 티피 텐트 안에서 10~18초 포근히 빼꼼 휴식
+                } else {
+                  this.releaseTent(a);
+                  a.state = "idle";
+                  a.stateTimer = 2.0 + Math.random() * 1.5;
+                }
               } else if (a.nextActionAfterWalk === "exit_tent_done") {
                 a.nextActionAfterWalk = null;
                 a.finalActionAfterPath = null;
@@ -8727,6 +8773,7 @@
       this.syncAnimalClimbPose(root, id, false);
       this.syncAnimalDrinkPose(root, id, a.state === "drink", a.drinkPhase || 0, a.moveDir);
       this.syncAnimalTentInsideVisual(root, id, a);
+      const showOwnZzz = a.state === "rest" && !this.isEntitySleepingInTent(a);
       const seed = a.animSeed || 0;
       const scaleX = this.getScaleXForDir(id, a.moveDir);
       // 기본 호흡(idle/rest 시 미세한 상하 호흡)
@@ -8833,7 +8880,7 @@
         }
 
         if (zzz) {
-          zzz.style.display = a.state === "rest" ? "block" : "none";
+          zzz.style.display = showOwnZzz ? "block" : "none";
           const floatY = Math.sin(elapsedSec * 2.2) * 2.5;
           zzz.setAttribute("transform", `translate(0, ${floatY.toFixed(1)})`);
         }
@@ -8932,7 +8979,7 @@
         }
 
         if (zzz) {
-          zzz.style.display = a.state === "rest" ? "block" : "none";
+          zzz.style.display = showOwnZzz ? "block" : "none";
           const floatY = Math.sin(elapsedSec * 2.2) * 2.5;
           zzz.setAttribute("transform", `translate(0, ${floatY.toFixed(1)})`);
         }
@@ -8975,7 +9022,7 @@
         if (eyeOpen) eyeOpen.style.display = closeEye ? "none" : "block";
         if (eyeClosed) eyeClosed.style.display = closeEye ? "block" : "none";
         if (zzz) {
-          zzz.style.display = a.state === "rest" ? "block" : "none";
+          zzz.style.display = showOwnZzz ? "block" : "none";
           const floatY = Math.sin(elapsedSec * 2.3 + seed) * 2.2;
           zzz.setAttribute("transform", `translate(0, ${floatY.toFixed(1)})`);
         }
@@ -9023,7 +9070,7 @@
         }
 
         if (zzz) {
-          zzz.style.display = isSleeping ? "block" : "none";
+          zzz.style.display = showOwnZzz ? "block" : "none";
           const floatY = Math.sin(elapsedSec * 2.2 + seed) * 2.5;
           zzz.setAttribute("transform", `translate(0, ${floatY.toFixed(1)})`);
         }
@@ -9092,7 +9139,7 @@
         const closeEyes = a.state === "rest" || isBlink;
         if (eyesOpen) eyesOpen.style.display = closeEyes ? "none" : "block";
         if (eyesClosed) eyesClosed.style.display = closeEyes ? "block" : "none";
-        if (zzz) zzz.style.display = a.state === "rest" ? "block" : "none";
+        if (zzz) zzz.style.display = showOwnZzz ? "block" : "none";
         return;
       }
 
@@ -9169,7 +9216,7 @@
           footR?.setAttribute("transform", "translate(0, 0)");
         }
 
-        if (zzz) zzz.style.display = a.state === "rest" ? "block" : "none";
+        if (zzz) zzz.style.display = showOwnZzz ? "block" : "none";
         return;
       }
 
@@ -9241,7 +9288,7 @@
         if (eyeOpen) eyeOpen.style.display = closeEye ? "none" : "block";
         if (eyeClosed) eyeClosed.style.display = closeEye ? "block" : "none";
         if (zzz) {
-          zzz.style.display = a.state === "rest" ? "block" : "none";
+          zzz.style.display = showOwnZzz ? "block" : "none";
           const zFloat = Math.sin(elapsedSec * 2.4 + seed) * 2.5;
           zzz.setAttribute("transform", `translate(0, ${zFloat.toFixed(1)})`);
         }
@@ -9266,7 +9313,7 @@
         if (a.state === "rest" || a.state === "react") {
           if (limbs) limbs.style.display = "none";
           if (bodyWrap) bodyWrap.setAttribute("transform", "translate(0, 2)");
-          if (zzz) zzz.style.display = a.state === "rest" ? "block" : "none";
+          if (zzz) zzz.style.display = showOwnZzz ? "block" : "none";
           return;
         }
 
@@ -9353,7 +9400,7 @@
         if (eyesOpen) eyesOpen.style.display = closeEyes ? "none" : "block";
         if (eyesClosed) eyesClosed.style.display = closeEyes ? "block" : "none";
         if (zzz) {
-          zzz.style.display = a.state === "rest" ? "block" : "none";
+          zzz.style.display = showOwnZzz ? "block" : "none";
           const zFloat = Math.sin(elapsedSec * 2.2 + seed) * 2.5;
           zzz.setAttribute("transform", `translate(0, ${zFloat.toFixed(1)})`);
         }
@@ -9414,7 +9461,7 @@
         const closeEye = a.state === "rest" || a.state === "react" || isBlink;
         if (eyeOpen) eyeOpen.style.display = closeEye ? "none" : "block";
         if (eyeClosed) eyeClosed.style.display = closeEye ? "block" : "none";
-        if (zzz) zzz.style.display = a.state === "rest" ? "block" : "none";
+        if (zzz) zzz.style.display = showOwnZzz ? "block" : "none";
       }
     }
 
@@ -9589,13 +9636,13 @@
           d.state = "rest";
           if (poseActive) poseActive.style.display = "none";
           if (poseSleep) poseSleep.style.display = "block";
-          if (sleepZzz) sleepZzz.style.display = "block";
+          if (sleepZzz) sleepZzz.style.display = this.isEntitySleepingInTent(d) ? "none" : "block";
         }
       } else {
         if (d.state === "rest") {
           if (poseActive) poseActive.style.display = "none";
           if (poseSleep) poseSleep.style.display = "block";
-          if (sleepZzz) sleepZzz.style.display = "block";
+          if (sleepZzz) sleepZzz.style.display = this.isEntitySleepingInTent(d) ? "none" : "block";
           if (d.userHoldTimer <= 0) {
             d.stateTimer -= dt;
             if (d.stateTimer <= 0) this.pickNextDogState(d);
@@ -9635,9 +9682,15 @@
               } else if (d.nextActionAfterWalk === "rest_in_tent") {
                 d.nextActionAfterWalk = null;
                 d.finalActionAfterPath = null;
-                d.tentInsidePhase = "inside";
-                d.state = "rest";
-                d.stateTimer = 10.0 + Math.random() * 8.0; // 티피 텐트 안에서 10~18초 포근히 빼꼼 휴식
+                if (d.activeTentKey && this.tentOccupants.get(d.activeTentKey) === d) {
+                  d.tentInsidePhase = "inside";
+                  d.state = "rest";
+                  d.stateTimer = 10.0 + Math.random() * 8.0; // 티피 텐트 안에서 10~18초 포근히 빼꼼 휴식
+                } else {
+                  this.releaseTent(d);
+                  d.state = "idle";
+                  d.stateTimer = 2.0 + Math.random() * 1.5;
+                }
                 this.setDogLegs(0, dogGroup);
               } else if (d.nextActionAfterWalk === "exit_tent_done") {
                 d.nextActionAfterWalk = null;

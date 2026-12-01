@@ -13,6 +13,7 @@
     appStorage,
     liveCounter,
     audioEngine,
+    feedbackEngine,
     nativeBridge,
     LivingRoomScene,
     renderShopMiniPreviewSVG,
@@ -301,6 +302,7 @@
       this.dndRepeatRowEl = document.getElementById("dnd-repeat-row");
       this.btnDndMainSwitchEl = document.getElementById("btn-dnd-main-switch");
       this.btnDndRepeatSwitchEl = document.getElementById("btn-dnd-repeat-switch");
+      this.feedbackModeSegmentEl = document.getElementById("feedback-mode-segment");
 
       this.miniTopToastEl = document.getElementById("mini-top-toast");
       this.wakeLockToastEl = document.getElementById("wakelock-tooltip");
@@ -411,6 +413,15 @@
         if (e.target === this.modalDndEl) {
           this.closeDndModal();
         }
+      });
+
+      this.feedbackModeSegmentEl?.querySelectorAll(".feedback-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextMode = btn.getAttribute("data-feedback-mode");
+          if (!nextMode || !feedbackEngine) return;
+          feedbackEngine.setMode(nextMode, { triggerPreview: true });
+          this.updateFeedbackModeUI();
+        });
       });
 
       this.btnDndMainSwitchEl?.addEventListener("click", () => {
@@ -826,6 +837,7 @@
         this.remainingSeconds = nextMins * 60;
         appStorage.setTimerMinutes(nextMins);
         this.renderTimerHeader();
+        feedbackEngine?.playFeedback("timer_adjust");
       } else {
         // 집중 진행 중(일시정지 포함): 처음 시작한 목표 시간보다 시간을 줄일 수 없도록 차단
         if (deltaMinutes < 0) {
@@ -852,6 +864,7 @@
           this.targetEndTimestamp = Date.now() + this.remainingSeconds * 1000;
         }
         this.renderTimerHeader();
+        feedbackEngine?.playFeedback("timer_adjust");
         this.showMiniToast(
           deltaMinutes > 0
             ? `집중 목표 시간을 ${this.configuredMinutes}분으로 +5분 늘렸어요 ⏱️`
@@ -868,6 +881,7 @@
     }
 
     startFocus() {
+      feedbackEngine?.playFeedback("timer_start");
       this.timerState = "running";
       this.initialStartedMinutes = this.configuredMinutes;
       if (this.remainingSeconds <= 0) {
@@ -959,6 +973,7 @@
     }
 
     giveUpFocus() {
+      feedbackEngine?.playFeedback("timer_stop");
       if (this.timerInterval) {
         clearInterval(this.timerInterval);
         this.timerInterval = null;
@@ -1031,7 +1046,7 @@
       if (typeof this.scene.setRoomLights === "function") {
         this.scene.setRoomLights(true, { animatePull: true, silent: true });
       }
-      audioEngine.playChime();
+      feedbackEngine?.playFeedback("timer_finish");
 
       // 기본 보상 + 장시간 몰입 보너스 + 거실 부스트 + 첫 완주 웰컴 보너스(+30) 정산
       const breakdown = appStorage.recordFocusSession(completedMins);
@@ -1170,8 +1185,19 @@
       }
     }
 
+    updateFeedbackModeUI() {
+      if (!this.feedbackModeSegmentEl || !feedbackEngine) return;
+      const curMode = feedbackEngine.getMode();
+      this.feedbackModeSegmentEl.querySelectorAll(".feedback-mode-btn").forEach((btn) => {
+        const isActive = btn.getAttribute("data-feedback-mode") === curMode;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-checked", String(isActive));
+      });
+    }
+
     openDndModal() {
       this.closeSoundPopover();
+      this.updateFeedbackModeUI();
       this.updateDndUI();
       this.modalDndEl?.classList.remove("hidden");
     }
@@ -1668,7 +1694,7 @@
       this.closePurchaseModal();
 
       if (res.ok) {
-        audioEngine.playPetReactionSound("bark");
+        feedbackEngine?.playFeedback("shop_purchase");
         if (res.slotFull) {
           const maxSlots = appStorage.getMaxPlacementSlots();
           this.showPurchaseToast(
@@ -2163,7 +2189,7 @@
         return;
       }
 
-      audioEngine.playPetReactionSound("bark");
+      feedbackEngine?.playFeedback("shop_purchase");
       if (res.slotFull) {
         this.showMiniToast(`${item.shortName} 추가 구매 완료! 슬롯이 가득 차서 보관함에 저장했어요`);
       } else if (res.placed) {
