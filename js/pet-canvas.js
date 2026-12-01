@@ -145,6 +145,16 @@
     "hamster_friend",
     "welsh_corgi"
   ]);
+  // 물그릇(ceramic_bowl)·티피 텐트(cozy_tent_house) 이용 가능 육지 동물 7종 (새 2종·금붕어 제외)
+  const GROUND_INTERACT_PETS = new Set([
+    "living_room_dog",
+    "window_cat",
+    "tuxedo_cat",
+    "white_rabbit",
+    "hamster_friend",
+    "welsh_corgi",
+    "little_turtle"
+  ]);
   // 원목 소품 데스크(wooden_tea_table) 상판 자석 스냅 대상 소품 (탁상 조명·소형 소품류, 대형 바닥 가구·벽걸이·동물 제외)
   const DESK_TOP_SURFACE_OFFSET = 26;
   const DESK_SNAP_ELIGIBLE_PROPS = new Set([
@@ -2125,7 +2135,12 @@
         return `
           <path d="M-16 -8 L16 -8 L12 7 C11 10, -11 10, -12 7 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
           <ellipse cx="0" cy="-8" rx="16" ry="4.8" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="1.55" />
-          <path d="M-8 -8 Q-4 -9.5 0 -8 T8 -8" fill="none" stroke="#689EB3" stroke-width="1.2" stroke-linecap="round" />
+          <path data-part="bowl-water-wave" d="M-8 -8 Q-4 -9.5 0 -8 T8 -8" fill="none" stroke="#689EB3" stroke-width="1.2" stroke-linecap="round" />
+          <g data-part="bowl-drink-fx" style="display:none; pointer-events:none;">
+            <ellipse data-part="bowl-ripple" cx="0" cy="-8" rx="9" ry="2.5" fill="none" stroke="#689EB3" stroke-width="1.15" opacity="0.7" />
+            <circle data-part="bowl-drop-l" cx="-5" cy="-12" r="1.25" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.75" />
+            <circle data-part="bowl-drop-r" cx="5" cy="-13" r="1.1" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.75" />
+          </g>
           <circle cx="0" cy="1" r="1.8" fill="#D97736" />
         `;
 
@@ -2195,15 +2210,14 @@
         `;
 
       case "cozy_tent_house":
-        // 동물 크기 대비 넉넉하고 포근한 인디언 텐트 숨숨집
+        // 인디언(티피) 텐트 숨숨집 뒷면·내부 바닥 레이어 (앞면 삼각형 천막은 #tent-front-overlays-layer에 분리해 동물이 입구로 빼꼼 보이도록 연출)
         return `
           <line x1="-30" y1="0" x2="5" y2="-60" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
           <line x1="30" y1="0" x2="-5" y2="-60" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
           <line x1="0" y1="0" x2="0" y2="-62" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
           <polygon points="0,-52 -31,0 31,0" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
-          <line x1="-15" y1="-26" x2="15" y2="-26" stroke="#E6DEC8" stroke-width="1.2" stroke-dasharray="3 2" />
-          <polygon points="0,-26 -13.5,0 13.5,0" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-          <ellipse cx="0" cy="-1.5" rx="12.5" ry="3.2" fill="#F6D5C1" stroke="#1F1E1D" stroke-width="1.4" />
+          <polygon points="0,-29 -14,0 14,0" fill="#DFD4C3" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+          <ellipse cx="0" cy="-1.5" rx="12.5" ry="3.2" fill="#F6D5C1" stroke="#1F1E1D" stroke-width="1.35" />
         `;
 
       case "yellow_duck_toy":
@@ -2547,6 +2561,8 @@
       this.cotOccupantKey = null; // 포근한 펫 코트 1마리 전용 점유 상태
       this.ladderOccupantEntity = null; // 고정 원목 사다리 1마리 전용 점유 상태
       this.perchOccupants = new Map(); // 새 횃대/나뭇가지별 동적 자리 점유(최대 2마리)
+      this.bowlOccupants = new Map(); // 물그릇 인스턴스별 1마리 전용 점유
+      this.tentOccupants = new Map(); // 티피 텐트 인스턴스별 1마리 전용 점유
       this.initializedAnimalPositions = new Set();
       this.extraAnimalStates = new Map();
       this.toyRollStates = new Map();
@@ -2773,6 +2789,8 @@
               </g>
               <g id="extra-instances-layer"></g>
             </g>
+            <!-- [레이어 3.5: 티피 텐트 앞면 천막(열린 삼각형 입구) — 텐트 안에 들어간 동물이 입구 사이로 빼꼼 보이도록 동물 위 렌더링] -->
+            <g id="tent-front-overlays-layer" style="pointer-events:none;"></g>
           </g>
         </g>
 
@@ -3530,6 +3548,372 @@
       });
     }
 
+    // ================= [물그릇(ceramic_bowl) 물 마시기 · 티피 텐트(cozy_tent_house) 안으로 들어가 쉬기] =================
+    getPropKey(node, itemId) {
+      if (!node) return null;
+      const isExtra = node.classList.contains("extra-instance-prop");
+      const instId = node.getAttribute("data-instance-id");
+      return isExtra && instId ? `extra:${instId}` : `primary:${itemId}`;
+    }
+
+    getActiveWaterBowls() {
+      if (!this.svg) return [];
+      const list = [];
+      this.svg.querySelectorAll('[data-item-id="ceramic_bowl"]').forEach((node) => {
+        if (node.style.display === "none") return;
+        const tf = node.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return;
+        const x = parseFloat(m[1]);
+        const y = parseFloat(m[2]);
+        if (Number.isNaN(x) || Number.isNaN(y)) return;
+        list.push({ key: this.getPropKey(node, "ceramic_bowl"), x, y, el: node });
+      });
+      return list;
+    }
+
+    claimBowl(bowlKey, entity) {
+      if (!bowlKey || !entity) return false;
+      const cur = this.bowlOccupants.get(bowlKey);
+      if (cur && cur !== entity) {
+        const stillUsing =
+          cur.activeBowlKey === bowlKey &&
+          (cur.state === "drink" || cur.nextActionAfterWalk === "drink_water");
+        if (stillUsing) return false;
+        this.bowlOccupants.delete(bowlKey);
+      }
+      if (entity.activeBowlKey && entity.activeBowlKey !== bowlKey) {
+        this.releaseBowl(entity);
+      }
+      this.bowlOccupants.set(bowlKey, entity);
+      entity.activeBowlKey = bowlKey;
+      return true;
+    }
+
+    releaseBowl(entity) {
+      if (!entity || !entity.activeBowlKey) return;
+      const key = entity.activeBowlKey;
+      entity.activeBowlKey = null;
+      if (this.bowlOccupants.get(key) === entity) {
+        this.bowlOccupants.delete(key);
+      }
+    }
+
+    evictBowlOccupant(bowlKey) {
+      if (!bowlKey) return;
+      const occ = this.bowlOccupants.get(bowlKey);
+      this.bowlOccupants.delete(bowlKey);
+      if (!occ) return;
+      occ.activeBowlKey = null;
+      if (occ.nextActionAfterWalk === "drink_water") occ.nextActionAfterWalk = null;
+      if (occ.state === "drink") {
+        occ.state = "idle";
+        occ.stateTimer = 1.6 + Math.random() * 1.4;
+      }
+    }
+
+    cleanupUnplacedBowls() {
+      const activeKeys = new Set(this.getActiveWaterBowls().map((b) => b.key));
+      Array.from(this.bowlOccupants.keys()).forEach((k) => {
+        if (!activeKeys.has(k)) this.evictBowlOccupant(k);
+      });
+    }
+
+    getBowlDrinkSpot(bowl, itemId, curX) {
+      const side = curX <= bowl.x ? -1 : 1;
+      const dx = itemId === "living_room_dog" ? 26 : 20;
+      const dy = itemId === "living_room_dog" ? -6 : 5;
+      return this.clampPositionForItem(bowl.x + side * dx, bowl.y + dy, itemId);
+    }
+
+    animateWaterBowlRipples(elapsedSec) {
+      const bowls = this.getActiveWaterBowls();
+      bowls.forEach((b) => {
+        const fx = b.el.querySelector('[data-part="bowl-drink-fx"]');
+        if (!fx) return;
+        const occ = this.bowlOccupants.get(b.key);
+        const isDrinkingNow = Boolean(occ && occ.activeBowlKey === b.key && occ.state === "drink");
+        if (!isDrinkingNow) {
+          fx.style.display = "none";
+          return;
+        }
+        fx.style.display = "inline";
+        const cycle = (elapsedSec * 2.2) % 1;
+        const ripple = fx.querySelector('[data-part="bowl-ripple"]');
+        if (ripple) {
+          ripple.setAttribute("rx", (6 + cycle * 7.5).toFixed(1));
+          ripple.setAttribute("ry", (1.6 + cycle * 2.2).toFixed(1));
+          ripple.setAttribute("opacity", ((1 - cycle) * 0.72).toFixed(2));
+        }
+        const dropL = fx.querySelector('[data-part="bowl-drop-l"]');
+        const dropR = fx.querySelector('[data-part="bowl-drop-r"]');
+        const hopL = Math.sin(elapsedSec * 9.5) * 2.4;
+        const hopR = Math.sin(elapsedSec * 9.5 + 1.8) * 2.4;
+        if (dropL) {
+          dropL.setAttribute("cy", (-11.5 - Math.max(0, hopL)).toFixed(1));
+          dropL.setAttribute("opacity", hopL > -0.2 ? "0.85" : "0.25");
+        }
+        if (dropR) {
+          dropR.setAttribute("cy", (-12 - Math.max(0, hopR)).toFixed(1));
+          dropR.setAttribute("opacity", hopR > -0.2 ? "0.85" : "0.25");
+        }
+      });
+    }
+
+    syncAnimalDrinkPose(rootEl, itemId, isDrinking, drinkPhase = 0, moveDir = 1) {
+      if (!rootEl) return;
+      const container =
+        rootEl.querySelector(".prop-drag-visual") ||
+        rootEl.querySelector(".extra-instance-inner") ||
+        rootEl;
+      if (!isDrinking) {
+        if (container.dataset.drinkTiltActive === "1") {
+          container.removeAttribute("transform");
+          delete container.dataset.drinkTiltActive;
+        }
+        return;
+      }
+      const dip = Math.max(0, Math.sin(drinkPhase));
+      const tiltDeg = (moveDir >= 0 ? 1 : -1) * (3.5 + dip * 7.2);
+      const dipY = dip * 2.2;
+      const pivotY = itemId === "living_room_dog" ? -4 : -10;
+      container.setAttribute(
+        "transform",
+        `translate(0, ${dipY.toFixed(2)}) rotate(${tiltDeg.toFixed(2)} 0 ${pivotY})`
+      );
+      container.dataset.drinkTiltActive = "1";
+    }
+
+    getActiveTeepeeTents() {
+      if (!this.svg) return [];
+      const list = [];
+      this.svg.querySelectorAll('[data-item-id="cozy_tent_house"]').forEach((node) => {
+        if (node.style.display === "none") return;
+        const tf = node.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return;
+        const x = parseFloat(m[1]);
+        const y = parseFloat(m[2]);
+        if (Number.isNaN(x) || Number.isNaN(y)) return;
+        list.push({ key: this.getPropKey(node, "cozy_tent_house"), x, y, el: node });
+      });
+      return list;
+    }
+
+    claimTent(tentKey, entity) {
+      if (!tentKey || !entity) return false;
+      const cur = this.tentOccupants.get(tentKey);
+      if (cur && cur !== entity) {
+        const stillUsing =
+          cur.activeTentKey === tentKey &&
+          (cur.state === "rest" || cur.nextActionAfterWalk === "rest_in_tent");
+        if (stillUsing) return false;
+        this.tentOccupants.delete(tentKey);
+      }
+      if (entity.activeTentKey && entity.activeTentKey !== tentKey) {
+        this.releaseTent(entity);
+      }
+      this.tentOccupants.set(tentKey, entity);
+      entity.activeTentKey = tentKey;
+      return true;
+    }
+
+    releaseTent(entity) {
+      if (!entity || !entity.activeTentKey) return;
+      const key = entity.activeTentKey;
+      entity.activeTentKey = null;
+      if (this.tentOccupants.get(key) === entity) {
+        this.tentOccupants.delete(key);
+      }
+    }
+
+    evictTentOccupant(tentKey) {
+      if (!tentKey) return;
+      const occ = this.tentOccupants.get(tentKey);
+      this.tentOccupants.delete(tentKey);
+      if (!occ) return;
+      occ.activeTentKey = null;
+      if (occ.nextActionAfterWalk === "rest_in_tent") occ.nextActionAfterWalk = null;
+      occ.state = "idle";
+      occ.stateTimer = 1.8 + Math.random() * 1.4;
+      if (occ === this.dog) {
+        const safe = this.resolveValidLandingPosition(occ.x, Math.max(245, occ.baseY + 12), "living_room_dog");
+        occ.x = safe.x;
+        occ.baseY = safe.y;
+        occ.y = safe.y;
+      } else {
+        const id = occ.itemId || Object.keys(this.animals).find((k) => this.animals[k] === occ);
+        if (id) {
+          const safe = this.resolveValidLandingPosition(occ.x, Math.max(245, occ.y + 8), id);
+          occ.x = safe.x;
+          occ.y = safe.y;
+        }
+      }
+    }
+
+    cleanupUnplacedTents() {
+      const activeKeys = new Set(this.getActiveTeepeeTents().map((t) => t.key));
+      Array.from(this.tentOccupants.keys()).forEach((k) => {
+        if (!activeKeys.has(k)) this.evictTentOccupant(k);
+      });
+    }
+
+    getTentRestSpot(tent, itemId) {
+      const yOffset = itemId === "living_room_dog" ? 13 : 2;
+      return this.clampPositionForItem(tent.x, tent.y - yOffset, itemId);
+    }
+
+    moveTentOccupantWithTent(tentKey, tentX, tentY, persist = false) {
+      const occ = this.tentOccupants.get(tentKey);
+      if (!occ || occ.state !== "rest") return;
+      const isDog = occ === this.dog;
+      const itemId = isDog
+        ? "living_room_dog"
+        : occ.itemId || Object.keys(this.animals).find((k) => this.animals[k] === occ);
+      if (!itemId) return;
+
+      const spot = this.getTentRestSpot({ x: tentX, y: tentY }, itemId);
+      if (isDog) {
+        occ.x = spot.x;
+        occ.baseY = spot.y;
+        occ.y = spot.y;
+        occ.targetX = spot.x;
+        occ.targetY = spot.y;
+        const dogEl = this.svg?.querySelector("#dog-character");
+        if (dogEl) dogEl.setAttribute("transform", `translate(${spot.x.toFixed(1)}, ${spot.y.toFixed(1)})`);
+        if (persist && appStorage) appStorage.setItemPosition("living_room_dog", spot.x, spot.y);
+      } else {
+        occ.x = spot.x;
+        occ.y = spot.y;
+        occ.targetX = spot.x;
+        occ.targetY = spot.y;
+        const el = occ.el || this.svg?.querySelector(`#prop-${itemId}`);
+        if (el) el.setAttribute("transform", `translate(${spot.x.toFixed(1)}, ${spot.y.toFixed(1)})`);
+        if (persist && appStorage) {
+          if (occ.instanceId) {
+            appStorage.setInstancePosition(occ.instanceId, spot.x, spot.y);
+          } else {
+            appStorage.setItemPosition(itemId, spot.x, spot.y);
+          }
+        }
+      }
+    }
+
+    syncTentFrontOverlays(elapsedSec = 0) {
+      const overlayLayer = this.svg?.querySelector("#tent-front-overlays-layer");
+      if (!overlayLayer) return;
+      const tents = this.getActiveTeepeeTents();
+      if (tents.length === 0) {
+        if (overlayLayer.innerHTML) overlayLayer.innerHTML = "";
+        return;
+      }
+
+      const activeKeys = new Set(tents.map((t) => t.key));
+      Array.from(overlayLayer.children).forEach((child) => {
+        if (!activeKeys.has(child.getAttribute("data-tent-key"))) {
+          child.remove();
+        }
+      });
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      tents.forEach((t) => {
+        let g = overlayLayer.querySelector(`[data-tent-key="${t.key}"]`);
+        if (!g) {
+          g = document.createElementNS(SVG_NS, "g");
+          g.setAttribute("data-tent-key", t.key);
+          // 열린 삼각형 입구(0,-29 -> -14,0 -> 14,0)만 투명하게 뚫린 앞면 천막 플랩 + 상단 zZ
+          g.innerHTML = `
+            <path d="M0 -52 L-31 0 L-13.8 0 L0 -29 L13.8 0 L31 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
+            <line x1="-15" y1="-26" x2="15" y2="-26" stroke="#E6DEC8" stroke-width="1.2" stroke-dasharray="3 2" />
+            <path d="M-13.8 0 L0 -29 L13.8 0" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+            <g data-part="tent-zzz" style="display:none;">
+              <text x="11" y="-56" fill="#1F1E1D" font-size="9.5" font-weight="600" font-family="sans-serif">z</text>
+              <text x="18" y="-65" fill="#D97736" font-size="11.5" font-weight="700" font-family="sans-serif">Z</text>
+            </g>
+          `;
+          overlayLayer.appendChild(g);
+        }
+        g.setAttribute("transform", `translate(${t.x.toFixed(1)}, ${t.y.toFixed(1)})`);
+
+        const occ = this.tentOccupants.get(t.key);
+        const isRestingInside = Boolean(occ && occ.activeTentKey === t.key && occ.state === "rest");
+        const zzz = g.querySelector('[data-part="tent-zzz"]');
+        if (zzz) {
+          zzz.style.display = isRestingInside ? "inline" : "none";
+          if (isRestingInside) {
+            const floatY = Math.sin(elapsedSec * 2.2) * 2.5;
+            zzz.setAttribute("transform", `translate(0, ${floatY.toFixed(1)})`);
+          }
+        }
+      });
+    }
+
+    findNearestEligibleFloorPet(targetX, targetY) {
+      const candidates = [];
+      if (this.placedItems.has("living_room_dog")) {
+        const d = this.dog;
+        const onFloor = d.baseY + (ITEM_BOTTOM_OFFSET.living_room_dog || 17) > WINDOW_SILL_Y + 14;
+        if (onFloor && d.state !== "climb_ladder" && !d.activeTentKey && !d.activeBowlKey) {
+          candidates.push({
+            id: "living_room_dog",
+            entity: d,
+            isDog: true,
+            dist: Math.hypot(d.x - targetX, d.baseY - targetY)
+          });
+        }
+      }
+      GROUND_INTERACT_PETS.forEach((pid) => {
+        if (pid === "living_room_dog" || !this.placedItems.has(pid)) return;
+        const a = this.animals[pid];
+        if (!a || a.state === "climb_ladder" || a.state === "jump_arc" || a.activeTentKey || a.activeBowlKey) {
+          return;
+        }
+        const onFloor = a.y + (ITEM_BOTTOM_OFFSET[pid] || 0) > WINDOW_SILL_Y + 14;
+        if (!onFloor) return;
+        candidates.push({
+          id: pid,
+          entity: a,
+          isDog: false,
+          dist: Math.hypot(a.x - targetX, a.y - targetY)
+        });
+      });
+      if (candidates.length === 0) return null;
+      candidates.sort((c1, c2) => c1.dist - c2.dist);
+      return candidates[0];
+    }
+
+    inviteNearestPetToBowl(bowl) {
+      if (!bowl || this.bowlOccupants.get(bowl.key)) return null;
+      const picked = this.findNearestEligibleFloorPet(bowl.x, bowl.y);
+      if (!picked || !this.claimBowl(bowl.key, picked.entity)) return null;
+      const spot = this.getBowlDrinkSpot(bowl, picked.id, picked.entity.x);
+      const ent = picked.entity;
+      ent.pendingPath = [];
+      ent.pathQueue = [];
+      ent.targetX = spot.x;
+      ent.targetY = spot.y;
+      ent.moveDir = spot.x >= ent.x ? 1 : -1;
+      ent.nextActionAfterWalk = "drink_water";
+      ent.state = "walk";
+      return picked.id;
+    }
+
+    inviteNearestPetToTent(tent) {
+      if (!tent || this.tentOccupants.get(tent.key)) return null;
+      const picked = this.findNearestEligibleFloorPet(tent.x, tent.y);
+      if (!picked || !this.claimTent(tent.key, picked.entity)) return null;
+      const spot = this.getTentRestSpot(tent, picked.id);
+      const ent = picked.entity;
+      ent.pendingPath = [];
+      ent.pathQueue = [];
+      ent.targetX = spot.x;
+      ent.targetY = spot.y;
+      ent.moveDir = spot.x >= ent.x ? 1 : -1;
+      ent.nextActionAfterWalk = "rest_in_tent";
+      ent.state = "walk";
+      return picked.id;
+    }
+
     updateDeskSnapHighlight(activeDeskEl = null) {
       if (!this.svg) return;
       this.svg.querySelectorAll('[data-part="desk-snap-highlight"]').forEach((line) => {
@@ -4028,6 +4412,9 @@
             } else if (this.cotOccupantKey === this.dragState.itemId) {
               this.releasePetCot(this.dragState.itemId);
             }
+            if (this.dragState.itemId === "ceramic_bowl") {
+              this.evictBowlOccupant(this.getPropKey(el, "ceramic_bowl"));
+            }
             if (this.dragState.itemId === "wooden_tea_table") {
               this.dragState.attachedDeskProps = this.getPropsRestingOnDesk(
                 this.dragState.originX,
@@ -4036,9 +4423,14 @@
             }
             if (this.dragState.itemId === "living_room_dog") {
               this.releaseLadder(this.dog);
+              this.releaseBowl(this.dog);
+              this.releaseTent(this.dog);
             } else if (this.animals[this.dragState.itemId]) {
-              this.releaseLadder(this.animals[this.dragState.itemId]);
-              this.leavePerch(this.animals[this.dragState.itemId]);
+              const petEnt = this.animals[this.dragState.itemId];
+              this.releaseLadder(petEnt);
+              this.leavePerch(petEnt);
+              this.releaseBowl(petEnt);
+              this.releaseTent(petEnt);
             }
           }
 
@@ -4097,6 +4489,10 @@
               );
               if (this.dragState.attachedDeskProps && this.dragState.attachedDeskProps.length > 0) {
                 this.moveAttachedDeskProps(this.dragState.attachedDeskProps, snapped.x, snapped.y, false);
+              }
+              if (id === "cozy_tent_house") {
+                this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), snapped.x, snapped.y, false);
+                this.syncTentFrontOverlays(performance.now() / 1000);
               }
               if (LAMP_ITEM_IDS.has(id)) {
                 this.syncRoomLightingOverlay();
@@ -4190,6 +4586,10 @@
               appStorage.setItemPosition(state.itemId, state.currentX, state.currentY);
               if (state.attachedDeskProps && state.attachedDeskProps.length > 0) {
                 this.moveAttachedDeskProps(state.attachedDeskProps, state.currentX, state.currentY, true);
+              }
+              if (state.itemId === "cozy_tent_house") {
+                this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), state.currentX, state.currentY, true);
+                this.syncTentFrontOverlays(performance.now() / 1000);
               }
               if (SHOP_LAMP_BACK_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
                 this.syncRoomLightingOverlay();
@@ -4385,8 +4785,11 @@
         }
       }
 
-      // 배치 해제된 횃대/나뭇가지의 점유 상태 안전 초기화
+      // 배치 해제된 횃대/나뭇가지·물그릇·티피 텐트의 점유 상태 안전 초기화
       this.cleanupUnplacedPerches();
+      this.cleanupUnplacedBowls();
+      this.cleanupUnplacedTents();
+      this.syncTentFrontOverlays(0);
 
       this.renderExtraInstances();
       this.syncRoomLightingOverlay();
@@ -4728,6 +5131,9 @@
           this.dragState.isDragging = true;
           el.classList.add("is-dragging");
           this.hideSpeechBubble();
+          if (this.dragState.itemId === "ceramic_bowl") {
+            this.evictBowlOccupant(this.getPropKey(el, "ceramic_bowl"));
+          }
           if (this.dragState.itemId === "wooden_tea_table") {
             this.dragState.attachedDeskProps = this.getPropsRestingOnDesk(
               this.dragState.originX,
@@ -4765,6 +5171,10 @@
           el.setAttribute("transform", `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`);
           if (this.dragState.attachedDeskProps && this.dragState.attachedDeskProps.length > 0) {
             this.moveAttachedDeskProps(this.dragState.attachedDeskProps, snapped.x, snapped.y, false);
+          }
+          if (this.dragState.itemId === "cozy_tent_house") {
+            this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), snapped.x, snapped.y, false);
+            this.syncTentFrontOverlays(performance.now() / 1000);
           }
           if (LAMP_ITEM_IDS.has(this.dragState.itemId)) {
             this.syncRoomLightingOverlay();
@@ -5238,6 +5648,32 @@
                 el
               );
             }
+          }
+          break;
+        }
+
+        case "ceramic_bowl": {
+          const bowlKey = this.getPropKey(el, "ceramic_bowl");
+          const bowl = this.getActiveWaterBowls().find((b) => b.key === bowlKey);
+          if (bowl && this.bowlOccupants.get(bowlKey)) {
+            this.showSmartSpeechBubble("할짝할짝~ 시원하게 물을 마시고 있어요 💧", el);
+          } else if (bowl && this.inviteNearestPetToBowl(bowl)) {
+            this.showSmartSpeechBubble("할짝할짝~ 시원한 물을 마시러 왔어요 💧", el);
+          } else {
+            this.showSmartSpeechBubble(item?.reactionQuote || "시원한 물이 담긴 도자기 물그릇 💧", el);
+          }
+          break;
+        }
+
+        case "cozy_tent_house": {
+          const tentKey = this.getPropKey(el, "cozy_tent_house");
+          const tent = this.getActiveTeepeeTents().find((t) => t.key === tentKey);
+          if (tent && this.tentOccupants.get(tentKey)) {
+            this.showSmartSpeechBubble("티피 텐트 안에서 빼꼼 쉬고 있어요 ⛺", el);
+          } else if (tent && this.inviteNearestPetToTent(tent)) {
+            this.showSmartSpeechBubble("아늑한 티피 텐트 안으로 쏙 쉬러 왔어요 ⛺", el);
+          } else {
+            this.showSmartSpeechBubble(item?.reactionQuote || "포근한 나만의 아지트 티피 텐트 ⛺", el);
           }
           break;
         }
@@ -5785,11 +6221,72 @@
         // 펫 코트 휴식이 끝나면 점유 해제 후 거실로 내려와 다음 행동 선택
         this.releasePetCot("living_room_dog");
       }
+      if (d.activeBowlKey) {
+        this.releaseBowl(d);
+      }
+      if (d.activeTentKey) {
+        const leftTent = this.getActiveTeepeeTents().find((t) => t.key === d.activeTentKey);
+        this.releaseTent(d);
+        if (leftTent) {
+          // 티피 텐트 휴식이 끝나면 입구 밖으로 자연스럽게 걸어 나옴
+          const exitSpot = this.clampPositionForItem(
+            leftTent.x + (Math.random() - 0.5) * 28,
+            leftTent.y + 18,
+            "living_room_dog"
+          );
+          d.targetX = exitSpot.x;
+          d.targetY = exitSpot.y;
+          d.moveDir = exitSpot.x >= d.x ? 1 : -1;
+          d.nextActionAfterWalk = null;
+          d.state = "walk";
+          return;
+        }
+      }
 
       const roll = Math.random();
       const hasCushion = this.placedItems.has("beige_cushion");
       const dogBottomOffsetInit = ITEM_BOTTOM_OFFSET.living_room_dog || 17;
       const dogOnSillInit = d.baseY + dogBottomOffsetInit <= WINDOW_SILL_Y + 12;
+
+      // 물그릇(ceramic_bowl): 바닥에 빈 물그릇이 있으면 일정 확률로 옆으로 다가가 물 마시기
+      if (!dogOnSillInit && roll < 0.16) {
+        const freeBowls = this.getActiveWaterBowls().filter(
+          (b) => b.y >= FLOOR_MIN_Y - 24 && !this.bowlOccupants.get(b.key)
+        );
+        if (freeBowls.length > 0) {
+          const bowl = freeBowls[Math.floor(Math.random() * freeBowls.length)];
+          if (this.claimBowl(bowl.key, d)) {
+            const spot = this.getBowlDrinkSpot(bowl, "living_room_dog", d.x);
+            d.pathQueue = [];
+            d.targetX = spot.x;
+            d.targetY = spot.y;
+            d.moveDir = spot.x >= d.x ? 1 : -1;
+            d.nextActionAfterWalk = "drink_water";
+            d.state = "walk";
+            return;
+          }
+        }
+      }
+
+      // 티피 텐트(cozy_tent_house): 바닥에 빈 텐트가 있으면 일정 확률로 입구 안으로 들어가 빼꼼 휴식
+      if (!dogOnSillInit && roll >= 0.16 && roll < 0.30) {
+        const freeTents = this.getActiveTeepeeTents().filter(
+          (t) => t.y >= FLOOR_MIN_Y - 12 && !this.tentOccupants.get(t.key)
+        );
+        if (freeTents.length > 0) {
+          const tent = freeTents[Math.floor(Math.random() * freeTents.length)];
+          if (this.claimTent(tent.key, d)) {
+            const spot = this.getTentRestSpot(tent, "living_room_dog");
+            d.pathQueue = [];
+            d.targetX = spot.x;
+            d.targetY = spot.y;
+            d.moveDir = spot.x >= d.x ? 1 : -1;
+            d.nextActionAfterWalk = "rest_in_tent";
+            d.state = "walk";
+            return;
+          }
+        }
+      }
 
       // 포근한 펫 코트(rattan_basket)가 비어 있고 강아지가 바닥에 있으면 일정 확률로 1마리 전용 점유 후 올라가 휴식
       if (isMainDog && !dogOnSillInit && !this.cotOccupantKey && this.getActivePetCotPosition() && roll < 0.24) {
@@ -5909,12 +6406,78 @@
         // 펫 코트 휴식이 끝나면 점유 해제 후 거실로 내려와 다음 행동 선택
         this.releasePetCot(itemId);
       }
+      if (a.activeBowlKey) {
+        this.releaseBowl(a);
+      }
+      if (a.activeTentKey) {
+        const leftTent = this.getActiveTeepeeTents().find((t) => t.key === a.activeTentKey);
+        this.releaseTent(a);
+        if (leftTent) {
+          // 티피 텐트 휴식이 끝나면 입구 밖으로 자연스럽게 걸어 나옴
+          const exitSpot = this.clampPositionForItem(
+            leftTent.x + (Math.random() - 0.5) * 28,
+            leftTent.y + 18,
+            itemId
+          );
+          a.targetX = exitSpot.x;
+          a.targetY = exitSpot.y;
+          a.moveDir = exitSpot.x >= a.x ? 1 : -1;
+          a.nextActionAfterWalk = null;
+          a.state = "walk";
+          return;
+        }
+      }
 
       const bounds = this.getStageSvgBounds();
       const btn = this.getFocusButtonSvgMetrics();
       const roll = Math.random();
       const hasCushion = this.placedItems.has("beige_cushion");
       const cushionPos = hasCushion ? this.getCurrentItemPosition("beige_cushion") : null;
+
+      // 물그릇(ceramic_bowl) & 티피 텐트(cozy_tent_house): 육지 동물 7종이 바닥에 있을 때 1마리 전용 점유
+      if (GROUND_INTERACT_PETS.has(itemId)) {
+        const curBar = this.getCurrentWindowBar(a.x, a.y, itemId);
+        const offset = ITEM_BOTTOM_OFFSET[itemId] || 0;
+        const onFloor = !curBar && a.y + offset > WINDOW_SILL_Y + 14;
+        if (onFloor && roll < 0.16) {
+          const freeBowls = this.getActiveWaterBowls().filter(
+            (b) => b.y >= FLOOR_MIN_Y - 24 && !this.bowlOccupants.get(b.key)
+          );
+          if (freeBowls.length > 0) {
+            const bowl = freeBowls[Math.floor(Math.random() * freeBowls.length)];
+            if (this.claimBowl(bowl.key, a)) {
+              const spot = this.getBowlDrinkSpot(bowl, itemId, a.x);
+              a.pathQueue = [];
+              a.pauseDuringWalk = 0;
+              a.targetX = spot.x;
+              a.targetY = spot.y;
+              a.moveDir = spot.x >= a.x ? 1 : -1;
+              a.nextActionAfterWalk = "drink_water";
+              a.state = "walk";
+              return;
+            }
+          }
+        }
+        if (onFloor && roll >= 0.16 && roll < 0.30) {
+          const freeTents = this.getActiveTeepeeTents().filter(
+            (t) => t.y >= FLOOR_MIN_Y - 12 && !this.tentOccupants.get(t.key)
+          );
+          if (freeTents.length > 0) {
+            const tent = freeTents[Math.floor(Math.random() * freeTents.length)];
+            if (this.claimTent(tent.key, a)) {
+              const spot = this.getTentRestSpot(tent, itemId);
+              a.pathQueue = [];
+              a.pauseDuringWalk = 0;
+              a.targetX = spot.x;
+              a.targetY = spot.y;
+              a.moveDir = spot.x >= a.x ? 1 : -1;
+              a.nextActionAfterWalk = "rest_in_tent";
+              a.state = "walk";
+              return;
+            }
+          }
+        }
+      }
 
       // 포근한 펫 코트(rattan_basket): 이용 가능 6종 중 바닥에 있는 동물이 비어 있을 때만 1마리 전용 점유 후 휴식
       if (
@@ -6685,6 +7248,10 @@
         if (!el) return;
         this.updateSingleCompanionPet(id, el, this.animals[id], dt, elapsedSec, isDraggingId === id);
       });
+
+      // 티피 텐트 앞면 천막(입구 빼꼼 레이어)·수면 zZ 및 물그릇 수면 물결 이펙트 실시간 동기화
+      this.syncTentFrontOverlays(elapsedSec);
+      this.animateWaterBowlRipples(elapsedSec);
     }
 
     /**
@@ -6758,6 +7325,23 @@
                 a.state = "wheel_run";
                 a.stateTimer = 3.4 + Math.random() * 2.6; // 3.4~6초 동안 쳇바퀴 안에서 신나게 달리기
                 this.wheelSpinTimer = Math.max(this.wheelSpinTimer, a.stateTimer);
+              } else if (a.nextActionAfterWalk === "drink_water") {
+                a.nextActionAfterWalk = null;
+                const bowl = this.getActiveWaterBowls().find((b) => b.key === a.activeBowlKey);
+                if (bowl) {
+                  a.moveDir = bowl.x >= a.x ? 1 : -1;
+                  a.state = "drink";
+                  a.drinkPhase = 0;
+                  a.stateTimer = 4.0 + Math.random() * 2.0; // 4~6초 할짝할짝 물 마시기
+                } else {
+                  this.releaseBowl(a);
+                  a.state = "idle";
+                  a.stateTimer = 2.0;
+                }
+              } else if (a.nextActionAfterWalk === "rest_in_tent") {
+                a.nextActionAfterWalk = null;
+                a.state = "rest";
+                a.stateTimer = 10.0 + Math.random() * 8.0; // 티피 텐트 안에서 10~18초 포근히 빼꼼 휴식
               } else if (a.nextActionAfterWalk === "perch_settle") {
                 a.nextActionAfterWalk = null;
                 if (a.perchFaceDir) {
@@ -6781,6 +7365,14 @@
                 a.nextActionAfterWalk = null;
                 a.state = "idle";
                 a.stateTimer = 2.6 + Math.random() * 3.0;
+              }
+            }
+          } else if (a.state === "drink") {
+            a.drinkPhase = (a.drinkPhase || 0) + dt * 9.5;
+            if (a.userHoldTimer <= 0) {
+              a.stateTimer -= dt;
+              if (a.stateTimer <= 0) {
+                this.pickNextAnimalState(id, a);
               }
             }
           } else if (a.state === "climb_ladder") {
@@ -6955,10 +7547,12 @@
       const root = rootEl || this.svg?.querySelector(`#prop-${id}`);
       if (!root) return;
       if (a.state === "climb_ladder") {
+        this.syncAnimalDrinkPose(root, id, false);
         this.syncAnimalClimbPose(root, id, true, a.climbPhase || 0, (a.targetY || 0) < a.y);
         return;
       }
       this.syncAnimalClimbPose(root, id, false);
+      this.syncAnimalDrinkPose(root, id, a.state === "drink", a.drinkPhase || 0, a.moveDir);
       const seed = a.animSeed || 0;
       const scaleX = this.getScaleXForDir(id, a.moveDir);
       // 기본 호흡(idle/rest 시 미세한 상하 호흡)
@@ -7716,6 +8310,25 @@
               d.baseY = d.targetY;
               if (this.advanceEntityPath(d, true)) {
                 // 다음 경로(사다리 등반 또는 창틀/바닥 이동)로 자연스럽게 이어짐
+              } else if (d.nextActionAfterWalk === "drink_water") {
+                d.nextActionAfterWalk = null;
+                const bowl = this.getActiveWaterBowls().find((b) => b.key === d.activeBowlKey);
+                if (bowl) {
+                  d.moveDir = bowl.x >= d.x ? 1 : -1;
+                  d.state = "drink";
+                  d.drinkPhase = 0;
+                  d.stateTimer = 4.0 + Math.random() * 2.0; // 4~6초 할짝할짝 물 마시기
+                } else {
+                  this.releaseBowl(d);
+                  d.state = "idle";
+                  d.stateTimer = 2.0;
+                }
+                this.setDogLegs(0, dogGroup);
+              } else if (d.nextActionAfterWalk === "rest_in_tent") {
+                d.nextActionAfterWalk = null;
+                d.state = "rest";
+                d.stateTimer = 10.0 + Math.random() * 8.0; // 티피 텐트 안에서 10~18초 포근히 빼꼼 휴식
+                this.setDogLegs(0, dogGroup);
               } else if (d.nextActionAfterWalk === "rest_on_cot") {
                 d.nextActionAfterWalk = null;
                 d.state = "rest";
@@ -7746,6 +8359,15 @@
               d.baseY += (dy / dist) * speed * dt;
               d.walkCycle += dt * 10;
               this.setDogLegs(Math.sin(d.walkCycle) * 4.8, dogGroup);
+            }
+          } else if (d.state === "drink") {
+            d.drinkPhase = (d.drinkPhase || 0) + dt * 9.5;
+            this.setDogLegs(0, dogGroup);
+            if (d.userHoldTimer <= 0) {
+              d.stateTimer -= dt;
+              if (d.stateTimer <= 0) {
+                this.pickNextDogState(d);
+              }
             }
           } else if (d.state === "climb_ladder") {
             // 강아지가 원래 모습 그대로 사다리 칸을 영차영차 리듬감 있게 오르내림
@@ -7869,11 +8491,13 @@
         dogVisual.setAttribute("transform", `scale(${dogScaleX}, ${dogBreathSy.toFixed(3)})`);
       }
 
-      // 사다리 타기 전용 뒷모습 포즈 전환 (평지 걷기 모션과 완전 분리)
+      // 사다리 타기 & 물 마시기 모션 적용
       if (d.state === "climb_ladder") {
+        this.syncAnimalDrinkPose(dogGroup, "living_room_dog", false);
         this.syncAnimalClimbPose(dogGroup, "living_room_dog", true, d.climbPhase || 0, (d.targetY || 0) < d.baseY);
       } else {
         this.syncAnimalClimbPose(dogGroup, "living_room_dog", false);
+        this.syncAnimalDrinkPose(dogGroup, "living_room_dog", d.state === "drink", d.drinkPhase || 0, d.moveDir);
       }
 
       d.y = d.baseY;
