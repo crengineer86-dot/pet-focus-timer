@@ -304,12 +304,12 @@
     mini_bookshelf:      { top: 33, bottom: 10, left: 25, right: 25 },
     stand_lamp:          { top: 52, bottom: 53, left: 23, right: 23 },
     // wall_wood_branch는 앵무새(top: 46)가 윗면(y=-4)에 올라앉을 때 볏이 화면 상단에 걸리지 않도록 top 여유를 52로 설정
-    wall_wood_branch:    { top: 52, bottom: 22, left: 36, right: 36 },
+    wall_wood_branch:    { top: 52, bottom: 24, left: 42, right: 40 },
     beige_cushion:       { top: 20, bottom: 20, left: 50, right: 50 },
-    ceramic_bowl:        { top: 16, bottom: 13, left: 19, right: 19 },
+    ceramic_bowl:        { top: 10, bottom: 9,  left: 19, right: 19 },
     tennis_ball:         { top: 24, bottom: 13, left: 13, right: 13 },
     yarn_ball:           { top: 14, bottom: 14, left: 14, right: 23 },
-    wooden_bird_perch:   { top: 56, bottom: 4,  left: 25, right: 25 },
+    wooden_bird_perch:   { top: 56, bottom: 4,  left: 31, right: 31 },
     mini_cat_tower:      { top: 100, bottom: 4, left: 38, right: 38 },
     cozy_tent_house:     { top: 64, bottom: 4,  left: 33, right: 33 },
     yellow_duck_toy:     { top: 34, bottom: 4,  left: 16, right: 16 },
@@ -2231,17 +2231,18 @@
       }
 
       case "wall_wood_branch":
-        // 나뭇가지 윗면(y = -4)은 앵무새가 편안하게 올라앉도록 매끈한 수평·완만한 곡선으로 비워두고,
-        // 잔가지와 나뭇잎 3개는 나뭇가지 아랫면으로 부드럽게 드리워지도록 구성
+        // 가로 약 19% 적정 연장(-40~+37, 창문 우측 경계 침범 없음) + 자연스러운 나뭇가지 곡선(윗선 y=-4 평탄 유지) + 밑면 잔가지 3개·잎사귀
         return `
-          <ellipse cx="32" cy="1" rx="3.6" ry="8.2" fill="#D8C3A5" stroke="#1F1E1D" stroke-width="1.65" />
-          <path d="M32 -4 C14 -4.4, -10 -4.2, -29 -3.6 C-33.5 -3.4, -33.5 1.8, -29 2.2 C-10 2.6, 14 3.4, 32 5.8 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
-          <line x1="-18" y1="-0.8" x2="12" y2="-0.2" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" opacity="0.55" />
-          <path d="M-9 2.3 C-14 8.5, -21 11.8, -27 12.6" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M9 2.8 C5 8.5, 0 12.2, -5 13.8" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M-27 12.6 C-34 14.5, -34 7.5, -27.5 6.8 C-22.5 6.2, -21.8 11.2, -27 12.6 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" />
-          <path d="M-16 9.8 C-20.5 15.2, -14.2 19.2, -11.5 13.4 C-9.8 9.6, -13 7.8, -16 9.8 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4" />
-          <path d="M-5 13.8 C-9.2 19.5, -1.2 21.5, 1.2 15.2 C2.4 11.5, -2.5 10.2, -5 13.8 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" />
+          <ellipse cx="36" cy="1" rx="3.6" ry="8.2" fill="#D8C3A5" stroke="#1F1E1D" stroke-width="1.65" />
+          <path d="M36 -4 C16 -4.5, -14 -4.3, -37.5 -3.7 C-41.2 -3.5, -41.2 1.6, -37 2.1 C-16 2.7, 14 3.4, 36 5.8 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M-24 -0.8 Q-6 -1.5 14 -0.3" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" opacity="0.5" />
+          <path d="M-19 2.3 C-24 8.5, -31 11.8, -36 12.6" fill="none" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+          <path d="M-2 2.7 C-6 8.4, -11 12.2, -16 14.2" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M16 3.6 C13 8.8, 9 12.4, 4.5 13.8" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+          <path d="M-36 12.6 C-42.5 14.2, -42.2 7.8, -36.2 7.1 C-31.5 6.6, -31 11.2, -36 12.6 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4" />
+          <path d="M-25 9.6 C-29 14.8, -23.2 18.4, -20.6 13.1 C-19.1 9.6, -22.2 7.8, -25 9.6 Z" fill="#D8E6C8" stroke="#1F1E1D" stroke-width="1.35" />
+          <path d="M-16 14.2 C-20 19.6, -12.4 21.4, -10.2 15.4 C-9.1 12, -13.6 10.8, -16 14.2 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4" />
+          <path d="M4.5 13.8 C0.5 18.2, 6.8 20.6, 9.5 15.2 C10.8 12.2, 6.8 11.2, 4.5 13.8 Z" fill="#D8E6C8" stroke="#1F1E1D" stroke-width="1.35" />
         `;
 
       case "beige_cushion":
@@ -2254,16 +2255,17 @@
         `;
 
       case "ceramic_bowl":
+        // 세로 높이를 약 35% 낮춘 납작·얕은 반려동물용 물그릇 (거북이·햄스터·토끼도 자연스럽게 입이 닿는 비율)
         return `
-          <path d="M-16 -8 L16 -8 L12 7 C11 10, -11 10, -12 7 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-          <ellipse cx="0" cy="-8" rx="16" ry="4.8" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="1.55" />
-          <path data-part="bowl-water-wave" d="M-8 -8 Q-4 -9.5 0 -8 T8 -8" fill="none" stroke="#689EB3" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M-16.5 -3.2 L16.5 -3.2 L13.2 4.8 C12.2 6.8, -12.2 6.8, -13.2 4.8 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+          <ellipse cx="0" cy="-3.2" rx="16.5" ry="4.0" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="1.55" />
+          <path data-part="bowl-water-wave" d="M-8.5 -3.2 Q-4.2 -4.5 0 -3.2 T8.5 -3.2" fill="none" stroke="#689EB3" stroke-width="1.2" stroke-linecap="round" />
           <g data-part="bowl-drink-fx" style="display:none; pointer-events:none;">
-            <ellipse data-part="bowl-ripple" cx="0" cy="-8" rx="9" ry="2.5" fill="none" stroke="#689EB3" stroke-width="1.15" opacity="0.7" />
-            <circle data-part="bowl-drop-l" cx="-5" cy="-12" r="1.25" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.75" />
-            <circle data-part="bowl-drop-r" cx="5" cy="-13" r="1.1" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.75" />
+            <ellipse data-part="bowl-ripple" cx="0" cy="-3.2" rx="8.5" ry="2.1" fill="none" stroke="#689EB3" stroke-width="1.15" opacity="0.7" />
+            <circle data-part="bowl-drop-l" cx="-5" cy="-6.8" r="1.2" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.75" />
+            <circle data-part="bowl-drop-r" cx="5" cy="-7.4" r="1.05" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.75" />
           </g>
-          <circle cx="0" cy="1" r="1.8" fill="#D97736" />
+          <circle cx="0" cy="2.2" r="1.55" fill="#D97736" />
         `;
 
       case "tennis_ball":
@@ -2287,14 +2289,20 @@
 
       /* ================= [신규 펫 용품 5종 (동물 비율에 맞춰 대형화 & 인터랙션 보정)] ================= */
       case "wooden_bird_perch":
-        // 왕관앵무가 넉넉히 앉을 수 있는 원목 새 횃대 (가로 바 상단 y = -52)
+        // 가로 약 21% 연장(-29.5~+29.5) + 완만한 자연 나뭇가지 곡선(윗선 y=-52 평탄 유지) + 아래쪽 잔가지 2개·잎사귀
         return `
           <ellipse cx="0" cy="-2" rx="20" ry="4.2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" />
-          <line x1="0" y1="-4" x2="0" y2="-48" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round" />
-          <rect x="-24" y="-52" width="48" height="4.8" rx="2.4" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.7" />
-          <line x1="-13" y1="-33" x2="0" y2="-26" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
-          <line x1="15" y1="-47.2" x2="15" y2="-39" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" />
-          <circle cx="15" cy="-37" r="2.4" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.3" />
+          <line x1="0" y1="-4" x2="0" y2="-47.5" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round" />
+          <path d="M-28.5 -52 C-12 -52.4, 12 -52.3, 28.5 -51.8 C30.6 -51.6, 30.6 -47.4, 28.2 -47.2 C11 -46.8, -11 -46.7, -28.2 -47.4 C-30.6 -47.6, -30.6 -51.7, -28.5 -52 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M-16 -49.5 Q0 -50.2 15 -49.4" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" opacity="0.5" />
+          <path d="M-15 -47.2 C-18.5 -42.5, -22.5 -39.8, -26 -39.2" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+          <path d="M-26 -39.2 C-31.2 -38, -30.8 -43, -25.8 -43.4 C-22.2 -43.6, -21.8 -40, -26 -39.2 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
+          <path d="M-17.8 -43.5 C-20.5 -39.2, -15.6 -36.5, -13.6 -40.8 C-12.5 -43.2, -15.4 -44.6, -17.8 -43.5 Z" fill="#D8E6C8" stroke="#1F1E1D" stroke-width="1.25" />
+          <path d="M12 -47.1 C15.2 -42.8, 19.4 -40.4, 23 -39.8" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+          <path d="M23 -39.8 C28.2 -38.6, 27.6 -43.6, 22.8 -44 C19.2 -44.2, 18.8 -40.6, 23 -39.8 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
+          <line x1="-12" y1="-32" x2="0" y2="-26" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+          <line x1="8" y1="-47" x2="8" y2="-40" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
+          <circle cx="8" cy="-38" r="2.2" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.25" />
         `;
 
       case "mini_cat_tower":
@@ -3561,33 +3569,20 @@
         }
       }
 
-      // 왕관앵무·아기 부엉이(비행 그룹) 드래그 시 '포근한 벽면 나뭇가지' 또는 '원목 새 횃대' 가까이 가져가면 나무 윗면 선에 발끝이 딱 맞닿도록 스냅!
+      // 왕관앵무·아기 부엉이·미니 앵무새(비행 그룹) 드래그 시 '포근한 벽면 나뭇가지' 또는 '원목 새 횃대' 가까이 가져가면 나무 윗면 선에 발끝이 딱 맞닿도록 스냅!
       let snappedToPerch = false;
       if (FLYER_PETS.has(itemId) && !snappedBar) {
         const footOffset = ITEM_BOTTOM_OFFSET[itemId] || 1.5;
         const footY = y + footOffset;
-
-        if (this.placedItems.has("wall_wood_branch")) {
-          const branchPos = this.getCurrentItemPosition("wall_wood_branch");
-          const branchTopY = branchPos.y - 4;
-          if (
-            Math.abs(x - (branchPos.x - 3)) <= 26 &&
-            Math.abs(footY - branchTopY) <= 18
-          ) {
-            y = branchTopY - footOffset;
-            snappedToPerch = true;
-          }
-        }
-
-        if (!snappedToPerch && this.placedItems.has("wooden_bird_perch")) {
-          const perchPos = this.getCurrentItemPosition("wooden_bird_perch");
-          const perchTopY = perchPos.y - 52;
-          if (
-            Math.abs(x - (perchPos.x - 3)) <= 24 &&
-            Math.abs(footY - perchTopY) <= 18
-          ) {
+        const allPerches = this.getAllActivePerches();
+        for (let i = 0; i < allPerches.length; i += 1) {
+          const p = allPerches[i];
+          const maxSpan = p.type === "wall_wood_branch" ? 38 : 32;
+          const perchTopY = p.barY + 1.5;
+          if (Math.abs(x - p.centerX) <= maxSpan && Math.abs(footY - perchTopY) <= 18) {
             y = perchTopY - footOffset;
             snappedToPerch = true;
+            break;
           }
         }
       }
@@ -3748,8 +3743,20 @@
 
     getBowlDrinkSpot(bowl, itemId, curX) {
       const side = curX <= bowl.x ? -1 : 1;
-      const dx = itemId === "living_room_dog" ? 26 : 20;
-      const dy = itemId === "living_room_dog" ? -6 : 5;
+      const smallLowPets = new Set(["little_turtle", "hamster_friend"]);
+      const smallMidPets = new Set(["welsh_corgi", "white_rabbit"]);
+      let dx = 21;
+      let dy = 5;
+      if (itemId === "living_room_dog") {
+        dx = 25;
+        dy = -8;
+      } else if (smallLowPets.has(itemId)) {
+        dx = 17.5;
+        dy = 4.5;
+      } else if (smallMidPets.has(itemId)) {
+        dx = 18.5;
+        dy = 4.5;
+      }
       return this.clampPositionForItem(bowl.x + side * dx, bowl.y + dy, itemId);
     }
 
@@ -3768,20 +3775,21 @@
         const cycle = (elapsedSec * 2.2) % 1;
         const ripple = fx.querySelector('[data-part="bowl-ripple"]');
         if (ripple) {
-          ripple.setAttribute("rx", (6 + cycle * 7.5).toFixed(1));
-          ripple.setAttribute("ry", (1.6 + cycle * 2.2).toFixed(1));
+          ripple.setAttribute("cy", "-3.2");
+          ripple.setAttribute("rx", (5.5 + cycle * 7.2).toFixed(1));
+          ripple.setAttribute("ry", (1.3 + cycle * 1.9).toFixed(1));
           ripple.setAttribute("opacity", ((1 - cycle) * 0.72).toFixed(2));
         }
         const dropL = fx.querySelector('[data-part="bowl-drop-l"]');
         const dropR = fx.querySelector('[data-part="bowl-drop-r"]');
-        const hopL = Math.sin(elapsedSec * 9.5) * 2.4;
-        const hopR = Math.sin(elapsedSec * 9.5 + 1.8) * 2.4;
+        const hopL = Math.sin(elapsedSec * 9.5) * 2.2;
+        const hopR = Math.sin(elapsedSec * 9.5 + 1.8) * 2.2;
         if (dropL) {
-          dropL.setAttribute("cy", (-11.5 - Math.max(0, hopL)).toFixed(1));
+          dropL.setAttribute("cy", (-6.4 - Math.max(0, hopL)).toFixed(1));
           dropL.setAttribute("opacity", hopL > -0.2 ? "0.85" : "0.25");
         }
         if (dropR) {
-          dropR.setAttribute("cy", (-12 - Math.max(0, hopR)).toFixed(1));
+          dropR.setAttribute("cy", (-7.0 - Math.max(0, hopR)).toFixed(1));
           dropR.setAttribute("opacity", hopR > -0.2 ? "0.85" : "0.25");
         }
       });
@@ -3800,10 +3808,15 @@
         }
         return;
       }
+      const isSmallLow =
+        itemId === "little_turtle" ||
+        itemId === "hamster_friend" ||
+        itemId === "welsh_corgi" ||
+        itemId === "white_rabbit";
       const dip = Math.max(0, Math.sin(drinkPhase));
-      const tiltDeg = (moveDir >= 0 ? 1 : -1) * (3.5 + dip * 7.2);
-      const dipY = dip * 2.2;
-      const pivotY = itemId === "living_room_dog" ? -4 : -10;
+      const tiltDeg = (moveDir >= 0 ? 1 : -1) * (isSmallLow ? 4.2 + dip * 7.2 : 5.0 + dip * 7.8);
+      const dipY = dip * (isSmallLow ? 1.8 : 2.3);
+      const pivotY = itemId === "living_room_dog" ? -4 : isSmallLow ? -6 : -10;
       container.setAttribute(
         "transform",
         `translate(0, ${dipY.toFixed(2)}) rotate(${tiltDeg.toFixed(2)} 0 ${pivotY})`
@@ -4399,11 +4412,11 @@
         const perches = [];
 
         this.getAllPlacedInstancesOf("wall_wood_branch").forEach((bp) => {
-          const bx = Math.max(bp.x - 14, Math.min(bp.x + 8, clamped.x));
+          const bx = Math.max(bp.x - 36, Math.min(bp.x + 29, clamped.x));
           perches.push({ x: bx, y: bp.y - 5.5, exactY: true });
         });
         this.getAllPlacedInstancesOf("wooden_bird_perch").forEach((pp) => {
-          const px = Math.max(pp.x - 14, Math.min(pp.x + 8, clamped.x));
+          const px = Math.max(pp.x - 28, Math.min(pp.x + 28, clamped.x));
           perches.push({ x: px, y: pp.y - 53.5, exactY: true });
         });
         for (const bar of WINDOW_HORIZONTAL_BARS) {
@@ -4880,7 +4893,20 @@
                 a.nextActionAfterWalk = null;
                 a.nextActionAfterJump = null;
                 a.userHoldTimer = 2.0;
-                if (snapDist > 2) {
+                const perchedSlot = FLYER_PETS.has(state.itemId)
+                  ? this.tryAttachDroppedBirdToPerch(a, state.itemId, landPos.x, landPos.y)
+                  : null;
+                if (perchedSlot) {
+                  a.x = perchedSlot.x;
+                  a.y = perchedSlot.y;
+                  a.targetX = perchedSlot.x;
+                  a.targetY = perchedSlot.y;
+                  if (a.perchFaceDir) a.moveDir = a.perchFaceDir;
+                  a.state = "idle";
+                  a.stateTimer = 3.2 + Math.random() * 2.2;
+                  el.setAttribute("transform", `translate(${perchedSlot.x.toFixed(1)}, ${perchedSlot.y.toFixed(1)})`);
+                  appStorage.setItemPosition(state.itemId, perchedSlot.x, perchedSlot.y);
+                } else if (snapDist > 2) {
                   a.startX = state.currentX;
                   a.startY = state.currentY;
                   a.targetX = landPos.x;
@@ -5542,18 +5568,28 @@
               state.itemId
             );
             const liveState = this.extraAnimalStates.get(state.instanceId);
+            let finalX = landPos.x;
+            let finalY = landPos.y;
             if (liveState) {
-              liveState.x = landPos.x;
-              liveState.y = landPos.y;
-              if (liveState.baseY !== undefined) liveState.baseY = landPos.y;
-              liveState.targetX = landPos.x;
-              liveState.targetY = landPos.y;
+              const perchedSlot = FLYER_PETS.has(state.itemId)
+                ? this.tryAttachDroppedBirdToPerch(liveState, state.itemId, landPos.x, landPos.y)
+                : null;
+              if (perchedSlot) {
+                finalX = perchedSlot.x;
+                finalY = perchedSlot.y;
+                if (liveState.perchFaceDir) liveState.moveDir = liveState.perchFaceDir;
+              }
+              liveState.x = finalX;
+              liveState.y = finalY;
+              if (liveState.baseY !== undefined) liveState.baseY = finalY;
+              liveState.targetX = finalX;
+              liveState.targetY = finalY;
               liveState.userHoldTimer = 2.0;
               liveState.state = "idle";
               liveState.stateTimer = 2.0 + Math.random() * 2.0;
             }
-            el.setAttribute("transform", `translate(${landPos.x.toFixed(1)}, ${landPos.y.toFixed(1)})`);
-            appStorage.setInstancePosition(state.instanceId, landPos.x, landPos.y);
+            el.setAttribute("transform", `translate(${finalX.toFixed(1)}, ${finalY.toFixed(1)})`);
+            appStorage.setInstancePosition(state.instanceId, finalX, finalY);
           } else {
             appStorage.setInstancePosition(state.instanceId, state.currentX, state.currentY);
             if (state.attachedDeskProps && state.attachedDeskProps.length > 0) {
@@ -5820,68 +5856,41 @@
           break;
         }
 
-        case "wooden_bird_perch": {
-          audioEngine.playPetReactionSound("bark");
-          // 거실에 왕관앵무도 함께 배치되어 있으면 클릭 시 즉시 횃대 가로 막대 윗선(perchPos.y - 53.5)으로 날아와 착지!
-          if (this.placedItems.has("cockatiel_bird")) {
-            const perchPos = this.getCurrentItemPosition("wooden_bird_perch");
-            const bird = this.animals.cockatiel_bird;
-            if (bird) {
-              const clampedX = this.clampPositionForItem(
-                perchPos.x - 3 + (Math.random() - 0.5) * 12,
-                perchPos.y,
-                "cockatiel_bird"
-              ).x;
-              bird.startX = bird.x;
-              bird.startY = bird.y;
-              bird.targetX = clampedX;
-              bird.targetY = perchPos.y - 53.5;
-              bird.moveDir = bird.targetX >= bird.x ? 1 : -1;
-              bird.jumpProgress = 0;
-              bird.jumpDuration = 0.72;
-              bird.state = "fly";
-            }
-            this.showSmartSpeechBubble(
-              "짹짹! 앵무새가 횃대 위로 날아왔어요 🦜",
-              el
-            );
-          } else {
-            this.showSmartSpeechBubble(
-              item?.reactionQuote || "앵무새가 쉬어가는 원목 횃대예요 🦜",
-              el
-            );
-          }
-          break;
-        }
-
+        case "wooden_bird_perch":
         case "wall_wood_branch": {
           audioEngine.playPetReactionSound("bark");
-          // 거실에 왕관앵무도 함께 배치되어 있으면 클릭 시 즉시 벽면 나뭇가지 윗면 선(branchPos.y - 5.5)으로 날아와 착지!
+          const isBranch = propId === "wall_wood_branch";
+          // 클릭한 횃대/나뭇가지 인스턴스를 찾아 동적 슬롯 시스템(joinPerch)으로 초대 (기존 새 겹침 방지!)
           if (this.placedItems.has("cockatiel_bird")) {
-            const branchPos = this.getCurrentItemPosition("wall_wood_branch");
             const bird = this.animals.cockatiel_bird;
-            if (bird) {
-              const clampedX = this.clampPositionForItem(
-                branchPos.x - 3 + (Math.random() - 0.5) * 14,
-                branchPos.y,
-                "cockatiel_bird"
-              ).x;
-              bird.startX = bird.x;
-              bird.startY = bird.y;
-              bird.targetX = clampedX;
-              bird.targetY = branchPos.y - 5.5;
-              bird.moveDir = bird.targetX >= bird.x ? 1 : -1;
-              bird.jumpProgress = 0;
-              bird.jumpDuration = 0.75;
-              bird.state = "fly";
+            const instId = el?.getAttribute("data-instance-id") || null;
+            const activePerches = this.getAllActivePerches().filter((p) => p.type === propId);
+            const targetPerch =
+              (instId && activePerches.find((p) => p.key === `${propId}:${instId}`)) ||
+              activePerches[0] ||
+              null;
+            if (bird && targetPerch) {
+              const slot = this.joinPerch(bird, targetPerch);
+              if (slot) {
+                const clampedX = this.clampPositionForItem(slot.x, slot.y, "cockatiel_bird").x;
+                bird.startX = bird.x;
+                bird.startY = bird.y;
+                bird.targetX = clampedX;
+                bird.targetY = slot.y;
+                bird.moveDir = bird.targetX >= bird.x ? 1 : -1;
+                bird.jumpProgress = 0;
+                bird.jumpDuration = 0.72;
+                bird.state = "fly";
+              }
             }
             this.showSmartSpeechBubble(
-              "짹짹! 나뭇가지 위로 날아와 쉬어요 🌿",
+              isBranch ? "짹짹! 나뭇가지 위로 날아와 쉬어요 🌿" : "짹짹! 앵무새가 횃대 위로 날아왔어요 🦜",
               el
             );
           } else {
             this.showSmartSpeechBubble(
-              item?.reactionQuote || "앵무새가 쉬어가는 벽면 나뭇가지 🌿",
+              item?.reactionQuote ||
+                (isBranch ? "앵무새가 쉬어가는 벽면 나뭇가지 🌿" : "앵무새가 쉬어가는 원목 횃대예요 🦜"),
               el
             );
           }
@@ -6301,16 +6310,16 @@
       }
     }
 
-    // ================= [새 횃대/나뭇가지 동적 자리 배치 (1마리 중앙 ↔ 2마리 좌우 양보)] =================
+    // ================= [새 횃대/나뭇가지 동적 자리 배치 (1마리 중앙 ↔ 2마리 좌우 양보 · 미니 앵무새 쌍 겹침 방지)] =================
     getAllActivePerches() {
       const list = [];
       this.getAllPlacedInstancesOf("wall_wood_branch").forEach((bp, idx) => {
         list.push({
           key: `wall_wood_branch:${bp.instanceId || idx}`,
           type: "wall_wood_branch",
-          centerX: bp.x - 3,
+          centerX: bp.x - 3.5,
           barY: bp.y - 5.5,
-          halfSpan: 13.5
+          halfSpan: 19.0
         });
       });
       this.getAllPlacedInstancesOf("wooden_bird_perch").forEach((pp, idx) => {
@@ -6319,7 +6328,7 @@
           type: "wooden_bird_perch",
           centerX: pp.x,
           barY: pp.y - 53.5,
-          halfSpan: 12.5
+          halfSpan: 16.5
         });
       });
       return list;
@@ -6352,7 +6361,8 @@
         entity &&
           (entity === this.animals.lovebird_pair ||
             entity === this.animals.lovebird_pair_mate ||
-            entity.itemId === "lovebird_pair")
+            entity.itemId === "lovebird_pair" ||
+            entity.itemId === "lovebird_pair_mate")
       );
     }
 
@@ -6416,7 +6426,11 @@
         bird.perchTargetX = tx;
         bird.perchTargetY = perch.barY;
         bird.perchFaceDir = faceDir;
-        if (bird.state !== "fly" && Math.abs(bird.x - tx) > 1.5) {
+        if (bird.state === "fly") {
+          // 비행 중 다른 새가 합류해도 최신 슬롯 좌표로 목적지를 즉시 갱신해 겹침 방지
+          bird.targetX = tx;
+          bird.targetY = perch.barY;
+        } else if (Math.abs(bird.x - tx) > 1.5 || Math.abs(bird.y - perch.barY) > 1.5) {
           bird.targetX = tx;
           bird.targetY = perch.barY;
           bird.moveDir = tx >= bird.x ? 1 : -1;
@@ -6425,12 +6439,20 @@
         }
       };
 
-      // 1) 슬롯 그룹이 1개뿐일 때: 1마리면 정중앙, 미니 앵무새 2마리만 있으면 정중앙에 꼭 붙어 마주 보고 안착
+      // 미니 앵무새 쌍 순서 일관화 (복숭아 코랄 왼쪽·연노랑 오른쪽 고정으로 교차 겹침 방지)
+      const orderMiniPair = (birds) => {
+        if (birds.length < 2) return birds;
+        const firstIsMate = birds[0] === this.animals.lovebird_pair_mate;
+        return firstIsMate ? [birds[1], birds[0]] : [birds[0], birds[1]];
+      };
+
+      // 1) 슬롯 그룹이 1개뿐일 때: 1마리면 정중앙, 미니 앵무새 2마리만 있으면 정중앙에서 몸통 폭 이상 간격(17.6px)으로 나란히 마주 보고 안착
       if (groups.length === 1) {
         const g0 = groups[0];
         if (g0.kind === "mini" && g0.birds.length === 2) {
-          assignBirdSlot(g0.birds[0], perch.centerX - 6.8, 1);
-          assignBirdSlot(g0.birds[1], perch.centerX + 6.8, -1);
+          const [leftMini, rightMini] = orderMiniPair(g0.birds);
+          assignBirdSlot(leftMini, perch.centerX - 8.8, 1);
+          assignBirdSlot(rightMini, perch.centerX + 8.8, -1);
         } else {
           assignBirdSlot(g0.birds[0], perch.centerX, null);
         }
@@ -6449,10 +6471,12 @@
       const placeGroupAtSlot = (grp, slotX, otherSlotX) => {
         const faceOther = otherSlotX >= slotX ? 1 : -1;
         if (grp.kind === "mini" && grp.birds.length === 2) {
-          // 한쪽 슬롯(좌 또는 우 1칸) 안에서 미니 앵무새 2마리가 겹침 없이 옹기종기 합석
-          const nudge = slotX < perch.centerX ? -2.2 : 2.2;
-          assignBirdSlot(grp.birds[0], slotX + nudge - 5.6, 1);
-          assignBirdSlot(grp.birds[1], slotX + nudge + 5.6, -1);
+          // 한쪽 슬롯(좌 또는 우 1칸) 안에서 미니 앵무새 2마리를 몸통 폭 이상(16.4px)으로 명확히 분리해 포개짐 없이 나란히 안착
+          const [leftMini, rightMini] = orderMiniPair(grp.birds);
+          const pairHalfGap = 8.2;
+          const nudge = slotX < perch.centerX ? -2.0 : 2.0;
+          assignBirdSlot(leftMini, slotX + nudge - pairHalfGap, 1);
+          assignBirdSlot(rightMini, slotX + nudge + pairHalfGap, -1);
         } else {
           assignBirdSlot(grp.birds[0], slotX, faceOther);
         }
@@ -6480,6 +6504,31 @@
         x: birdEntity.perchTargetX ?? perchInfo.centerX,
         y: birdEntity.perchTargetY ?? perchInfo.barY
       };
+    }
+
+    tryAttachDroppedBirdToPerch(birdEntity, itemId, dropX, dropY) {
+      if (!birdEntity || !FLYER_PETS.has(itemId)) return null;
+      const perches = this.getAllActivePerches();
+      for (let i = 0; i < perches.length; i += 1) {
+        const p = perches[i];
+        const maxSpan = p.type === "wall_wood_branch" ? 38 : 32;
+        if (Math.abs(dropX - p.centerX) <= maxSpan && Math.abs(dropY - p.barY) <= 18) {
+          if (this.canJoinPerch(birdEntity, p.key)) {
+            const slot = this.joinPerch(birdEntity, p);
+            if (slot) {
+              return {
+                x: this.clampPositionForItem(slot.x, slot.y, itemId).x,
+                y: slot.y
+              };
+            }
+          }
+          break;
+        }
+      }
+      if (birdEntity.assignedPerchKey) {
+        this.leavePerch(birdEntity);
+      }
+      return null;
     }
 
     leavePerch(birdEntity) {
@@ -6911,7 +6960,7 @@
         const onAssignedPerch =
           Boolean(assignedPerch) &&
           Math.abs(a.y - assignedPerch.barY) <= 10 &&
-          Math.abs(a.x - assignedPerch.centerX) <= 28;
+          Math.abs(a.x - assignedPerch.centerX) <= 36;
 
         // 이미 횃대/나뭇가지 위에 앉아 있을 때: 1마리면 정중앙 유지, 2마리면 서로 마주보며 여유롭게 쉬기
         if (onAssignedPerch && roll < 0.56) {
@@ -7668,8 +7717,11 @@
           }
         }
 
-        // 드래그 해제 직후의 부드러운 안착(jump_arc / fly)은 userHoldTimer 중에도 즉시 진행
-        const isLandingMotion = a.state === "jump_arc" || a.state === "fly";
+        // 드래그 해제 직후의 부드러운 안착(jump_arc / fly) 및 횃대 자리 양보(perch_settle)는 userHoldTimer 중에도 즉시 진행
+        const isLandingMotion =
+          a.state === "jump_arc" ||
+          a.state === "fly" ||
+          (a.state === "walk" && a.nextActionAfterWalk === "perch_settle");
 
         // 집중 진행 중(running)에는 유효 지지대 위에서 차분히 rest 유지 (허공에 떠 있다면 즉시 안착)
         if (this.focusMode === "running" && a.state !== "react") {
@@ -9647,11 +9699,14 @@
     lovebird_pair:    { cx: 50, cy: 55, scale: 1.18 },
     fennec_fox:       { cx: 51, cy: 63, scale: 1.12 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
-    rattan_basket:    { cx: 50, cy: 54, scale: 1.12 },
-    wooden_tea_table: { cx: 50, cy: 56, scale: 0.86 },
-    tulip_glass_vase: { cx: 50, cy: 42, scale: 1.08 },
-    yellow_duck_toy:  { cx: 50, cy: 59, scale: 1.36 },
-    cozy_tent_house:  { cx: 50, cy: 67, scale: 0.96 }
+    rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
+    wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },
+    tulip_glass_vase:  { cx: 50, cy: 42, scale: 1.08 },
+    yellow_duck_toy:   { cx: 50, cy: 59, scale: 1.36 },
+    cozy_tent_house:   { cx: 50, cy: 67, scale: 0.96 },
+    wall_wood_branch:  { cx: 53, cy: 36, scale: 0.96 },
+    wooden_bird_perch: { cx: 50, cy: 68, scale: 1.02 },
+    ceramic_bowl:      { cx: 50, cy: 44, scale: 1.55 }
   };
 
   function renderItemThumbSVG(itemId) {
