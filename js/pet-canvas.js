@@ -5822,8 +5822,8 @@
       const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
       if (!m) return;
 
-      const cx = parseFloat(m[1]);
-      const cy = parseFloat(m[2]) - 34;
+      const cx = parseFloat(m[1]) + 14;
+      const cy = parseFloat(m[2]) - 30;
       if (Number.isNaN(cx) || Number.isNaN(cy)) return;
 
       const SVG_NS = "http://www.w3.org/2000/svg";
@@ -5856,16 +5856,53 @@
       }, 980);
     }
 
+    triggerPetTouchBounce(targetEl) {
+      if (!targetEl) return;
+      const visual =
+        targetEl.querySelector(".prop-drag-visual") ||
+        targetEl.querySelector(".extra-instance-inner") ||
+        targetEl;
+      if (!visual) return;
+      visual.classList.remove("pet-touch-hop");
+      // 강제 리플로우로 연속 터치 시에도 폴짝 애니메이션 깔끔하게 재시작
+      void visual.getBoundingClientRect();
+      visual.classList.add("pet-touch-hop");
+      clearTimeout(visual._hopTimer);
+      visual._hopTimer = setTimeout(() => {
+        visual.classList.remove("pet-touch-hop");
+      }, 390);
+    }
+
+    shouldPreservePetBehaviorOnTouch(entity) {
+      if (!entity) return false;
+      return Boolean(
+        entity.state === "rest" ||
+          entity.state === "climb_ladder" ||
+          entity.state === "drink" ||
+          entity.activeTentKey ||
+          entity.activeBowlKey ||
+          entity.assignedPerchKey
+      );
+    }
+
     triggerDogInteraction(customText = null, targetEl = null) {
       if (!this.placedItems.has("living_room_dog")) return;
-      audioEngine.playPetReactionSound("bark");
 
       const dogEl = targetEl || this.svg?.querySelector("#dog-character");
       const instId = dogEl?.getAttribute?.("data-instance-id") || null;
       const extraDogState = instId ? this.extraAnimalStates.get(instId) : null;
       const isPrimaryDog = !extraDogState;
+      const dogEntity = isPrimaryDog ? this.dog : extraDogState;
+      const entityKey = instId ? `dog:${instId}` : "dog:primary";
 
-      this.spawnPetTouchEffect(dogEl, "heart");
+      if (PetFocus.animalSounds) {
+        PetFocus.animalSounds.play("living_room_dog", entityKey);
+      } else {
+        audioEngine.playPetReactionSound("bark");
+      }
+
+      this.triggerPetTouchBounce(dogEl);
+      this.spawnPetTouchEffect(dogEl, "note");
 
       if (this.focusMode === "running") {
         const quote =
@@ -5875,17 +5912,10 @@
         return;
       }
 
-      if (isPrimaryDog) {
-        this.dog.state = "react";
-        this.dog.reactTimer = 1.1;
-        this.dog.stateTimer = 1.2;
-      } else if (instId) {
-        const extraState = this.extraAnimalStates.get(instId);
-        if (extraState) {
-          extraState.state = "react";
-          extraState.reactTimer = 1.1;
-          extraState.stateTimer = 1.25;
-        }
+      if (dogEntity && !this.shouldPreservePetBehaviorOnTouch(dogEntity)) {
+        dogEntity.state = "react";
+        dogEntity.reactTimer = 1.1;
+        dogEntity.stateTimer = 1.25;
       }
 
       const quote =
@@ -5898,74 +5928,68 @@
       const el = targetEl || this.svg?.querySelector(`#prop-${propId}`);
       const instId = el?.getAttribute?.("data-instance-id") || null;
       const item = getItemById(propId);
+      const isLivingAnimal = ALL_LIVING_PETS.has(propId) || propId === "goldfish_bowl";
 
       const extraState = instId ? this.extraAnimalStates.get(instId) : null;
-      if (extraState) {
-        // 복제 개체 터치 시 해당 instanceId 개체에만 반응 애니메이션 적용
-        if (propId !== "goldfish_bowl") {
-          extraState.state = "react";
-          extraState.reactTimer = propId === "little_turtle" ? 1.8 : 1.2;
-          extraState.stateTimer = extraState.reactTimer + 0.5;
-        }
-      } else {
-        const a = this.animals[propId];
-        if (a && propId !== "goldfish_bowl") {
-          a.state = "react";
-          a.reactTimer = propId === "little_turtle" ? 2.0 : 1.25;
-          a.stateTimer = a.reactTimer + 0.5;
-        }
+      const animalEntity = extraState || this.animals[propId] || null;
+      if (animalEntity && propId !== "goldfish_bowl" && !this.shouldPreservePetBehaviorOnTouch(animalEntity)) {
+        animalEntity.state = "react";
+        animalEntity.reactTimer = propId === "little_turtle" ? 1.8 : 1.2;
+        animalEntity.stateTimer = animalEntity.reactTimer + 0.5;
       }
 
-      if (ALL_LIVING_PETS.has(propId) && propId !== "goldfish_bowl") {
-        this.spawnPetTouchEffect(el, FLYER_PETS.has(propId) ? "note" : "heart");
+      if (isLivingAnimal) {
+        const entityKey = instId ? `${propId}:${instId}` : `${propId}:primary`;
+        if (PetFocus.animalSounds) {
+          PetFocus.animalSounds.play(propId, entityKey);
+        }
+        this.triggerPetTouchBounce(el);
+        this.spawnPetTouchEffect(el, "note");
       }
 
       switch (propId) {
         case "window_cat": {
-          audioEngine.playPetReactionSound("meow");
           const quote = CAT_QUOTES[Math.floor(Math.random() * CAT_QUOTES.length)];
           this.showSmartSpeechBubble(quote, el);
           break;
         }
 
         case "cockatiel_bird": {
-          audioEngine.playPetReactionSound("bark");
           this.showSmartSpeechBubble("짹짹! 집중 잘하고 있어? 🦜 (부스트 +4%)", el);
           break;
         }
 
         case "tuxedo_cat": {
-          audioEngine.playPetReactionSound("meow");
           this.showSmartSpeechBubble("골골골... 턱시도 입고 새근새근 쉬고 있어요 🐱 (부스트 +5%)", el);
           break;
         }
 
         case "welsh_corgi": {
-          audioEngine.playPetReactionSound("bark");
           this.showSmartSpeechBubble("꽥꽥! 같이 천천히 집중해 봐요 🐥 (부스트 +5%)", el);
           break;
         }
 
         case "little_turtle": {
-          audioEngine.playPetReactionSound("bark");
           this.showSmartSpeechBubble("천천히 가도 괜찮아 🐢 (부스트 +3%)", el);
           break;
         }
 
         case "hedgehog_friend": {
-          audioEngine.playPetReactionSound("bark");
           this.showSmartSpeechBubble("부엉~ 오늘 집중도 응원할게요 🦉 (부스트 +4%)", el);
           break;
         }
 
         case "white_rabbit": {
-          audioEngine.playPetReactionSound("bark");
           this.showSmartSpeechBubble("깡총! 오늘도 화이팅 🐰 (부스트 +3%)", el);
           break;
         }
 
+        case "hamster_friend": {
+          this.showSmartSpeechBubble("찍찍♪ 해바라기씨 오물오물 응원 중 🐹", el);
+          break;
+        }
+
         case "goldfish_bowl": {
-          audioEngine.playPetReactionSound("bark");
           const clickedInstanceId = el?.getAttribute("data-instance-id");
           const gfTarget =
             (clickedInstanceId && this.extraAnimalStates.get(clickedInstanceId)) ||
@@ -6171,13 +6195,6 @@
 
         case "lovebird_pair":
         case "lovebird_pair_mate": {
-          const bird = this.animals[propId];
-          if (bird) {
-            bird.state = "react";
-            bird.reactTimer = 1.6;
-          }
-          audioEngine.playPetReactionSound("chirp");
-          this.spawnPetTouchEffect(el, "note");
           this.showSmartSpeechBubble(
             propId === "lovebird_pair_mate"
               ? "짹짹♪ 연노랑 미니 앵무새가 반갑게 노래해요 🦜"
@@ -6188,13 +6205,6 @@
         }
 
         case "fennec_fox": {
-          const fox = this.animals.fennec_fox;
-          if (fox) {
-            fox.state = "react";
-            fox.reactTimer = 1.6;
-          }
-          audioEngine.playPetReactionSound("bark");
-          this.spawnPetTouchEffect(el, "heart");
           this.showSmartSpeechBubble("쫑긋! 커다란 귀를 펄럭이며 반가워하는 사막여우 🦊", el);
           break;
         }

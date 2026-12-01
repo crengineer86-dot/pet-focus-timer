@@ -4468,6 +4468,28 @@ body.room-lights-off #window-view-layer[data-view-tone="night"] {
   transform-origin: center;
 }
 
+/* 동물 터치 시 제자리에서 가볍게 폴짝 반응 (위치·점유·클리핑 비파괴) */
+.pet-touch-hop {
+  animation: petTouchHop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@keyframes petTouchHop {
+  0% {
+    translate: 0 0;
+  }
+  38% {
+    translate: 0 -4.5px;
+  }
+  72% {
+    translate: 0 0.8px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
 @keyframes petTouchFloat {
   0% {
     opacity: 0;

@@ -1,0 +1,634 @@
+/**
+ * js/animal-sounds.js
+ * 외부 MP3 파일 없이 Web Audio API 포먼트·필터 스윕·숨결 노이즈·ADSR 엔벨로프로
+ * 동화책 감성의 부드럽고 자연스러운 동물 12종 효과음을 합성하는 전용 사운드 모듈.
+ * (향후 MP3 확장 시 ANIMAL_KEY_MAP 기준으로 그대로 교체 가능하도록 키 매핑 분리)
+ */
+(function (global) {
+  const PetFocus = (global.PetFocus = global.PetFocus || {});
+
+  const ANIMAL_KEY_MAP = {
+    living_room_dog: "dog",
+    window_cat: "cat_white",
+    tuxedo_cat: "cat_black",
+    white_rabbit: "rabbit",
+    hamster_friend: "hamster",
+    welsh_corgi: "duck",
+    little_turtle: "turtle",
+    goldfish_bowl: "goldfish",
+    cockatiel_bird: "cockatiel",
+    hedgehog_friend: "owl",
+    lovebird_pair: "lovebird_coral",
+    lovebird_pair_mate: "lovebird_yellow",
+    fennec_fox: "fennec"
+  };
+
+  const COOLDOWN_MS = 650;
+  const MASTER_GAIN = 0.28;
+
+  class AnimalSoundEngine {
+    constructor() {
+      this.cooldownMap = new Map();
+      this.noiseBuffer = null;
+      this.lastPlayInfo = null;
+    }
+
+    resolveAnimalKey(itemOrKey) {
+      if (!itemOrKey) return null;
+      if (ANIMAL_KEY_MAP[itemOrKey]) return ANIMAL_KEY_MAP[itemOrKey];
+      const values = Object.values(ANIMAL_KEY_MAP);
+      return values.includes(itemOrKey) ? itemOrKey : null;
+    }
+
+    isMuted() {
+      const storage = PetFocus.storage;
+      if (storage?.state?.settings?.dndEnabled === true) return true;
+      if (PetFocus.audioEngine?.isSfxMuted === true) return true;
+      return false;
+    }
+
+    getAudioContext() {
+      const ae = PetFocus.audioEngine;
+      if (ae && typeof ae.ensureContext === "function") {
+        ae.ensureContext();
+        if (ae.ctx) {
+          if (ae.ctx.state === "suspended" && typeof ae.ctx.resume === "function") {
+            ae.ctx.resume().catch(() => {});
+          }
+          return ae.ctx;
+        }
+      }
+      if (!this._fallbackCtx) {
+        const AudioCtx = global.AudioContext || global.webkitAudioContext;
+        if (!AudioCtx) return null;
+        this._fallbackCtx = new AudioCtx();
+      }
+      if (this._fallbackCtx.state === "suspended") {
+        this._fallbackCtx.resume().catch(() => {});
+      }
+      return this._fallbackCtx;
+    }
+
+    getNoiseBuffer(ctx) {
+      if (this.noiseBuffer && this.noiseBuffer.sampleRate === ctx.sampleRate) {
+        return this.noiseBuffer;
+      }
+      const length = Math.floor(ctx.sampleRate * 0.6);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      // 부드러운 핑크 노이즈 근사 (숨결·물방울·마찰음)
+      let b0 = 0;
+      let b1 = 0;
+      let b2 = 0;
+      for (let i = 0; i < length; i += 1) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + white * 0.18) * 1.4));
+      }
+      this.noiseBuffer = buffer;
+      return buffer;
+    }
+
+    createMasterBus(ctx, startTime, duration) {
+      const bus = ctx.createGain();
+      const softener = ctx.createBiquadFilter();
+      softener.type = "lowpass";
+      softener.frequency.setValueAtTime(3400, startTime);
+      softener.Q.setValueAtTime(0.6, startTime);
+
+      bus.gain.setValueAtTime(MASTER_GAIN, startTime);
+      bus.connect(softener);
+      softener.connect(ctx.destination);
+
+      // 안전 정리용 자동 페이드아웃
+      const end = startTime + duration + 0.08;
+      bus.gain.setValueAtTime(MASTER_GAIN, startTime + duration + 0.02);
+      bus.gain.exponentialRampToValueAtTime(0.0001, end);
+      return bus;
+    }
+
+    addNoiseBurst(ctx, dest, startTime, dur, freq, q, peakGain) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.getNoiseBuffer(ctx);
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(freq, startTime);
+      bp.Q.setValueAtTime(q, startTime);
+
+      const g = ctx.createGain();
+      const atk = Math.min(0.012, dur * 0.25);
+      g.gain.setValueAtTime(0.0001, startTime);
+      g.gain.linearRampToValueAtTime(peakGain, startTime + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(dest);
+      src.start(startTime);
+      src.stop(startTime + dur + 0.02);
+    }
+
+    /**
+     * 동물 키(또는 아이템 ID)로 자연스러운 효과음 재생
+     * @returns {{ played: boolean, reason: string, animalKey: string|null }}
+     */
+    play(itemOrKey, entityKey = null) {
+      const animalKey = this.resolveAnimalKey(itemOrKey);
+      if (!animalKey) {
+        return { played: false, reason: "unknown", animalKey: null };
+      }
+
+      const nowMs = Date.now();
+      const cdKey = entityKey || animalKey;
+      const prevMs = this.cooldownMap.get(cdKey) || 0;
+      if (nowMs - prevMs < COOLDOWN_MS) {
+        const res = { played: false, reason: "cooldown", animalKey, entityKey: cdKey };
+        this.lastPlayInfo = res;
+        return res;
+      }
+      this.cooldownMap.set(cdKey, nowMs);
+
+      if (this.isMuted()) {
+        const res = { played: false, reason: "muted", animalKey, entityKey: cdKey };
+        this.lastPlayInfo = res;
+        return res;
+      }
+
+      const ctx = this.getAudioContext();
+      if (!ctx) {
+        const res = { played: false, reason: "no_context", animalKey, entityKey: cdKey };
+        this.lastPlayInfo = res;
+        return res;
+      }
+
+      // 매번 똑같은 기계음처럼 들리지 않도록 ±5% 피치 · ±4% 길이 미세 랜덤 변주
+      const pitchJitter = 0.95 + Math.random() * 0.10;
+      const durJitter = 0.96 + Math.random() * 0.08;
+      const t0 = ctx.currentTime + 0.008;
+
+      switch (animalKey) {
+        case "dog":
+          this.synthDog(ctx, t0, pitchJitter, durJitter);
+          break;
+        case "cat_white":
+          this.synthCat(ctx, t0, pitchJitter, durJitter, 1.0);
+          break;
+        case "cat_black":
+          this.synthCat(ctx, t0, pitchJitter, durJitter, 0.80);
+          break;
+        case "rabbit":
+          this.synthRabbit(ctx, t0, pitchJitter, durJitter);
+          break;
+        case "hamster":
+          this.synthHamster(ctx, t0, pitchJitter, durJitter);
+          break;
+        case "duck":
+          this.synthDuck(ctx, t0, pitchJitter, durJitter);
+          break;
+        case "turtle":
+          this.synthTurtle(ctx, t0, pitchJitter, durJitter);
+          break;
+        case "goldfish":
+          this.synthGoldfish(ctx, t0, pitchJitter, durJitter);
+          break;
+        case "cockatiel":
+          this.synthCockatiel(ctx, t0, pitchJitter, durJitter);
+          break;
+        case "owl":
+          this.synthOwl(ctx, t0, pitchJitter, durJitter);
+          break;
+        case "lovebird_coral":
+          this.synthLovebird(ctx, t0, pitchJitter, durJitter, 1.0);
+          break;
+        case "lovebird_yellow":
+          this.synthLovebird(ctx, t0, pitchJitter, durJitter, 1.16);
+          break;
+        case "fennec":
+          this.synthFennec(ctx, t0, pitchJitter, durJitter);
+          break;
+        default:
+          return { played: false, reason: "unmapped", animalKey };
+      }
+
+      const res = { played: true, reason: "ok", animalKey, entityKey: cdKey, timestamp: nowMs };
+      this.lastPlayInfo = res;
+      return res;
+    }
+
+    // 1) 강아지: 따뜻하고 둥근 저중역 공명 1~2회 "멍!"
+    synthDog(ctx, t0, p, d) {
+      const count = Math.random() < 0.45 ? 2 : 1;
+      const bus = this.createMasterBus(ctx, t0, count === 2 ? 0.36 * d : 0.2 * d);
+      for (let i = 0; i < count; i += 1) {
+        const s = t0 + i * 0.155 * d;
+        const dur = 0.135 * d;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const lp = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+
+        osc1.type = "triangle";
+        osc2.type = "sawtooth";
+        const fBase = (i === 0 ? 215 : 235) * p;
+        osc1.frequency.setValueAtTime(fBase * 0.88, s);
+        osc1.frequency.exponentialRampToValueAtTime(fBase * 1.48, s + 0.032 * d);
+        osc1.frequency.exponentialRampToValueAtTime(fBase * 0.72, s + dur);
+
+        osc2.frequency.setValueAtTime(fBase * 0.88, s);
+        osc2.frequency.exponentialRampToValueAtTime(fBase * 1.48, s + 0.032 * d);
+        osc2.frequency.exponentialRampToValueAtTime(fBase * 0.72, s + dur);
+
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(520 * p, s);
+        lp.frequency.exponentialRampToValueAtTime(1080 * p, s + 0.035 * d);
+        lp.frequency.exponentialRampToValueAtTime(340 * p, s + dur);
+        lp.Q.setValueAtTime(2.4, s);
+
+        const mix2 = ctx.createGain();
+        mix2.gain.setValueAtTime(0.28, s);
+
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.linearRampToValueAtTime(0.75, s + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+
+        osc1.connect(lp);
+        osc2.connect(mix2);
+        mix2.connect(lp);
+        lp.connect(g);
+        g.connect(bus);
+
+        osc1.start(s);
+        osc2.start(s);
+        osc1.stop(s + dur + 0.02);
+        osc2.stop(s + dur + 0.02);
+
+        this.addNoiseBurst(ctx, bus, s, 0.055 * d, 780 * p, 1.8, 0.16);
+      }
+    }
+
+    // 2 & 3) 하얀 고양이(1.0) · 까만 고양이(0.80): 듀얼 포먼트 밴드패스 스윕 "야옹~"
+    synthCat(ctx, t0, p, d, toneScale) {
+      const dur = (toneScale < 0.9 ? 0.44 : 0.36) * d;
+      const bus = this.createMasterBus(ctx, t0, dur + 0.04);
+
+      const osc = ctx.createOscillator();
+      const sub = ctx.createOscillator();
+      osc.type = "sawtooth";
+      sub.type = "triangle";
+
+      const f0 = 470 * toneScale * p;
+      osc.frequency.setValueAtTime(f0 * 0.88, t0);
+      osc.frequency.exponentialRampToValueAtTime(f0 * 1.26, t0 + dur * 0.34);
+      osc.frequency.exponentialRampToValueAtTime(f0 * 0.80, t0 + dur);
+
+      sub.frequency.setValueAtTime(f0 * 0.88, t0);
+      sub.frequency.exponentialRampToValueAtTime(f0 * 1.26, t0 + dur * 0.34);
+      sub.frequency.exponentialRampToValueAtTime(f0 * 0.80, t0 + dur);
+
+      const f1 = ctx.createBiquadFilter();
+      f1.type = "bandpass";
+      f1.Q.setValueAtTime(4.2, t0);
+      f1.frequency.setValueAtTime(680 * toneScale * p, t0);
+      f1.frequency.exponentialRampToValueAtTime(1060 * toneScale * p, t0 + dur * 0.36);
+      f1.frequency.exponentialRampToValueAtTime(580 * toneScale * p, t0 + dur);
+
+      const f2 = ctx.createBiquadFilter();
+      f2.type = "bandpass";
+      f2.Q.setValueAtTime(4.8, t0);
+      f2.frequency.setValueAtTime(1700 * toneScale * p, t0);
+      f2.frequency.exponentialRampToValueAtTime(2280 * toneScale * p, t0 + dur * 0.38);
+      f2.frequency.exponentialRampToValueAtTime(1380 * toneScale * p, t0 + dur);
+
+      const g1 = ctx.createGain();
+      const g2 = ctx.createGain();
+      const subGain = ctx.createGain();
+      const masterEnv = ctx.createGain();
+
+      g1.gain.setValueAtTime(0.85, t0);
+      g2.gain.setValueAtTime(0.32, t0);
+      subGain.gain.setValueAtTime(0.35, t0);
+
+      masterEnv.gain.setValueAtTime(0.0001, t0);
+      masterEnv.gain.linearRampToValueAtTime(0.68, t0 + 0.045 * d);
+      masterEnv.gain.setValueAtTime(0.62, t0 + dur * 0.52);
+      masterEnv.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      osc.connect(f1);
+      osc.connect(f2);
+      sub.connect(subGain);
+      subGain.connect(f1);
+
+      f1.connect(g1);
+      f2.connect(g2);
+      g1.connect(masterEnv);
+      g2.connect(masterEnv);
+      masterEnv.connect(bus);
+
+      osc.start(t0);
+      sub.start(t0);
+      osc.stop(t0 + dur + 0.02);
+      sub.stop(t0 + dur + 0.02);
+
+      this.addNoiseBurst(ctx, bus, t0 + 0.02, dur * 0.7, 1550 * toneScale * p, 2.6, 0.08);
+    }
+
+    // 4) 토끼: 부드러운 노이즈 2회 "킁킁" + 작은 깡총 "퐁!"
+    synthRabbit(ctx, t0, p, d) {
+      const bus = this.createMasterBus(ctx, t0, 0.34 * d);
+      this.addNoiseBurst(ctx, bus, t0, 0.055 * d, 1650 * p, 2.4, 0.22);
+      this.addNoiseBurst(ctx, bus, t0 + 0.075 * d, 0.055 * d, 1820 * p, 2.6, 0.24);
+
+      const hopT = t0 + 0.165 * d;
+      const hopDur = 0.11 * d;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(245 * p, hopT);
+      osc.frequency.exponentialRampToValueAtTime(460 * p, hopT + 0.045 * d);
+      osc.frequency.exponentialRampToValueAtTime(340 * p, hopT + hopDur);
+
+      g.gain.setValueAtTime(0.0001, hopT);
+      g.gain.linearRampToValueAtTime(0.45, hopT + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, hopT + hopDur);
+
+      osc.connect(g);
+      g.connect(bus);
+      osc.start(hopT);
+      osc.stop(hopT + hopDur + 0.02);
+    }
+
+    // 5) 햄스터: 앙증맞은 고음 2연타 "찍찍" (귀 아프지 않게 로우패스·볼륨 억제)
+    synthHamster(ctx, t0, p, d) {
+      const bus = this.createMasterBus(ctx, t0, 0.24 * d);
+      for (let i = 0; i < 2; i += 1) {
+        const s = t0 + i * 0.092 * d;
+        const dur = 0.062 * d;
+        const osc = ctx.createOscillator();
+        const lp = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+
+        osc.type = "sine";
+        const base = (i === 0 ? 1380 : 1540) * p;
+        osc.frequency.setValueAtTime(base * 0.9, s);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.24, s + 0.022 * d);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.85, s + dur);
+
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(2200, s);
+
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.linearRampToValueAtTime(0.28, s + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(bus);
+        osc.start(s);
+        osc.stop(s + dur + 0.015);
+      }
+    }
+
+    // 6) 아기 오리: 밴드패스 코맹맹이 공명 2연타 "꽥꽥"
+    synthDuck(ctx, t0, p, d) {
+      const bus = this.createMasterBus(ctx, t0, 0.34 * d);
+      for (let i = 0; i < 2; i += 1) {
+        const s = t0 + i * 0.14 * d;
+        const dur = 0.105 * d;
+        const osc = ctx.createOscillator();
+        const bp = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+
+        osc.type = "sawtooth";
+        const base = (i === 0 ? 395 : 425) * p;
+        osc.frequency.setValueAtTime(base * 0.94, s);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.18, s + 0.028 * d);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.72, s + dur);
+
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(980 * p, s);
+        bp.frequency.exponentialRampToValueAtTime(1260 * p, s + 0.03 * d);
+        bp.frequency.exponentialRampToValueAtTime(760 * p, s + dur);
+        bp.Q.setValueAtTime(3.2, s);
+
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.linearRampToValueAtTime(0.75, s + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+
+        osc.connect(bp);
+        bp.connect(g);
+        g.connect(bus);
+        osc.start(s);
+        osc.stop(s + dur + 0.02);
+      }
+    }
+
+    // 7) 느긋한 꼬마 거북이: 등껍질을 가볍게 두드리는 따뜻한 목재/마림바 톤 "톡, 톡"
+    synthTurtle(ctx, t0, p, d) {
+      const bus = this.createMasterBus(ctx, t0, 0.34 * d);
+      const hits = [
+        { offset: 0, freq: 315 * p },
+        { offset: 0.145 * d, freq: 355 * p }
+      ];
+      hits.forEach(({ offset, freq }) => {
+        const s = t0 + offset;
+        const dur = 0.115 * d;
+        const f1 = ctx.createOscillator();
+        const f2 = ctx.createOscillator();
+        const g1 = ctx.createGain();
+        const g2 = ctx.createGain();
+
+        f1.type = "sine";
+        f2.type = "triangle";
+        f1.frequency.setValueAtTime(freq, s);
+        f1.frequency.exponentialRampToValueAtTime(freq * 0.94, s + dur);
+        f2.frequency.setValueAtTime(freq * 2.42, s);
+
+        g1.gain.setValueAtTime(0.0001, s);
+        g1.gain.linearRampToValueAtTime(0.62, s + 0.006);
+        g1.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+
+        g2.gain.setValueAtTime(0.0001, s);
+        g2.gain.linearRampToValueAtTime(0.18, s + 0.004);
+        g2.gain.exponentialRampToValueAtTime(0.0001, s + dur * 0.35);
+
+        f1.connect(g1);
+        f2.connect(g2);
+        g1.connect(bus);
+        g2.connect(bus);
+
+        f1.start(s);
+        f2.start(s);
+        f1.stop(s + dur + 0.02);
+        f2.stop(s + dur + 0.02);
+
+        this.addNoiseBurst(ctx, bus, s, 0.018, 1200 * p, 2.0, 0.14);
+      });
+    }
+
+    // 8) 금붕어 (어항): 수면 위로 맑게 올라가는 3연속 물방울 "뽀글보글"
+    synthGoldfish(ctx, t0, p, d) {
+      const bus = this.createMasterBus(ctx, t0, 0.34 * d);
+      const bubbles = [
+        { offset: 0, fStart: 350, fEnd: 780, dur: 0.068 },
+        { offset: 0.085, fStart: 430, fEnd: 940, dur: 0.064 },
+        { offset: 0.17, fStart: 520, fEnd: 1120, dur: 0.072 }
+      ];
+      bubbles.forEach((b) => {
+        const s = t0 + b.offset * d;
+        const dur = b.dur * d;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(b.fStart * p, s);
+        osc.frequency.exponentialRampToValueAtTime(b.fEnd * p, s + dur);
+
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.linearRampToValueAtTime(0.42, s + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+
+        osc.connect(g);
+        g.connect(bus);
+        osc.start(s);
+        osc.stop(s + dur + 0.015);
+      });
+      this.addNoiseBurst(ctx, bus, t0, 0.22 * d, 2100 * p, 2.8, 0.05);
+    }
+
+    // 9) 왕관앵무: 맑고 기분 좋은 3음 휘파람 멜로디 스윕 "삐리릭~"
+    synthCockatiel(ctx, t0, p, d) {
+      const dur = 0.34 * d;
+      const bus = this.createMasterBus(ctx, t0, dur + 0.04);
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+
+      osc.frequency.setValueAtTime(1120 * p, t0);
+      osc.frequency.exponentialRampToValueAtTime(1440 * p, t0 + 0.09 * d);
+      osc.frequency.exponentialRampToValueAtTime(1260 * p, t0 + 0.15 * d);
+      osc.frequency.exponentialRampToValueAtTime(1680 * p, t0 + 0.25 * d);
+      osc.frequency.exponentialRampToValueAtTime(1480 * p, t0 + dur);
+
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.36, t0 + 0.018);
+      g.gain.setValueAtTime(0.34, t0 + dur * 0.72);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      osc.connect(g);
+      g.connect(bus);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+
+      this.addNoiseBurst(ctx, bus, t0, dur * 0.85, 1600 * p, 4.0, 0.04);
+    }
+
+    // 10) 아기 부엉이: 포근한 저중음 2박자 "부-엉~"
+    synthOwl(ctx, t0, p, d) {
+      const bus = this.createMasterBus(ctx, t0, 0.48 * d);
+      const notes = [
+        { offset: 0, dur: 0.095 * d, fStart: 390 * p, fEnd: 410 * p, peak: 0.42 },
+        { offset: 0.145 * d, dur: 0.285 * d, fStart: 425 * p, fEnd: 342 * p, peak: 0.56 }
+      ];
+      notes.forEach((n) => {
+        const s = t0 + n.offset;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const lp = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        const g2 = ctx.createGain();
+
+        osc1.type = "sine";
+        osc2.type = "triangle";
+        osc1.frequency.setValueAtTime(n.fStart, s);
+        osc1.frequency.exponentialRampToValueAtTime(n.fEnd, s + n.dur);
+        osc2.frequency.setValueAtTime(n.fStart, s);
+        osc2.frequency.exponentialRampToValueAtTime(n.fEnd, s + n.dur);
+
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(760 * p, s);
+        g2.gain.setValueAtTime(0.22, s);
+
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.linearRampToValueAtTime(n.peak, s + 0.024);
+        g.gain.setValueAtTime(n.peak * 0.88, s + n.dur * 0.55);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + n.dur);
+
+        osc1.connect(lp);
+        osc2.connect(g2);
+        g2.connect(lp);
+        lp.connect(g);
+        g.connect(bus);
+
+        osc1.start(s);
+        osc2.start(s);
+        osc1.stop(s + n.dur + 0.02);
+        osc2.stop(s + n.dur + 0.02);
+
+        this.addNoiseBurst(ctx, bus, s, n.dur * 0.7, 540 * p, 2.2, 0.05);
+      });
+    }
+
+    // 11) 알콩달콩 미니 앵무새 (복숭아 코랄 1.0 / 연노랑 1.16): 경쾌한 2연타 "짹짹!"
+    synthLovebird(ctx, t0, p, d, colorPitch) {
+      const bus = this.createMasterBus(ctx, t0, 0.25 * d);
+      for (let i = 0; i < 2; i += 1) {
+        const s = t0 + i * 0.095 * d;
+        const dur = 0.068 * d;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+
+        const base = (i === 0 ? 1120 : 1240) * colorPitch * p;
+        osc.frequency.setValueAtTime(base * 0.88, s);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.32, s + 0.025 * d);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.96, s + dur);
+
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.linearRampToValueAtTime(0.32, s + 0.007);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+
+        osc.connect(g);
+        g.connect(bus);
+        osc.start(s);
+        osc.stop(s + dur + 0.015);
+      }
+    }
+
+    // 12) 포근한 사막여우: 가볍고 앙증맞은 아기 여우 "낑~ / 컁!"
+    synthFennec(ctx, t0, p, d) {
+      const dur = 0.24 * d;
+      const bus = this.createMasterBus(ctx, t0, dur + 0.04);
+      const osc = ctx.createOscillator();
+      const bp = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+
+      osc.type = "triangle";
+      const base = 690 * p;
+      osc.frequency.setValueAtTime(base * 0.92, t0);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.56, t0 + 0.08 * d);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.08, t0 + dur);
+
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(1180 * p, t0);
+      bp.frequency.exponentialRampToValueAtTime(1820 * p, t0 + 0.09 * d);
+      bp.frequency.exponentialRampToValueAtTime(1320 * p, t0 + dur);
+      bp.Q.setValueAtTime(3.0, t0);
+
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.56, t0 + 0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      osc.connect(bp);
+      bp.connect(g);
+      g.connect(bus);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+
+      this.addNoiseBurst(ctx, bus, t0 + 0.01, dur * 0.65, 1950 * p, 2.8, 0.09);
+    }
+  }
+
+  PetFocus.ANIMAL_SOUND_KEYS = ANIMAL_KEY_MAP;
+  PetFocus.animalSounds = new AnimalSoundEngine();
+})(window);
