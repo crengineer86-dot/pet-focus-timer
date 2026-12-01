@@ -309,7 +309,7 @@
     ceramic_bowl:        { top: 10, bottom: 9,  left: 19, right: 19 },
     tennis_ball:         { top: 24, bottom: 13, left: 13, right: 13 },
     yarn_ball:           { top: 14, bottom: 14, left: 14, right: 23 },
-    wooden_bird_perch:   { top: 56, bottom: 4,  left: 31, right: 31 },
+    wooden_bird_perch:   { top: 56, bottom: 4,  left: 36, right: 36 },
     mini_cat_tower:      { top: 100, bottom: 4, left: 38, right: 38 },
     cozy_tent_house:     { top: 64, bottom: 4,  left: 33, right: 33 },
     yellow_duck_toy:     { top: 34, bottom: 4,  left: 16, right: 16 },
@@ -2314,20 +2314,20 @@
 
       /* ================= [신규 펫 용품 5종 (동물 비율에 맞춰 대형화 & 인터랙션 보정)] ================= */
       case "wooden_bird_perch":
-        // 가로 약 21% 연장(-29.5~+29.5) + 완만한 자연 나뭇가지 곡선(윗선 y=-52 평탄 유지) + 아래쪽 잔가지 2개·잎사귀
+        // 가로 막대 좌우 대칭 15% 연장(-33~+33, 윗선 y=-52 평탄 유지) + 아래쪽 잔가지 2개·잎사귀·방울 비율 균형
         return `
           <ellipse cx="0" cy="-2" rx="20" ry="4.2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" />
           <line x1="0" y1="-4" x2="0" y2="-47.5" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round" />
-          <path d="M-28.5 -52 C-12 -52.4, 12 -52.3, 28.5 -51.8 C30.6 -51.6, 30.6 -47.4, 28.2 -47.2 C11 -46.8, -11 -46.7, -28.2 -47.4 C-30.6 -47.6, -30.6 -51.7, -28.5 -52 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
-          <path d="M-16 -49.5 Q0 -50.2 15 -49.4" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" opacity="0.5" />
-          <path d="M-15 -47.2 C-18.5 -42.5, -22.5 -39.8, -26 -39.2" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-          <path d="M-26 -39.2 C-31.2 -38, -30.8 -43, -25.8 -43.4 C-22.2 -43.6, -21.8 -40, -26 -39.2 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
-          <path d="M-17.8 -43.5 C-20.5 -39.2, -15.6 -36.5, -13.6 -40.8 C-12.5 -43.2, -15.4 -44.6, -17.8 -43.5 Z" fill="#D8E6C8" stroke="#1F1E1D" stroke-width="1.25" />
-          <path d="M12 -47.1 C15.2 -42.8, 19.4 -40.4, 23 -39.8" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-          <path d="M23 -39.8 C28.2 -38.6, 27.6 -43.6, 22.8 -44 C19.2 -44.2, 18.8 -40.6, 23 -39.8 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
+          <path d="M-33 -52 C-14 -52.4, 14 -52.3, 33 -51.8 C35.2 -51.6, 35.2 -47.4, 32.8 -47.2 C13 -46.8, -13 -46.7, -32.8 -47.4 C-35.2 -47.6, -35.2 -51.7, -33 -52 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M-19 -49.5 Q0 -50.2 18 -49.4" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" opacity="0.5" />
+          <path d="M-17.5 -47.2 C-21 -42.5, -25 -39.8, -28.5 -39.2" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+          <path d="M-28.5 -39.2 C-33.7 -38, -33.3 -43, -28.3 -43.4 C-24.7 -43.6, -24.3 -40, -28.5 -39.2 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
+          <path d="M-20.3 -43.5 C-23 -39.2, -18.1 -36.5, -16.1 -40.8 C-15 -43.2, -17.9 -44.6, -20.3 -43.5 Z" fill="#D8E6C8" stroke="#1F1E1D" stroke-width="1.25" />
+          <path d="M14.5 -47.1 C17.7 -42.8, 21.9 -40.4, 25.5 -39.8" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+          <path d="M25.5 -39.8 C30.7 -38.6, 30.1 -43.6, 25.3 -44 C21.7 -44.2, 21.3 -40.6, 25.5 -39.8 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
           <line x1="-12" y1="-32" x2="0" y2="-26" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
-          <line x1="8" y1="-47" x2="8" y2="-40" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
-          <circle cx="8" cy="-38" r="2.2" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.25" />
+          <line x1="9.5" y1="-47" x2="9.5" y2="-40" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
+          <circle cx="9.5" cy="-38" r="2.2" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.25" />
         `;
 
       case "mini_cat_tower":
@@ -3654,7 +3654,7 @@
         const allPerches = this.getAllActivePerches();
         for (let i = 0; i < allPerches.length; i += 1) {
           const p = allPerches[i];
-          const maxSpan = p.type === "wall_wood_branch" ? 38 : 32;
+          const maxSpan = p.type === "wall_wood_branch" ? 38 : 36;
           const perchTopY = p.barY + 1.5;
           if (Math.abs(x - p.centerX) <= maxSpan && Math.abs(footY - perchTopY) <= 18) {
             y = perchTopY - footOffset;
@@ -4756,7 +4756,7 @@
           perches.push({ x: bx, y: bp.y - 5.5, exactY: true });
         });
         this.getAllPlacedInstancesOf("wooden_bird_perch").forEach((pp) => {
-          const px = Math.max(pp.x - 28, Math.min(pp.x + 28, clamped.x));
+          const px = Math.max(pp.x - 32, Math.min(pp.x + 32, clamped.x));
           perches.push({ x: px, y: pp.y - 53.5, exactY: true });
         });
         for (const bar of WINDOW_HORIZONTAL_BARS) {
@@ -6726,7 +6726,7 @@
           type: "wooden_bird_perch",
           centerX: pp.x,
           barY: pp.y - 53.5,
-          halfSpan: 16.5
+          halfSpan: 19.0
         });
       });
       return list;
@@ -6870,10 +6870,17 @@
       const placeGroupAtSlot = (grp, slotX, otherSlotX) => {
         const faceOther = otherSlotX >= slotX ? 1 : -1;
         if (grp.kind === "mini" && grp.birds.length === 2) {
-          // 한쪽 슬롯(좌 또는 우 1칸) 안에서 미니 앵무새 2마리를 몸통 폭 이상(16.4px)으로 명확히 분리해 포개짐 없이 나란히 안착
+          // 한쪽 슬롯(좌 또는 우 1칸) 안에서 미니 앵무새 2마리를 몸통 폭 이상(16.4px)으로 명확히 분리하고 양끝 여백 유지
           const [leftMini, rightMini] = orderMiniPair(grp.birds);
           const pairHalfGap = 8.2;
-          const nudge = slotX < perch.centerX ? -2.0 : 2.0;
+          const nudge =
+            perch.type === "wooden_bird_perch"
+              ? slotX < perch.centerX
+                ? -1.5
+                : 1.5
+              : slotX < perch.centerX
+                ? -2.0
+                : 2.0;
           assignBirdSlot(leftMini, slotX + nudge - pairHalfGap, 1);
           assignBirdSlot(rightMini, slotX + nudge + pairHalfGap, -1);
         } else {
@@ -10269,7 +10276,7 @@
     yellow_duck_toy:   { cx: 50, cy: 59, scale: 1.36 },
     cozy_tent_house:   { cx: 50, cy: 67, scale: 0.96 },
     wall_wood_branch:  { cx: 53, cy: 36, scale: 0.96 },
-    wooden_bird_perch: { cx: 50, cy: 68, scale: 1.02 },
+    wooden_bird_perch: { cx: 50, cy: 67, scale: 0.96 },
     ceramic_bowl:      { cx: 50, cy: 44, scale: 1.55 }
   };
 
