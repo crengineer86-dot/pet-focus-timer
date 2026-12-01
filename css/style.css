@@ -1614,6 +1614,7 @@ button {
   font-size: 0.6875rem;
   color: var(--ink-muted);
   line-height: 1.3;
+  letter-spacing: -0.03em;
   margin-bottom: 0.625rem;
   white-space: nowrap;
   overflow: hidden;

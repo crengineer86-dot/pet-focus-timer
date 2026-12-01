@@ -121,7 +121,7 @@
       defaultPlaced: false,
       defaultPos: { x: 196, y: 296 },
       badge: "기본 제공",
-      description: "함께 집중해 주는 든든한 단짝",
+      description: "함께 집중하는 든든한 단짝",
       reactionQuote: "멍! 원하는 곳으로 나를 끌어서 옮길 수도 있어요 🐾",
       cardBg: "#F7EFE2",
       svgThumb: `
@@ -160,7 +160,7 @@
       defaultPlaced: false,
       defaultPos: { x: 298, y: 160 },
       badge: "인기",
-      description: "창가에서 새근새근 낮잠 자는 친구",
+      description: "창가에서 낮잠 자는 하얀 냥이",
       reactionQuote: "골골골... 따스한 햇살 아래서 낮잠 자는 중 🐱 (부스트 +5%)",
       cardBg: "#F6EFE2",
       svgThumb: `
@@ -193,7 +193,7 @@
       defaultPlaced: false,
       defaultPos: { x: 224, y: 160 },
       badge: "인기",
-      description: "창가에서 새근새근 낮잠 자는 까만 친구",
+      description: "창가에서 낮잠 자는 까만 냥이",
       reactionQuote: "골골골... 따스한 햇살 아래서 낮잠 자는 까만 고양이 🐈‍⬛ (부스트 +5%)",
       cardBg: "#F3F1EE",
       svgThumb: `
@@ -226,7 +226,7 @@
       defaultPlaced: false,
       defaultPos: { x: 105, y: 159 },
       badge: "동물 친구",
-      description: "해바라기씨를 오물거리는 햄스터",
+      description: "해바라기씨 오물대는 햄스터",
       reactionQuote: "오물오물... 볼주머니 가득 응원하는 햄스터 🐹 (부스트 +4%)",
       cardBg: "#F8F1E3",
       svgThumb: `
@@ -256,7 +256,7 @@
       defaultPlaced: false,
       defaultPos: { x: 158, y: 90.5 },
       badge: "신규",
-      description: "발그레한 볼터치의 귀여운 앵무새",
+      description: "발그레한 볼터치 왕관앵무",
       reactionQuote: "짹짹! 집중 잘하고 있어? 🦜 (부스트 +4%)",
       cardBg: "#FAF2E3",
       svgThumb: `
@@ -290,7 +290,7 @@
       defaultPlaced: false,
       defaultPos: { x: 135, y: 350 },
       badge: "인기",
-      description: "물갈퀴 발로 뒤뚱뒤뚱 걷는 포근한 아기 오리",
+      description: "뒤뚱뒤뚱 포근한 아기 오리",
       reactionQuote: "꽥꽥! 같이 천천히 집중해 봐요 🐥 (부스트 +5%)",
       cardBg: "#FBF5DF",
       svgThumb: `
@@ -325,7 +325,7 @@
       defaultPlaced: false,
       defaultPos: { x: 245, y: 392 },
       badge: "힐링",
-      description: "느긋한 걸음으로 응원하는 거북이",
+      description: "느긋하게 걷는 꼬마 거북이",
       reactionQuote: "천천히 가도 괜찮아 🐢 (부스트 +3%)",
       cardBg: "#EEF3E6",
       svgThumb: `
@@ -358,7 +358,7 @@
       defaultPlaced: false,
       defaultPos: { x: 224, y: 22.5 },
       badge: "동물 친구",
-      description: "높은 창틀에서 밤새 함께 지켜주는 아기 부엉이",
+      description: "창틀에서 밤새 지키는 부엉이",
       reactionQuote: "부엉~ 오늘 집중도 응원할게요 🦉 (부스트 +4%)",
       cardBg: "#F3EDE4",
       svgThumb: `
@@ -399,7 +399,7 @@
       defaultPlaced: false,
       defaultPos: { x: 278, y: 345 },
       badge: "동물 친구",
-      description: "긴 귀를 쫑긋이며 깡총 뛰는 토끼",
+      description: "긴 귀 쫑긋 깡총 하얀 토끼",
       reactionQuote: "깡총! 오늘도 화이팅 🐰 (부스트 +3%)",
       cardBg: "#FAF4EE",
       svgThumb: `
@@ -430,7 +430,7 @@
       defaultPlaced: false,
       defaultPos: { x: 312, y: 160 },
       badge: "관상용",
-      description: "맑은 어항 속 유유히 헤엄치는 친구",
+      description: "어항 속 유유히 헤엄치는 친구",
       reactionQuote: "뻐끔... 집중력이 맑아져요 🐠 (부스트 +3%)",
       cardBg: "#EAF3F7",
       svgThumb: `
@@ -462,7 +462,7 @@
       defaultPlaced: false,
       defaultPos: { x: 170, y: 92 },
       badge: "인기",
-      description: "복숭아빛과 연노랑빛으로 쫑쫑거리는 앙증맞은 앵무새 한 쌍",
+      description: "코랄·노랑 쫑쫑 앵무새 한 쌍",
       reactionQuote: "짹짹♪ 복숭아빛·연노랑 미니 앵무새 한 쌍이 알콩달콩 응원해요 🦜 (부스트 +6%)",
       cardBg: "#FAF0E8",
       svgThumb: `
@@ -506,7 +506,7 @@
       defaultPlaced: false,
       defaultPos: { x: 148, y: 342 },
       badge: "신규",
-      description: "커다란 귀와 풍성한 꼬리가 매력적인 사막여우",
+      description: "큰 귀와 풍성한 꼬리 사막여우",
       reactionQuote: "쫑긋! 커다란 귀로 집중 소리를 들으며 응원하는 사막여우 🦊 (부스트 +6%)",
       cardBg: "#F7EFE2",
       svgThumb: `
@@ -556,7 +556,7 @@
       defaultPlaced: false,
       defaultPos: { x: 238, y: 318 },
       badge: "방석",
-      description: "낮잠을 부르는 폭신한 코튼 방석",
+      description: "낮잠을 부르는 폭신한 방석",
       reactionQuote: "폭신한 방석 위에서 낮잠 잘 준비 중 🧶",
       cardBg: "#F5ECE0",
       svgThumb: `
@@ -581,7 +581,7 @@
       defaultPlaced: false,
       defaultPos: { x: 106, y: 325 },
       badge: "장난감",
-      description: "톡 건드리면 굴러가는 연두빛 공",
+      description: "톡 건드리면 구르는 연두 공",
       reactionQuote: "통통! 데구르르 테니스공 장난감 🎾 (집중 부스트 +2%)",
       cardBg: "#EEF3E3",
       svgThumb: `
@@ -606,7 +606,7 @@
       defaultPlaced: false,
       defaultPos: { x: 72, y: 304 },
       badge: "식기",
-      description: "맑고 시원한 물이 담긴 도자기 보울",
+      description: "시원한 물이 담긴 얕은 그릇",
       reactionQuote: "맑고 시원한 물이 담긴 공방 세라믹 물그릇 💧 (부스트 +2%)",
       cardBg: "#EFECE6",
       svgThumb: `
@@ -634,7 +634,7 @@
       defaultPlaced: false,
       defaultPos: { x: 306, y: 88 },
       badge: "신규",
-      description: "앵무새가 날아와 쉬는 튼튼한 나뭇가지",
+      description: "새들이 쉬는 벽면 나뭇가지",
       reactionQuote: "왕관앵무가 날아와 포근하게 쉬어가는 벽면 나뭇가지 🌿 (부스트 +3%)",
       cardBg: "#EFF3E5",
       svgThumb: `
@@ -665,7 +665,7 @@
       defaultPlaced: false,
       defaultPos: { x: 288, y: 332 },
       badge: "장난감",
-      description: "앞발로 톡톡 굴리는 살구빛 털실",
+      description: "앞발로 톡톡 구르는 털실 공",
       reactionQuote: "톡톡 굴리면 실이 풀리는 포근 털실 뭉치 🧶 (부스트 +2%)",
       cardBg: "#F9ECE4",
       svgThumb: `
@@ -691,7 +691,7 @@
       defaultPlaced: false,
       defaultPos: { x: 244, y: 274 },
       badge: "신규",
-      description: "왕관앵무가 쉬어가는 원목 횃대",
+      description: "새들이 쉬어가는 원목 횃대",
       reactionQuote: "왕관앵무가 날아와 앉기 좋아하는 원목 새 횃대예요 🦜 (부스트 +3%)",
       cardBg: "#F5ECE0",
       svgThumb: `
@@ -720,7 +720,7 @@
       defaultPlaced: false,
       defaultPos: { x: 64, y: 318 },
       badge: "인기",
-      description: "고양이들이 좋아하는 아늑한 타워",
+      description: "고양이가 좋아하는 원목 타워",
       reactionQuote: "고양이가 좋아하는 3단 원목 캣타워 🐾",
       cardBg: "#F6EFE4",
       svgThumb: `
@@ -756,7 +756,7 @@
       defaultPlaced: false,
       defaultPos: { x: 312, y: 326 },
       badge: "숨숨집",
-      description: "포근하게 쏙 들어가는 인디언 텐트",
+      description: "포근하게 쏙 들어가는 텐트",
       reactionQuote: "아늑하게 쏙 들어가 쉬는 인디언 텐트 ⛺",
       cardBg: "#F7EFE6",
       svgThumb: `
@@ -785,7 +785,7 @@
       defaultPlaced: false,
       defaultPos: { x: 162, y: 160 },
       badge: "애착인형",
-      description: "포근하게 품에 쏙 안기는 미니 곰돌이 인형",
+      description: "품에 쏙 안기는 곰돌이 인형",
       reactionQuote: "폭신폭신~ 포근한 미니 곰돌이 애착 인형 🧸 (부스트 +2%)",
       cardBg: "#F6EFE5",
       svgThumb: `
@@ -862,7 +862,7 @@
       defaultPlaced: false,
       defaultPos: { x: 336, y: 266 },
       badge: "무드등",
-      description: "거실을 포근하게 비추는 웜톤 조명",
+      description: "거실을 비추는 웜톤 스탠드",
       reactionQuote: "은은한 온기를 더해주는 우드 스탠드 조명 💡 (부스트 +4%)",
       cardBg: "#F6EBDD",
       svgThumb: `
@@ -890,7 +890,7 @@
       defaultPlaced: false,
       defaultPos: { x: 64, y: 244 },
       badge: "가구",
-      description: "차분한 독서 무드의 원목 책꽂이",
+      description: "차분한 독서 무드 원목 책꽂이",
       reactionQuote: "차분한 독서 무드를 만들어주는 원목 미니 책꽂이 📚 (부스트 +3%)",
       cardBg: "#F4ECE1",
       svgThumb: `
@@ -917,7 +917,7 @@
       defaultPlaced: false,
       defaultPos: { x: 68, y: 96 },
       badge: "벽조명",
-      description: "벽면을 포근히 비추는 구름 무드등",
+      description: "벽면을 비추는 구름 무드등",
       reactionQuote: "몽글몽글 구름 뒤로 은은한 온기가 번져요 ☁️ (부스트 +4%)",
       cardBg: "#FAF1E2",
       svgThumb: `
@@ -946,7 +946,7 @@
       defaultPlaced: false,
       defaultPos: { x: 250, y: 160 },
       badge: "무드등",
-      description: "밤하늘을 담은 따뜻한 달빛 조명",
+      description: "밤하늘을 담은 초승달 조명",
       reactionQuote: "초승달 무드등이 밤하늘처럼 포근하게 빛나요 🌙 (부스트 +3%)",
       cardBg: "#FAF0DF",
       svgThumb: `
@@ -973,7 +973,7 @@
       defaultPlaced: false,
       defaultPos: { x: 48, y: 160 },
       badge: "조명",
-      description: "동글동글 귀여운 버섯 모양 램프",
+      description: "동글동글 귀여운 버섯 조명",
       reactionQuote: "동글한 버섯 단스탠드를 따뜻하게 켰어요 🍄 (부스트 +3%)",
       cardBg: "#F8EEE0",
       svgThumb: `
@@ -1001,7 +1001,7 @@
       defaultPlaced: false,
       defaultPos: { x: 310, y: 365 },
       badge: "무드등",
-      description: "따뜻한 심지 불빛이 아늑한 클래식 캠핑 랜턴",
+      description: "따뜻한 심지 빛 캠핑 랜턴",
       reactionQuote: "빈티지 캠핑 랜턴에 따뜻한 호롱 불빛이 켜졌어요 🏮 (부스트 +4%)",
       cardBg: "#FAF1E1",
       svgThumb: `
@@ -1034,7 +1034,7 @@
       defaultPlaced: false,
       defaultPos: { x: 86, y: 274 },
       badge: "가구",
-      description: "푹신하게 기대어 쉬는 패브릭 소파",
+      description: "푹신하게 기대는 패브릭 소파",
       reactionQuote: "폭신폭신 기대어 쉬기 좋은 패브릭 1인용 소파 🛋️ (부스트 +5%)",
       cardBg: "#F6ECE1",
       svgThumb: `
@@ -1064,7 +1064,7 @@
       defaultPlaced: false,
       defaultPos: { x: 192, y: 344 },
       badge: "가구",
-      description: "작은 조명과 소품을 나란히 올리는 원목 장식장",
+      description: "소품을 올리는 원목 데스크",
       reactionQuote: "작은 조명과 소품을 2~3개 나란히 올려둘 수 있는 원목 소품 데스크 🪵 (부스트 +3%)",
       cardBg: "#F5EDE1",
       svgThumb: `
@@ -1094,7 +1094,7 @@
       defaultPlaced: false,
       defaultPos: { x: 252, y: 266 },
       badge: "인기",
-      description: "잔잔한 음악이 흐르는 LP 플레이어",
+      description: "잔잔한 음악의 LP 플레이어",
       reactionQuote: "LP에서 포근한 아날로그 선율이 흘러요 🎵",
       cardBg: "#F4ECE2",
       svgThumb: `
@@ -1124,7 +1124,7 @@
       defaultPlaced: false,
       defaultPos: { x: 316, y: 375 },
       badge: "휴식",
-      description: "폭신한 쿠션이 얹힌 아늑한 반려동물 침대",
+      description: "쿠션이 얹힌 포근한 펫 코트",
       reactionQuote: "폭신한 쿠션이 얹힌 펫 코트! 동물 친구가 올라가 쉬러 와요 🛏️ (부스트 +2%)",
       cardBg: "#F5EDE1",
       svgThumb: `
@@ -1160,7 +1160,7 @@
       defaultPlaced: false,
       defaultPos: { x: 73, y: 160 },
       badge: "식물",
-      description: "거실에 생기를 더하는 반려 식물",
+      description: "거실에 생기를 주는 반려 식물",
       reactionQuote: "싱그러운 몬스테라 화분 🌱 (집중 부스트 +2%)",
       cardBg: "#EBF1E2",
       svgThumb: `
@@ -1192,7 +1192,7 @@
       defaultPlaced: false,
       defaultPos: { x: 304, y: 92 },
       badge: "인테리어",
-      description: "고요히 시간을 담은 크림 벽시계",
+      description: "고요히 시간을 담은 벽시계",
       reactionQuote: "고요한 시간을 담아내는 빈티지 아날로그 벽시계 🕰️ (부스트 +2%)",
       cardBg: "#F5F0E6",
       svgThumb: `
@@ -1221,7 +1221,7 @@
       defaultPlaced: false,
       defaultPos: { x: 144, y: 160 },
       badge: "식물",
-      description: "창가에 딱 어울리는 귀여운 선인장",
+      description: "창가에 어울리는 미니 선인장",
       reactionQuote: "분홍 꽃이 피어난 동글동글 미니 선인장 화분 🌵 (부스트 +2%)",
       cardBg: "#EEF3E4",
       svgThumb: `
@@ -1251,7 +1251,7 @@
       defaultPlaced: false,
       defaultPos: { x: 86, y: 58 },
       badge: "식물",
-      description: "벽면에 걸려 초록 잎사귀가 늘어지는 행잉 아이비",
+      description: "벽면에 걸리는 행잉 아이비",
       reactionQuote: "초록빛 아이비 줄기가 산들바람에 살랑여요 🌿 (부스트 +3%)",
       cardBg: "#EFF5EB",
       svgThumb: `
@@ -1287,7 +1287,7 @@
       defaultPlaced: false,
       defaultPos: { x: 82, y: 60 },
       badge: "식물",
-      description: "줄기가 살랑이는 공중 걸이 화분",
+      description: "줄기가 살랑이는 걸이 화분",
       reactionQuote: "바람을 타고 초록 줄기가 하늘하늘 살랑여요 🌿 (부스트 +3%)",
       cardBg: "#ECF2E4",
       svgThumb: `
@@ -1323,7 +1323,7 @@
       defaultPlaced: false,
       defaultPos: { x: 312, y: 128 },
       badge: "액자",
-      description: "연필 선으로 그린 잔잔한 풍경 액자",
+      description: "연필 선으로 그린 풍경 액자",
       reactionQuote: "연필 선으로 고요한 언덕과 해를 담아낸 풍경 액자 🖼️ (부스트 +3%)",
       cardBg: "#F5EFE4",
       svgThumb: `
@@ -1352,7 +1352,7 @@
       defaultPlaced: false,
       defaultPos: { x: 168, y: 92 },
       badge: "향초",
-      description: "은은한 향기가 퍼지는 미니 향초",
+      description: "은은한 향기의 미니 아로마 초",
       reactionQuote: "따스한 촛불과 함께 은은한 아로마 향기가 퍼져요 🕯️ (부스트 +2%)",
       cardBg: "#FAF1E2",
       svgThumb: `
@@ -1381,7 +1381,7 @@
       defaultPlaced: false,
       defaultPos: { x: 332, y: 66 },
       badge: "월행잉",
-      description: "좋은 꿈만 모아주는 감성 월행잉",
+      description: "좋은 꿈을 모으는 드림캐처",
       reactionQuote: "깃털이 살랑이며 좋은 기운과 집중력을 모아줘요 🪶 (부스트 +3%)",
       cardBg: "#F7EFE6",
       svgThumb: `
@@ -1411,7 +1411,7 @@
       defaultPlaced: false,
       defaultPos: { x: 214, y: 92 },
       badge: "데코",
-      description: "오늘의 날짜를 기록하는 탁상 달력",
+      description: "오늘을 기록하는 미니 달력",
       reactionQuote: "하루하루 소중한 집중을 기록하는 감성 탁상 달력 📅 (부스트 +2%)",
       cardBg: "#F6EFE4",
       svgThumb: `
@@ -1441,7 +1441,7 @@
       defaultPlaced: false,
       defaultPos: { x: 332, y: 160 },
       badge: "신규",
-      description: "흔들면 눈이 내리는 유리 스노우볼",
+      description: "흔들면 눈 내리는 스노우볼",
       reactionQuote: "스노우볼에 하얀 눈송이가 흩날려요 ❄️",
       cardBg: "#ECF3F6",
       svgThumb: `
@@ -1476,7 +1476,7 @@
       defaultPlaced: false,
       recommendedSound: "birds",
       badge: "인기",
-      description: "따사로운 햇살과 구름이 흐르는 하늘",
+      description: "햇살과 구름이 흐르는 하늘",
       reactionQuote: "따뜻한 햇살이 창가를 넘어 거실 바닥까지 쏟아져요 ☀️ (부스트 +2%)",
       cardBg: "#FCF2E4",
       svgThumb: `
@@ -1514,7 +1514,7 @@
       defaultPlaced: false,
       recommendedSound: "rain",
       badge: "힐링",
-      description: "차분한 연필 빗줄기가 사선으로 내려요",
+      description: "차분한 연필 빗줄기가 내려요",
       reactionQuote: "창밖으로 촉촉한 빗줄기가 사선으로 내려요 🌧️ (부스트 +3%)",
       cardBg: "#EEF2F5",
       svgThumb: `
@@ -1553,7 +1553,7 @@
       defaultPlaced: false,
       recommendedSound: "fire",
       badge: "겨울",
-      description: "동글동글한 눈송이가 살랑이며 내려요",
+      description: "동글한 눈송이가 살랑 내려요",
       reactionQuote: "창밖으로 포근한 함박눈이 소복소복 내려요 ❄️ (부스트 +4%)",
       cardBg: "#EFF3F7",
       svgThumb: `
@@ -1591,7 +1591,7 @@
       defaultPlaced: false,
       recommendedSound: "cricket",
       badge: "인기",
-      description: "초승달과 작은 별이 반짝이는 밤하늘",
+      description: "초승달과 별이 빛나는 밤하늘",
       reactionQuote: "은은한 먹색 밤하늘에 별빛이 반짝여요 🌙 (부스트 +4%)",
       cardBg: "#ECEAF0",
       svgThumb: `
@@ -1630,7 +1630,7 @@
       defaultPlaced: false,
       recommendedSound: "birds",
       badge: "감성",
-      description: "연핑크 하늘 위로 옅은 구름이 스쳐요",
+      description: "연핑크 하늘에 구름이 스쳐요",
       reactionQuote: "분홍빛과 살구빛이 어우러진 포근한 새벽이에요 🌅 (부스트 +4%)",
       cardBg: "#FBEFF0",
       svgThumb: `
@@ -1667,7 +1667,7 @@
       defaultPlaced: false,
       recommendedSound: "wind",
       badge: "여름",
-      description: "연초록 나뭇잎이 바람에 살랑여요",
+      description: "초록 나뭇잎이 살랑 흔들려요",
       reactionQuote: "창가 모서리에 싱그러운 초록 잎새가 살랑여요 🌿 (부스트 +4%)",
       cardBg: "#EEF5EA",
       svgThumb: `
@@ -1706,7 +1706,7 @@
       defaultPlaced: false,
       recommendedSound: "wind",
       badge: "봄날",
-      description: "연핑크 벚꽃잎이 바람에 스쳐 지나가요",
+      description: "연핑크 벚꽃잎이 흩날려요",
       reactionQuote: "창밖으로 연분홍 벚꽃잎이 살랑이며 흩날려요 🌸 (부스트 +4%)",
       cardBg: "#FCF1F4",
       svgThumb: `
@@ -1743,7 +1743,7 @@
       defaultPlaced: false,
       recommendedSound: "cricket",
       badge: "가을",
-      description: "따뜻한 노을 하늘 위로 단풍잎이 내려요",
+      description: "노을 하늘 위로 단풍이 내려요",
       reactionQuote: "노을빛 창밖으로 가을 단풍잎이 천천히 내려요 🍁 (부스트 +4%)",
       cardBg: "#FAF0E6",
       svgThumb: `
@@ -1780,7 +1780,7 @@
       defaultPlaced: false,
       recommendedSound: "birds",
       badge: "스페셜",
-      description: "파스텔 무지개 위로 뭉게구름이 흘러요",
+      description: "무지개 위로 구름이 흘러요",
       reactionQuote: "비 갠 하늘에 은은한 파스텔 무지개가 떴어요 🌈 (부스트 +5%)",
       cardBg: "#F3F6FA",
       svgThumb: `
@@ -1820,7 +1820,7 @@
       defaultPlaced: false,
       recommendedSound: "cricket",
       badge: "스페셜",
-      description: "숲빛 밤하늘 위로 반딧불이가 떠다녀요",
+      description: "숲빛 밤하늘에 반딧불이 반짝",
       reactionQuote: "깊은 숲빛 여름밤에 노란 반딧불이가 반짝여요 ✨ (부스트 +5%)",
       cardBg: "#E6ECEA",
       svgThumb: `

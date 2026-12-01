@@ -5392,6 +5392,20 @@
         seenCountByItem[inst.itemId] = count + 1;
         if (count >= 1) {
           extraInstances.push({ inst, copyIndex: count });
+          // 알콩달콩 미니 앵무새(lovebird_pair)는 2번째 이상 배치 시에도 항상 코랄 + 연노랑 1:1 쌍으로 생성
+          if (inst.itemId === "lovebird_pair") {
+            extraInstances.push({
+              inst: {
+                ...inst,
+                instanceId: `${inst.instanceId}__mate`,
+                itemId: "lovebird_pair_mate",
+                x: Math.min(350, (inst.x || 190) + 18),
+                y: inst.y,
+                flipX: !inst.flipX
+              },
+              copyIndex: count
+            });
+          }
         }
       });
 
@@ -5411,13 +5425,24 @@
       const activeIds = new Set(extraInstances.map(({ inst }) => inst.instanceId));
       existingById.forEach((node, id) => {
         if (!activeIds.has(id)) {
+          const st = this.extraAnimalStates.get(id);
+          if (st) {
+            this.leavePerch(st);
+            this.releaseBowl(st);
+            this.releaseTent(st);
+          }
           node.remove();
           existingById.delete(id);
           this.extraAnimalStates.delete(id);
         }
       });
-      this.extraAnimalStates.forEach((_, id) => {
+      this.extraAnimalStates.forEach((st, id) => {
         if (!activeIds.has(id)) {
+          if (st) {
+            this.leavePerch(st);
+            this.releaseBowl(st);
+            this.releaseTent(st);
+          }
           this.extraAnimalStates.delete(id);
         }
       });
@@ -5431,7 +5456,10 @@
         welsh_corgi: 64,
         little_turtle: 12,
         hedgehog_friend: 30,
-        white_rabbit: 46
+        white_rabbit: 46,
+        lovebird_pair: 38,
+        lovebird_pair_mate: 38,
+        fennec_fox: 42
       };
 
       const SVG_NS = "http://www.w3.org/2000/svg";
@@ -6591,7 +6619,8 @@
       // 미니 앵무새 쌍 순서 일관화 (복숭아 코랄 왼쪽·연노랑 오른쪽 고정으로 교차 겹침 방지)
       const orderMiniPair = (birds) => {
         if (birds.length < 2) return birds;
-        const firstIsMate = birds[0] === this.animals.lovebird_pair_mate;
+        const firstIsMate =
+          birds[0] === this.animals.lovebird_pair_mate || birds[0].itemId === "lovebird_pair_mate";
         return firstIsMate ? [birds[1], birds[0]] : [birds[0], birds[1]];
       };
 
