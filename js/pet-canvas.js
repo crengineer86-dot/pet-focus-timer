@@ -2124,57 +2124,129 @@
       }
 
       case "fennec_fox":
-        // 포근한 북극여우 (복슬복슬한 겨울털·볼 털 뭉치·아담한 쫑긋 귀·눈웃음·포근히 감싼 큰 꼬리, 바닥 그림자 없음)
+        // 복슬복슬 북극여우 (둥근 솜털 귀·양볼 복슬털·풍성한 목털 러프·통통한 왕꼬리·네 발 보행/앉기/수면 3포즈)
         return `
           <g data-part="fox-visual">
-            <!-- [A] 기본 복슬복슬 앉기 / 이동 / 반가움 포즈 -->
+            <!-- [A] 멈춤·휴식(앉기) 포즈 (상점 썸네일과 100% 동기화) -->
             <g data-part="fox-pose-active">
-              <!-- 복슬복슬한 등·몸통 + 엉덩이 털 끝 표현 -->
-              <path d="M-14 -7 C-16 -13, -15 -22, -12 -28 C-7 -31, 0 -30, 5 -24 C10 -20, 18 -17, 22 -11 C24.5 -7.5, 24.5 -3, 22.5 -0.8 L20.5 -1.4 L18.5 0 L-13 0 Z" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <!-- 얼굴·목 주변 복슬복슬한 털 윤곽 + 짧은 쫑긋 귀 -->
+              <!-- 몸통 뒤쪽에서 포근하게 퍼지는 시그니처 왕꼬리 (몸통과 맞먹는 몽실몽실 볼륨) -->
+              <g data-part="fox-tail">
+                <path d="M9 -7 C12 -18, 22 -24, 29 -18 C34 -13.5, 34 -4, 26.5 0.4 C19.5 3.2, 6 2.4, -5.5 0.8 C-11.5 0, -14.5 -2.2, -13.5 -5.2 C-11.8 -8.2, -3.5 -8.8, 9 -7 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M12 -4.8 C18.5 -5.8, 25 -8.5, 27.5 -14.2 C29.5 -9.5, 27 -3, 21.5 -0.8 C15 1.2, 4 0.8, -5.5 -0.4 C1 -1.8, 7.5 -3.6, 12 -4.8 Z" fill="#EFE7DC" />
+                <path d="M15.5 -13.5 C19.5 -16, 24 -15.5, 26.2 -12.5" fill="none" stroke="#E2D8CA" stroke-width="1.2" stroke-linecap="round" />
+              </g>
+
+              <!-- 차분하게 앉은 뽀얀 아이보리 몸통 -->
+              <path d="M-12.5 -4.5 C-14.5 -11.5, -13.5 -18.5, -9 -22.5 C-3.5 -25.5, 5.5 -24, 11.5 -17.5 C15.8 -12.8, 17.2 -5.5, 14.5 -0.5 L-11.5 -0.5 C-12.6 -1.5, -12.8 -3, -12.5 -4.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+
+              <!-- 가지런히 모은 앞발 2개 -->
+              <path d="M-8.8 -5.5 C-9.2 -2.2, -8.8 -0.2, -6.5 0 C-4.2 0.2, -3.8 -1.8, -4.2 -5.2" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M-2.2 -5.2 C-2.4 -2.0, -2.0 -0.2, 0.3 0 C2.5 0.2, 3.0 -1.8, 2.5 -5.2" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- 구름처럼 몽글몽글한 풍성한 가슴·목털(러프) 3곡선 -->
+              <path d="M-12.2 -14.2 C-13.6 -11.2, -11.4 -8.6, -8.6 -9.4 C-7.4 -6.8, -3.4 -6.6, -2.0 -9.0 C0.8 -8.0, 3.6 -10.2, 2.4 -13.6" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M-10.2 -10.2 C-7.8 -8.2, -3.2 -8.2, 0.2 -10.4" fill="none" stroke="#EAE1D4" stroke-width="1.25" stroke-linecap="round" />
+
+              <!-- 얼굴 & 둥글고 포근한 솜털 귀 (눈썹 점 없음 · 양볼 대칭 복슬 볼털) -->
               <g data-part="fox-head">
                 <g data-part="fox-ears">
-                  <path d="M-15.5 -28.5 C-15.2 -33.5, -13.4 -37.2, -11.8 -39 C-9.6 -37.2, -7.8 -34.2, -6.8 -31.2" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M-12.4 -35.8 C-11.2 -34.4, -10.2 -32.8, -9.5 -31.2" fill="none" stroke="#E5D8C9" stroke-width="1.25" stroke-linecap="round" />
-                  <path d="M-1.2 -30.8 C1.2 -33.8, 3.6 -36.2, 5.2 -37.2 C5.8 -34, 5.8 -30.2, 4.8 -26.8" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M3.6 -34.2 C3.4 -32.2, 2.8 -30.4, 2 -29" fill="none" stroke="#E5D8C9" stroke-width="1.25" stroke-linecap="round" />
+                  <!-- 왼쪽 둥근 솜털 귀 -->
+                  <path d="M-14.2 -27.2 C-15.6 -32.8, -13.8 -37.2, -10.8 -38.2 C-8.2 -39.0, -5.8 -35.8, -4.8 -31.0" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M-12.0 -34.8 C-11.4 -36.0, -9.8 -36.0, -8.5 -33.2 C-7.8 -31.8, -7.4 -30.5, -7.2 -29.8 C-9.2 -30.2, -11.0 -31.8, -12.0 -34.8 Z" fill="#E8DFD3" />
+                  <!-- 오른쪽 둥근 솜털 귀 -->
+                  <path d="M-0.2 -31.0 C1.4 -35.6, 4.0 -38.2, 6.4 -37.4 C9.0 -36.5, 9.6 -32.0, 7.6 -26.8" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M2.2 -30.2 C3.2 -33.2, 4.8 -35.2, 6.0 -34.4 C6.8 -33.4, 6.6 -30.8, 5.2 -28.6 C4.0 -29.2, 3.0 -29.8, 2.2 -30.2 Z" fill="#E8DFD3" />
                 </g>
-                <!-- 복슬복슬 볼 털 뭉치 + 이마 솜털이 살아있는 얼굴 -->
-                <path d="M-15.5 -28.5 C-17.2 -25.2, -17.6 -21.2, -18.5 -19.2 L-21.6 -17.4 L-19.2 -16 L-20.8 -13.8 L-17.8 -13.6 C-16.8 -11, -13.6 -9.4, -9.2 -9.4 C-4.2 -9.4, 1.2 -11.4, 3.8 -15.2 C5.8 -18.4, 6.2 -23.2, 4.8 -26.8 C2.4 -29.2, -0.4 -30.8, -1.2 -30.8 L-3.2 -31.8 L-4.5 -30.6 L-6.8 -31.2 C-10 -31.4, -13.2 -30.4, -15.5 -28.5 Z" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <!-- 턱·가슴 아래 은은한 크림 솜털 음영 -->
-                <path d="M-14.5 -12.2 C-11 -9.2, -4.5 -9.5, -0.5 -13.2 C-3.2 -10.8, -10.5 -10.5, -14.5 -12.2 Z" fill="#EDE3D7" />
-                <!-- 눈썹 점 2개 -->
-                <circle cx="-10.6" cy="-23.6" r="0.7" fill="#1F1E1D" />
-                <circle cx="-5.2" cy="-22.6" r="0.7" fill="#1F1E1D" />
-                <!-- 포근한 눈웃음(기본) & 더 활짝 웃는 눈(리액션/깜빡임) -->
+                <!-- 양쪽 볼을 부드럽고 둥글게 감싸는 복슬복슬 여우 얼굴 -->
+                <path d="M-14.2 -27.2 C-16.4 -24.8, -17.0 -21.8, -16.4 -19.8 C-18.8 -18.2, -18.8 -15.4, -15.8 -14.4 C-14.2 -11.8, -10.2 -10.4, -5.2 -10.4 C0.2 -10.4, 5.2 -11.8, 7.2 -14.6 C10.4 -15.6, 10.6 -18.6, 8.2 -20.2 C9.0 -22.4, 8.8 -25.0, 7.6 -26.8 C5.2 -29.8, 2.0 -31.0, -0.2 -31.0 C-1.8 -31.6, -3.4 -31.6, -4.8 -31.0 C-8.2 -31.2, -11.8 -29.8, -14.2 -27.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <!-- 볼 은은한 크림 솜털 음영 -->
+                <ellipse cx="-12.6" cy="-16.4" rx="2.3" ry="1.4" fill="#F2E4DA" opacity="0.85" />
+                <ellipse cx="3.2" cy="-16.4" rx="2.3" ry="1.4" fill="#F2E4DA" opacity="0.85" />
+                <!-- 순하고 귀여운 여우 눈 (기본: 반짝 눈 / 리액션·깜빡임: 포근한 눈웃음) -->
                 <g data-part="fox-eye-open">
-                  <path d="M-15.6 -20.6 Q-13.2 -22.2 -11.2 -19.6" fill="none" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
-                  <path d="M-5.6 -19.2 Q-3.2 -21.0 -1.2 -19.0" fill="none" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+                  <circle cx="-10.6" cy="-20.2" r="1.75" fill="#1F1E1D" />
+                  <circle cx="-11.1" cy="-20.8" r="0.55" fill="#FFFDF9" />
+                  <circle cx="0.6" cy="-20.2" r="1.75" fill="#1F1E1D" />
+                  <circle cx="0.1" cy="-20.8" r="0.55" fill="#FFFDF9" />
                 </g>
                 <g data-part="fox-eye-happy" style="display:none;">
-                  <path d="M-15.8 -20.4 Q-13.2 -23.0 -11.0 -19.6" fill="none" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
-                  <path d="M-5.8 -19.0 Q-3.2 -21.8 -1.0 -18.8" fill="none" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+                  <path d="M-12.8 -19.8 Q-10.6 -22.2 -8.4 -19.8" fill="none" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+                  <path d="M-1.6 -19.8 Q0.6 -22.2 2.8 -19.8" fill="none" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
                 </g>
-                <!-- 동글한 까만 코 -->
-                <ellipse cx="-9.2" cy="-15.4" rx="1.6" ry="1.3" fill="#1F1E1D" />
-              </g>
-              <!-- 앞쪽으로 풍성하게 감싸 안은 복슬복슬 큰 하얀 꼬리 -->
-              <g data-part="fox-tail">
-                <path d="M16 -9.5 C9.5 -11.8, 1.5 -10.2, -5.8 -7.8 C-11.2 -6, -15.5 -3.6, -17.5 -1.4 L-15.2 -0.6 L-16.4 0.5 C-11 1.4, 2 1.2, 13.5 0.6 C19.5 0.3, 23 -2.2, 22.8 -5.8 C22.5 -8.2, 19.6 -9.2, 16 -9.5 Z" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <path d="M12 -7.4 C5.5 -9.2, -1.5 -8.0, -7.2 -5.8" fill="none" stroke="#E5D8C9" stroke-width="1.15" stroke-linecap="round" />
+                <!-- 작은 까만 코 & 순한 여우 미소 -->
+                <ellipse cx="-5.0" cy="-16.8" rx="1.55" ry="1.2" fill="#1F1E1D" />
+                <path d="M-7.0 -14.8 Q-5.0 -13.4 -3.0 -14.8" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
               </g>
             </g>
-            <!-- [B] 휴식 / 수면 포즈: 복슬복슬 꼬리에 턱을 푹 파묻고 잠든 모습 -->
+
+            <!-- [B] 네 발 보행(walking) 포즈: 네 다리 교차 스텝 + 뒤에서 살랑이는 왕꼬리 -->
+            <g data-part="fox-pose-walk" style="display:none;">
+              <!-- 뒤쪽 원거리 다리 (BL, FL) -->
+              <g data-part="fox-leg-bl">
+                <path d="M10.5 -9.5 C11.0 -5.5, 11.4 -2.2, 11.0 -0.2 C10.6 0.6, 8.2 0.6, 8.0 -0.4 C7.8 -2.8, 7.6 -6.0, 7.4 -9.2" fill="#F2ECE2" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g data-part="fox-leg-fl">
+                <path d="M-7.5 -9.5 C-7.8 -5.5, -8.2 -2.2, -8.6 -0.2 C-9.0 0.6, -11.4 0.6, -11.5 -0.4 C-11.6 -2.8, -11.0 -6.0, -10.4 -9.2" fill="#F2ECE2" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- 뒤에서 몽실몽실 살랑이는 시그니처 왕꼬리 -->
+              <g data-part="fox-walk-tail">
+                <path d="M12 -14.5 C17.5 -20.5, 27.5 -21.5, 32.2 -15.8 C36.2 -10.8, 33.8 -3.6, 26.8 -2.8 C20.5 -2.2, 15.2 -4.8, 11.8 -8.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M15 -9.2 C20.5 -8.5, 27.5 -9.2, 31.2 -13.2 C31.8 -8.5, 29.2 -4.4, 24.0 -4.2 C19.5 -4.0, 16.5 -6.0, 15 -9.2 Z" fill="#EFE7DC" />
+                <path d="M19.5 -15.5 C23.2 -17.2, 27.2 -16.2, 29.2 -13.6" fill="none" stroke="#E2D8CA" stroke-width="1.15" stroke-linecap="round" />
+              </g>
+
+              <!-- 네 발로 선 복슬복슬 가로 몸통 + 앞가슴 러프 -->
+              <path d="M-12.5 -14.5 C-11.5 -19.5, -5.5 -21.8, 2.5 -21.2 C9.5 -20.6, 14.5 -17.5, 14.8 -12.8 C15.0 -8.5, 11.8 -6.6, 6.2 -6.8 C1.5 -7.0, -4.5 -7.0, -9.8 -7.2 C-13.2 -7.4, -14.2 -10.8, -12.5 -14.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+
+              <!-- 앞쪽 근거리 다리 (BR, FR) -->
+              <g data-part="fox-leg-br">
+                <path d="M12.6 -9.8 C13.2 -5.8, 13.4 -2.2, 12.8 -0.2 C12.4 0.6, 9.8 0.6, 9.6 -0.4 C9.4 -3.0, 9.2 -6.2, 9.2 -9.4" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g data-part="fox-leg-fr">
+                <path d="M-4.6 -9.8 C-4.8 -5.8, -5.2 -2.2, -5.8 -0.2 C-6.2 0.6, -8.8 0.6, -8.9 -0.4 C-9.0 -3.0, -8.4 -6.2, -7.8 -9.4" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- 보행 시 가슴 아래 몽글한 목털 러프 -->
+              <path d="M-14.0 -14.8 C-15.2 -12.0, -13.2 -9.4, -10.4 -10.2 C-9.0 -8.2, -5.8 -8.6, -5.4 -11.4" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- 보행 시 얼굴 & 둥근 솜털 귀 (좌측 진행 방향) -->
+              <g data-part="fox-walk-head" transform="translate(-7, -3.5)">
+                <g data-part="fox-walk-ears">
+                  <path d="M-12.0 -24.5 C-13.2 -29.5, -11.4 -33.5, -8.6 -34.2 C-6.2 -34.8, -4.0 -31.8, -3.2 -27.5" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M-9.8 -31.2 C-9.2 -32.2, -7.8 -32.2, -6.6 -29.8 C-6.0 -28.6, -5.8 -27.5, -5.6 -26.8 C-7.4 -27.2, -9.0 -28.6, -9.8 -31.2 Z" fill="#E8DFD3" />
+                  <path d="M0.8 -27.2 C2.2 -31.4, 4.6 -33.8, 6.8 -33.0 C9.0 -32.2, 9.4 -28.0, 7.6 -23.5" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M2.8 -26.6 C3.8 -29.2, 5.2 -31.0, 6.2 -30.2 C6.8 -29.4, 6.6 -27.0, 5.4 -25.2 C4.4 -25.8, 3.6 -26.2, 2.8 -26.6 Z" fill="#E8DFD3" />
+                </g>
+                <path d="M-12.0 -24.5 C-14.2 -22.2, -14.8 -19.5, -14.4 -17.6 C-16.6 -16.2, -16.6 -13.6, -13.8 -12.8 C-12.2 -10.5, -8.4 -9.4, -3.8 -9.4 C1.2 -9.4, 5.6 -10.8, 7.4 -13.2 C10.2 -14.2, 10.2 -16.8, 8.0 -18.2 C8.8 -20.2, 8.6 -22.2, 7.6 -23.5 C5.4 -26.2, 2.6 -27.2, 0.8 -27.2 C-0.6 -27.8, -2.0 -27.8, -3.2 -27.5 C-6.4 -27.6, -9.8 -26.6, -12.0 -24.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <ellipse cx="-11.0" cy="-14.6" rx="2.0" ry="1.25" fill="#F2E4DA" opacity="0.85" />
+                <ellipse cx="3.2" cy="-14.6" rx="2.0" ry="1.25" fill="#F2E4DA" opacity="0.85" />
+                <circle cx="-9.2" cy="-18.0" r="1.65" fill="#1F1E1D" />
+                <circle cx="-9.7" cy="-18.5" r="0.5" fill="#FFFDF9" />
+                <circle cx="0.6" cy="-18.0" r="1.65" fill="#1F1E1D" />
+                <circle cx="0.1" cy="-18.5" r="0.5" fill="#FFFDF9" />
+                <ellipse cx="-4.4" cy="-14.8" rx="1.45" ry="1.15" fill="#1F1E1D" />
+                <path d="M-6.2 -13.0 Q-4.4 -11.8 -2.6 -13.0" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- [C] 취침(sleeping) 포즈: 통통한 왕꼬리에 얼굴을 파묻고 동그랗게 말아 자는 포근한 자세 -->
             <g data-part="fox-pose-sleep" style="display:none;">
-              <path d="M-15 0 C-18 -10, -10 -19, 3 -18 C15 -17, 23 -9, 21 0 Z" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <g transform="translate(-6, -11)">
-                <path d="M-7 -6 C-7 -10.5, -5.5 -13.5, -4 -15 C-2 -13.5, -0.5 -10.5, 0.2 -8" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M3.5 -7.5 C5.5 -10.5, 7.5 -12.5, 8.8 -13.2 C9.2 -10.5, 9 -7, 8 -4.5" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M-8 -5 C-10 -2, -10 2, -6 4.5 C-2 6.5, 6 5.5, 8.5 1.5 C10 -1, 9.5 -4, 8 -5.5 C4.5 -8, -4 -8.5, -8 -5 Z" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M-6.2 -0.5 Q-4.2 1.2 -2.2 -0.5 M1.5 -0.2 Q3.5 1.5 5.5 -0.2" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+              <!-- 동그랗게 만 뽀얀 몸통 -->
+              <path d="M-15.5 -1 C-18.5 -10.5, -10.5 -20.5, 2.5 -19.8 C15.5 -19.0, 24.5 -10.5, 22.0 -0.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 둥근 솜털 귀 & 고요히 잠든 얼굴 -->
+              <g transform="translate(-5.5, -11.5)">
+                <path d="M-7.5 -5.8 C-8.4 -10.2, -6.8 -13.8, -4.4 -14.4 C-2.2 -15.0, -0.4 -12.0, 0.4 -8.2" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M-5.8 -11.6 C-5.2 -12.4, -4.0 -12.4, -3.0 -10.4 C-2.5 -9.2, -2.4 -8.2, -2.2 -7.8 C-3.8 -8.2, -5.0 -9.4, -5.8 -11.6 Z" fill="#E8DFD3" />
+                <path d="M3.2 -8.0 C4.8 -11.8, 7.0 -13.8, 9.0 -13.2 C10.8 -12.4, 11.0 -8.8, 9.4 -4.8" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M5.0 -7.6 C6.0 -10.0, 7.2 -11.4, 8.2 -10.8 C8.8 -10.0, 8.6 -7.8, 7.4 -6.0 C6.4 -6.6, 5.6 -7.2, 5.0 -7.6 Z" fill="#E8DFD3" />
+                <path d="M-8.0 -5.2 C-10.2 -2.4, -10.2 1.8, -6.4 4.2 C-2.2 6.2, 5.8 5.4, 8.8 1.6 C10.6 -0.8, 10.2 -3.8, 8.6 -5.4 C5.2 -8.0, -3.8 -8.4, -8.0 -5.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M-6.4 -0.4 Q-4.4 1.4 -2.4 -0.4 M1.6 -0.2 Q3.6 1.6 5.6 -0.2" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
                 <ellipse cx="-0.4" cy="2.2" rx="1.35" ry="1.05" fill="#1F1E1D" />
               </g>
-              <path d="M16 -8.5 C9 -10.8, 0.5 -9.5, -7 -6.8 C-12 -5, -15.5 -2.5, -16.8 0 C-10 1.2, 4 1, 14 0.5 C19.5 0.2, 22 -2.5, 21.5 -5.8 C21 -7.8, 18.8 -8.2, 16 -8.5 Z" fill="#FAF4EC" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- 얼굴 앞까지 포근하게 덮고 감싼 통통한 왕꼬리 -->
+              <path d="M17.5 -10.2 C10.5 -12.8, 1.5 -11.2, -6.8 -7.8 C-12.8 -5.4, -17.2 -2.6, -17.8 0.2 C-10.5 1.8, 5.5 1.6, 16.5 0.8 C23.2 0.2, 26.2 -3.5, 24.8 -7.6 C23.8 -9.8, 21.0 -10.2, 17.5 -10.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <path d="M13.5 -6.8 C6.5 -8.5, -1.5 -7.2, -8.8 -4.4 C-2.5 -2.2, 8.2 -1.8, 16.2 -2.6 C20.2 -3.0, 21.5 -5.4, 19.2 -7.0 C17.5 -7.5, 15.5 -7.2, 13.5 -6.8 Z" fill="#EFE7DC" />
             </g>
           </g>
           <g data-part="fox-zzz" style="display:none;">
@@ -6947,7 +7019,8 @@
           isLeftWall,
           centerX: isLeftWall ? bp.x + 3.5 : bp.x - 3.5,
           barY: bp.y - 5.5,
-          halfSpan: 19.0
+          slotStep: 20.0,
+          halfSpan: 20.0
         });
       });
       this.getAllPlacedInstancesOf("wooden_bird_perch").forEach((pp, idx) => {
@@ -6956,7 +7029,8 @@
           type: "wooden_bird_perch",
           centerX: pp.x,
           barY: pp.y - 53.5,
-          halfSpan: 19.0
+          slotStep: 20.5,
+          halfSpan: 20.5
         });
       });
       return list;
@@ -6967,19 +7041,68 @@
       return this.getAllActivePerches().find((p) => p.key === perchKey) || null;
     }
 
+    ensurePerchSlotsMap() {
+      if (!this.perchSlots) {
+        this.perchSlots = new Map(); // perchKey -> [slot0, slot1, slot2] (각 슬롯 1개체 occupiedBy 잠금)
+      }
+      return this.perchSlots;
+    }
+
+    getPerchSlotArray(perchKey, createIfMissing = false) {
+      const map = this.ensurePerchSlotsMap();
+      let slots = map.get(perchKey);
+      if (!slots && createIfMissing) {
+        slots = [null, null, null];
+        map.set(perchKey, slots);
+      }
+      if (!slots) return null;
+
+      // 유효하지 않은(이미 다른 횃대로 이동했거나 해제된) 개체 정리
+      for (let i = 0; i < 3; i += 1) {
+        const s = slots[i];
+        if (!s) continue;
+        s.birds = (s.birds || []).filter((b) => b && b.assignedPerchKey === perchKey);
+        if (s.birds.length === 0) {
+          slots[i] = null;
+        }
+      }
+      return slots;
+    }
+
+    getPerchEntityKey(birdEntity) {
+      if (!birdEntity) return null;
+      if (this.isMiniPerchBird(birdEntity)) {
+        // 미니 앵무새 2마리(복숭아 코랄 + 연노랑 짝꿍)는 1쌍 = 1개체로 동일 슬롯 공유
+        if (birdEntity.instanceId) {
+          const baseId = String(birdEntity.instanceId).replace(/__mate$/, "");
+          return `lovebird_pair:${baseId}`;
+        }
+        return "lovebird_pair:primary";
+      }
+      if (birdEntity.instanceId) {
+        return `${birdEntity.itemId || "bird"}:${birdEntity.instanceId}`;
+      }
+      const primaryId = Object.keys(this.animals || {}).find((k) => this.animals[k] === birdEntity);
+      return `${primaryId || birdEntity.itemId || "bird"}:primary`;
+    }
+
     cleanupUnplacedPerches() {
       if (!this.perchOccupants) return;
+      const slotsMap = this.ensurePerchSlotsMap();
       const activeKeys = new Set(this.getAllActivePerches().map((p) => p.key));
-      Array.from(this.perchOccupants.keys()).forEach((key) => {
+      const allKeys = new Set([...this.perchOccupants.keys(), ...slotsMap.keys()]);
+      allKeys.forEach((key) => {
         if (!activeKeys.has(key)) {
           const birds = this.perchOccupants.get(key) || [];
           birds.forEach((b) => {
             if (b && b.assignedPerchKey === key) {
               b.assignedPerchKey = null;
+              b.assignedPerchSlot = null;
               b.perchFaceDir = null;
             }
           });
           this.perchOccupants.delete(key);
+          slotsMap.delete(key);
         }
       });
     }
@@ -6994,68 +7117,64 @@
       );
     }
 
-    getPerchSlotGroups(birdsList) {
-      const groups = [];
-      let miniGroup = null;
-      birdsList.forEach((b) => {
-        if (!b) return;
-        if (this.isMiniPerchBird(b)) {
-          if (!miniGroup) {
-            miniGroup = { kind: "mini", birds: [b] };
-            groups.push(miniGroup);
-          } else if (miniGroup.birds.length < 2) {
-            miniGroup.birds.push(b);
-          }
-        } else {
-          groups.push({ kind: "big", birds: [b] });
-        }
-      });
-      return groups;
-    }
-
     canJoinPerch(birdEntity, perchKey) {
       if (!birdEntity || !perchKey) return false;
-      const existing = (this.perchOccupants.get(perchKey) || []).filter(
-        (b) => b && b !== birdEntity && b.assignedPerchKey === perchKey
-      );
-      const groups = this.getPerchSlotGroups(existing);
-      if (this.isMiniPerchBird(birdEntity)) {
-        const miniGrp = groups.find((g) => g.kind === "mini");
-        if (miniGrp) return miniGrp.birds.length < 2;
-        return groups.length < 2;
+      const entityKey = this.getPerchEntityKey(birdEntity);
+      if (!entityKey) return false;
+      const slots = this.getPerchSlotArray(perchKey, false);
+      if (!slots) return true;
+
+      // 이미 같은 개체(또는 미니 앵무새 짝꿍)가 점유 중인 슬롯이 있는 경우
+      const ownSlot = slots.find((s) => s && s.occupiedBy === entityKey);
+      if (ownSlot) {
+        if (ownSlot.birds.includes(birdEntity)) return true;
+        return ownSlot.kind === "mini" && ownSlot.birds.length < 2;
       }
-      return groups.length < 2;
+
+      // 빈 슬롯(slot 0, 1, 2 중 null)이 1개 이상 남아있으면 합류 가능
+      return slots.some((s) => s === null);
     }
 
     syncPerchSlotLayout(perchKey) {
       if (!perchKey || !this.perchOccupants) return;
       const perch = this.getPerchInfoByKey(perchKey);
-      const rawList = this.perchOccupants.get(perchKey) || [];
-      const list = rawList.filter((b) => b && b.assignedPerchKey === perchKey);
+      const slotsMap = this.ensurePerchSlotsMap();
+      const slots = this.getPerchSlotArray(perchKey, false);
 
       if (!perch) {
-        list.forEach((b) => {
-          b.assignedPerchKey = null;
-          b.perchFaceDir = null;
+        const rawList = this.perchOccupants.get(perchKey) || [];
+        rawList.forEach((b) => {
+          if (b) {
+            b.assignedPerchKey = null;
+            b.assignedPerchSlot = null;
+            b.perchFaceDir = null;
+          }
         });
         this.perchOccupants.delete(perchKey);
+        slotsMap.delete(perchKey);
         return;
       }
 
-      if (list.length === 0) {
+      if (!slots || slots.every((s) => s === null)) {
         this.perchOccupants.delete(perchKey);
+        slotsMap.delete(perchKey);
         return;
       }
 
-      this.perchOccupants.set(perchKey, list);
-      const groups = this.getPerchSlotGroups(list);
+      const flatBirds = [];
+      slots.forEach((s) => {
+        if (s && s.birds) {
+          s.birds.forEach((b) => flatBirds.push(b));
+        }
+      });
+      this.perchOccupants.set(perchKey, flatBirds);
 
-      const assignBirdSlot = (bird, tx, faceDir) => {
+      const assignBirdSlot = (bird, tx, faceDir, slotIdx) => {
+        bird.assignedPerchSlot = slotIdx;
         bird.perchTargetX = tx;
         bird.perchTargetY = perch.barY;
         bird.perchFaceDir = faceDir;
         if (bird.state === "fly") {
-          // 비행 중 다른 새가 합류해도 최신 슬롯 좌표로 목적지를 즉시 갱신해 겹침 방지
           bird.targetX = tx;
           bird.targetY = perch.barY;
         } else if (Math.abs(bird.x - tx) > 1.5 || Math.abs(bird.y - perch.barY) > 1.5) {
@@ -7075,66 +7194,76 @@
         return firstIsMate ? [birds[1], birds[0]] : [birds[0], birds[1]];
       };
 
-      // 1) 슬롯 그룹이 1개뿐일 때: 1마리면 정중앙, 미니 앵무새 2마리만 있으면 정중앙에서 몸통 폭 이상 간격(17.6px)으로 나란히 마주 보고 안착
-      if (groups.length === 1) {
-        const g0 = groups[0];
-        if (g0.kind === "mini" && g0.birds.length === 2) {
-          const [leftMini, rightMini] = orderMiniPair(g0.birds);
-          assignBirdSlot(leftMini, perch.centerX - 8.8, 1);
-          assignBirdSlot(rightMini, perch.centerX + 8.8, -1);
+      // 균등 3슬롯(좌 0 · 중 1 · 우 2) 좌표 계산
+      const step = perch.slotStep || perch.halfSpan || 20.0;
+      const slotXs = [perch.centerX - step, perch.centerX, perch.centerX + step];
+
+      for (let idx = 0; idx < 3; idx += 1) {
+        const slot = slots[idx];
+        if (!slot || slot.birds.length === 0) continue;
+        const slotX = slotXs[idx];
+        const defaultFace = idx === 0 ? 1 : idx === 2 ? -1 : null;
+
+        if (slot.kind === "mini" && slot.birds.length === 2) {
+          // 미니 앵무새 1쌍(2마리)은 같은 슬롯 안에서 알콩달콩 마주 보고 안착 (3쌍 6마리까지 옹기종기 수용)
+          const [leftMini, rightMini] = orderMiniPair(slot.birds);
+          const pairHalfGap = 4.8;
+          assignBirdSlot(leftMini, slotX - pairHalfGap, 1, idx);
+          assignBirdSlot(rightMini, slotX + pairHalfGap, -1, idx);
         } else {
-          assignBirdSlot(g0.birds[0], perch.centerX, null);
+          assignBirdSlot(slot.birds[0], slotX, defaultFace, idx);
         }
-        return;
       }
-
-      // 2) 슬롯 그룹이 2개일 때 (큰 새 2마리 OR 큰 새 1마리 + 미니 앵무새 1~2마리 한쪽 슬롯 합석)
-      const g0 = groups[0];
-      const g1 = groups[1];
-      const leftX = perch.centerX - perch.halfSpan;
-      const rightX = perch.centerX + perch.halfSpan;
-      const g0GoesLeft = g0.birds[0].x <= perch.centerX;
-      const slot0X = g0GoesLeft ? leftX : rightX;
-      const slot1X = g0GoesLeft ? rightX : leftX;
-
-      const placeGroupAtSlot = (grp, slotX, otherSlotX) => {
-        const faceOther = otherSlotX >= slotX ? 1 : -1;
-        if (grp.kind === "mini" && grp.birds.length === 2) {
-          // 한쪽 슬롯(좌 또는 우 1칸) 안에서 미니 앵무새 2마리를 몸통 폭 이상(16.4px)으로 명확히 분리하고 양끝 여백 유지
-          const [leftMini, rightMini] = orderMiniPair(grp.birds);
-          const pairHalfGap = 8.2;
-          const nudge =
-            perch.type === "wooden_bird_perch"
-              ? slotX < perch.centerX
-                ? -1.5
-                : 1.5
-              : slotX < perch.centerX
-                ? -2.0
-                : 2.0;
-          assignBirdSlot(leftMini, slotX + nudge - pairHalfGap, 1);
-          assignBirdSlot(rightMini, slotX + nudge + pairHalfGap, -1);
-        } else {
-          assignBirdSlot(grp.birds[0], slotX, faceOther);
-        }
-      };
-
-      placeGroupAtSlot(g0, slot0X, slot1X);
-      placeGroupAtSlot(g1, slot1X, slot0X);
     }
 
-    joinPerch(birdEntity, perchInfo) {
+    joinPerch(birdEntity, perchInfo, preferredX = null) {
       if (!birdEntity || !perchInfo) return null;
       if (birdEntity.assignedPerchKey && birdEntity.assignedPerchKey !== perchInfo.key) {
         this.leavePerch(birdEntity);
       }
       if (!this.canJoinPerch(birdEntity, perchInfo.key)) return null;
 
-      const existing = (this.perchOccupants.get(perchInfo.key) || []).filter(
-        (b) => b && b !== birdEntity && b.assignedPerchKey === perchInfo.key
-      );
-      existing.push(birdEntity);
+      const entityKey = this.getPerchEntityKey(birdEntity);
+      const isMini = this.isMiniPerchBird(birdEntity);
+      const slots = this.getPerchSlotArray(perchInfo.key, true);
+
+      // 1) 이미 같은 개체(또는 미니 앵무새 짝꿍)가 점유한 슬롯에 합류
+      let targetIdx = slots.findIndex((s) => s && s.occupiedBy === entityKey);
+      if (targetIdx >= 0) {
+        if (!slots[targetIdx].birds.includes(birdEntity)) {
+          slots[targetIdx].birds.push(birdEntity);
+        }
+      } else {
+        // 2) 빈 슬롯(0:좌, 1:중, 2:우) 중 가장 자연스러운 슬롯 선택
+        const step = perchInfo.slotStep || perchInfo.halfSpan || 20.0;
+        const slotXs = [perchInfo.centerX - step, perchInfo.centerX, perchInfo.centerX + step];
+        const emptyIndices = [];
+        for (let i = 0; i < 3; i += 1) {
+          if (slots[i] === null) emptyIndices.push(i);
+        }
+        if (emptyIndices.length === 0) return null;
+
+        if (typeof preferredX === "number" && !Number.isNaN(preferredX)) {
+          emptyIndices.sort((aIdx, bIdx) => Math.abs(slotXs[aIdx] - preferredX) - Math.abs(slotXs[bIdx] - preferredX));
+          targetIdx = emptyIndices[0];
+        } else if (emptyIndices.length === 3) {
+          // 첫 번째로 앉을 때는 중앙(1) 우선으로 균형감 있게 안착
+          targetIdx = 1;
+        } else {
+          const refX = typeof birdEntity.x === "number" ? birdEntity.x : perchInfo.centerX;
+          emptyIndices.sort((aIdx, bIdx) => Math.abs(slotXs[aIdx] - refX) - Math.abs(slotXs[bIdx] - refX));
+          targetIdx = emptyIndices[0];
+        }
+
+        slots[targetIdx] = {
+          occupiedBy: entityKey,
+          kind: isMini ? "mini" : "big",
+          birds: [birdEntity]
+        };
+      }
+
       birdEntity.assignedPerchKey = perchInfo.key;
-      this.perchOccupants.set(perchInfo.key, existing);
+      birdEntity.assignedPerchSlot = targetIdx;
       this.syncPerchSlotLayout(perchInfo.key);
       return {
         x: birdEntity.perchTargetX ?? perchInfo.centerX,
@@ -7150,7 +7279,7 @@
         const maxSpan = p.type === "wall_wood_branch" ? 38 : 36;
         if (Math.abs(dropX - p.centerX) <= maxSpan && Math.abs(dropY - p.barY) <= 18) {
           if (this.canJoinPerch(birdEntity, p.key)) {
-            const slot = this.joinPerch(birdEntity, p);
+            const slot = this.joinPerch(birdEntity, p, dropX);
             if (slot) {
               return {
                 x: this.clampPositionForItem(slot.x, slot.y, itemId).x,
@@ -7171,7 +7300,21 @@
       if (!birdEntity || !birdEntity.assignedPerchKey) return;
       const oldKey = birdEntity.assignedPerchKey;
       birdEntity.assignedPerchKey = null;
+      birdEntity.assignedPerchSlot = null;
       birdEntity.perchFaceDir = null;
+
+      const slots = this.getPerchSlotArray(oldKey, false);
+      if (slots) {
+        for (let i = 0; i < 3; i += 1) {
+          const s = slots[i];
+          if (!s) continue;
+          s.birds = s.birds.filter((b) => b && b !== birdEntity);
+          if (s.birds.length === 0) {
+            slots[i] = null;
+          }
+        }
+      }
+
       const existing = (this.perchOccupants.get(oldKey) || []).filter((b) => b && b !== birdEntity);
       if (existing.length > 0) {
         this.perchOccupants.set(oldKey, existing);
@@ -9029,40 +9172,74 @@
         return;
       }
 
-      // 2.6) 포근한 사막여우 (fennec_fox) — 경쾌한 네 다리 보행 + 큰 귀 쫑긋 + 꼬리 감싸기 수면 포즈
+      // 2.6) 복슬복슬 북극여우 (fennec_fox) — 네 발 교차 보행 + 앉기/휴식/수면 3포즈 + 왕꼬리 살랑임
       if (id === "fennec_fox") {
         const visual = root.querySelector('[data-part="fox-visual"]');
         const poseActive = root.querySelector('[data-part="fox-pose-active"]');
+        const poseWalk = root.querySelector('[data-part="fox-pose-walk"]');
         const poseSleep = root.querySelector('[data-part="fox-pose-sleep"]');
         const tail = root.querySelector('[data-part="fox-tail"]');
         const ears = root.querySelector('[data-part="fox-ears"]');
         const eyeOpen = root.querySelector('[data-part="fox-eye-open"]');
         const eyeHappy = root.querySelector('[data-part="fox-eye-happy"]');
+        const walkTail = root.querySelector('[data-part="fox-walk-tail"]');
+        const walkEars = root.querySelector('[data-part="fox-walk-ears"]');
+        const legFL = root.querySelector('[data-part="fox-leg-fl"]');
+        const legFR = root.querySelector('[data-part="fox-leg-fr"]');
+        const legBL = root.querySelector('[data-part="fox-leg-bl"]');
+        const legBR = root.querySelector('[data-part="fox-leg-br"]');
         const zzz = root.querySelector('[data-part="fox-zzz"]');
 
         const isSleeping = a.state === "rest";
-        if (poseActive) poseActive.style.display = isSleeping ? "none" : "block";
+        const isWalking = !isSleeping && a.state === "walk";
+        if (poseActive) poseActive.style.display = !isSleeping && !isWalking ? "block" : "none";
+        if (poseWalk) poseWalk.style.display = isWalking ? "block" : "none";
         if (poseSleep) poseSleep.style.display = isSleeping ? "block" : "none";
 
         if (visual) {
-          const hopY = !isSleeping && a.state === "walk" ? -Math.abs(Math.sin(a.walkPhase * 1.45)) * 2.6 : 0;
-          visual.setAttribute(
-            "transform",
-            `translate(0, ${hopY.toFixed(1)}) scale(${scaleX}, ${breathSy.toFixed(3)})`
-          );
+          if (isWalking) {
+            // 앉은 채 통통 튀는 점프 없이 네 발 걸음에 맞춘 미세하고 자연스러운 보행 리듬
+            const strideWave = Math.sin(a.walkPhase * 1.65);
+            const strideBob = -Math.abs(strideWave) * 0.85;
+            const bodyTilt = strideWave * 1.25;
+            visual.setAttribute(
+              "transform",
+              `translate(0, ${strideBob.toFixed(2)}) rotate(${bodyTilt.toFixed(2)}) scale(${scaleX}, 1)`
+            );
+          } else {
+            visual.setAttribute(
+              "transform",
+              `scale(${scaleX}, ${breathSy.toFixed(3)})`
+            );
+          }
         }
 
-        if (!isSleeping) {
+        if (isWalking) {
+          const swing = Math.sin(a.walkPhase * 1.65) * 19;
+          // 자연스러운 대각선 4족 교차 보행 (FL+BR 동조, FR+BL 교차)
+          legFL?.setAttribute("transform", `rotate(${swing.toFixed(1)} -9 -9)`);
+          legBR?.setAttribute("transform", `rotate(${swing.toFixed(1)} 11 -9)`);
+          legFR?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} -6.5 -9)`);
+          legBL?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} 9 -9)`);
+          if (walkTail) {
+            const tailSway = Math.sin(a.walkPhase * 1.65) * 6.5;
+            walkTail.setAttribute("transform", `rotate(${tailSway.toFixed(1)} 13 -12)`);
+          }
+          if (walkEars) {
+            const earBob = Math.sin(a.walkPhase * 1.65) * 2.2;
+            walkEars.setAttribute("transform", `rotate(${earBob.toFixed(1)} -2 -27)`);
+          }
+        } else if (!isSleeping) {
           if (tail) {
-            const wag = Math.sin(elapsedSec * (a.state === "react" ? 11 : 3.2) + seed) * 2.6;
-            tail.setAttribute("transform", `rotate(${wag.toFixed(1)} 14 -5)`);
+            const wag = Math.sin(elapsedSec * (a.state === "react" ? 10 : 2.8) + seed) * 3.0;
+            tail.setAttribute("transform", `rotate(${wag.toFixed(1)} 12 -6)`);
           }
           if (ears) {
             const perk =
               a.state === "react"
                 ? Math.sin(elapsedSec * 12) * 4.5
                 : Math.sin(elapsedSec * 2.0 + seed) * 1.8;
-            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} -6 -30)`);
+            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} -4 -30)`);
           }
           const happyOrBlink = a.state === "react" || isBlink;
           if (eyeOpen) eyeOpen.style.display = happyOrBlink ? "none" : "block";
@@ -10502,7 +10679,7 @@
     white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
     goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
     lovebird_pair:     { cx: 50, cy: 55, scale: 1.18 },
-    fennec_fox:        { cx: 49, cy: 62, scale: 1.24 },
+    fennec_fox:        { cx: 44, cy: 61, scale: 1.16 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
     wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },
