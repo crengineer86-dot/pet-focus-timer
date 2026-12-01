@@ -4775,7 +4775,10 @@
         const perches = [];
 
         this.getAllPlacedInstancesOf("wall_wood_branch").forEach((bp) => {
-          const bx = Math.max(bp.x - 36, Math.min(bp.x + 29, clamped.x));
+          const isLeftWall = bp.x < VIEWBOX_W / 2;
+          const minX = isLeftWall ? bp.x - 29 : bp.x - 36;
+          const maxX = isLeftWall ? bp.x + 36 : bp.x + 29;
+          const bx = Math.max(minX, Math.min(maxX, clamped.x));
           perches.push({ x: bx, y: bp.y - 5.5, exactY: true });
         });
         this.getAllPlacedInstancesOf("wooden_bird_perch").forEach((pp) => {
@@ -5124,6 +5127,9 @@
             if (this.dragState.itemId === "goldfish_bowl") {
               this.evictFishbowlOccupant(this.getPropKey(el, "goldfish_bowl"));
             }
+            if (this.dragState.itemId === "wall_wood_branch" || this.dragState.itemId === "wooden_bird_perch") {
+              this.evictPerchOccupantsByTypeAndEl(this.dragState.itemId, el);
+            }
             if (this.animals[this.dragState.itemId]?.activeFishbowlKey) {
               this.releaseFishbowl(this.animals[this.dragState.itemId]);
             }
@@ -5177,6 +5183,9 @@
                 "transform",
                 `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`
               );
+              if (id === "wall_wood_branch") {
+                this.applyWallBranchFlip(el, snapped.x);
+              }
             } else if (this.animals[id]) {
               const a = this.animals[id];
               a.x = snapped.x;
@@ -5194,11 +5203,17 @@
                 "transform",
                 `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`
               );
+              if (id === "wall_wood_branch") {
+                this.applyWallBranchFlip(el, snapped.x);
+              }
             } else {
               el.setAttribute(
                 "transform",
                 `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`
               );
+              if (id === "wall_wood_branch") {
+                this.applyWallBranchFlip(el, snapped.x);
+              }
               if (this.dragState.attachedDeskProps && this.dragState.attachedDeskProps.length > 0) {
                 this.moveAttachedDeskProps(this.dragState.attachedDeskProps, snapped.x, snapped.y, false);
               }
@@ -5362,9 +5377,12 @@
         const rawPos = appStorage.getItemPosition(id);
         let pos = this.clampPositionForItem(rawPos.x, rawPos.y, id);
 
-        // 기존에 화면 최상단 경계까지 끌려 올라간 벽면 나뭇가지가 있다면 앵무새 착지 공간이 확보된 클램프 좌표로 동기화
-        if (id === "wall_wood_branch" && (Math.abs(pos.x - rawPos.x) > 0.5 || Math.abs(pos.y - rawPos.y) > 0.5)) {
-          appStorage.setItemPosition("wall_wood_branch", pos.x, pos.y);
+        // 기존에 화면 최상단 경계까지 끌려 올라간 벽면 나뭇가지가 있다면 앵무새 착지 공간이 확보된 클램프 좌표로 동기화 + 좌/우 벽 자동 반전
+        if (id === "wall_wood_branch") {
+          if (Math.abs(pos.x - rawPos.x) > 0.5 || Math.abs(pos.y - rawPos.y) > 0.5) {
+            appStorage.setItemPosition("wall_wood_branch", pos.x, pos.y);
+          }
+          this.applyWallBranchFlip(el, pos.x);
         }
 
         // 왕관앵무가 나뭇가지나 횃대와 겹쳐 있거나 함께 배치된 경우, 나무 윗면 선(발바닥 기준)에 정확히 올라앉도록 보정
@@ -5716,6 +5734,9 @@
             if (existingEl.getAttribute("transform") !== nextTransform) {
               existingEl.setAttribute("transform", nextTransform);
             }
+            if (inst.itemId === "wall_wood_branch") {
+              this.applyWallBranchFlip(existingEl, inst.x);
+            }
           }
           // 조명 점등 상태가 바뀐 경우에만 내부 마크업 갱신
           if (existingEl.dataset.lampLit !== String(isLit)) {
@@ -5790,6 +5811,9 @@
 
         groupEl.appendChild(hitAreaEl);
         groupEl.appendChild(innerEl);
+        if (inst.itemId === "wall_wood_branch") {
+          this.applyWallBranchFlip(groupEl, initPos.x);
+        }
         getTargetLayer(inst.itemId).appendChild(groupEl);
         this.bindExtraInstanceDrag(groupEl);
 
@@ -5934,6 +5958,9 @@
           if (this.dragState.itemId === "goldfish_bowl") {
             this.evictFishbowlOccupant(this.getPropKey(el, "goldfish_bowl"));
           }
+          if (this.dragState.itemId === "wall_wood_branch" || this.dragState.itemId === "wooden_bird_perch") {
+            this.evictPerchOccupantsByTypeAndEl(this.dragState.itemId, el);
+          }
           const dragLiveState = this.extraAnimalStates.get(this.dragState.instanceId);
           if (dragLiveState) {
             this.releaseLadder(dragLiveState);
@@ -5977,6 +6004,9 @@
           this.updateSnapGuidesVisual(snapped.snappedBar, snapped.x);
           this.updateDeskSnapHighlight(snapped.snappedDeskEl || null);
           el.setAttribute("transform", `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`);
+          if (this.dragState.itemId === "wall_wood_branch") {
+            this.applyWallBranchFlip(el, snapped.x);
+          }
           if (this.dragState.attachedDeskProps && this.dragState.attachedDeskProps.length > 0) {
             this.moveAttachedDeskProps(this.dragState.attachedDeskProps, snapped.x, snapped.y, false);
           }
@@ -6783,14 +6813,57 @@
       }
     }
 
-    // ================= [새 횃대/나뭇가지 동적 자리 배치 (1마리 중앙 ↔ 2마리 좌우 양보 · 미니 앵무새 쌍 겹침 방지)] =================
+    // ================= [새 횃대/나뭇가지 동적 자리 배치 (1마리 중앙 ↔ 2마리 좌우 양보 · 좌/우 벽 자동 반전 대칭)] =================
+    applyWallBranchFlip(el, x) {
+      if (!el || Number.isNaN(x)) return;
+      const isLeftWall = x < VIEWBOX_W / 2;
+      const visual =
+        el.querySelector(".prop-drag-visual") ||
+        el.querySelector(".extra-instance-inner");
+      el.dataset.branchFlip = isLeftWall ? "-1" : "1";
+      if (visual) {
+        if (isLeftWall) {
+          visual.setAttribute("transform", "scale(-1, 1)");
+        } else {
+          visual.removeAttribute("transform");
+        }
+      }
+    }
+
+    evictPerchOccupantsByTypeAndEl(propId, el) {
+      if (!this.perchOccupants || !propId) return;
+      const instId = el?.getAttribute("data-instance-id") || null;
+      const primaryInstId =
+        !instId && appStorage && typeof appStorage.getPrimaryInstanceId === "function"
+          ? appStorage.getPrimaryInstanceId(propId)
+          : null;
+      const targetKeys = new Set();
+      if (instId) targetKeys.add(`${propId}:${instId}`);
+      if (primaryInstId) targetKeys.add(`${propId}:${primaryInstId}`);
+      if (!instId) targetKeys.add(`${propId}:0`);
+
+      targetKeys.forEach((key) => {
+        const birds = (this.perchOccupants.get(key) || []).slice();
+        if (birds.length === 0) return;
+        birds.forEach((b) => {
+          this.leavePerch(b);
+          if (b && b.state !== "fly") {
+            b.state = "idle";
+            b.stateTimer = 0.25;
+          }
+        });
+      });
+    }
+
     getAllActivePerches() {
       const list = [];
       this.getAllPlacedInstancesOf("wall_wood_branch").forEach((bp, idx) => {
+        const isLeftWall = bp.x < VIEWBOX_W / 2;
         list.push({
           key: `wall_wood_branch:${bp.instanceId || idx}`,
           type: "wall_wood_branch",
-          centerX: bp.x - 3.5,
+          isLeftWall,
+          centerX: isLeftWall ? bp.x + 3.5 : bp.x - 3.5,
           barY: bp.y - 5.5,
           halfSpan: 19.0
         });
@@ -6992,7 +7065,7 @@
       const perches = this.getAllActivePerches();
       for (let i = 0; i < perches.length; i += 1) {
         const p = perches[i];
-        const maxSpan = p.type === "wall_wood_branch" ? 38 : 32;
+        const maxSpan = p.type === "wall_wood_branch" ? 38 : 36;
         if (Math.abs(dropX - p.centerX) <= maxSpan && Math.abs(dropY - p.barY) <= 18) {
           if (this.canJoinPerch(birdEntity, p.key)) {
             const slot = this.joinPerch(birdEntity, p);
@@ -10002,7 +10075,8 @@
           .replace(/url\(#lampNaturalGlowGrad\)/g, `url(#${idPrefix}lampNaturalGlowGrad)`)
           .replace(/url\(#lampCoreGlowGrad\)/g, `url(#${idPrefix}lampCoreGlowGrad)`);
       }
-      const chunk = `<g transform="translate(${pos.x}, ${pos.y})">${markup}</g>`;
+      const flipAttr = id === "wall_wood_branch" && pos.x < VIEWBOX_W / 2 ? " scale(-1, 1)" : "";
+      const chunk = `<g transform="translate(${pos.x}, ${pos.y})${flipAttr}">${markup}</g>`;
       if (FLOOR_MAT_IDS.has(id)) {
         floorMatChunks.push(chunk);
       } else if (ALL_LIVING_PETS.has(id)) {
