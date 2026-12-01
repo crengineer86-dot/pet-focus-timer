@@ -1477,37 +1477,25 @@
         <stop offset="100%" stop-color="#C8681C" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 어둠 마스크: 중앙 천장등 완벽 좌우 대칭(/ \) 원뿔 빛줄기 + 전구·갓 테두리 부드러운 연결 글로우 -->
+      <!-- 어둠 마스크: 중앙 천장등 단일 통합 원뿔·물방울 빛 (상단 갓 양 끝에서 아래로 끊김 없이 자연스럽게 확산) -->
       <linearGradient id="${prefix}ceilingMaskConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
-        <stop offset="8%" stop-color="#000000" stop-opacity="0.78"/>
-        <stop offset="30%" stop-color="#000000" stop-opacity="0.54"/>
-        <stop offset="58%" stop-color="#000000" stop-opacity="0.24"/>
-        <stop offset="82%" stop-color="#000000" stop-opacity="0.06"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="5%" stop-color="#000000" stop-opacity="0.88"/>
+        <stop offset="22%" stop-color="#000000" stop-opacity="0.60"/>
+        <stop offset="48%" stop-color="#000000" stop-opacity="0.28"/>
+        <stop offset="74%" stop-color="#000000" stop-opacity="0.08"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </linearGradient>
-      <radialGradient id="${prefix}ceilingShadeMaskGrad" cx="50%" cy="56%" r="50%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.86"/>
-        <stop offset="44%" stop-color="#000000" stop-opacity="0.48"/>
-        <stop offset="76%" stop-color="#000000" stop-opacity="0.07"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
 
-      <!-- 중앙 천장등 좌우 대칭(/ \) 스포트라이트 앰버 빛줄기 + 갓 테두리 소형 원형 글로우 -->
+      <!-- 중앙 천장등 단일 통합 웜 앰버 빛줄기 (어둠 마스크와 1:1 동일 실루엣·감쇠 곡선) -->
       <linearGradient id="${prefix}ceilingWarmConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#FFB054" stop-opacity="0"/>
-        <stop offset="7%" stop-color="#FFB054" stop-opacity="0.25"/>
-        <stop offset="28%" stop-color="#E48B38" stop-opacity="0.15"/>
-        <stop offset="56%" stop-color="#B86B29" stop-opacity="0.062"/>
-        <stop offset="80%" stop-color="#96521C" stop-opacity="0.015"/>
+        <stop offset="0%" stop-color="#FFB864" stop-opacity="0.12"/>
+        <stop offset="5%" stop-color="#FFB45C" stop-opacity="0.28"/>
+        <stop offset="22%" stop-color="#E9913D" stop-opacity="0.165"/>
+        <stop offset="48%" stop-color="#C2722C" stop-opacity="0.07"/>
+        <stop offset="74%" stop-color="#9E5820" stop-opacity="0.018"/>
         <stop offset="100%" stop-color="#96521C" stop-opacity="0"/>
       </linearGradient>
-      <radialGradient id="${prefix}ceilingShadeWarmGrad" cx="50%" cy="56%" r="50%">
-        <stop offset="0%" stop-color="#FFB864" stop-opacity="0.28"/>
-        <stop offset="44%" stop-color="#E28A38" stop-opacity="0.12"/>
-        <stop offset="78%" stop-color="#A65E22" stop-opacity="0.025"/>
-        <stop offset="100%" stop-color="#96521C" stop-opacity="0"/>
-      </radialGradient>
 
       <!-- 상점 조명 본체 타이트 마스킹 (어둠 막을 본체 위에서 완전히 걷어내어 선화·실루엣 칼같이 선명하게 유지) -->
       <radialGradient id="${prefix}shopLampBodyMaskGrad" cx="50%" cy="50%" r="48%">
@@ -1560,8 +1548,8 @@
         <stop offset="72%" stop-color="#000000" stop-opacity="0.03"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
-      <filter id="${prefix}ceilingConeBlur" x="-50%" y="-20%" width="200%" height="160%">
-        <feGaussianBlur stdDeviation="22" />
+      <filter id="${prefix}ceilingConeBlur" x="-50%" y="-25%" width="200%" height="165%">
+        <feGaussianBlur stdDeviation="24" />
       </filter>
       <filter id="${prefix}ambientGlowFeather" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="9" />
@@ -2957,8 +2945,7 @@
               <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />
             </g>
             <g id="darkness-mask-ceiling">
-              <ellipse cx="190" cy="-6" rx="46" ry="30" fill="url(#ceilingShadeMaskGrad)" />
-              <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+              <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
             </g>
             <g id="darkness-mask-lamps"></g>
           </mask>
@@ -2973,8 +2960,7 @@
               <ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#windowMaskGrad)" />
             </g>
             <g id="indoor-mask-ceiling">
-              <ellipse cx="190" cy="-6" rx="46" ry="30" fill="url(#ceilingShadeMaskGrad)" />
-              <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+              <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
             </g>
             <g id="indoor-mask-lamps"></g>
           </mask>
@@ -3060,10 +3046,9 @@
           <g mask="url(#exclude-window-glow-mask)">
             <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
             <g id="ceiling-warm-cone-group" style="pointer-events:none;">
-              <!-- 전구·갓 테두리 부드러운 소형 원형 글로우 + 완벽 좌우 대칭(/ \) 원뿔 빛줄기 (하단 확산 폭 +18% 여유 보정) -->
+              <!-- 단일 통합 원뿔·물방울형 웜 앰버 빛줄기 (어둠 마스크와 1:1 동일 실루엣) -->
               <g class="lamp-ambient-breathe">
-                <ellipse cx="190" cy="-6" rx="44" ry="28" fill="url(#ceilingShadeWarmGrad)" />
-                <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
+                <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
               </g>
             </g>
             <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
@@ -3072,8 +3057,7 @@
           <g id="window-indoor-objects-glow-wrap" mask="url(#indoor-objects-alpha-mask)" clip-path="url(#main_windowGlassClip)" style="display:none;">
             <g id="indoor-ceiling-warm-cone-group" style="mix-blend-mode:screen;">
               <g class="lamp-ambient-breathe">
-                <ellipse cx="190" cy="-6" rx="44" ry="28" fill="url(#ceilingShadeWarmGrad)" />
-                <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
+                <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
               </g>
             </g>
             <g id="indoor-dynamic-shop-lamp-glows" style="mix-blend-mode:screen;"></g>
@@ -10464,16 +10448,14 @@
       const ceilingMaskMarkup = ceilingLightOn
         ? `
           <g>
-            <ellipse cx="190" cy="-6" rx="46" ry="30" fill="url(#${idPrefix}ceilingShadeMaskGrad)" />
-            <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#${idPrefix}ceilingMaskConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
+            <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#${idPrefix}ceilingMaskConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
           </g>
         `
         : "";
       const ceilingWarmMarkup = ceilingLightOn
         ? `
           <g style="mix-blend-mode:screen;">
-            <ellipse cx="190" cy="-6" rx="44" ry="28" fill="url(#${idPrefix}ceilingShadeWarmGrad)" />
-            <polygon points="174,-12 206,-12 338,392 42,392" fill="url(#${idPrefix}ceilingWarmConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
+            <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#${idPrefix}ceilingWarmConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
           </g>
         `
         : "";
