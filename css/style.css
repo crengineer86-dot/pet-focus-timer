@@ -4442,6 +4442,15 @@ body.room-lights-off .polaroid-photo-frame {
 body.room-lights-off #room-darkness-overlay,
 body.room-lights-off #room-warm-glow-overlay {
   opacity: 1;
+  pointer-events: none !important;
+}
+
+#darkness-mask-ceiling,
+#indoor-mask-ceiling,
+#ceiling-warm-cone-group,
+#indoor-ceiling-warm-cone-group,
+.shop-lamp-fade {
+  transition: opacity 0.34s ease;
 }
 
 /* 어둠 모드 시 창밖 배경 명도 보정 (뿌연 막 없이 밝은 낮 테마만 은은히 톤 다운, 밤·노을은 선명도 유지) */

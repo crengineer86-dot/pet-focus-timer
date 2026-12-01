@@ -1480,15 +1480,15 @@
       <!-- 어둠 마스크: 중앙 천장등 완벽 좌우 대칭(/ \) 원뿔 빛줄기 + 전구·갓 테두리 부드러운 연결 글로우 -->
       <linearGradient id="${prefix}ceilingMaskConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
         <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
-        <stop offset="7%" stop-color="#000000" stop-opacity="0.56"/>
-        <stop offset="28%" stop-color="#000000" stop-opacity="0.36"/>
-        <stop offset="56%" stop-color="#000000" stop-opacity="0.16"/>
-        <stop offset="80%" stop-color="#000000" stop-opacity="0.04"/>
+        <stop offset="8%" stop-color="#000000" stop-opacity="0.78"/>
+        <stop offset="30%" stop-color="#000000" stop-opacity="0.54"/>
+        <stop offset="58%" stop-color="#000000" stop-opacity="0.24"/>
+        <stop offset="82%" stop-color="#000000" stop-opacity="0.06"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </linearGradient>
       <radialGradient id="${prefix}ceilingShadeMaskGrad" cx="50%" cy="56%" r="50%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.62"/>
-        <stop offset="42%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.86"/>
+        <stop offset="44%" stop-color="#000000" stop-opacity="0.48"/>
         <stop offset="76%" stop-color="#000000" stop-opacity="0.07"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
@@ -1519,17 +1519,17 @@
 
       <!-- 상점 조명 어둠 마스크: 중앙 과투과(하얀 원) 없이 천장등과 동일한 부드러운 단일 방사형 감쇠 (부모 opacity 0.72로 중첩 상한 유지) -->
       <radialGradient id="${prefix}shopLampMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.78"/>
-        <stop offset="30%" stop-color="#000000" stop-opacity="0.56"/>
-        <stop offset="58%" stop-color="#000000" stop-opacity="0.26"/>
-        <stop offset="84%" stop-color="#000000" stop-opacity="0.06"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.95"/>
+        <stop offset="28%" stop-color="#000000" stop-opacity="0.78"/>
+        <stop offset="56%" stop-color="#000000" stop-opacity="0.40"/>
+        <stop offset="82%" stop-color="#000000" stop-opacity="0.10"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampDownMaskGrad" cx="50%" cy="44%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.80"/>
-        <stop offset="30%" stop-color="#000000" stop-opacity="0.58"/>
-        <stop offset="58%" stop-color="#000000" stop-opacity="0.28"/>
-        <stop offset="84%" stop-color="#000000" stop-opacity="0.065"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.96"/>
+        <stop offset="28%" stop-color="#000000" stop-opacity="0.80"/>
+        <stop offset="56%" stop-color="#000000" stop-opacity="0.42"/>
+        <stop offset="82%" stop-color="#000000" stop-opacity="0.11"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <!-- 어둠 속 동물 캐릭터 최소 시인성 보정용 초미세 로컬 마스크 (배경은 어둡게, 동물만 은은하게) -->
@@ -3335,10 +3335,12 @@
       const showCeiling = !this.roomLightsOn && this.ceilingLightOn;
       const hasWindowView = Boolean(this.currentWindowViewId);
       if (ceilingMask) {
-        ceilingMask.style.display = showCeiling ? "inline" : "none";
+        ceilingMask.style.display = "inline";
+        ceilingMask.style.opacity = showCeiling ? "1" : "0";
       }
       if (indoorCeilingMask) {
-        indoorCeilingMask.style.display = showCeiling ? "inline" : "none";
+        indoorCeilingMask.style.display = "inline";
+        indoorCeilingMask.style.opacity = showCeiling ? "1" : "0";
       }
       if (ceilingCone) {
         ceilingCone.style.opacity = showCeiling ? "1" : "0";
@@ -3382,8 +3384,7 @@
 
       const backLitUseParts = [];
       const deskLitUseParts = [];
-      const ambientMaskParts = [];
-      const glowParts = [];
+      const activeLamps = [];
       const lampNodes = this.svg.querySelectorAll('[data-is-lamp="true"]');
 
       let lampIndex = 0;
@@ -3401,7 +3402,6 @@
             : appStorage
               ? appStorage.getLampLit(itemId, instId)
               : true;
-        if (!isLit) return;
 
         const tf = node.getAttribute("transform") || "";
         const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
@@ -3415,10 +3415,11 @@
         const maskGrad = spec.directionalDown ? "shopLampDownMaskGrad" : "shopLampMaskGrad";
         const warmGrad = spec.directionalDown ? "shopLampDownWarmGrad" : "shopLampWarmOverlayGrad";
         const breatheDelay = ((lampIndex % 5) * -1.1).toFixed(1);
+        const lampKey = node.id || `${itemId}:${instId || lampIndex}`;
         lampIndex += 1;
 
         // 0) 점등(ON)된 상점 조명 본체 정확한 실루엣만 어둠 막에서 제외 (앞쪽 소품 가림은 마스크 순서로 100% 보존, 하얀 코어 원 0%)
-        if (node.id && SHOP_LAMP_BACK_IDS.has(itemId)) {
+        if (isLit && node.id && SHOP_LAMP_BACK_IDS.has(itemId)) {
           const onDeskLayer = Boolean(node.closest("#desk-snapped-lamps-layer"));
           if (onDeskLayer) {
             deskLitUseParts.push(`<use href="#${node.id}" />`);
@@ -3427,15 +3428,19 @@
           }
         }
 
-        // 1) 중앙 하얀 원(고불투명도 이중 코어) 없이 천장등과 동일한 부드러운 단일 방사형 확산 마스크
-        ambientMaskParts.push(
-          `<ellipse cx="${cx.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#${maskGrad})" filter="url(#ambientGlowFeather)" />`
-        );
-
-        // 2) 중앙 천장등과 통일된 단일 웜 앰버 전구색 잔광
-        glowParts.push(
-          `<ellipse class="lamp-ambient-breathe" style="animation-delay:${breatheDelay}s;" cx="${cx.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmGrad})" filter="url(#ambientGlowFeather)" />`
-        );
+        activeLamps.push({
+          key: lampKey,
+          isLit,
+          cx,
+          ambY,
+          maskRx: spec.maskRx,
+          maskRy: spec.maskRy,
+          glowRx: spec.glowRx,
+          glowRy: spec.glowRy,
+          maskGrad,
+          warmGrad,
+          breatheDelay
+        });
       });
 
       const backLitHtml = backLitUseParts.join("");
@@ -3445,14 +3450,43 @@
       if (deskLitMaskGroup) deskLitMaskGroup.innerHTML = deskLitHtml;
       if (indoorDeskLitMaskGroup) indoorDeskLitMaskGroup.innerHTML = deskLitHtml;
 
-      const maskHtml = ambientMaskParts.length
-        ? `<g opacity="0.72">${ambientMaskParts.join("")}</g>`
-        : "";
-      const glowHtml = glowParts.length ? `<g opacity="0.90">${glowParts.join("")}</g>` : "";
-      maskLampsGroup.innerHTML = maskHtml;
-      if (indoorMaskLampsGroup) indoorMaskLampsGroup.innerHTML = maskHtml;
-      warmLampsGroup.innerHTML = glowHtml;
-      if (indoorWarmLampsGroup) indoorWarmLampsGroup.innerHTML = glowHtml;
+      // 조명별 래디얼 마스크·웜 글로우를 DOM 재사용(in-place 좌표 갱신)하여 드래그 실시간 추적 및 부드러운 ON/OFF 페이드 구현
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const syncEllipsesInGroup = (groupEl, isGlow) => {
+        if (!groupEl) return;
+        const activeKeySet = new Set(activeLamps.map((l) => l.key));
+        Array.from(groupEl.children).forEach((child) => {
+          if (!activeKeySet.has(child.getAttribute("data-lamp-key"))) {
+            child.remove();
+          }
+        });
+        activeLamps.forEach((l) => {
+          let el = groupEl.querySelector(`[data-lamp-key="${l.key}"]`);
+          if (!el) {
+            el = document.createElementNS(SVG_NS, "ellipse");
+            el.setAttribute("data-lamp-key", l.key);
+            el.setAttribute("class", isGlow && l.isLit ? "lamp-ambient-breathe shop-lamp-fade" : "shop-lamp-fade");
+            el.setAttribute("filter", "url(#ambientGlowFeather)");
+            if (isGlow) {
+              el.style.animationDelay = `${l.breatheDelay}s`;
+            }
+            groupEl.appendChild(el);
+          } else if (isGlow) {
+            el.setAttribute("class", l.isLit ? "lamp-ambient-breathe shop-lamp-fade" : "shop-lamp-fade");
+          }
+          el.setAttribute("cx", l.cx.toFixed(1));
+          el.setAttribute("cy", l.ambY.toFixed(1));
+          el.setAttribute("rx", String(isGlow ? l.glowRx : l.maskRx));
+          el.setAttribute("ry", String(isGlow ? l.glowRy : l.maskRy));
+          el.setAttribute("fill", `url(#${isGlow ? l.warmGrad : l.maskGrad})`);
+          el.style.opacity = l.isLit ? (isGlow ? "0.90" : "0.96") : "0";
+        });
+      };
+
+      syncEllipsesInGroup(maskLampsGroup, false);
+      syncEllipsesInGroup(indoorMaskLampsGroup, false);
+      syncEllipsesInGroup(warmLampsGroup, true);
+      syncEllipsesInGroup(indoorWarmLampsGroup, true);
 
       // 어둠 막 기본 불투명도는 조명 개수와 무관하게 딥 블랙(90%)으로 단단하게 고정
       const veilEl = this.svg.querySelector("#room-darkness-veil");
