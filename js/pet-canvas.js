@@ -1699,13 +1699,15 @@
     return `
       <!-- 천장 연결 짧은 페이드 전선 (클릭 히트박스에 영향을 주지 않도록 분리) -->
       <line id="ceiling-pendant-wire" x1="${cx}" y1="-72" x2="${cx}" y2="-25" stroke="url(#ceilingWireFadeGrad)" stroke-width="1.45" stroke-linecap="round" style="pointer-events:none;" />
-      <g id="ceiling-pendant-light" role="button" tabindex="0" aria-label="중앙 천장등 켜기/끄기" aria-pressed="true" style="cursor:pointer; touch-action:none; pointer-events:auto; outline:none; -webkit-tap-highlight-color:transparent;">
+      <g id="ceiling-pendant-light" role="button" tabindex="0" aria-label="중앙 천장등 켜기/끄기" aria-pressed="false" style="cursor:pointer; touch-action:none; pointer-events:auto; outline:none; -webkit-tap-highlight-color:transparent;">
+        <!-- 낮 모드 점등 시 은은하게 퍼지는 따뜻한 전구 후광 -->
+        <ellipse class="ceiling-day-glow" cx="${cx}" cy="-4" rx="34" ry="22" fill="url(#lampNaturalGlowGrad)" opacity="0" style="pointer-events:none;" />
         <!-- 소켓 캡 -->
         <rect class="ceiling-stroke ceiling-cap-fill" x="${cx - 3.5}" y="-26" width="7" height="4.2" rx="1.5" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.35" />
         <!-- 전구 알 -->
-        <circle class="ceiling-stroke ceiling-bulb-fill" cx="${cx}" cy="-7.8" r="3.5" fill="#FFF2C2" stroke="#1F1E1D" stroke-width="1.25" />
+        <circle class="ceiling-stroke ceiling-bulb-fill" cx="${cx}" cy="-7.8" r="3.5" fill="#EFE9DD" stroke="#1F1E1D" stroke-width="1.25" />
         <!-- 미니멀 돔 갓 -->
-        <path class="ceiling-stroke ceiling-shade-fill" d="M${cx - 14.5} -9 C${cx - 14.5} -18.5, ${cx - 7.8} -22, ${cx} -22 C${cx + 7.8} -22, ${cx + 14.5} -18.5, ${cx + 14.5} -9 Z" fill="#FFF7E4" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+        <path class="ceiling-stroke ceiling-shade-fill" d="M${cx - 14.5} -9 C${cx - 14.5} -18.5, ${cx - 7.8} -22, ${cx} -22 C${cx + 7.8} -22, ${cx + 14.5} -18.5, ${cx + 14.5} -9 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
         <!-- 터치 편의를 위한 투명 히트 영역 -->
         <rect x="${cx - 24}" y="-34" width="48" height="36" fill="transparent" />
       </g>
@@ -2975,24 +2977,77 @@
       `;
 
       this.roomLightsOn = true;
-      this.ceilingLightOn = true;
+      this.ceilingLightOn = false;
+      this.daytimeLightSnapshot = null;
+      document.body.classList.add("ceiling-light-off");
       this.syncPositionsFromStorage();
       this.applyPlacedItemsVisibility();
       this.bindRoomLightControls();
       this.syncRoomLightingOverlay();
     }
 
+    captureAllShopLampStates() {
+      const states = {};
+      if (!this.svg) return states;
+      this.svg.querySelectorAll('[data-is-lamp="true"]').forEach((node) => {
+        const itemId = node.getAttribute("data-item-id");
+        if (!itemId) return;
+        const instId = node.getAttribute("data-instance-id") || (appStorage ? appStorage.getPrimaryInstanceId(itemId) : null) || "";
+        const key = `${itemId}|${instId}`;
+        const isLit =
+          node.dataset.lampLit !== undefined
+            ? node.dataset.lampLit === "true"
+            : Boolean(appStorage && appStorage.getLampLit(itemId, instId || null));
+        states[key] = isLit;
+      });
+      return states;
+    }
+
+    restoreShopLampStates(snapshotMap = null) {
+      if (!this.svg) return;
+      this.svg.querySelectorAll('[data-is-lamp="true"]').forEach((node) => {
+        const itemId = node.getAttribute("data-item-id");
+        if (!itemId) return;
+        const instId = node.getAttribute("data-instance-id") || (appStorage ? appStorage.getPrimaryInstanceId(itemId) : null) || "";
+        const key = `${itemId}|${instId}`;
+        const nextLit = Boolean(snapshotMap && snapshotMap[key] === true);
+        this.applyLampLitVisual(nextLit, itemId, instId || null);
+        if (appStorage) {
+          appStorage.setLampLit(nextLit, itemId, instId || null);
+        }
+      });
+    }
+
     setRoomLights(isOn, { silent = false } = {}) {
+      const wasLightsOn = Boolean(this.roomLightsOn);
       const nextOn = Boolean(isOn);
       this.roomLightsOn = nextOn;
       document.body.classList.toggle("room-lights-off", !nextOn);
 
       if (!nextOn) {
-        // 거실이 어두워지면 중앙 기본 천장등은 기본 ON 상태로 켜짐
+        // 낮 모드 -> 어둠/집중모드 최초 진입 시 현재 낮 조명 상태를 스냅샷으로 보존
+        if (wasLightsOn) {
+          this.daytimeLightSnapshot = {
+            ceilingLightOn: Boolean(this.ceilingLightOn),
+            shopLamps: this.captureAllShopLampStates()
+          };
+        }
+        // 어둠/집중모드 진입 시: 천장등만 자동 ON, 상점 조명 5종은 진입 직전 상태 그대로 유지(강제 점등/소등 금지)
         this.ceilingLightOn = true;
         document.body.classList.remove("ceiling-light-off");
       } else {
-        document.body.classList.remove("ceiling-light-off");
+        // 어둠/집중모드 -> 낮 모드 복귀 시: 어둠 중 추가로 켠 상점 조명과 자동 점등된 천장등을 깔끔히 정리하고 진입 전 낮 상태 복원
+        if (!wasLightsOn) {
+          if (this.daytimeLightSnapshot) {
+            this.ceilingLightOn = Boolean(this.daytimeLightSnapshot.ceilingLightOn);
+            this.restoreShopLampStates(this.daytimeLightSnapshot.shopLamps);
+            this.daytimeLightSnapshot = null;
+          } else {
+            this.ceilingLightOn = false;
+            this.restoreShopLampStates(null);
+          }
+        }
+        document.body.classList.toggle("ceiling-light-off", !this.ceilingLightOn);
       }
 
       if (this.svg) {
@@ -3203,7 +3258,7 @@
     setCeilingLight(isOn) {
       const nextOn = Boolean(isOn);
       this.ceilingLightOn = nextOn;
-      document.body.classList.toggle("ceiling-light-off", !this.roomLightsOn && !nextOn);
+      document.body.classList.toggle("ceiling-light-off", !nextOn);
       const lampEl = this.svg?.querySelector("#ceiling-pendant-light");
       if (lampEl) {
         lampEl.setAttribute("aria-pressed", String(nextOn));
@@ -3212,7 +3267,6 @@
     }
 
     toggleCeilingLight() {
-      if (this.roomLightsOn) return this.ceilingLightOn;
       this.setCeilingLight(!this.ceilingLightOn);
       return this.ceilingLightOn;
     }
@@ -3390,7 +3444,7 @@
         });
       }
 
-      // 2) 중앙 기본 천장등: 어둠 모드 상태에서 천장등 불빛만 개별 ON/OFF
+      // 2) 중앙 기본 천장등: 낮 모드·어둠 모드·집중모드 모두에서 자유롭게 ON/OFF 토글
       const lampEl = this.svg?.querySelector("#ceiling-pendant-light");
       if (lampEl && lampEl.dataset.bound !== "true") {
         lampEl.dataset.bound = "true";
@@ -3404,9 +3458,7 @@
           if (!lampDown) return;
           lampDown = false;
           e.stopPropagation();
-          if (!this.roomLightsOn) {
-            this.toggleCeilingLight();
-          }
+          this.toggleCeilingLight();
           try {
             lampEl.blur();
           } catch (_) {}
@@ -3417,9 +3469,7 @@
         lampEl.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            if (!this.roomLightsOn) {
-              this.toggleCeilingLight();
-            }
+            this.toggleCeilingLight();
           }
         });
       }

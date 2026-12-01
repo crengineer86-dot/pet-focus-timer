@@ -204,14 +204,14 @@
         customDiaryNote: "",
         dndEnabled: false,
         dndAllowRepeatCalls: true,
-        lampLit: true,
+        lampLit: false,
         lightStates: {
-          stand_lamp: true,
-          cloud_wall_lamp: true,
-          crescent_mood_lamp: true,
-          mushroom_stand_lamp: true,
-          starlight_garland: true,
-          aroma_candle: true
+          stand_lamp: false,
+          cloud_wall_lamp: false,
+          crescent_mood_lamp: false,
+          mushroom_stand_lamp: false,
+          starlight_garland: false,
+          aroma_candle: false
         },
         instanceLightStates: {}
       }
@@ -484,11 +484,10 @@
           settings: {
             ...defaults.settings,
             ...(parsed.settings || {}),
-            lightStates: {
-              ...(defaults.settings.lightStates || {}),
-              ...(parsed.settings?.lightStates || {})
-            },
-            instanceLightStates: cleanedInstanceLightStates
+            // 매 실행 시 어둠 모드 이전 조명 프리셋이 자동 점등되지 않도록 깔끔한 기본 OFF 상태로 시작
+            lampLit: false,
+            lightStates: { ...(defaults.settings.lightStates || {}) },
+            instanceLightStates: {}
           }
         };
       } catch (e) {
@@ -677,7 +676,7 @@
       if (itemId && this.state.settings?.lightStates && typeof this.state.settings.lightStates[itemId] === "boolean") {
         return this.state.settings.lightStates[itemId];
       }
-      return this.state.settings?.lampLit !== false;
+      return this.state.settings?.lampLit === true;
     }
 
     setLampLit(isLit, itemId = "stand_lamp", instanceId = null) {
