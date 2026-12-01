@@ -27,13 +27,17 @@
   const LADDER_BOTTOM_Y = 210;
 
   // 소등 시 어둠 오버레이 속에서 따뜻한 원형 발광을 연출하는 상점 조명 소품
-  // 상점 조명 5종 (기본적으로 방석·소품·가구·동물 뒤 레이어에 배치, 원목 소품 데스크 자석 스냅 시 예외적으로 상판 위 배치)
+  // 벽면 고정 조명 (항상 소품·동물 뒤쪽 벽면 레이어 유지)
   const SHOP_LAMP_BACK_IDS = new Set([
+    "cloud_wall_lamp"
+  ]);
+  // 바닥 배치형 상점 조명 (티피 텐트·소품·동물과 함께 하단 Y좌표 기준 동적 Y-sorting 합류)
+  const FLOOR_YSORT_LAMP_IDS = new Set([
     "stand_lamp",
-    "cloud_wall_lamp",
     "crescent_mood_lamp",
     "mushroom_stand_lamp",
-    "starlight_garland"
+    "starlight_garland",
+    "aroma_candle"
   ]);
   const LAMP_ITEM_IDS = new Set([
     "stand_lamp",
@@ -278,6 +282,8 @@
     hamster_wheel: 0,
     crescent_mood_lamp: 0,
     mushroom_stand_lamp: 0,
+    stand_lamp: 49.5,
+    starlight_garland: 0,
     mini_cactus_pot: 0,
     tulip_glass_vase: 0,
     aroma_candle: 0,
@@ -2908,6 +2914,7 @@
       const furniturePropsHtml = ALL_PROP_IDS.filter(
         (id) =>
           !SHOP_LAMP_BACK_IDS.has(id) &&
+          !FLOOR_YSORT_LAMP_IDS.has(id) &&
           !FLOOR_MAT_IDS.has(id) &&
           !ALL_LIVING_PETS.has(id) &&
           id !== "cozy_tent_house"
@@ -2915,7 +2922,7 @@
         .map(buildPropGroupHtml)
         .join("");
       const livingPetsHtml = ALL_PROP_IDS.filter(
-        (id) => ALL_LIVING_PETS.has(id) || id === "cozy_tent_house"
+        (id) => ALL_LIVING_PETS.has(id) || id === "cozy_tent_house" || FLOOR_YSORT_LAMP_IDS.has(id)
       )
         .map(buildPropGroupHtml)
         .join("");
@@ -4529,6 +4536,7 @@
       if (tents.length === 0) {
         depthLayer.querySelectorAll(":scope > .tent-front-overlay").forEach((el) => el.remove());
         if (defsGroup && defsGroup.innerHTML) defsGroup.innerHTML = "";
+        this.syncTentAndPetDepthOrder(tents);
         return;
       }
 
@@ -4597,7 +4605,6 @@
       const depthLayer = this.svg?.querySelector("#living-pets-occluder-group");
       if (!depthLayer) return;
       const tents = activeTents || this.getActiveTeepeeTents();
-      if (tents.length === 0) return;
 
       const tentsByKey = new Map();
       tents.forEach((t) => tentsByKey.set(t.key, t));
@@ -5470,8 +5477,9 @@
                 this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), state.currentX, state.currentY, true);
                 this.syncTentFrontOverlays(performance.now() / 1000);
               }
-              if (SHOP_LAMP_BACK_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
+              if (SHOP_LAMP_BACK_IDS.has(state.itemId) || FLOOR_YSORT_LAMP_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
                 this.syncRoomLightingOverlay();
+                this.syncTentAndPetDepthOrder();
               }
             }
           } else {
@@ -5769,7 +5777,7 @@
       const getTargetLayer = (itemId) => {
         if (SHOP_LAMP_BACK_IDS.has(itemId)) return lampBackLayer;
         if (FLOOR_MAT_IDS.has(itemId)) return floorLayer;
-        if (ALL_LIVING_PETS.has(itemId) || itemId === "cozy_tent_house") return petLayer;
+        if (ALL_LIVING_PETS.has(itemId) || itemId === "cozy_tent_house" || FLOOR_YSORT_LAMP_IDS.has(itemId)) return petLayer;
         return furnitureLayer;
       };
 
@@ -6219,8 +6227,9 @@
               this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), state.currentX, state.currentY, true);
               this.syncTentFrontOverlays(performance.now() / 1000);
             }
-            if (SHOP_LAMP_BACK_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
+            if (SHOP_LAMP_BACK_IDS.has(state.itemId) || FLOOR_YSORT_LAMP_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
               this.syncRoomLightingOverlay();
+              this.syncTentAndPetDepthOrder();
             }
           }
         } else {
