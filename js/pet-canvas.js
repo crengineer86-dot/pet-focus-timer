@@ -47,14 +47,14 @@
   // 조명별 선명한 본체 + 아담하고 은은하게 주변을 비추는 확산 반경 (기존 대비 20% 축소, 밝기·웜 앰버 톤 유지)
   const LAMP_GLOW_SPECS = {
     stand_lamp: {
-      bodyDy: -34,
+      bodyDy: -36,
       bodyRx: 26,
       bodyRy: 20,
-      ambientDy: -7,
-      maskRx: 96,
-      maskRy: 110,
-      glowRx: 83,
-      glowRy: 96,
+      ambientDy: -28,
+      maskRx: 94,
+      maskRy: 98,
+      glowRx: 82,
+      glowRy: 86,
       directionalDown: true
     },
     cloud_wall_lamp: {
@@ -2303,13 +2303,13 @@
         const glowOpacity = isLampLit ? "1" : "0";
         const shadeFill = isLampLit ? "#FFECB8" : "#FEF9F1";
         return `
-          <circle class="lamp-dark-aura" cx="0" cy="-26" r="88" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
+          <circle class="lamp-dark-aura" cx="0" cy="-36" r="84" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
           <g data-part="lamp-glow-group" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
-            <ellipse cx="0" cy="-26" rx="68" ry="64" fill="url(#lampNaturalGlowGrad)" />
-            <ellipse cx="0" cy="-27" rx="30" ry="26" fill="url(#lampCoreGlowGrad)" />
+            <ellipse cx="0" cy="-35" rx="64" ry="58" fill="url(#lampNaturalGlowGrad)" />
+            <ellipse cx="0" cy="-36" rx="28" ry="24" fill="url(#lampCoreGlowGrad)" />
           </g>
           <line x1="0" y1="-24" x2="0" y2="44" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-          <ellipse cx="0" cy="46" rx="16" ry="4.5" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
+          <ellipse cx="0" cy="46" rx="16" ry="4.5" fill="#CBB89E" stroke="#1F1E1D" stroke-width="1.6" />
           <path data-part="lamp-shade-path" class="lamp-shade-path" d="M-14 -48 L14 -48 L20 -24 L-20 -24 Z" fill="${shadeFill}" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
           <line x1="7" y1="-24" x2="7" y2="-14" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" />
           <circle cx="7" cy="-12.5" r="1.7" fill="#D97736" />
@@ -3490,13 +3490,17 @@
         const lampKey = node.id || `${itemId}:${instId || lampIndex}`;
         lampIndex += 1;
 
-        // 0) 점등(ON)된 상점 조명 본체 정확한 실루엣만 어둠 막에서 제외 (앞쪽 소품 가림은 마스크 순서로 100% 보존, 하얀 코어 원 0%)
+        // 0) 점등(ON)된 상점 조명 본체 정확한 실루엣만 어둠 막에서 제외 (플로어 스탠드는 위쪽 전등갓만 제외해 하단 받침대 자체 발광 방지)
         if (isLit && node.id && SHOP_LAMP_BACK_IDS.has(itemId)) {
           const onDeskLayer = Boolean(node.closest("#desk-snapped-lamps-layer"));
+          const litSilhouette =
+            itemId === "stand_lamp"
+              ? `<path d="M-14 -48 L14 -48 L20 -24 L-20 -24 Z" transform="translate(${cx.toFixed(1)}, ${baseY.toFixed(1)})" fill="#000000" />`
+              : `<use href="#${node.id}" />`;
           if (onDeskLayer) {
-            deskLitUseParts.push(`<use href="#${node.id}" />`);
+            deskLitUseParts.push(litSilhouette);
           } else {
-            backLitUseParts.push(`<use href="#${node.id}" />`);
+            backLitUseParts.push(litSilhouette);
           }
         }
 
