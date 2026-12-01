@@ -1477,24 +1477,24 @@
         <stop offset="100%" stop-color="#C8681C" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 어둠 마스크: 중앙 천장등 단일 통합 원뿔·물방울 빛 (상단 갓 양 끝에서 아래로 끊김 없이 자연스럽게 확산) -->
+      <!-- 어둠 마스크: 중앙 천장등 단일 통합 원뿔·물방울 빛 (중심부 어둠 0 완전 개방 + 자연 감쇠) -->
       <linearGradient id="${prefix}ceilingMaskConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.30"/>
-        <stop offset="5%" stop-color="#000000" stop-opacity="0.88"/>
-        <stop offset="22%" stop-color="#000000" stop-opacity="0.60"/>
-        <stop offset="48%" stop-color="#000000" stop-opacity="0.28"/>
-        <stop offset="74%" stop-color="#000000" stop-opacity="0.08"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.34"/>
+        <stop offset="6%" stop-color="#000000" stop-opacity="1"/>
+        <stop offset="24%" stop-color="#000000" stop-opacity="0.78"/>
+        <stop offset="50%" stop-color="#000000" stop-opacity="0.36"/>
+        <stop offset="76%" stop-color="#000000" stop-opacity="0.10"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </linearGradient>
 
-      <!-- 중앙 천장등 단일 통합 웜 앰버 빛줄기 (어둠 마스크와 1:1 동일 실루엣·감쇠 곡선) -->
+      <!-- 중앙 천장등 단일 통합 맑은 전구색(소프트 골드·앰버) 글로우 (screen 블렌딩 전용) -->
       <linearGradient id="${prefix}ceilingWarmConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#FFB864" stop-opacity="0.12"/>
-        <stop offset="5%" stop-color="#FFB45C" stop-opacity="0.28"/>
-        <stop offset="22%" stop-color="#E9913D" stop-opacity="0.165"/>
-        <stop offset="48%" stop-color="#C2722C" stop-opacity="0.07"/>
-        <stop offset="74%" stop-color="#9E5820" stop-opacity="0.018"/>
-        <stop offset="100%" stop-color="#96521C" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#FFD482" stop-opacity="0.09"/>
+        <stop offset="6%" stop-color="#FFCA6E" stop-opacity="0.20"/>
+        <stop offset="24%" stop-color="#FFB854" stop-opacity="0.12"/>
+        <stop offset="50%" stop-color="#F5A13E" stop-opacity="0.048"/>
+        <stop offset="76%" stop-color="#E69032" stop-opacity="0.012"/>
+        <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
       </linearGradient>
 
       <!-- 상점 조명 본체 타이트 마스킹 (어둠 막을 본체 위에서 완전히 걷어내어 선화·실루엣 칼같이 선명하게 유지) -->
@@ -1505,19 +1505,19 @@
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 상점 조명 어둠 마스크: 중앙 과투과(하얀 원) 없이 천장등과 동일한 부드러운 단일 방사형 감쇠 (부모 opacity 0.72로 중첩 상한 유지) -->
+      <!-- 상점 조명 어둠 마스크: 중심부 어둠 불투명도 0 완전 개방으로 동물·소품 본래 색감 선명하게 복원 -->
       <radialGradient id="${prefix}shopLampMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.95"/>
-        <stop offset="28%" stop-color="#000000" stop-opacity="0.78"/>
-        <stop offset="56%" stop-color="#000000" stop-opacity="0.40"/>
-        <stop offset="82%" stop-color="#000000" stop-opacity="0.10"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+        <stop offset="24%" stop-color="#000000" stop-opacity="0.94"/>
+        <stop offset="52%" stop-color="#000000" stop-opacity="0.54"/>
+        <stop offset="80%" stop-color="#000000" stop-opacity="0.14"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampDownMaskGrad" cx="50%" cy="44%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.96"/>
-        <stop offset="28%" stop-color="#000000" stop-opacity="0.80"/>
-        <stop offset="56%" stop-color="#000000" stop-opacity="0.42"/>
-        <stop offset="82%" stop-color="#000000" stop-opacity="0.11"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+        <stop offset="24%" stop-color="#000000" stop-opacity="0.94"/>
+        <stop offset="52%" stop-color="#000000" stop-opacity="0.56"/>
+        <stop offset="80%" stop-color="#000000" stop-opacity="0.15"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <!-- 어둠 속 동물 캐릭터 최소 시인성 보정용 초미세 로컬 마스크 (배경은 어둡게, 동물만 은은하게) -->
@@ -1526,20 +1526,20 @@
         <stop offset="54%" stop-color="#000000" stop-opacity="0.11"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
-      <!-- 상점 조명 확산 잔광: 중앙부터 외곽까지 경계 없이 부드럽게 이어지는 단일 웜 앰버 전구색 (천장등 톤과 통일) -->
+      <!-- 상점 조명 확산 잔광: 탁한 회갈색 기운 없는 맑고 따뜻한 전구색(소프트 골드·앰버, screen 블렌딩) -->
       <radialGradient id="${prefix}shopLampWarmOverlayGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#FFB054" stop-opacity="0.26"/>
-        <stop offset="24%" stop-color="#FFA84C" stop-opacity="0.24"/>
-        <stop offset="50%" stop-color="#E48B38" stop-opacity="0.15"/>
-        <stop offset="76%" stop-color="#B86B29" stop-opacity="0.055"/>
-        <stop offset="100%" stop-color="#96521C" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#FFD27D" stop-opacity="0.20"/>
+        <stop offset="26%" stop-color="#FFC05E" stop-opacity="0.16"/>
+        <stop offset="54%" stop-color="#F5A442" stop-opacity="0.085"/>
+        <stop offset="80%" stop-color="#E69032" stop-opacity="0.025"/>
+        <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampDownWarmGrad" cx="50%" cy="44%" r="48%">
-        <stop offset="0%" stop-color="#FFB054" stop-opacity="0.28"/>
-        <stop offset="24%" stop-color="#FFA84C" stop-opacity="0.25"/>
-        <stop offset="50%" stop-color="#E48B38" stop-opacity="0.16"/>
-        <stop offset="76%" stop-color="#B86B29" stop-opacity="0.06"/>
-        <stop offset="100%" stop-color="#96521C" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#FFD27D" stop-opacity="0.22"/>
+        <stop offset="26%" stop-color="#FFC05E" stop-opacity="0.17"/>
+        <stop offset="54%" stop-color="#F5A442" stop-opacity="0.09"/>
+        <stop offset="80%" stop-color="#E69032" stop-opacity="0.028"/>
+        <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
       </radialGradient>
 
       <radialGradient id="${prefix}windowMaskGrad" cx="50%" cy="50%" r="48%">
@@ -2942,7 +2942,7 @@
             <use href="#living-pets-occluder-group" filter="url(#indoorAlphaToWhite)" />
             <g id="darkness-mask-window" style="display:none;">
               <ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#windowMaskGrad)" />
-              <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />
+              <rect x="123" y="${WINDOW_TOP_Y + 1}" width="134" height="134" fill="#000000" />
             </g>
             <g id="darkness-mask-ceiling">
               <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
@@ -2979,12 +2979,18 @@
         <!-- ================= [창밖 풍경 레이어: 4각 창문 유리 안쪽에만 마스킹 (미착용 시 빈 창문)] ================= -->
         <g id="window-view-layer" clip-path="url(#main_windowGlassClip)" style="pointer-events:none;"></g>
 
-        <!-- ================= [상단 중앙: 단일 블랙 라인 4분할 격자 창문 & 연장된 창틀 선반 (상향 보정)] ================= -->
+        <!-- ================= [상단 중앙: 단일 블랙 라인 4분할 격자 창문 & 연장된 창틀 선반 (항상 선반 동물보다 뒤쪽 레이어)] ================= -->
         <g id="window-structure" style="pointer-events:none;">
           <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="miter" />
           <line x1="190" y1="${WINDOW_TOP_Y}" x2="190" y2="${WINDOW_SILL_Y}" stroke="#1F1E1D" stroke-width="1.5" />
           <line x1="122" y1="${WINDOW_MID_Y}" x2="258" y2="${WINDOW_MID_Y}" stroke="#1F1E1D" stroke-width="1.5" />
           <line x1="24" y1="${WINDOW_SILL_Y}" x2="356" y2="${WINDOW_SILL_Y}" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+        </g>
+
+        <!-- 어둠 모드 시 창유리 프레임 안쪽 가장자리 은은한 반사 하이라이트 (선반 위 동물 뒤쪽 레이어 고정) -->
+        <g id="window-indoor-rim-highlight" style="pointer-events:none; display:none;">
+          <rect x="123" y="${WINDOW_TOP_Y + 1}" width="134" height="134" fill="none" stroke="rgba(255, 206, 134, 0.28)" stroke-width="1.35" />
+          <line x1="123.5" y1="${WINDOW_TOP_Y + 1.5}" x2="256.5" y2="${WINDOW_TOP_Y + 1.5}" stroke="rgba(255, 224, 172, 0.36)" stroke-width="1.1" />
         </g>
 
         <!-- ================= [거실 우측 고정 원목 사다리: 1층 바닥 ↔ 2층 창틀 가로선 연결] ================= -->
@@ -3045,13 +3051,13 @@
         <g id="room-warm-glow-overlay" style="pointer-events:none;">
           <g mask="url(#exclude-window-glow-mask)">
             <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
-            <g id="ceiling-warm-cone-group" style="pointer-events:none;">
-              <!-- 단일 통합 원뿔·물방울형 웜 앰버 빛줄기 (어둠 마스크와 1:1 동일 실루엣) -->
+            <g id="ceiling-warm-cone-group" style="pointer-events:none; mix-blend-mode:screen;">
+              <!-- 단일 통합 원뿔·물방울형 맑은 전구색 빛줄기 (어둠 마스크와 1:1 동일 실루엣) -->
               <g class="lamp-ambient-breathe">
                 <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
               </g>
             </g>
-            <g id="dynamic-shop-lamp-glows" style="pointer-events:none;"></g>
+            <g id="dynamic-shop-lamp-glows" style="pointer-events:none; mix-blend-mode:screen;"></g>
           </g>
           <!-- 창문 영역 내부의 실내 동물·소품 픽셀에만 실내 조명 온기 합성 -->
           <g id="window-indoor-objects-glow-wrap" mask="url(#indoor-objects-alpha-mask)" clip-path="url(#main_windowGlassClip)" style="display:none;">
@@ -3062,12 +3068,6 @@
             </g>
             <g id="indoor-dynamic-shop-lamp-glows" style="mix-blend-mode:screen;"></g>
           </g>
-        </g>
-
-        <!-- 어둠 모드 시 창유리 프레임 안쪽 가장자리 1.5px 은은한 실내 불빛 반사 하이라이트 -->
-        <g id="window-indoor-rim-highlight" style="pointer-events:none; display:none;">
-          <rect x="123" y="${WINDOW_TOP_Y + 1}" width="134" height="134" fill="none" stroke="rgba(255, 206, 134, 0.34)" stroke-width="1.5" />
-          <line x1="123.5" y1="${WINDOW_TOP_Y + 1.5}" x2="256.5" y2="${WINDOW_TOP_Y + 1.5}" stroke="rgba(255, 224, 172, 0.42)" stroke-width="1.2" />
         </g>
 
         <!-- ================= [레이어 5: 중앙 기본 천장등 + 벽 스위치 + 동물 터치 하트/음표 이펙트] ================= -->
@@ -3539,7 +3539,7 @@
           el.setAttribute("rx", String(isGlow ? l.glowRx : l.maskRx));
           el.setAttribute("ry", String(isGlow ? l.glowRy : l.maskRy));
           el.setAttribute("fill", `url(#${isGlow ? l.warmGrad : l.maskGrad})`);
-          el.style.opacity = l.isLit ? (isGlow ? "0.90" : "0.96") : "0";
+          el.style.opacity = l.isLit ? (isGlow ? "0.92" : "1") : "0";
         });
       };
 
