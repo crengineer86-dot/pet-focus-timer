@@ -113,22 +113,29 @@
   // 동물별 이동/휴식 영역 4그룹 분류
   // 1) 바닥 전용 고정: 거북이 (사다리·창틀 선반·창문 위 절대 진입 금지)
   const FLOOR_ONLY_PETS = new Set(["little_turtle"]);
-  // 2) 지상 + 사다리↔창틀 선반 그룹: 강아지, 아기 오리(welsh_corgi), 토끼, 햄스터
+  // 2) 지상 + 사다리↔창틀 선반 그룹: 강아지, 아기 오리(welsh_corgi), 토끼, 햄스터, 사막여우(fennec_fox)
   const GROUND_LADDER_PETS = new Set([
     "living_room_dog",
     "welsh_corgi",
     "white_rabbit",
-    "hamster_friend"
+    "hamster_friend",
+    "fennec_fox"
   ]);
   // 3) 고양이 그룹: 바닥 + 사다리/창틀 선반 + 점프로 창문 중간 가로대·상단 프레임·캣타워
   const CLIMBER_PETS = new Set([
     "window_cat",
     "tuxedo_cat"
   ]);
-  // 4) 비행/고지대 그룹: 왕관앵무, 밤샘 아기 부엉이(hedgehog_friend) (횃대·벽면 나뭇가지·창문 상단/중간 프레임 위주)
+  // 4) 비행/고지대 그룹: 왕관앵무, 밤샘 아기 부엉이(hedgehog_friend), 알콩달콩 미니 앵무새 1쌍(lovebird_pair + lovebird_pair_mate)
   const FLYER_PETS = new Set([
     "cockatiel_bird",
-    "hedgehog_friend"
+    "hedgehog_friend",
+    "lovebird_pair",
+    "lovebird_pair_mate"
+  ]);
+  const MINI_FLYER_PETS = new Set([
+    "lovebird_pair",
+    "lovebird_pair_mate"
   ]);
   const ALL_LIVING_PETS = new Set([
     ...FLOOR_ONLY_PETS,
@@ -136,16 +143,17 @@
     ...CLIMBER_PETS,
     ...FLYER_PETS
   ]);
-  // 포근한 펫 코트(rattan_basket) 이용 가능 동물 6종 (비행 2종·거북이 제외)
+  // 포근한 펫 코트(rattan_basket) 이용 가능 동물 7종 (비행 제외·거북이 제외)
   const PET_COT_ELIGIBLE_PETS = new Set([
     "living_room_dog",
     "window_cat",
     "tuxedo_cat",
     "white_rabbit",
     "hamster_friend",
-    "welsh_corgi"
+    "welsh_corgi",
+    "fennec_fox"
   ]);
-  // 물그릇(ceramic_bowl)·티피 텐트(cozy_tent_house) 이용 가능 육지 동물 7종 (새 2종·금붕어 제외)
+  // 물그릇(ceramic_bowl)·티피 텐트(cozy_tent_house) 이용 가능 육지 동물 8종 (새·금붕어 제외)
   const GROUND_INTERACT_PETS = new Set([
     "living_room_dog",
     "window_cat",
@@ -153,7 +161,8 @@
     "white_rabbit",
     "hamster_friend",
     "welsh_corgi",
-    "little_turtle"
+    "little_turtle",
+    "fennec_fox"
   ]);
   // 원목 소품 데스크(wooden_tea_table) 상판 자석 스냅 대상 소품 (탁상 조명·소형 소품류, 대형 바닥 가구·벽걸이·동물 제외)
   const DESK_TOP_SURFACE_OFFSET = 26;
@@ -220,6 +229,12 @@
     "window_cat",
     "hamster_friend",
     "cockatiel_bird",
+    "lovebird_pair",
+    "lovebird_pair_mate",
+    "fennec_fox",
+    "lovebird_pair",
+    "lovebird_pair_mate",
+    "fennec_fox",
     "tuxedo_cat",
     "goldfish_bowl",
     "monstera_pot",
@@ -244,6 +259,9 @@
     window_cat: 0,
     hamster_friend: 1,
     cockatiel_bird: 1.5,
+    lovebird_pair: 1.2,
+    lovebird_pair_mate: 1.2,
+    fennec_fox: 0,
     tuxedo_cat: 0,
     welsh_corgi: 2,
     little_turtle: 0,
@@ -277,6 +295,9 @@
     little_turtle:       { top: 20, bottom: 5,  left: 25, right: 25 },
     hedgehog_friend:     { top: 32, bottom: 6,  left: 18, right: 18 },
     white_rabbit:        { top: 40, bottom: 5,  left: 21, right: 21 },
+    lovebird_pair:       { top: 24, bottom: 5,  left: 14, right: 14 },
+    lovebird_pair_mate:  { top: 24, bottom: 5,  left: 14, right: 14 },
+    fennec_fox:          { top: 42, bottom: 5,  left: 26, right: 26 },
     goldfish_bowl:       { top: 36, bottom: 4,  left: 23, right: 23 },
     monstera_pot:        { top: 68, bottom: 4,  left: 20, right: 20 },
     wall_clock:          { top: 21, bottom: 21, left: 21, right: 21 },
@@ -322,6 +343,9 @@
     hedgehog_friend: 1,
     white_rabbit: 1,
     hamster_friend: 1,
+    fennec_fox: 1,
+    lovebird_pair: 1,
+    lovebird_pair_mate: -1,
     window_cat: -1,
     tuxedo_cat: -1,
     cockatiel_bird: -1
@@ -377,7 +401,10 @@
     "tuxedo_cat",
     "window_cat",
     "hamster_friend",
-    "cockatiel_bird"
+    "cockatiel_bird",
+    "lovebird_pair",
+    "lovebird_pair_mate",
+    "fennec_fox"
   ];
 
   const DOG_QUOTES_IDLE = [
@@ -1733,6 +1760,10 @@
     welsh_corgi: 0.81,
     hamster_friend: 0.80,
     little_turtle: 0.94,
+    // 알콩달콩 미니 앵무새 1쌍: 햄스터 체급 초소형(0.78) / 포근한 사막여우: 토끼~강아지 사이 중·소중형(0.94)
+    lovebird_pair: 0.78,
+    lovebird_pair_mate: 0.78,
+    fennec_fox: 0.94,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
     starlight_garland: 0.78
   };
@@ -2047,6 +2078,97 @@
           </g>
           <g data-part="rabbit-zzz" style="display:none;">
             <text x="15" y="-28" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
+          </g>
+        `;
+
+      case "lovebird_pair":
+      case "lovebird_pair_mate": {
+        // 알콩달콩 미니 앵무새 1쌍 (A: 복숭아 코랄 / B: 연노랑 — 햄스터 체급 초소형, 바닥 그림자 없음)
+        const isYellow = itemId === "lovebird_pair_mate";
+        const bodyFill = isYellow ? "#FBE79C" : "#F6B7A2";
+        const bellyFill = isYellow ? "#FFFDF2" : "#FFF4E6";
+        const wingFill = isYellow ? "#F4D87B" : "#F1A086";
+        const tailFill = isYellow ? "#F2D272" : "#F29E84";
+        const beakFill = isYellow ? "#F0A554" : "#F2BD63";
+        const cheekFill = isYellow ? "#F2B39C" : "#F2967C";
+        return `
+          <g data-part="lovebird-visual">
+            <path data-part="lovebird-tail" d="M-7.5 -3.5 L-13.5 3.8 L-8.8 4.8 L-3.8 -0.8 Z" fill="${tailFill}" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M-7.5 -1 C-10.5 -8.5, -7.5 -19.5, 0 -20.5 C7 -20.5, 9.8 -11.5, 7.8 -2.8 C5.8 0, -4.8 0.8, -7.5 -1 Z" fill="${bodyFill}" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+            <path d="M-0.8 -16.8 C3.8 -16.8, 6.8 -10.8, 5.8 -3.8 C2.8 -1, -2 -1.8, -2 -7.8 C-2 -12.8, -2.8 -15.8, -0.8 -16.8 Z" fill="${bellyFill}" />
+            <path data-part="lovebird-wing" d="M-5.8 -11.5 C-0.8 -11.5, 1.2 -6.8, -0.8 -2 C-3.8 -1, -7.8 -3.8, -5.8 -11.5 Z" fill="${wingFill}" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+            <path d="M7.6 -13.5 C10.6 -13.5, 12.2 -11, 10.6 -9.2 C9.2 -8.6, 7.2 -9.6, 6.8 -11.2 Z" fill="${beakFill}" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
+            <g data-part="lovebird-eye-open">
+              <circle cx="3.2" cy="-13.2" r="1.4" fill="#1F1E1D" />
+              <circle cx="2.8" cy="-13.7" r="0.45" fill="#FFFFFF" />
+            </g>
+            <path data-part="lovebird-eye-closed" d="M1.6 -13 Q3.2 -14.8 4.8 -13" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" style="display:none;" />
+            <ellipse cx="4.6" cy="-10.2" rx="1.8" ry="1" fill="${cheekFill}" opacity="0.85" />
+            <path d="M-2.2 0 L-2.6 1.5 M-4 1.3 L-1.2 1.3" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M2.2 0 L2.6 1.5 M1.2 1.3 L4 1.3" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+          </g>
+          <g data-part="lovebird-zzz" style="display:none;">
+            <text x="6" y="-24" fill="#D97736" font-size="8.5" font-family="sans-serif" font-weight="700">z</text>
+          </g>
+        `;
+      }
+
+      case "fennec_fox":
+        // 포근한 사막여우: 큰 쫑긋 삼각형 귀 + 풍성한 샌드 베이지·크림 꼬리 + 휴식 시 꼬리 감싸기 포즈 (바닥 그림자 없음)
+        return `
+          <g data-part="fox-visual">
+            <!-- [A] 걷기 / 대기 / 놀기 포즈 -->
+            <g data-part="fox-pose-active">
+              <g data-part="fox-tail">
+                <path d="M-12 -8 C-25 -10, -30 -24, -20 -28 C-12 -30, -10 -18, -10 -12 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M-21 -27 C-25 -25, -26 -20, -22 -18 C-18 -17, -16 -22, -19 -26 Z" fill="#FFF8EC" />
+              </g>
+              <line data-part="fox-leg-bl" x1="-10" y1="-5" x2="-11" y2="0" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+              <line data-part="fox-leg-br" x1="-4" y1="-5" x2="-3" y2="0" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+              <line data-part="fox-leg-fl" x1="7" y1="-5" x2="6" y2="0" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+              <line data-part="fox-leg-fr" x1="12" y1="-5" x2="13" y2="0" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M-14 -6 C-15 -16, -4 -19, 8 -17 C15 -15, 17 -8, 15 -3 C13 0, -11 0, -14 -6 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <path d="M6 -14 C12 -14, 15 -9, 13 -3 C9 -2, 6 -6, 6 -14 Z" fill="#FFF8EC" />
+              <g data-part="fox-head" transform="translate(13, -18)">
+                <g data-part="fox-ears">
+                  <path d="M-4 -6 L-12 -24 L2 -10 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M-4 -8 L-9 -19 L0 -10 Z" fill="#FFF8EC" />
+                  <path d="M3 -8 L13 -24 L10 -5 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M4 -9 L10 -19 L8 -7 Z" fill="#FFF8EC" />
+                </g>
+                <path d="M-7 -2 C-8 -9, -1 -12, 6 -10 C11 -8, 13 -3, 14 0 C11 3, 5 5, -1 4 C-6 3, -7 1, -7 -2 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M4 -3 C9 -3, 12 -1, 13 0 C10 3, 5 4, 2 2 Z" fill="#FFF8EC" />
+                <g data-part="fox-eye-open">
+                  <circle cx="5.2" cy="-3.8" r="1.4" fill="#1F1E1D" />
+                  <circle cx="4.8" cy="-4.3" r="0.45" fill="#FFFFFF" />
+                </g>
+                <path data-part="fox-eye-happy" d="M3.5 -3.6 Q5.2 -5.4 6.9 -3.6" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
+                <circle cx="13.2" cy="-0.4" r="1.3" fill="#1F1E1D" />
+                <ellipse cx="4.5" cy="0.2" rx="2" ry="1.05" fill="#F2B8A2" opacity="0.82" />
+              </g>
+            </g>
+            <!-- [B] 휴식 / 수면 포즈: 풍성한 꼬리를 몸 앞으로 둥글게 감싸고 눈 감고 자기 -->
+            <g data-part="fox-pose-sleep" style="display:none;">
+              <path d="M-19 0 C-21 -12, -10 -19, 3 -18 C15 -17, 21 -9, 19 0 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 큰 귀 + 감은 눈 머리 -->
+              <g transform="translate(8, -14)">
+                <path d="M-4 -4 L-11 -21 L2 -8 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+                <path d="M-4 -6 L-8.5 -16.5 L0 -8 Z" fill="#FFF8EC" />
+                <path d="M3 -6 L12 -21 L9 -3 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+                <path d="M4 -7 L9.5 -16.5 L7.5 -5 Z" fill="#FFF8EC" />
+                <path d="M-7 0 C-8 -7, -1 -10, 6 -8 C11 -6, 12 -1, 11 3 C8 6, -4 6, -7 0 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M2 -1.2 Q4.2 0.8 6.4 -1.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+                <circle cx="10.2" cy="1.6" r="1.15" fill="#1F1E1D" />
+                <ellipse cx="4.2" cy="2.2" rx="1.8" ry="0.95" fill="#F2B8A2" opacity="0.82" />
+              </g>
+              <!-- 몸 앞을 포근하게 감싼 풍성한 꼬리 + 크림 꼬리 끝 -->
+              <path d="M-18 -2 C-16 -10, -4 -10, 7 -6 C13 -4, 14 0, 8 0 L-16 0 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M4 -6.8 C9 -5.5, 13 -3.2, 11 -0.5 L4 -0.5 C3 -2.5, 3 -5, 4 -6.8 Z" fill="#FFF8EC" />
+            </g>
+          </g>
+          <g data-part="fox-zzz" style="display:none;">
+            <text x="14" y="-34" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
+            <text x="20" y="-42" fill="#D97736" font-size="11" font-family="sans-serif" font-weight="700">Z</text>
           </g>
         `;
 
@@ -2547,6 +2669,9 @@
         little_turtle: this.createAnimalState(245, 392, -1, 12),
         hedgehog_friend: this.createAnimalState(224, WINDOW_TOP_Y - 1.5, -1, 34),
         white_rabbit: this.createAnimalState(278, 345, -1, 48),
+        lovebird_pair: this.createAnimalState(166, WINDOW_MID_Y - 1.2, 1, 38),
+        lovebird_pair_mate: this.createAnimalState(184, WINDOW_MID_Y - 1.2, -1, 38),
+        fennec_fox: this.createAnimalState(148, 342, 1, 52),
         goldfish_bowl: {
           x: 312,
           y: WINDOW_SILL_Y,
@@ -4359,7 +4484,11 @@
           e.stopPropagation();
 
           const itemId = el.getAttribute("data-item-id");
-          if (!itemId || !this.placedItems.has(itemId)) return;
+          const isPlacedNow =
+            itemId === "lovebird_pair_mate"
+              ? this.placedItems.has("lovebird_pair")
+              : this.placedItems.has(itemId);
+          if (!itemId || !isPlacedNow) return;
 
           try {
             el.setPointerCapture(e.pointerId);
@@ -4675,11 +4804,17 @@
 
         if (this.animals[id]) {
           const a = this.animals[id];
-          const isPlacedNow = this.placedItems.has(id);
+          const isPlacedNow =
+            id === "lovebird_pair_mate"
+              ? this.placedItems.has("lovebird_pair")
+              : this.placedItems.has(id);
           if (!isPlacedNow) {
             this.initializedAnimalPositions.delete(id);
           } else if (!this.initializedAnimalPositions.has(id)) {
             this.initializedAnimalPositions.add(id);
+            if (id === "lovebird_pair_mate") {
+              pos = { x: 184, y: WINDOW_MID_Y - 1.2 };
+            }
             a.x = pos.x;
             a.y = pos.y;
             if (a.targetX !== undefined) a.targetX = pos.x;
@@ -4752,8 +4887,15 @@
       ALL_PROP_IDS.forEach((id) => {
         const el = this.svg.querySelector(`#prop-${id}`);
         if (el) {
-          const isPlaced = this.placedItems.has(id);
+          // 알콩달콩 미니 앵무새 짝꿍(lovebird_pair_mate)은 lovebird_pair 배치 여부와 1:1 자동 연동
+          const isPlaced =
+            id === "lovebird_pair_mate"
+              ? this.placedItems.has("lovebird_pair")
+              : this.placedItems.has(id);
           el.style.display = isPlaced ? "block" : "none";
+          if (!isPlaced && (id === "lovebird_pair" || id === "lovebird_pair_mate") && this.animals[id]) {
+            this.leavePerch(this.animals[id]);
+          }
           if (isPlaced && appStorage && typeof appStorage.getPrimaryInstanceId === "function") {
             const primaryInstId = appStorage.getPrimaryInstanceId(id);
             if (primaryInstId) {
@@ -5652,6 +5794,36 @@
           break;
         }
 
+        case "lovebird_pair":
+        case "lovebird_pair_mate": {
+          const bird = this.animals[propId];
+          if (bird) {
+            bird.state = "react";
+            bird.reactTimer = 1.6;
+          }
+          audioEngine.playPetReactionSound("chirp");
+          this.spawnPetTouchEffect(el, "note");
+          this.showSmartSpeechBubble(
+            propId === "lovebird_pair_mate"
+              ? "짹짹♪ 연노랑 미니 앵무새가 반갑게 노래해요 🦜"
+              : "짹짹♪ 복숭아빛 미니 앵무새가 반갑게 지저귀어요 🦜",
+            el
+          );
+          break;
+        }
+
+        case "fennec_fox": {
+          const fox = this.animals.fennec_fox;
+          if (fox) {
+            fox.state = "react";
+            fox.reactTimer = 1.6;
+          }
+          audioEngine.playPetReactionSound("bark");
+          this.spawnPetTouchEffect(el, "heart");
+          this.showSmartSpeechBubble("쫑긋! 커다란 귀를 펄럭이며 반가워하는 사막여우 🦊", el);
+          break;
+        }
+
         case "ceramic_bowl": {
           const bowlKey = this.getPropKey(el, "ceramic_bowl");
           const bowl = this.getActiveWaterBowls().find((b) => b.key === bowlKey);
@@ -5986,6 +6158,48 @@
       });
     }
 
+    isMiniPerchBird(entity) {
+      return Boolean(
+        entity &&
+          (entity === this.animals.lovebird_pair ||
+            entity === this.animals.lovebird_pair_mate ||
+            entity.itemId === "lovebird_pair")
+      );
+    }
+
+    getPerchSlotGroups(birdsList) {
+      const groups = [];
+      let miniGroup = null;
+      birdsList.forEach((b) => {
+        if (!b) return;
+        if (this.isMiniPerchBird(b)) {
+          if (!miniGroup) {
+            miniGroup = { kind: "mini", birds: [b] };
+            groups.push(miniGroup);
+          } else if (miniGroup.birds.length < 2) {
+            miniGroup.birds.push(b);
+          }
+        } else {
+          groups.push({ kind: "big", birds: [b] });
+        }
+      });
+      return groups;
+    }
+
+    canJoinPerch(birdEntity, perchKey) {
+      if (!birdEntity || !perchKey) return false;
+      const existing = (this.perchOccupants.get(perchKey) || []).filter(
+        (b) => b && b !== birdEntity && b.assignedPerchKey === perchKey
+      );
+      const groups = this.getPerchSlotGroups(existing);
+      if (this.isMiniPerchBird(birdEntity)) {
+        const miniGrp = groups.find((g) => g.kind === "mini");
+        if (miniGrp) return miniGrp.birds.length < 2;
+        return groups.length < 2;
+      }
+      return groups.length < 2;
+    }
+
     syncPerchSlotLayout(perchKey) {
       if (!perchKey || !this.perchOccupants) return;
       const perch = this.getPerchInfoByKey(perchKey);
@@ -6007,47 +6221,56 @@
       }
 
       this.perchOccupants.set(perchKey, list);
+      const groups = this.getPerchSlotGroups(list);
 
-      if (list.length === 1) {
-        // 1마리만 남으면 횃대 정중앙으로 부드럽게 옮겨 앉아 균형 유지
-        const bird = list[0];
-        bird.perchTargetX = perch.centerX;
+      const assignBirdSlot = (bird, tx, faceDir) => {
+        bird.perchTargetX = tx;
         bird.perchTargetY = perch.barY;
-        bird.perchFaceDir = null;
-        if (bird.state !== "fly" && Math.abs(bird.x - perch.centerX) > 1.8) {
-          bird.targetX = perch.centerX;
+        bird.perchFaceDir = faceDir;
+        if (bird.state !== "fly" && Math.abs(bird.x - tx) > 1.5) {
+          bird.targetX = tx;
           bird.targetY = perch.barY;
-          bird.moveDir = perch.centerX >= bird.x ? 1 : -1;
+          bird.moveDir = tx >= bird.x ? 1 : -1;
           bird.nextActionAfterWalk = "perch_settle";
           bird.state = "walk";
+        }
+      };
+
+      // 1) 슬롯 그룹이 1개뿐일 때: 1마리면 정중앙, 미니 앵무새 2마리만 있으면 정중앙에 꼭 붙어 마주 보고 안착
+      if (groups.length === 1) {
+        const g0 = groups[0];
+        if (g0.kind === "mini" && g0.birds.length === 2) {
+          assignBirdSlot(g0.birds[0], perch.centerX - 6.8, 1);
+          assignBirdSlot(g0.birds[1], perch.centerX + 6.8, -1);
+        } else {
+          assignBirdSlot(g0.birds[0], perch.centerX, null);
         }
         return;
       }
 
-      // 2마리가 함께 앉을 때: 먼저 있던 새(b0)가 한쪽으로 쫑쫑 비켜주고, 새로 온 새(b1)가 반대편에 나란히 안착
-      const b0 = list[0];
-      const b1 = list[1];
+      // 2) 슬롯 그룹이 2개일 때 (큰 새 2마리 OR 큰 새 1마리 + 미니 앵무새 1~2마리 한쪽 슬롯 합석)
+      const g0 = groups[0];
+      const g1 = groups[1];
       const leftX = perch.centerX - perch.halfSpan;
       const rightX = perch.centerX + perch.halfSpan;
-      const b0GoesLeft = b0.x <= perch.centerX;
-      const slot0X = b0GoesLeft ? leftX : rightX;
-      const slot1X = b0GoesLeft ? rightX : leftX;
+      const g0GoesLeft = g0.birds[0].x <= perch.centerX;
+      const slot0X = g0GoesLeft ? leftX : rightX;
+      const slot1X = g0GoesLeft ? rightX : leftX;
 
-      b0.perchTargetX = slot0X;
-      b0.perchTargetY = perch.barY;
-      b0.perchFaceDir = slot1X >= slot0X ? 1 : -1;
+      const placeGroupAtSlot = (grp, slotX, otherSlotX) => {
+        const faceOther = otherSlotX >= slotX ? 1 : -1;
+        if (grp.kind === "mini" && grp.birds.length === 2) {
+          // 한쪽 슬롯(좌 또는 우 1칸) 안에서 미니 앵무새 2마리가 겹침 없이 옹기종기 합석
+          const nudge = slotX < perch.centerX ? -2.2 : 2.2;
+          assignBirdSlot(grp.birds[0], slotX + nudge - 5.6, 1);
+          assignBirdSlot(grp.birds[1], slotX + nudge + 5.6, -1);
+        } else {
+          assignBirdSlot(grp.birds[0], slotX, faceOther);
+        }
+      };
 
-      b1.perchTargetX = slot1X;
-      b1.perchTargetY = perch.barY;
-      b1.perchFaceDir = slot0X >= slot1X ? 1 : -1;
-
-      if (b0.state !== "fly" && Math.abs(b0.x - slot0X) > 1.5) {
-        b0.targetX = slot0X;
-        b0.targetY = perch.barY;
-        b0.moveDir = slot0X >= b0.x ? 1 : -1;
-        b0.nextActionAfterWalk = "perch_settle";
-        b0.state = "walk";
-      }
+      placeGroupAtSlot(g0, slot0X, slot1X);
+      placeGroupAtSlot(g1, slot1X, slot0X);
     }
 
     joinPerch(birdEntity, perchInfo) {
@@ -6055,11 +6278,11 @@
       if (birdEntity.assignedPerchKey && birdEntity.assignedPerchKey !== perchInfo.key) {
         this.leavePerch(birdEntity);
       }
+      if (!this.canJoinPerch(birdEntity, perchInfo.key)) return null;
+
       const existing = (this.perchOccupants.get(perchInfo.key) || []).filter(
         (b) => b && b !== birdEntity && b.assignedPerchKey === perchInfo.key
       );
-      if (existing.length >= 2) return null;
-
       existing.push(birdEntity);
       birdEntity.assignedPerchKey = perchInfo.key;
       this.perchOccupants.set(perchInfo.key, existing);
@@ -6560,13 +6783,10 @@
           const prevPerchKey = a.assignedPerchKey;
           this.leavePerch(a);
 
-          // 최대 2마리 미만으로 여유가 있는 횃대 후보 수집 (다른 횃대 또는 1마리 앉아있는 횃대 합류 가능)
+          // 슬롯 여유가 있는 횃대 후보 수집 (미니 앵무새는 같은 횃대 한쪽 슬롯에 2마리 합석 가능, 큰 새 2마리면 만석)
           const openPerches = activePerches.filter((p) => {
             if (p.key === prevPerchKey) return false;
-            const occ = (this.perchOccupants.get(p.key) || []).filter(
-              (b) => b && b.assignedPerchKey === p.key
-            );
-            return occ.length < 2;
+            return this.canJoinPerch(a, p.key);
           });
 
           if (openPerches.length > 0 && Math.random() < 0.72) {
@@ -6586,7 +6806,7 @@
             }
           }
 
-          // 창문 상단 프레임(WINDOW_TOP_Y)·중간 가로대(WINDOW_MID_Y) 등 높은 곳으로 비행
+          // 창문 상단·중간 프레임 (+ 미니 앵무새는 창틀 선반·바닥까지 자유롭게 왕래)
           const flySpots = [
             { x: 148, y: WINDOW_TOP_Y - birdFootOffset },
             { x: 190, y: WINDOW_TOP_Y - birdFootOffset },
@@ -6594,6 +6814,13 @@
             { x: 156, y: WINDOW_MID_Y - birdFootOffset },
             { x: 224, y: WINDOW_MID_Y - birdFootOffset }
           ];
+          if (MINI_FLYER_PETS.has(itemId)) {
+            flySpots.push(
+              { x: 105, y: WINDOW_SILL_Y - birdFootOffset },
+              { x: 205, y: WINDOW_SILL_Y - birdFootOffset },
+              { x: 120 + Math.random() * 140, y: 265 + Math.random() * 90 }
+            );
+          }
           const rawPick = flySpots[Math.floor(Math.random() * flySpots.length)];
           const clamped = this.clampPositionForItem(rawPick.x, rawPick.y, itemId);
           a.startX = a.x;
@@ -7239,11 +7466,18 @@
         "welsh_corgi",
         "little_turtle",
         "hedgehog_friend",
-        "white_rabbit"
+        "white_rabbit",
+        "lovebird_pair",
+        "lovebird_pair_mate",
+        "fennec_fox"
       ];
 
       movingPetIds.forEach((id) => {
-        if (!this.placedItems.has(id)) return;
+        const isPlaced =
+          id === "lovebird_pair_mate"
+            ? this.placedItems.has("lovebird_pair")
+            : this.placedItems.has(id);
+        if (!isPlaced) return;
         const el = this.svg.querySelector(`#prop-${id}`);
         if (!el) return;
         this.updateSingleCompanionPet(id, el, this.animals[id], dt, elapsedSec, isDraggingId === id);
@@ -7716,6 +7950,99 @@
         if (zzz) {
           zzz.style.display = a.state === "rest" ? "block" : "none";
           const floatY = Math.sin(elapsedSec * 2.2) * 2.5;
+          zzz.setAttribute("transform", `translate(0, ${floatY.toFixed(1)})`);
+        }
+        return;
+      }
+
+      // 2.5) 알콩달콩 미니 앵무새 한 쌍 (lovebird_pair & lovebird_pair_mate)
+      if (id === "lovebird_pair" || id === "lovebird_pair_mate") {
+        const visual = root.querySelector('[data-part="lovebird-visual"]');
+        const wing = root.querySelector('[data-part="lovebird-wing"]');
+        const eyeOpen = root.querySelector('[data-part="lovebird-eye-open"]');
+        const eyeClosed = root.querySelector('[data-part="lovebird-eye-closed"]');
+        const zzz = root.querySelector('[data-part="lovebird-zzz"]');
+
+        const flipX = a.moveDir >= 0 ? 1 : -1;
+        let hopY = 0;
+        let tiltDeg = 0;
+        if (a.state === "walk") {
+          hopY = -Math.abs(Math.sin(a.walkPhase * 1.9)) * 2.2;
+          tiltDeg = Math.sin(a.walkPhase * 1.9) * 3.5;
+        } else if (a.state === "play" || a.state === "react") {
+          tiltDeg = Math.sin(elapsedSec * 9 + seed) * 7;
+        }
+        if (visual) {
+          visual.setAttribute(
+            "transform",
+            `translate(0, ${hopY.toFixed(1)}) rotate(${tiltDeg.toFixed(1)} 0 -10) scale(${flipX}, ${breathSy.toFixed(3)})`
+          );
+        }
+        if (wing) {
+          const flap =
+            a.state === "fly"
+              ? Math.sin(elapsedSec * 28 + seed) * 28
+              : a.state === "react"
+                ? Math.sin(elapsedSec * 16 + seed) * 14
+                : 0;
+          wing.setAttribute("transform", `rotate(${flap.toFixed(1)} -4 -10)`);
+        }
+        const closeEye = a.state === "rest" || a.state === "react" || isBlink;
+        if (eyeOpen) eyeOpen.style.display = closeEye ? "none" : "block";
+        if (eyeClosed) eyeClosed.style.display = closeEye ? "block" : "none";
+        if (zzz) {
+          zzz.style.display = a.state === "rest" ? "block" : "none";
+          const floatY = Math.sin(elapsedSec * 2.3 + seed) * 2.2;
+          zzz.setAttribute("transform", `translate(0, ${floatY.toFixed(1)})`);
+        }
+        return;
+      }
+
+      // 2.6) 포근한 사막여우 (fennec_fox) — 경쾌한 네 다리 보행 + 큰 귀 쫑긋 + 꼬리 감싸기 수면 포즈
+      if (id === "fennec_fox") {
+        const visual = root.querySelector('[data-part="fox-visual"]');
+        const poseActive = root.querySelector('[data-part="fox-pose-active"]');
+        const poseSleep = root.querySelector('[data-part="fox-pose-sleep"]');
+        const tail = root.querySelector('[data-part="fox-tail"]');
+        const ears = root.querySelector('[data-part="fox-ears"]');
+        const eyeOpen = root.querySelector('[data-part="fox-eye-open"]');
+        const eyeHappy = root.querySelector('[data-part="fox-eye-happy"]');
+        const zzz = root.querySelector('[data-part="fox-zzz"]');
+
+        const isSleeping = a.state === "rest";
+        if (poseActive) poseActive.style.display = isSleeping ? "none" : "block";
+        if (poseSleep) poseSleep.style.display = isSleeping ? "block" : "none";
+
+        if (visual) {
+          visual.setAttribute("transform", `scale(${scaleX}, ${breathSy.toFixed(3)})`);
+        }
+
+        if (!isSleeping) {
+          const legSwing = a.state === "walk" ? Math.sin(a.walkPhase * 1.8) * 3.4 : 0;
+          root.querySelector('[data-part="fox-leg-bl"]')?.setAttribute("x2", (-11 + legSwing).toFixed(1));
+          root.querySelector('[data-part="fox-leg-br"]')?.setAttribute("x2", (-3 - legSwing).toFixed(1));
+          root.querySelector('[data-part="fox-leg-fl"]')?.setAttribute("x2", (6 - legSwing).toFixed(1));
+          root.querySelector('[data-part="fox-leg-fr"]')?.setAttribute("x2", (13 + legSwing).toFixed(1));
+
+          if (tail) {
+            const wag = Math.sin(elapsedSec * (a.state === "react" ? 14 : 4.5) + seed) * 5;
+            tail.setAttribute("transform", `rotate(${wag.toFixed(1)} -12 -10)`);
+          }
+          if (ears) {
+            const perk =
+              a.state === "react"
+                ? Math.sin(elapsedSec * 14) * 7
+                : Math.sin(elapsedSec * 2.2 + seed) * 2.5;
+            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} 0 -10)`);
+          }
+          const happyOrBlink = a.state === "react" || isBlink;
+          if (eyeOpen) eyeOpen.style.display = happyOrBlink ? "none" : "block";
+          if (eyeHappy) eyeHappy.style.display = happyOrBlink ? "block" : "none";
+        }
+
+        if (zzz) {
+          zzz.style.display = isSleeping ? "block" : "none";
+          const floatY = Math.sin(elapsedSec * 2.2 + seed) * 2.5;
           zzz.setAttribute("transform", `translate(0, ${floatY.toFixed(1)})`);
         }
         return;

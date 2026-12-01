@@ -449,6 +449,96 @@
         </svg>
       `
     },
+    {
+      id: "lovebird_pair",
+      name: "알콩달콩 미니 앵무새",
+      shortName: "미니 앵무새",
+      category: "pet",
+      categoryLabel: "🐾 동물",
+      zoneLabel: "반려동물",
+      price: 190,
+      boostPercent: 6,
+      defaultOwned: false,
+      defaultPlaced: false,
+      defaultPos: { x: 170, y: 92 },
+      badge: "인기",
+      description: "복숭아빛과 연노랑빛으로 쫑쫑거리는 앙증맞은 앵무새 한 쌍",
+      reactionQuote: "짹짹♪ 복숭아빛·연노랑 미니 앵무새 한 쌍이 알콩달콩 응원해요 🦜 (부스트 +6%)",
+      cardBg: "#FAF0E8",
+      svgThumb: `
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(50, 58)">
+            <line x1="-30" y1="0" x2="30" y2="0" stroke="#1F1E1D" stroke-width="1.9" stroke-linecap="round"/>
+            <!-- 왼쪽: 복숭아 코랄 미니 앵무새 (오른쪽을 바라봄) -->
+            <g transform="translate(-12, 0)">
+              <path d="M-8 -4 L-14 4 L-9 5 L-4 -1 Z" fill="#F29E84" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M-8 -1 C-11 -9, -8 -20, 0 -21 C7 -21, 10 -12, 8 -3 C6 0, -5 1, -8 -1 Z" fill="#F6B7A2" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M-1 -17 C4 -17, 7 -11, 6 -4 C3 -1, -2 -2, -2 -8 C-2 -13, -3 -16, -1 -17 Z" fill="#FFF4E6"/>
+              <path d="M-6 -12 C-1 -12, 1 -7, -1 -2 C-4 -1, -8 -4, -6 -12 Z" fill="#F1A086" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M8 -14 C11 -14, 12.5 -11.5, 11 -9.5 C9.5 -9, 7.5 -10, 7 -11.5 Z" fill="#F2BD63" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round"/>
+              <circle cx="3.2" cy="-13.5" r="1.45" fill="#1F1E1D"/>
+              <ellipse cx="4.8" cy="-10.5" rx="1.8" ry="1" fill="#F2967C" opacity="0.82"/>
+            </g>
+            <!-- 오른쪽: 연노랑 미니 앵무새 (왼쪽을 바라봄) -->
+            <g transform="translate(12, 0)">
+              <path d="M8 -4 L14 4 L9 5 L4 -1 Z" fill="#F2D272" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8 -1 C11 -9, 8 -20, 0 -21 C-7 -21, -10 -12, -8 -3 C-6 0, 5 1, 8 -1 Z" fill="#FBE79C" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M1 -17 C-4 -17, -7 -11, -6 -4 C-3 -1, 2 -2, 2 -8 C2 -13, 3 -16, 1 -17 Z" fill="#FFFDF2"/>
+              <path d="M6 -12 C1 -12, -1 -7, 1 -2 C4 -1, 8 -4, 6 -12 Z" fill="#F4D87B" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M-8 -14 C-11 -14, -12.5 -11.5, -11 -9.5 C-9.5 -9, -7.5 -10, -7 -11.5 Z" fill="#F0A554" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round"/>
+              <circle cx="-3.2" cy="-13.5" r="1.45" fill="#1F1E1D"/>
+              <ellipse cx="-4.8" cy="-10.5" rx="1.8" ry="1" fill="#F2B39C" opacity="0.85"/>
+            </g>
+          </g>
+        </svg>
+      `
+    },
+    {
+      id: "fennec_fox",
+      name: "포근한 사막여우",
+      shortName: "사막여우",
+      category: "pet",
+      categoryLabel: "🐾 동물",
+      zoneLabel: "반려동물",
+      price: 185,
+      boostPercent: 6,
+      defaultOwned: false,
+      defaultPlaced: false,
+      defaultPos: { x: 148, y: 342 },
+      badge: "신규",
+      description: "커다란 귀와 풍성한 꼬리가 매력적인 사막여우",
+      reactionQuote: "쫑긋! 커다란 귀로 집중 소리를 들으며 응원하는 사막여우 🦊 (부스트 +6%)",
+      cardBg: "#F7EFE2",
+      svgThumb: `
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(50, 60)">
+            <!-- 풍성한 샌드 베이지 + 크림 꼬리 -->
+            <path d="M-12 -8 C-25 -10, -30 -24, -20 -28 C-12 -30, -10 -18, -10 -12 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M-21 -27 C-25 -25, -26 -20, -22 -18 C-18 -17, -16 -22, -19 -26 Z" fill="#FFF8EC"/>
+            <!-- 네 다리 -->
+            <line x1="-10" y1="-4" x2="-11" y2="1" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round"/>
+            <line x1="-4" y1="-4" x2="-3" y2="1" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round"/>
+            <line x1="7" y1="-4" x2="6" y2="1" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round"/>
+            <line x1="12" y1="-4" x2="13" y2="1" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round"/>
+            <!-- 샌드 베이지 몸통 + 크림 가슴 -->
+            <path d="M-14 -6 C-15 -16, -4 -19, 8 -17 C15 -15, 17 -8, 15 -3 C13 0, -11 0, -14 -6 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M6 -14 C12 -14, 15 -9, 13 -3 C9 -2, 6 -6, 6 -14 Z" fill="#FFF8EC"/>
+            <!-- 큰 삼각형 귀 + 사막여우 머리 -->
+            <g transform="translate(13, -18)">
+              <path d="M-4 -6 L-12 -24 L2 -10 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M-4 -8 L-9 -19 L0 -10 Z" fill="#FFF8EC"/>
+              <path d="M3 -8 L13 -24 L10 -5 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M4 -9 L10 -19 L8 -7 Z" fill="#FFF8EC"/>
+              <path d="M-7 -2 C-8 -9, -1 -12, 6 -10 C11 -8, 13 -3, 14 0 C11 3, 5 5, -1 4 C-6 3, -7 1, -7 -2 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M4 -3 C9 -3, 12 -1, 13 0 C10 3, 5 4, 2 2 Z" fill="#FFF8EC"/>
+              <circle cx="5.2" cy="-3.8" r="1.45" fill="#1F1E1D"/>
+              <circle cx="13.2" cy="-0.4" r="1.35" fill="#1F1E1D"/>
+              <ellipse cx="4.5" cy="0.2" rx="2" ry="1.05" fill="#F2B8A2" opacity="0.8"/>
+            </g>
+          </g>
+        </svg>
+      `
+    },
 
     /* =========================================================================
        [2. 🧸 펫 용품 (pet_goods) — 총 10종 (기존 5종 + 신규 5종)]
