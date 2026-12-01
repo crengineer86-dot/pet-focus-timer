@@ -4724,14 +4724,14 @@ body.room-lights-off.ceiling-light-off #room-wall-switch .wall-switch-well {
   fill: #1C1815;
 }
 
-/* 어둠 모드 전용 UI 톤 다운 (눈부심 방지 · 차분한 웜 그레이/베이지 톤) */
+/* 어둠 모드 전용 UI 색감 통일 (상단 상태 문구·타이머를 하단 '집중모드' 버튼 웜 아이보리 #DCD8D0과 동일하게 정렬) */
 body.room-lights-off #screen-main .live-status-text {
-  color: #8C8378;
+  color: #DCD8D0;
 }
 
 body.room-lights-off #screen-main .live-status.is-quiet .live-red-dot {
-  background-color: #677265;
-  opacity: 0.72;
+  background-color: #DCD8D0;
+  opacity: 0.78;
 }
 
 body.room-lights-off #screen-main .line-icon-btn {
@@ -4743,7 +4743,7 @@ body.room-lights-off #screen-main .line-icon-btn:hover {
 }
 
 body.room-lights-off #screen-main .timer-digits {
-  color: #A69D91;
+  color: #DCD8D0;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
 }
 

@@ -41,6 +41,10 @@
     }
 
     isMuted() {
+      // 상단 '알림 · 방해금지' 3단계 설정 준수 (진동·무음 모드에서는 모든 동물 소리 차단)
+      if (PetFocus.feedbackEngine && PetFocus.feedbackEngine.getMode() !== "sound_vibrate") {
+        return true;
+      }
       const storage = PetFocus.storage;
       if (storage?.state?.settings?.dndEnabled === true) return true;
       if (PetFocus.audioEngine?.isSfxMuted === true) return true;
@@ -217,55 +221,50 @@
       return res;
     }
 
-    // 1) 강아지: 따뜻하고 둥근 저중역 공명 1~2회 "멍!"
+    // 1) 강아지: 로우패스로 모서리를 둥글게 다듬은 작고 포근한 "멍!" (자연스러운 짧은 하강 피치)
     synthDog(ctx, t0, p, d) {
-      const count = Math.random() < 0.45 ? 2 : 1;
-      const bus = this.createMasterBus(ctx, t0, count === 2 ? 0.36 * d : 0.2 * d);
-      for (let i = 0; i < count; i += 1) {
-        const s = t0 + i * 0.155 * d;
-        const dur = 0.135 * d;
-        const osc1 = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const lp = ctx.createBiquadFilter();
-        const g = ctx.createGain();
+      const bus = this.createMasterBus(ctx, t0, 0.22 * d);
+      const dur = 0.145 * d;
+      const oscMain = ctx.createOscillator();
+      const oscBody = ctx.createOscillator();
+      const lp = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+      const bodyMix = ctx.createGain();
 
-        osc1.type = "triangle";
-        osc2.type = "sawtooth";
-        const fBase = (i === 0 ? 215 : 235) * p;
-        osc1.frequency.setValueAtTime(fBase * 0.88, s);
-        osc1.frequency.exponentialRampToValueAtTime(fBase * 1.48, s + 0.032 * d);
-        osc1.frequency.exponentialRampToValueAtTime(fBase * 0.72, s + dur);
+      oscMain.type = "triangle";
+      oscBody.type = "sine";
+      const fBase = 310 * p;
+      oscMain.frequency.setValueAtTime(fBase * 1.12, t0);
+      oscMain.frequency.exponentialRampToValueAtTime(fBase * 1.24, t0 + 0.022 * d);
+      oscMain.frequency.exponentialRampToValueAtTime(fBase * 0.66, t0 + dur);
 
-        osc2.frequency.setValueAtTime(fBase * 0.88, s);
-        osc2.frequency.exponentialRampToValueAtTime(fBase * 1.48, s + 0.032 * d);
-        osc2.frequency.exponentialRampToValueAtTime(fBase * 0.72, s + dur);
+      oscBody.frequency.setValueAtTime(fBase * 0.56, t0);
+      oscBody.frequency.exponentialRampToValueAtTime(fBase * 0.62, t0 + 0.022 * d);
+      oscBody.frequency.exponentialRampToValueAtTime(fBase * 0.36, t0 + dur);
 
-        lp.type = "lowpass";
-        lp.frequency.setValueAtTime(520 * p, s);
-        lp.frequency.exponentialRampToValueAtTime(1080 * p, s + 0.035 * d);
-        lp.frequency.exponentialRampToValueAtTime(340 * p, s + dur);
-        lp.Q.setValueAtTime(2.4, s);
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(980 * p, t0);
+      lp.frequency.exponentialRampToValueAtTime(420 * p, t0 + dur);
+      lp.Q.setValueAtTime(1.15, t0);
 
-        const mix2 = ctx.createGain();
-        mix2.gain.setValueAtTime(0.28, s);
+      bodyMix.gain.setValueAtTime(0.45, t0);
 
-        g.gain.setValueAtTime(0.0001, s);
-        g.gain.linearRampToValueAtTime(0.75, s + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.68, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
-        osc1.connect(lp);
-        osc2.connect(mix2);
-        mix2.connect(lp);
-        lp.connect(g);
-        g.connect(bus);
+      oscMain.connect(lp);
+      oscBody.connect(bodyMix);
+      bodyMix.connect(lp);
+      lp.connect(g);
+      g.connect(bus);
 
-        osc1.start(s);
-        osc2.start(s);
-        osc1.stop(s + dur + 0.02);
-        osc2.stop(s + dur + 0.02);
+      oscMain.start(t0);
+      oscBody.start(t0);
+      oscMain.stop(t0 + dur + 0.02);
+      oscBody.stop(t0 + dur + 0.02);
 
-        this.addNoiseBurst(ctx, bus, s, 0.055 * d, 780 * p, 1.8, 0.16);
-      }
+      this.addNoiseBurst(ctx, bus, t0, 0.042 * d, 840 * p, 1.4, 0.085);
     }
 
     // 2 & 3) 하얀 고양이(1.0) · 까만 고양이(0.80): 듀얼 포먼트 밴드패스 스윕 "야옹~"
@@ -334,29 +333,50 @@
       this.addNoiseBurst(ctx, bus, t0 + 0.02, dur * 0.7, 1550 * toneScale * p, 2.6, 0.08);
     }
 
-    // 4) 토끼: 부드러운 노이즈 2회 "킁킁" + 작은 깡총 "퐁!"
+    // 4) 토끼: 경쾌하고 몽글몽글한 "뿅 / 깡총" 부드러운 상향 피치 글라이드 단음
     synthRabbit(ctx, t0, p, d) {
-      const bus = this.createMasterBus(ctx, t0, 0.34 * d);
-      this.addNoiseBurst(ctx, bus, t0, 0.055 * d, 1650 * p, 2.4, 0.22);
-      this.addNoiseBurst(ctx, bus, t0 + 0.075 * d, 0.055 * d, 1820 * p, 2.6, 0.24);
+      const dur = 0.155 * d;
+      const bus = this.createMasterBus(ctx, t0, dur + 0.04);
 
-      const hopT = t0 + 0.165 * d;
-      const hopDur = 0.11 * d;
-      const osc = ctx.createOscillator();
+      const oscSine = ctx.createOscillator();
+      const oscTri = ctx.createOscillator();
+      const lp = ctx.createBiquadFilter();
+      const triMix = ctx.createGain();
       const g = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(245 * p, hopT);
-      osc.frequency.exponentialRampToValueAtTime(460 * p, hopT + 0.045 * d);
-      osc.frequency.exponentialRampToValueAtTime(340 * p, hopT + hopDur);
 
-      g.gain.setValueAtTime(0.0001, hopT);
-      g.gain.linearRampToValueAtTime(0.45, hopT + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, hopT + hopDur);
+      oscSine.type = "sine";
+      oscTri.type = "triangle";
 
-      osc.connect(g);
+      const fStart = 320 * p;
+      const fPeak = 640 * p;
+      oscSine.frequency.setValueAtTime(fStart, t0);
+      oscSine.frequency.exponentialRampToValueAtTime(fPeak, t0 + 0.088 * d);
+      oscSine.frequency.exponentialRampToValueAtTime(fPeak * 0.94, t0 + dur);
+
+      oscTri.frequency.setValueAtTime(fStart, t0);
+      oscTri.frequency.exponentialRampToValueAtTime(fPeak, t0 + 0.088 * d);
+      oscTri.frequency.exponentialRampToValueAtTime(fPeak * 0.94, t0 + dur);
+
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(2200, t0);
+      lp.Q.setValueAtTime(0.7, t0);
+
+      triMix.gain.setValueAtTime(0.24, t0);
+
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.58, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      oscSine.connect(lp);
+      oscTri.connect(triMix);
+      triMix.connect(lp);
+      lp.connect(g);
       g.connect(bus);
-      osc.start(hopT);
-      osc.stop(hopT + hopDur + 0.02);
+
+      oscSine.start(t0);
+      oscTri.start(t0);
+      oscSine.stop(t0 + dur + 0.02);
+      oscTri.stop(t0 + dur + 0.02);
     }
 
     // 5) 햄스터: 앙증맞은 고음 2연타 "찍찍" (귀 아프지 않게 로우패스·볼륨 억제)

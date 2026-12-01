@@ -12,7 +12,9 @@
   const VALID_MODES = new Set(["sound_vibrate", "vibrate_only", "silent"]);
 
   const VIBRATE_PATTERNS = {
-    light_on: 12,
+    wall_switch_on: 12,
+    wall_switch_off: 10,
+    light_on: 10,
     light_off: 10,
     timer_adjust: 10,
     timer_start: [15, 40, 20],
@@ -200,21 +202,21 @@
     }
 
     /**
-     * 아날로그 스위치용 부드러운 짧은 목재/플라스틱 마찰 틱 노이즈
+     * 아날로그 스위치용 짧은 마찰·클릭 트랜지언트 노이즈
      */
-    playSwitchClickNoise(ctx, { centerFreq = 1650, peakGain = 0.032, duration = 0.022 }) {
-      const now = ctx.currentTime;
+    playSwitchClickNoise(ctx, { startOffset = 0, centerFreq = 1650, q = 1.6, peakGain = 0.032, duration = 0.022 }) {
+      const now = ctx.currentTime + startOffset;
       const src = ctx.createBufferSource();
       src.buffer = this.getNoiseBuffer(ctx);
 
       const bp = ctx.createBiquadFilter();
       bp.type = "bandpass";
       bp.frequency.setValueAtTime(centerFreq, now);
-      bp.Q.setValueAtTime(1.6, now);
+      bp.Q.setValueAtTime(q, now);
 
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peakGain, now + 0.005);
+      gain.gain.linearRampToValueAtTime(peakGain, now + 0.0025);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       src.connect(bp);
@@ -231,32 +233,84 @@
 
       try {
         switch (eventType) {
-          case "light_on": {
-            // 부드러운 아날로그 스위치 '똑' (살짝 경쾌한 ON 피치)
-            this.playSwitchClickNoise(ctx, { centerFreq: 1950, peakGain: 0.028, duration: 0.02 });
+          case "wall_switch_on": {
+            // 거실 벽 스위치 전용: 선명하고 경쾌한 기계식 '딸깍' 클릭음 (ON)
+            this.playSwitchClickNoise(ctx, { startOffset: 0, centerFreq: 3800, q: 1.4, peakGain: 0.045, duration: 0.011 });
+            this.playSwitchClickNoise(ctx, { startOffset: 0.012, centerFreq: 4300, q: 1.2, peakGain: 0.058, duration: 0.014 });
             this.playSoftTone(ctx, {
-              freqStart: 540,
-              freqEnd: 390,
-              duration: 0.055,
-              peakGain: 0.055,
-              attack: 0.005,
+              startOffset: 0.011,
+              freqStart: 2250,
+              freqEnd: 1280,
+              duration: 0.028,
+              peakGain: 0.048,
+              attack: 0.0025,
               type: "triangle",
-              filterFreq: 2200
+              filterFreq: 4600
+            });
+            return true;
+          }
+
+          case "wall_switch_off": {
+            // 거실 벽 스위치 전용: 선명하고 경쾌한 기계식 '딸깍' 클릭음 (OFF, 미세하게 차분한 공명)
+            this.playSwitchClickNoise(ctx, { startOffset: 0, centerFreq: 3400, q: 1.4, peakGain: 0.042, duration: 0.011 });
+            this.playSwitchClickNoise(ctx, { startOffset: 0.012, centerFreq: 3850, q: 1.2, peakGain: 0.052, duration: 0.014 });
+            this.playSoftTone(ctx, {
+              startOffset: 0.011,
+              freqStart: 1850,
+              freqEnd: 1020,
+              duration: 0.03,
+              peakGain: 0.045,
+              attack: 0.0025,
+              type: "triangle",
+              filterFreq: 4200
+            });
+            return true;
+          }
+
+          case "light_on": {
+            // 천장등 및 상점 조명 전체 공통: 차분하고 고급스러운 맑은 램프 점등 톤
+            this.playSoftTone(ctx, {
+              startOffset: 0,
+              freqStart: 783.99,
+              freqEnd: 880.0,
+              duration: 0.165,
+              peakGain: 0.052,
+              attack: 0.008,
+              type: "sine",
+              filterFreq: 3400
+            });
+            this.playSoftTone(ctx, {
+              startOffset: 0.012,
+              freqStart: 1318.5,
+              duration: 0.13,
+              peakGain: 0.018,
+              attack: 0.008,
+              type: "sine",
+              filterFreq: 3600
             });
             return true;
           }
 
           case "light_off": {
-            // 부드러운 아날로그 스위치 '딱' (살짝 낮고 차분한 OFF 피치)
-            this.playSwitchClickNoise(ctx, { centerFreq: 1380, peakGain: 0.026, duration: 0.022 });
+            // 천장등 및 상점 조명 전체 공통: 은은하고 정갈하게 닫히는 램프 소등 톤
             this.playSoftTone(ctx, {
-              freqStart: 390,
-              freqEnd: 265,
-              duration: 0.06,
-              peakGain: 0.052,
-              attack: 0.005,
-              type: "triangle",
-              filterFreq: 1800
+              startOffset: 0,
+              freqStart: 698.46,
+              freqEnd: 587.33,
+              duration: 0.15,
+              peakGain: 0.046,
+              attack: 0.008,
+              type: "sine",
+              filterFreq: 3000
+            });
+            this.playSoftTone(ctx, {
+              startOffset: 0.01,
+              freqStart: 1046.5,
+              duration: 0.11,
+              peakGain: 0.014,
+              attack: 0.008,
+              type: "sine",
+              filterFreq: 3200
             });
             return true;
           }

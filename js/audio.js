@@ -1002,10 +1002,18 @@
     }
 
     playPetReactionSound(type = "bark") {
+      // 상단 '알림 · 방해금지' 3단계 모드 준수 (진동·무음 모드에서는 소리 완전 차단)
+      if (PetFocus.feedbackEngine && PetFocus.feedbackEngine.getMode() !== "sound_vibrate") {
+        this.lastReactionSound = { type, played: false, reason: "mode_muted", timestamp: Date.now() };
+        return false;
+      }
       this.ensureContext();
-      if (!this.ctx) return;
+      if (!this.ctx) return false;
+      if (this.ctx.state === "suspended" && typeof this.ctx.resume === "function") {
+        this.ctx.resume().catch(() => {});
+      }
 
-      const now = this.ctx.currentTime;
+      const now = this.ctx.currentTime + 0.005;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
 
@@ -1014,23 +1022,27 @@
         osc.frequency.setValueAtTime(520, now);
         osc.frequency.exponentialRampToValueAtTime(680, now + 0.12);
         osc.frequency.exponentialRampToValueAtTime(460, now + 0.32);
-        gain.gain.setValueAtTime(0.06, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.35);
+        osc.stop(now + 0.36);
       } else {
         osc.type = "triangle";
         osc.frequency.setValueAtTime(340, now);
         osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
-        gain.gain.setValueAtTime(0.07, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.07, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.15);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.16);
+        osc.stop(now + 0.17);
       }
+      this.lastReactionSound = { type, played: true, timestamp: Date.now() };
+      return true;
     }
 
     playChime() {

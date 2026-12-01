@@ -1616,7 +1616,9 @@
       )
       .join("");
     return `
-      <g id="fixed-wooden-ladder" style="pointer-events:none;">
+      <g id="fixed-wooden-ladder" role="button" tabindex="0" aria-label="원목 사다리" style="cursor:pointer; pointer-events:auto; touch-action:none; outline:none; -webkit-tap-highlight-color:transparent;">
+        <!-- 터치 편의를 위한 투명 히트 영역 -->
+        <rect x="${xL - 5}" y="${topFlushY - 2}" width="${xR - xL + 10}" height="${LADDER_BOTTOM_Y - topFlushY + 4}" fill="transparent" />
         <!-- 선반 라인 바로 아래 깔끔하게 맞물리는 상단 마감 바 -->
         <rect class="ladder-rung" x="${xL - 1.5}" y="${topFlushY}" width="${xR - xL + 3}" height="2.8" rx="0.8" fill="#D8C3A5" stroke="#1F1E1D" stroke-width="1.3" />
         <!-- 가로 발판 5단 -->
@@ -3362,7 +3364,7 @@
     toggleRoomLights(opts = {}) {
       this.setRoomLights(!this.roomLightsOn, opts);
       if (!opts || !opts.silent) {
-        PetFocus.playFeedback?.(this.roomLightsOn ? "light_on" : "light_off");
+        PetFocus.playFeedback?.(this.roomLightsOn ? "wall_switch_on" : "wall_switch_off");
       }
       return this.roomLightsOn;
     }
@@ -3621,6 +3623,40 @@
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             this.toggleCeilingLight();
+          }
+        });
+      }
+
+      // 3) 고정 원목 사다리: 탭 시 일반 소품 공통 효과음(캣타워 소리) + 말풍선 반응
+      const ladderEl = this.svg?.querySelector("#fixed-wooden-ladder");
+      if (ladderEl && ladderEl.dataset.bound !== "true") {
+        ladderEl.dataset.bound = "true";
+        let ladderDown = false;
+        const triggerLadderTap = () => {
+          audioEngine.playPetReactionSound("meow");
+          this.showSmartSpeechBubble("원목 사다리를 타고 2층 창틀로 오르내려요 🪜", ladderEl);
+        };
+        ladderEl.addEventListener("pointerdown", (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.stopPropagation();
+          ladderDown = true;
+        });
+        ladderEl.addEventListener("pointerup", (e) => {
+          if (!ladderDown) return;
+          ladderDown = false;
+          e.stopPropagation();
+          triggerLadderTap();
+          try {
+            ladderEl.blur();
+          } catch (_) {}
+        });
+        ladderEl.addEventListener("pointercancel", () => {
+          ladderDown = false;
+        });
+        ladderEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerLadderTap();
           }
         });
       }
@@ -5258,7 +5294,7 @@
             e.clientY - this.dragState.startClientY
           );
 
-          if (!this.dragState.isDragging && distPx >= 4) {
+          if (!this.dragState.isDragging && distPx >= 7) {
             this.dragState.isDragging = true;
             el.classList.add("is-dragging");
             this.hideSpeechBubble();
@@ -6095,7 +6131,7 @@
           e.clientY - this.dragState.startClientY
         );
 
-        if (!this.dragState.isDragging && distPx >= 4) {
+        if (!this.dragState.isDragging && distPx >= 7) {
           this.dragState.isDragging = true;
           el.classList.add("is-dragging");
           this.hideSpeechBubble();
@@ -6471,7 +6507,7 @@
         case "yarn_ball": {
           if (propId === "tennis_ball") this.ballBounce = 1.0;
           this.kickToyElement(el, propId);
-          audioEngine.playPetReactionSound("bark");
+          audioEngine.playPetReactionSound("meow");
           this.showSmartSpeechBubble(
             item?.reactionQuote ||
               (propId === "yarn_ball"
@@ -6524,7 +6560,7 @@
 
         case "wooden_bird_perch":
         case "wall_wood_branch": {
-          audioEngine.playPetReactionSound("bark");
+          audioEngine.playPetReactionSound("meow");
           const isBranch = propId === "wall_wood_branch";
           // 클릭한 횃대/나뭇가지 인스턴스를 찾아 동적 슬롯 시스템(joinPerch)으로 초대 (기존 새 겹침 방지!)
           if (this.placedItems.has("cockatiel_bird")) {
@@ -6604,7 +6640,7 @@
         }
 
         case "beige_cushion": {
-          audioEngine.playPetReactionSound("bark");
+          audioEngine.playPetReactionSound("meow");
           const cushionPos = this.getCurrentItemPosition("beige_cushion");
           // 배치된 지상 동물 중 한 마리가 방석 위로 걸어와 낮잠을 자도록 유도
           if (this.placedItems.has("living_room_dog") && Math.random() < 0.5) {
@@ -6675,6 +6711,7 @@
         }
 
         case "ceramic_bowl": {
+          audioEngine.playPetReactionSound("meow");
           const bowlKey = this.getPropKey(el, "ceramic_bowl");
           const bowl = this.getActiveWaterBowls().find((b) => b.key === bowlKey);
           if (bowl && this.bowlOccupants.get(bowlKey)) {
@@ -6688,6 +6725,7 @@
         }
 
         case "cozy_tent_house": {
+          audioEngine.playPetReactionSound("meow");
           const tentKey = this.getPropKey(el, "cozy_tent_house");
           const tent = this.getActiveTeepeeTents().find((t) => t.key === tentKey);
           if (tent && this.tentOccupants.get(tentKey)) {
@@ -6701,6 +6739,7 @@
         }
 
         case "rattan_basket": {
+          audioEngine.playPetReactionSound("meow");
           // 포근한 펫 코트: 비어 있으면 바닥의 가장 가까운 동물 1마리를 초대해 휴식·수면, 이미 점유 중이면 꿀잠 안내
           if (this.cotOccupantKey && this.placedItems.has(this.cotOccupantKey)) {
             this.showSmartSpeechBubble("펫 코트에서 새근새근 꿀잠 자는 중이에요 🛏️", el);
@@ -6720,14 +6759,14 @@
 
         case "yellow_duck_toy": {
           this.duckSqueakTimer = 0.9;
-          audioEngine.playPetReactionSound("bark");
+          audioEngine.playPetReactionSound("meow");
           this.showSmartSpeechBubble("폭신폭신~ 포근한 미니 곰돌이 애착 인형 🧸", el);
           break;
         }
 
         case "hamster_wheel": {
           this.wheelSpinTimer = 3.2;
-          audioEngine.playPetReactionSound("bark");
+          audioEngine.playPetReactionSound("meow");
           // 거실에 햄스터도 함께 배치되어 있으면 클릭 시 햄스터가 쳇바퀴로 쪼르르 달려와 탑승!
           if (this.placedItems.has("hamster_friend")) {
             const wheelPos = this.getCurrentItemPosition("hamster_wheel");
@@ -6757,20 +6796,20 @@
 
         case "vintage_turntable": {
           this.turntablePlayTimer = 3.2;
-          audioEngine.playPetReactionSound("bark");
+          audioEngine.playPetReactionSound("meow");
           this.showSmartSpeechBubble("LP 턴테이블에서 잔잔한 멜로디가 흘러나와요 🎵 (부스트 +5%)", el);
           break;
         }
 
         case "sparkle_snow_globe": {
           this.snowGlobeShakeTimer = 2.4;
-          audioEngine.playPetReactionSound("bark");
+          audioEngine.playPetReactionSound("meow");
           this.showSmartSpeechBubble("스노우볼 속에서 하얀 눈송이가 반짝이며 흩날려요 ❄️ (부스트 +3%)", el);
           break;
         }
 
         default: {
-          audioEngine.playPetReactionSound("bark");
+          audioEngine.playPetReactionSound("meow");
           this.showSmartSpeechBubble(
             item?.reactionQuote ||
               `${item?.name || "소품"} (✨ 부스트 +${item?.boostPercent || 2}%)`,
