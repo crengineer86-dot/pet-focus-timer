@@ -9432,7 +9432,74 @@
     `;
   }
 
+  /**
+   * 상점·보관함·모달 카드용 단일 소스(Single Source of Truth) 정지 프리뷰 SVG 렌더러
+   * 거실 캔버스의 getRawItemLocalSVGMarkup() / getDuplicateDogMarkup()을 그대로 재사용해
+   * 거실 캐릭터 디자인이 바뀔 때 상점 썸네일도 100% 자동으로 동기화됩니다.
+   */
+  const SHOP_THUMB_LAYOUT = {
+    // 🐾 동물 12종 전체 (거실 최신 SVG와 100% 동기화, 바닥 그림자 없음)
+    living_room_dog:  { cx: 48, cy: 46, scale: 1.06 },
+    window_cat:       { cx: 48, cy: 52, scale: 1.02 },
+    tuxedo_cat:       { cx: 48, cy: 52, scale: 1.02 },
+    hamster_friend:   { cx: 50, cy: 56, scale: 1.48 },
+    cockatiel_bird:   { cx: 49, cy: 53, scale: 1.02 },
+    welsh_corgi:      { cx: 48, cy: 57, scale: 1.24 },
+    little_turtle:    { cx: 50, cy: 51, scale: 1.25 },
+    hedgehog_friend:  { cx: 50, cy: 57, scale: 1.38 },
+    white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
+    goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
+    lovebird_pair:    { cx: 50, cy: 55, scale: 1.18 },
+    fennec_fox:       { cx: 51, cy: 63, scale: 1.12 },
+    // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
+    rattan_basket:    { cx: 50, cy: 54, scale: 1.12 },
+    wooden_tea_table: { cx: 50, cy: 56, scale: 0.86 },
+    tulip_glass_vase: { cx: 50, cy: 42, scale: 1.08 },
+    yellow_duck_toy:  { cx: 50, cy: 59, scale: 1.36 },
+    cozy_tent_house:  { cx: 50, cy: 67, scale: 0.96 }
+  };
+
+  function renderItemThumbSVG(itemId) {
+    const layout = SHOP_THUMB_LAYOUT[itemId];
+    if (!layout) return null;
+
+    let rawMarkup = "";
+    if (itemId === "living_room_dog") {
+      rawMarkup = LivingRoomScene.prototype.getDuplicateDogMarkup();
+    } else if (itemId === "lovebird_pair") {
+      const coral = getRawItemLocalSVGMarkup("lovebird_pair", false, false);
+      const yellow = getRawItemLocalSVGMarkup("lovebird_pair_mate", false, false);
+      rawMarkup = `
+        <line x1="-26" y1="1.2" x2="26" y2="1.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+        <g transform="translate(-11.5, 0)">${coral}</g>
+        <g transform="translate(11.5, 0) scale(-1, 1)">${yellow}</g>
+      `;
+    } else {
+      rawMarkup = getRawItemLocalSVGMarkup(itemId, false, false);
+    }
+    if (!rawMarkup) return null;
+
+    // 상점 썸네일 축소·확대 시 크로키 외곽선 두께가 카드 간 균일하게 보이도록 역보정
+    const s = layout.scale || 1;
+    const normalized =
+      Math.abs(s - 1) > 0.02
+        ? rawMarkup.replace(
+            /stroke-width="([0-9.]+)"/g,
+            (_, w) => `stroke-width="${(parseFloat(w) / s).toFixed(2)}"`
+          )
+        : rawMarkup;
+
+    return `
+      <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(${layout.cx}, ${layout.cy}) scale(${s})">
+          ${normalized}
+        </g>
+      </svg>
+    `;
+  }
+
   PetFocus.LivingRoomScene = LivingRoomScene;
   PetFocus.renderShopMiniPreviewSVG = renderShopMiniPreviewSVG;
   PetFocus.renderPolaroidSceneSVG = renderPolaroidSceneSVG;
+  PetFocus.renderItemThumbSVG = renderItemThumbSVG;
 })(window);

@@ -1428,7 +1428,7 @@
             <div class="mini-placed-row-item" data-mini-placed-id="${item.id}" data-instance-id="${inst.instanceId}">
               <div class="mini-placed-row-left">
                 <span class="mini-placed-row-thumb">
-                  ${item.svgThumb}
+                  ${(PetFocus.renderItemThumbSVG && PetFocus.renderItemThumbSVG(item.id)) || item.svgThumb}
                 </span>
                 <span class="mini-placed-row-name" title="${item.name}">${displayName}</span>
               </div>
@@ -1561,7 +1561,7 @@
                 ${topRightBadge}
               </div>
               <div class="shop-thumb-box" style="background-color:${item.cardBg};" data-action="${cardAction}" data-id="${item.id}">
-                ${item.svgThumb}
+                ${(PetFocus.renderItemThumbSVG && PetFocus.renderItemThumbSVG(item.id)) || item.svgThumb}
               </div>
               <h3 class="shop-item-name">${item.name}</h3>
               <p class="shop-item-desc">${item.description}</p>
@@ -1599,7 +1599,8 @@
 
       if (this.purchaseModalThumbEl) {
         this.purchaseModalThumbEl.style.backgroundColor = item.cardBg;
-        this.purchaseModalThumbEl.innerHTML = item.svgThumb;
+        this.purchaseModalThumbEl.innerHTML =
+          (PetFocus.renderItemThumbSVG && PetFocus.renderItemThumbSVG(item.id)) || item.svgThumb;
       }
       if (this.purchaseModalCatEl) {
         this.purchaseModalCatEl.textContent = item.boostPercent
@@ -1791,7 +1792,7 @@
           const labelName = countByItem[inst.itemId] > 1 ? `${item.shortName} #${idxNum}` : item.shortName;
           cardsHtml.push(`
             <div class="slot-mini-card" data-instance-id="${inst.instanceId}">
-              <div class="slot-mini-thumb">${item.svgThumb}</div>
+              <div class="slot-mini-thumb">${(PetFocus.renderItemThumbSVG && PetFocus.renderItemThumbSVG(item.id)) || item.svgThumb}</div>
               <span class="slot-mini-name">${labelName}</span>
               <button type="button" class="slot-recall-btn" data-recall-instance="${inst.instanceId}" data-recall-item="${item.id}">회수</button>
             </div>
@@ -1865,7 +1866,7 @@
                 <span class="inv-tile-boost-text">✨ +${item.boostPercent || 0}%</span>
               </div>
               <div class="inv-tile-thumb" style="background-color:${item.cardBg || "#F7F2E9"};">
-                ${item.svgThumb}
+                ${(PetFocus.renderItemThumbSVG && PetFocus.renderItemThumbSVG(item.id)) || item.svgThumb}
               </div>
               <span class="inv-tile-name">${item.shortName || item.name}</span>
             </button>
@@ -2023,7 +2024,8 @@
 
       if (this.itemManageThumbEl) {
         this.itemManageThumbEl.style.backgroundColor = item.cardBg || "#F4EFE7";
-        this.itemManageThumbEl.innerHTML = item.svgThumb;
+        this.itemManageThumbEl.innerHTML =
+          (PetFocus.renderItemThumbSVG && PetFocus.renderItemThumbSVG(item.id)) || item.svgThumb;
       }
       if (this.itemManageTitleEl) {
         this.itemManageTitleEl.textContent = item.name;
