@@ -1826,10 +1826,9 @@
             </g>
             <!-- 그루밍(세수)할 때 볼 옆으로 올라오는 앞발 -->
             <ellipse data-part="wcat-groom-paw" cx="-19" cy="-12" rx="3.5" ry="2.3" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45" style="display:none;" />
-            <!-- 금붕어 어항 장난칠 때만 수면 쪽으로 톡톡 내미는 작은 앞발 (평소 숨김) -->
+            <!-- 금붕어 어항 장난칠 때만 몸통 바로 앞에서 짧고 둥글게 톡톡 건드리는 미니멀 크로키 앞발 (평소 숨김) -->
             <g data-part="wcat-tease-paw" style="display:none;">
-              <path d="M-21 -11 C-26 -14, -30 -18, -33 -21.5" fill="none" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round" />
-              <ellipse cx="-34" cy="-22.2" rx="3.2" ry="2.2" transform="rotate(-24 -34 -22.2)" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.4" />
+              <path d="M-21.5 -10.2 C-25.2 -11.0, -27.2 -13.8, -25.6 -15.8 C-24.2 -17.4, -21.2 -16.4, -19.8 -13.8 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
             </g>
             <path data-part="cat-tail-path" d="M21 -3 C29 1, 32 11, 26 15 C21 18, 18 12, 20 7" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
           </g>
@@ -1946,10 +1945,9 @@
             </g>
             <!-- 그루밍(세수)할 때 볼 옆으로 올라오는 앞발 -->
             <ellipse data-part="tuxedo-groom-paw" cx="-19" cy="-12" rx="3.5" ry="2.3" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.45" style="display:none;" />
-            <!-- 금붕어 어항 장난칠 때만 수면 쪽으로 톡톡 내미는 작은 앞발 (평소 숨김) -->
+            <!-- 금붕어 어항 장난칠 때만 몸통 바로 앞에서 짧고 둥글게 톡톡 건드리는 미니멀 크로키 앞발 (평소 숨김) -->
             <g data-part="tuxedo-tease-paw" style="display:none;">
-              <path d="M-21 -11 C-26 -14, -30 -18, -33 -21.5" fill="none" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round" />
-              <ellipse cx="-34" cy="-22.2" rx="3.2" ry="2.2" transform="rotate(-24 -34 -22.2)" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.4" />
+              <path d="M-21.5 -10.2 C-25.2 -11.0, -27.2 -13.8, -25.6 -15.8 C-24.2 -17.4, -21.2 -16.4, -19.8 -13.8 Z" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
             </g>
             <path data-part="tuxedo-tail" d="M21 -3 C29 1, 32 11, 26 15 C21 18, 18 12, 20 7" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
           </g>
@@ -3955,7 +3953,7 @@
 
     getFishbowlTeaseSpot(bowl, itemId, curX) {
       const side = curX <= bowl.x ? -1 : 1;
-      const dx = 34;
+      const dx = 30;
       const dy = 2;
       return this.clampPositionForItem(bowl.x + side * dx, bowl.y + dy, itemId);
     }
@@ -8696,7 +8694,7 @@
                 teasePaw.style.display = "inline";
                 teasePaw.setAttribute(
                   "transform",
-                  `translate(${(-dip * 4.5).toFixed(1)}, ${(dip * 2.4).toFixed(1)}) rotate(${(-dip * 14).toFixed(1)} -21 -11)`
+                  `translate(${(-dip * 2.2).toFixed(1)}, ${(dip * 1.4).toFixed(1)}) rotate(${(-dip * 10).toFixed(1)} -21 -12)`
                 );
               } else {
                 teasePaw.style.display = "none";
@@ -8798,7 +8796,7 @@
                 teasePaw.style.display = "inline";
                 teasePaw.setAttribute(
                   "transform",
-                  `translate(${(-dip * 4.5).toFixed(1)}, ${(dip * 2.4).toFixed(1)}) rotate(${(-dip * 14).toFixed(1)} -21 -11)`
+                  `translate(${(-dip * 2.2).toFixed(1)}, ${(dip * 1.4).toFixed(1)}) rotate(${(-dip * 10).toFixed(1)} -21 -12)`
                 );
               } else {
                 teasePaw.style.display = "none";
