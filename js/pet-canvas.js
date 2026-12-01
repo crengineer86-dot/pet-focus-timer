@@ -2803,11 +2803,17 @@
         .map(buildPropGroupHtml)
         .join("");
       const furniturePropsHtml = ALL_PROP_IDS.filter(
-        (id) => !SHOP_LAMP_BACK_IDS.has(id) && !FLOOR_MAT_IDS.has(id) && !ALL_LIVING_PETS.has(id)
+        (id) =>
+          !SHOP_LAMP_BACK_IDS.has(id) &&
+          !FLOOR_MAT_IDS.has(id) &&
+          !ALL_LIVING_PETS.has(id) &&
+          id !== "cozy_tent_house"
       )
         .map(buildPropGroupHtml)
         .join("");
-      const livingPetsHtml = ALL_PROP_IDS.filter((id) => ALL_LIVING_PETS.has(id))
+      const livingPetsHtml = ALL_PROP_IDS.filter(
+        (id) => ALL_LIVING_PETS.has(id) || id === "cozy_tent_house"
+      )
         .map(buildPropGroupHtml)
         .join("");
 
@@ -2915,7 +2921,7 @@
             ${furniturePropsHtml}
             <g id="extra-furniture-layer"></g>
 
-            <!-- [레이어 3: 살아있는 동물 친구들(1번 원본 + 중복 개체) — 항상 소품·가구 위 렌더링] -->
+            <!-- [레이어 3: 살아있는 동물 친구들 + 티피 텐트(뒷면/점유동물/앞면커튼) Y좌표 기반 동적 깊이 정렬 레이어] -->
             <g id="living-pets-occluder-group">
               ${livingPetsHtml}
               <g id="dog-character" class="draggable-prop" data-item-id="living_room_dog" style="cursor:grab; display:none; touch-action:none; pointer-events:all;">
@@ -2924,10 +2930,7 @@
                   ${this.getDuplicateDogMarkup()}
                 </g>
               </g>
-              <g id="extra-instances-layer"></g>
             </g>
-            <!-- [레이어 3.5: 티피 텐트 앞면 천막(열린 삼각형 입구) — 텐트 안에 들어간 동물이 입구 사이로 빼꼼 보이도록 동물 위 렌더링] -->
-            <g id="tent-front-overlays-layer" style="pointer-events:none;"></g>
           </g>
         </g>
 
@@ -4168,19 +4171,19 @@
     }
 
     syncTentFrontOverlays(elapsedSec = 0) {
-      const overlayLayer = this.svg?.querySelector("#tent-front-overlays-layer");
+      const depthLayer = this.svg?.querySelector("#living-pets-occluder-group");
       const defsGroup = this.svg?.querySelector("#tent-doorway-clip-defs");
-      if (!overlayLayer) return;
+      if (!depthLayer) return;
       const tents = this.getActiveTeepeeTents();
       if (tents.length === 0) {
-        if (overlayLayer.innerHTML) overlayLayer.innerHTML = "";
+        depthLayer.querySelectorAll(":scope > .tent-front-overlay").forEach((el) => el.remove());
         if (defsGroup && defsGroup.innerHTML) defsGroup.innerHTML = "";
         return;
       }
 
       const activeKeys = new Set(tents.map((t) => t.key));
       const activeClipIds = new Set(tents.map((t) => this.getTentSafeClipId(t.key)));
-      Array.from(overlayLayer.children).forEach((child) => {
+      depthLayer.querySelectorAll(":scope > .tent-front-overlay").forEach((child) => {
         if (!activeKeys.has(child.getAttribute("data-tent-key"))) {
           child.remove();
         }
@@ -4195,10 +4198,12 @@
 
       const SVG_NS = "http://www.w3.org/2000/svg";
       tents.forEach((t) => {
-        let g = overlayLayer.querySelector(`[data-tent-key="${t.key}"]`);
+        let g = depthLayer.querySelector(`:scope > .tent-front-overlay[data-tent-key="${t.key}"]`);
         if (!g) {
           g = document.createElementNS(SVG_NS, "g");
+          g.setAttribute("class", "tent-front-overlay");
           g.setAttribute("data-tent-key", t.key);
+          g.setAttribute("style", "pointer-events:none;");
           // 미니멀 리뉴얼 앞면 커튼 플랩(아치형 입구만 투명하게 뚫림) + 미니 깃발 3개 + 상단 zZ
           g.innerHTML = `
             <path d="M0 -54 L-34 0 L-16 0 Q-12 -18 0 -32 Q12 -18 16 0 L34 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
@@ -4216,7 +4221,7 @@
               <text x="19" y="-67" fill="#D97736" font-size="11.5" font-weight="700" font-family="sans-serif">Z</text>
             </g>
           `;
-          overlayLayer.appendChild(g);
+          depthLayer.appendChild(g);
         }
         g.setAttribute("transform", `translate(${t.x.toFixed(1)}, ${t.y.toFixed(1)})`);
 
@@ -4231,6 +4236,100 @@
           }
         }
       });
+
+      this.syncTentAndPetDepthOrder(tents);
+    }
+
+    syncTentAndPetDepthOrder(activeTents = null) {
+      const depthLayer = this.svg?.querySelector("#living-pets-occluder-group");
+      if (!depthLayer) return;
+      const tents = activeTents || this.getActiveTeepeeTents();
+      if (tents.length === 0) return;
+
+      const tentsByKey = new Map();
+      tents.forEach((t) => tentsByKey.set(t.key, t));
+
+      // 현재 각 텐트 내부·출입구 레이어(entering / inside / exiting / rest)에 속한 점유 동물 DOM 매핑
+      const insideTentByDomEl = new Map();
+      this.tentOccupants.forEach((occ, tentKey) => {
+        const tent = tentsByKey.get(tentKey);
+        if (!tent || !occ || occ.activeTentKey !== tentKey) return;
+        const phase = occ.tentInsidePhase;
+        const isInsideLayer =
+          phase === "entering" || phase === "inside" || phase === "exiting" || occ.state === "rest";
+        if (!isInsideLayer) return;
+        const domEl = this.getEntityDomRoot(occ);
+        if (domEl) {
+          insideTentByDomEl.set(domEl, tent);
+        }
+      });
+
+      const currentChildren = Array.from(depthLayer.children);
+      if (currentChildren.length <= 1) return;
+
+      const parseNodeY = (node) => {
+        const tf = node.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        return m ? parseFloat(m[2]) : 0;
+      };
+
+      const entries = currentChildren.map((node, origIdx) => {
+        // 1) 티피 텐트 앞면 천막 오버레이 -> (tentBottomY, sub=2)
+        if (node.classList.contains("tent-front-overlay")) {
+          const t = tentsByKey.get(node.getAttribute("data-tent-key"));
+          return { node, sortY: t ? t.y : -9999, sub: 2, origIdx };
+        }
+        // 2) 티피 텐트 뒷면/내부 본체 -> (tentBottomY, sub=0)
+        const itemId = node.getAttribute("data-item-id");
+        if (itemId === "cozy_tent_house") {
+          const key = this.getPropKey(node, "cozy_tent_house");
+          const t = tentsByKey.get(key);
+          return { node, sortY: t ? t.y : -9999, sub: 0, origIdx };
+        }
+        // 3) 현재 이 텐트 안에 들어가 있는 점유 동물 -> (tentBottomY, sub=1)로 텐트 뒷면·앞면 사이에 격리
+        const occupiedTent = insideTentByDomEl.get(node);
+        if (occupiedTent) {
+          return { node, sortY: occupiedTent.y, sub: 1, origIdx };
+        }
+        // 4) 일반 거실 동물 -> 발끝 바닥선 Y좌표(animalBottomY, sub=3)
+        //    animalBottomY >= tentBottomY 이면 텐트 전체(0,1,2) 앞쪽, animalBottomY < tentBottomY 이면 텐트 뒤쪽!
+        let animalBottomY = 0;
+        if (node.id === "dog-character") {
+          animalBottomY = this.dog.baseY + (ITEM_BOTTOM_OFFSET.living_room_dog || 17);
+        } else {
+          const instId = node.getAttribute("data-instance-id");
+          const offset = ITEM_BOTTOM_OFFSET[itemId] || 0;
+          if (instId && this.extraAnimalStates.has(instId)) {
+            animalBottomY = this.extraAnimalStates.get(instId).y + offset;
+          } else if (itemId && this.animals[itemId]) {
+            animalBottomY = this.animals[itemId].y + offset;
+          } else {
+            animalBottomY = parseNodeY(node) + offset;
+          }
+        }
+        return { node, sortY: animalBottomY, sub: 3, origIdx };
+      });
+
+      entries.sort((a, b) => a.sortY - b.sortY || a.sub - b.sub || a.origIdx - b.origIdx);
+
+      let needsReorder = false;
+      for (let i = 0; i < entries.length; i += 1) {
+        if (entries[i].node !== currentChildren[i]) {
+          needsReorder = true;
+          break;
+        }
+      }
+      if (!needsReorder) return;
+
+      // 순서가 바뀐 노드만 최소 이동(드래그 중인 요소 분리 방지)
+      let nextSibling = null;
+      for (let i = entries.length - 1; i >= 0; i -= 1) {
+        const el = entries[i].node;
+        if (el.nextSibling !== nextSibling) {
+          depthLayer.insertBefore(el, nextSibling);
+        }
+        nextSibling = el;
+      }
     }
 
     findNearestEligibleFloorPet(targetX, targetY) {
@@ -5269,7 +5368,7 @@
     }
 
     renderExtraInstances() {
-      const petLayer = this.svg?.querySelector("#extra-instances-layer");
+      const petLayer = this.svg?.querySelector("#living-pets-occluder-group");
       const floorLayer = this.svg?.querySelector("#extra-floor-mats-layer") || petLayer;
       const furnitureLayer = this.svg?.querySelector("#extra-furniture-layer") || petLayer;
       const lampBackLayer = this.svg?.querySelector("#extra-shop-lamps-back-layer") || furnitureLayer;
@@ -5280,7 +5379,7 @@
       const getTargetLayer = (itemId) => {
         if (SHOP_LAMP_BACK_IDS.has(itemId)) return lampBackLayer;
         if (FLOOR_MAT_IDS.has(itemId)) return floorLayer;
-        if (ALL_LIVING_PETS.has(itemId)) return petLayer;
+        if (ALL_LIVING_PETS.has(itemId) || itemId === "cozy_tent_house") return petLayer;
         return furnitureLayer;
       };
 

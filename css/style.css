@@ -4772,7 +4772,7 @@ body.room-lights-off #prop-cockatiel_bird,
 body.room-lights-off #prop-lovebird_pair,
 body.room-lights-off #prop-lovebird_pair_mate,
 body.room-lights-off #prop-fennec_fox,
-body.room-lights-off #extra-instances-layer > .extra-instance-prop {
+body.room-lights-off #living-pets-occluder-group > .extra-instance-prop:not([data-item-id="cozy_tent_house"]) {
   filter: drop-shadow(0 0 1.8px rgba(255, 240, 215, 0.36));
 }
 
