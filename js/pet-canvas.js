@@ -1826,6 +1826,11 @@
             </g>
             <!-- 그루밍(세수)할 때 볼 옆으로 올라오는 앞발 -->
             <ellipse data-part="wcat-groom-paw" cx="-19" cy="-12" rx="3.5" ry="2.3" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45" style="display:none;" />
+            <!-- 금붕어 어항 장난칠 때만 수면 쪽으로 톡톡 내미는 작은 앞발 (평소 숨김) -->
+            <g data-part="wcat-tease-paw" style="display:none;">
+              <path d="M-21 -11 C-26 -14, -30 -18, -33 -21.5" fill="none" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round" />
+              <ellipse cx="-34" cy="-22.2" rx="3.2" ry="2.2" transform="rotate(-24 -34 -22.2)" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.4" />
+            </g>
             <path data-part="cat-tail-path" d="M21 -3 C29 1, 32 11, 26 15 C21 18, 18 12, 20 7" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
           </g>
           <g data-part="cat-zzz" opacity="0.85">
@@ -1941,6 +1946,11 @@
             </g>
             <!-- 그루밍(세수)할 때 볼 옆으로 올라오는 앞발 -->
             <ellipse data-part="tuxedo-groom-paw" cx="-19" cy="-12" rx="3.5" ry="2.3" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.45" style="display:none;" />
+            <!-- 금붕어 어항 장난칠 때만 수면 쪽으로 톡톡 내미는 작은 앞발 (평소 숨김) -->
+            <g data-part="tuxedo-tease-paw" style="display:none;">
+              <path d="M-21 -11 C-26 -14, -30 -18, -33 -21.5" fill="none" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round" />
+              <ellipse cx="-34" cy="-22.2" rx="3.2" ry="2.2" transform="rotate(-24 -34 -22.2)" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.4" />
+            </g>
             <path data-part="tuxedo-tail" d="M21 -3 C29 1, 32 11, 26 15 C21 18, 18 12, 20 7" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
           </g>
           <g data-part="tuxedo-zzz" style="display:none;">
@@ -2185,7 +2195,7 @@
           <g>
             <path d="M-12 0 L12 0 M-14 -27 C-21 -21, -21 -6, -12 0 L12 0 C21 -6, 21 -21, 14 -27 Z" fill="#F3FAFD" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
             <ellipse cx="0" cy="-27" rx="14" ry="3.1" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-            <path d="M-15.5 -19 Q-8 -21 0 -19 T15.5 -19" fill="none" stroke="#689EB3" stroke-width="1.25" stroke-linecap="round" />
+            <path data-part="goldfish-water-surface" d="M-15.5 -19 Q-8 -21 0 -19 T15.5 -19" fill="none" stroke="#689EB3" stroke-width="1.25" stroke-linecap="round" />
             <g data-part="goldfish-swimmer" transform="translate(1, -11)">
               <path data-part="goldfish-tail" d="M-6.5 0 L-11.5 -3.8 L-10.5 3.8 Z" fill="#D97736" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
               <ellipse cx="0" cy="0" rx="6.5" ry="4" fill="#D97736" stroke="#1F1E1D" stroke-width="1.4" />
@@ -2195,6 +2205,13 @@
               <circle cx="4" cy="-17" r="1.4" fill="#FEF9F1" stroke="#689EB3" stroke-width="1.15" />
               <circle cx="7" cy="-22" r="1.9" fill="#FEF9F1" stroke="#689EB3" stroke-width="1.15" />
               <circle cx="3" cy="-27" r="2.3" fill="#FEF9F1" stroke="#689EB3" stroke-width="1.15" />
+            </g>
+            <!-- 고양이 앞발 톡톡 장난 시 어항 위로 포물선으로 튀어 오르는 작은 파란 물방울 4개 -->
+            <g data-part="goldfish-splash-fx" style="display:none; pointer-events:none;">
+              <circle data-part="gf-drop-0" cx="-7" cy="-28" r="1.35" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.8" />
+              <circle data-part="gf-drop-1" cx="-2" cy="-30" r="1.15" fill="#BEE1EE" stroke="#1F1E1D" stroke-width="0.75" />
+              <circle data-part="gf-drop-2" cx="3" cy="-29" r="1.3" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.8" />
+              <circle data-part="gf-drop-3" cx="8" cy="-28" r="1.1" fill="#BEE1EE" stroke="#1F1E1D" stroke-width="0.75" />
             </g>
           </g>
         `;
@@ -2705,6 +2722,7 @@
       this.perchOccupants = new Map(); // 새 횃대/나뭇가지별 동적 자리 점유(최대 2마리)
       this.bowlOccupants = new Map(); // 물그릇 인스턴스별 1마리 전용 점유
       this.tentOccupants = new Map(); // 티피 텐트 인스턴스별 1마리 전용 점유
+      this.fishbowlOccupants = new Map(); // 금붕어 어항 인스턴스별 고양이 1마리 전용 장난 점유
       this.initializedAnimalPositions = new Set();
       this.extraAnimalStates = new Map();
       this.toyRollStates = new Map();
@@ -3798,6 +3816,173 @@
       Array.from(this.bowlOccupants.keys()).forEach((k) => {
         if (!activeKeys.has(k)) this.evictBowlOccupant(k);
       });
+      this.cleanupUnplacedFishbowls();
+    }
+
+    // ================= [고양이 → 금붕어 어항 장난치기(1마리 점유 · 바닥 전용 · 드래그/회수 안전 복귀)] =================
+    isPointOnAnyDesk(x, y) {
+      if (!this.svg) return false;
+      const desks = this.svg.querySelectorAll('[data-item-id="wooden_tea_table"]');
+      for (let i = 0; i < desks.length; i += 1) {
+        const d = desks[i];
+        if (d.style.display === "none") continue;
+        const tf = d.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) continue;
+        const dx = parseFloat(m[1]);
+        const dy = parseFloat(m[2]);
+        const topY = dy - DESK_TOP_SURFACE_OFFSET;
+        if (Math.abs(x - dx) <= 44 && Math.abs(y - topY) <= 14) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    getActiveGoldfishBowls() {
+      if (!this.svg) return [];
+      const list = [];
+      this.svg.querySelectorAll('[data-item-id="goldfish_bowl"]').forEach((node) => {
+        if (node.style.display === "none") return;
+        const tf = node.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return;
+        const x = parseFloat(m[1]);
+        const y = parseFloat(m[2]);
+        if (Number.isNaN(x) || Number.isNaN(y)) return;
+        const isFloor = y >= FLOOR_MIN_Y - 12 && !this.isPointOnAnyDesk(x, y);
+        list.push({
+          key: this.getPropKey(node, "goldfish_bowl"),
+          instanceId: node.getAttribute("data-instance-id") || null,
+          x,
+          y,
+          el: node,
+          isFloor
+        });
+      });
+      return list;
+    }
+
+    getGoldfishStateForBowl(bowl) {
+      if (!bowl) return null;
+      if (bowl.instanceId && this.extraAnimalStates.has(bowl.instanceId)) {
+        return this.extraAnimalStates.get(bowl.instanceId);
+      }
+      return this.animals.goldfish_bowl || null;
+    }
+
+    claimFishbowl(bowlKey, entity) {
+      if (!bowlKey || !entity) return false;
+      const cur = this.fishbowlOccupants.get(bowlKey);
+      if (cur && cur !== entity) {
+        const stillUsing =
+          cur.activeFishbowlKey === bowlKey &&
+          (cur.state === "tease_fish" || cur.nextActionAfterWalk === "tease_fish");
+        if (stillUsing) return false;
+        this.fishbowlOccupants.delete(bowlKey);
+      }
+      if (entity.activeFishbowlKey && entity.activeFishbowlKey !== bowlKey) {
+        this.releaseFishbowl(entity);
+      }
+      this.fishbowlOccupants.set(bowlKey, entity);
+      entity.activeFishbowlKey = bowlKey;
+      return true;
+    }
+
+    releaseFishbowl(entity) {
+      if (!entity || !entity.activeFishbowlKey) return;
+      const key = entity.activeFishbowlKey;
+      entity.activeFishbowlKey = null;
+      entity.teaseElapsed = 0;
+      entity.teaseTapCount = 0;
+      if (entity.nextActionAfterWalk === "tease_fish") {
+        entity.nextActionAfterWalk = null;
+      }
+      if (this.fishbowlOccupants.get(key) === entity) {
+        this.fishbowlOccupants.delete(key);
+      }
+    }
+
+    evictFishbowlOccupant(bowlKey) {
+      if (!bowlKey) return;
+      const occ = this.fishbowlOccupants.get(bowlKey);
+      this.fishbowlOccupants.delete(bowlKey);
+      if (!occ) return;
+      occ.activeFishbowlKey = null;
+      occ.teaseElapsed = 0;
+      occ.teaseTapCount = 0;
+      if (occ.nextActionAfterWalk === "tease_fish") occ.nextActionAfterWalk = null;
+      if (occ.state === "tease_fish") {
+        occ.state = "idle";
+        occ.stateTimer = 1.6 + Math.random() * 1.4;
+      }
+    }
+
+    cleanupUnplacedFishbowls() {
+      if (!this.fishbowlOccupants || this.fishbowlOccupants.size === 0) return;
+      const floorKeys = new Set(
+        this.getActiveGoldfishBowls()
+          .filter((b) => b.isFloor)
+          .map((b) => b.key)
+      );
+      Array.from(this.fishbowlOccupants.keys()).forEach((k) => {
+        if (!floorKeys.has(k)) this.evictFishbowlOccupant(k);
+      });
+    }
+
+    getFishbowlTeaseSpot(bowl, itemId, curX) {
+      const side = curX <= bowl.x ? -1 : 1;
+      const dx = 34;
+      const dy = 2;
+      return this.clampPositionForItem(bowl.x + side * dx, bowl.y + dy, itemId);
+    }
+
+    triggerFishbowlSplash(bowlKey) {
+      const bowl = this.getActiveGoldfishBowls().find((b) => b.key === bowlKey);
+      if (!bowl) return;
+      const gf = this.getGoldfishStateForBowl(bowl);
+      if (!gf) return;
+      gf.splashTimer = 0.68;
+      gf.spookLevel = 1.0;
+      gf.bubbleTimer = Math.max(gf.bubbleTimer || 0, 1.8);
+    }
+
+    inviteNearestCatToFishbowl(bowl) {
+      if (!bowl || !bowl.isFloor || this.fishbowlOccupants.get(bowl.key)) return null;
+      const candidates = [];
+      ["window_cat", "tuxedo_cat"].forEach((catId) => {
+        if (!this.placedItems.has(catId)) return;
+        const a = this.animals[catId];
+        if (
+          !a ||
+          a.state === "climb_ladder" ||
+          a.state === "jump_arc" ||
+          a.state === "tease_fish" ||
+          a.activeTentKey ||
+          a.activeBowlKey ||
+          a.activeFishbowlKey
+        ) {
+          return;
+        }
+        const onFloor = a.y + (ITEM_BOTTOM_OFFSET[catId] || 0) > WINDOW_SILL_Y + 14;
+        if (!onFloor) return;
+        candidates.push({ id: catId, entity: a, dist: Math.hypot(a.x - bowl.x, a.y - bowl.y) });
+      });
+      if (candidates.length === 0) return null;
+      candidates.sort((c1, c2) => c1.dist - c2.dist);
+      const picked = candidates[0];
+      if (!this.claimFishbowl(bowl.key, picked.entity)) return null;
+      const spot = this.getFishbowlTeaseSpot(bowl, picked.id, picked.entity.x);
+      const ent = picked.entity;
+      ent.pendingPath = [];
+      ent.pathQueue = [];
+      ent.pauseDuringWalk = 0;
+      ent.targetX = spot.x;
+      ent.targetY = spot.y;
+      ent.moveDir = spot.x >= ent.x ? 1 : -1;
+      ent.nextActionAfterWalk = "tease_fish";
+      ent.state = "walk";
+      return picked.id;
     }
 
     getBowlDrinkSpot(bowl, itemId, curX) {
@@ -4901,6 +5086,12 @@
             if (this.dragState.itemId === "ceramic_bowl") {
               this.evictBowlOccupant(this.getPropKey(el, "ceramic_bowl"));
             }
+            if (this.dragState.itemId === "goldfish_bowl") {
+              this.evictFishbowlOccupant(this.getPropKey(el, "goldfish_bowl"));
+            }
+            if (this.animals[this.dragState.itemId]?.activeFishbowlKey) {
+              this.releaseFishbowl(this.animals[this.dragState.itemId]);
+            }
             if (this.dragState.itemId === "wooden_tea_table") {
               this.dragState.attachedDeskProps = this.getPropsRestingOnDesk(
                 this.dragState.originX,
@@ -5674,6 +5865,13 @@
           if (this.dragState.itemId === "ceramic_bowl") {
             this.evictBowlOccupant(this.getPropKey(el, "ceramic_bowl"));
           }
+          if (this.dragState.itemId === "goldfish_bowl") {
+            this.evictFishbowlOccupant(this.getPropKey(el, "goldfish_bowl"));
+          }
+          const dragLiveState = this.extraAnimalStates.get(this.dragState.instanceId);
+          if (dragLiveState?.activeFishbowlKey) {
+            this.releaseFishbowl(dragLiveState);
+          }
           if (this.dragState.itemId === "wooden_tea_table") {
             this.dragState.attachedDeskProps = this.getPropsRestingOnDesk(
               this.dragState.originX,
@@ -5885,8 +6083,10 @@
         entity.state === "rest" ||
           entity.state === "climb_ladder" ||
           entity.state === "drink" ||
+          entity.state === "tease_fish" ||
           entity.activeTentKey ||
           entity.activeBowlKey ||
+          entity.activeFishbowlKey ||
           entity.assignedPerchKey
       );
     }
@@ -6004,6 +6204,11 @@
             gfTarget.bubbleTimer = 1.8;
             gfTarget.state = "play";
             gfTarget.stateTimer = 2.2;
+          }
+          const fbKey = this.getPropKey(el, "goldfish_bowl");
+          const fbObj = this.getActiveGoldfishBowls().find((b) => b.key === fbKey);
+          if (fbObj && fbObj.isFloor && !this.fishbowlOccupants.get(fbKey)) {
+            this.inviteNearestCatToFishbowl(fbObj);
           }
           this.showSmartSpeechBubble("뻐끔... 집중력이 맑아져요 🐠 (부스트 +3%)", el);
           break;
@@ -7052,6 +7257,9 @@
       if (a.activeBowlKey) {
         this.releaseBowl(a);
       }
+      if (a.activeFishbowlKey) {
+        this.releaseFishbowl(a);
+      }
       if (a.activeTentKey) {
         const leftTent = this.getActiveTeepeeTents().find((t) => t.key === a.activeTentKey);
         if (leftTent) {
@@ -7100,6 +7308,26 @@
             const tent = freeTents[Math.floor(Math.random() * freeTents.length)];
             if (this.claimTent(tent.key, a)) {
               this.startTentEntryPath(a, itemId, tent, false);
+              return;
+            }
+          }
+        }
+        // 고양이 2종(하얀 고양이·까만 고양이): 바닥에 놓인 빈 금붕어 어항이 있으면 일정 확률로 다가가 장난치기
+        if ((itemId === "window_cat" || itemId === "tuxedo_cat") && onFloor && roll >= 0.30 && roll < 0.44) {
+          const freeFishbowls = this.getActiveGoldfishBowls().filter(
+            (fb) => fb.isFloor && !this.fishbowlOccupants.get(fb.key)
+          );
+          if (freeFishbowls.length > 0) {
+            const fb = freeFishbowls[Math.floor(Math.random() * freeFishbowls.length)];
+            if (this.claimFishbowl(fb.key, a)) {
+              const spot = this.getFishbowlTeaseSpot(fb, itemId, a.x);
+              a.pathQueue = [];
+              a.pauseDuringWalk = 0;
+              a.targetX = spot.x;
+              a.targetY = spot.y;
+              a.moveDir = spot.x >= a.x ? 1 : -1;
+              a.nextActionAfterWalk = "tease_fish";
+              a.state = "walk";
               return;
             }
           }
@@ -7567,7 +7795,16 @@
       const swimmer = rootEl.querySelector('[data-part="goldfish-swimmer"]');
       const fishTail = rootEl.querySelector('[data-part="goldfish-tail"]');
       const bubbles = rootEl.querySelector('[data-part="goldfish-bubbles"]');
+      const waterSurface = rootEl.querySelector('[data-part="goldfish-water-surface"]');
+      const splashFx = rootEl.querySelector('[data-part="goldfish-splash-fx"]');
       const phaseOffset = gf.animSeed || 0;
+
+      // 고양이 장난 종료 후 1.6초에 걸쳐 부드럽게 평온 유영으로 감속
+      if (gf.spookLevel > 0) {
+        gf.spookLevel = Math.max(0, gf.spookLevel - dt / 1.6);
+      } else {
+        gf.spookLevel = 0;
+      }
 
       gf.stateTimer -= dt;
       if (gf.stateTimer <= 0) {
@@ -7585,34 +7822,84 @@
         }
       }
 
-      const speedMult = gf.state === "rest" ? 0.65 : 1.75;
+      const spook = gf.spookLevel || 0;
+      const baseSpeed = gf.state === "rest" ? 0.65 : 1.75;
+      // 고양이 장난 시 평소 대비 약 2.8배 속도로 어항 내부에서 바쁘게 방향 전환 유영
+      const speedMult = baseSpeed + spook * 3.2;
       gf.swimPhase += dt * speedMult;
 
-      let swimX = Math.sin(gf.swimPhase) * 6.0;
-      let swimY = -11 + Math.sin(gf.swimPhase * 2) * 2.4; // 부드러운 8자(Lissajous) 궤적
-      let tiltDeg = 0;
+      // 유리벽(-6.8~+6.8)과 수면(-16.2~-6.4) 경계 내부로 엄격 제한 (삐져나옴 0px)
+      let swimX = Math.sin(gf.swimPhase) * (6.0 + spook * 0.8);
+      let swimY = -11 + Math.sin(gf.swimPhase * (2 + spook * 0.65)) * (2.4 + spook * 2.2);
+      let tiltDeg = spook > 0.1 ? Math.cos(gf.swimPhase * 2.4) * 16 * spook : 0;
 
-      if (gf.state === "play") {
-        swimY = -15.5 + Math.sin(elapsedSec * 7 + phaseOffset) * 0.9;
-        tiltDeg = -14;
-      } else if (gf.state === "rest") {
-        swimY = -7.8 + Math.sin(elapsedSec * 2 + phaseOffset) * 0.5;
+      if (spook <= 0.15) {
+        if (gf.state === "play") {
+          swimY = -15.5 + Math.sin(elapsedSec * 7 + phaseOffset) * 0.9;
+          tiltDeg = -14;
+        } else if (gf.state === "rest") {
+          swimY = -7.8 + Math.sin(elapsedSec * 2 + phaseOffset) * 0.5;
+        }
       }
+      swimX = Math.max(-6.8, Math.min(6.8, swimX));
+      swimY = Math.max(-16.2, Math.min(-6.4, swimY));
 
       const fishDir = Math.cos(gf.swimPhase) >= 0 ? 1 : -1;
       if (swimmer) {
         swimmer.setAttribute(
           "transform",
-          `translate(${swimX.toFixed(1)}, ${swimY.toFixed(1)}) scale(${fishDir}, 1) rotate(${tiltDeg})`
+          `translate(${swimX.toFixed(1)}, ${swimY.toFixed(1)}) scale(${fishDir}, 1) rotate(${tiltDeg.toFixed(1)})`
         );
       }
       if (fishTail) {
-        const wagFreq = gf.state === "rest" ? 6 : 14;
-        const tailWag = Math.sin(elapsedSec * wagFreq + phaseOffset) * 1.7;
+        const wagFreq = (gf.state === "rest" && spook < 0.1 ? 6 : 14) + spook * 18;
+        const tailWag = Math.sin(elapsedSec * wagFreq + phaseOffset) * (1.7 + spook * 0.9);
         fishTail.setAttribute(
           "d",
           `M-6.5 0 L-11.5 ${(-3.8 + tailWag).toFixed(1)} L-10.5 ${(3.8 + tailWag).toFixed(1)} Z`
         );
+      }
+
+      // 수면 선 출렁임 애니메이션 (장난/물튀김 시 좌우 파동 강조)
+      if (waterSurface) {
+        if (spook > 0.03 || (gf.splashTimer || 0) > 0) {
+          const waveAmp = 1.3 + spook * 1.9 + ((gf.splashTimer || 0) > 0 ? 0.9 : 0);
+          const w1 = -19 - Math.sin(elapsedSec * 14 + phaseOffset) * waveAmp;
+          const w2 = -19 + Math.sin(elapsedSec * 14 + phaseOffset + 1.4) * waveAmp;
+          waterSurface.setAttribute(
+            "d",
+            `M-15.5 -19 Q-7.8 ${w1.toFixed(1)} 0 -19 Q7.8 ${w2.toFixed(1)} 15.5 -19`
+          );
+        } else {
+          waterSurface.setAttribute("d", "M-15.5 -19 Q-8 -21 0 -19 T15.5 -19");
+        }
+      }
+
+      // 어항 위 작은 파란 물방울 4개 포물선 물튀김 이펙트
+      if (splashFx) {
+        if ((gf.splashTimer || 0) > 0) {
+          gf.splashTimer = Math.max(0, gf.splashTimer - dt);
+          const p = 1 - gf.splashTimer / 0.68;
+          const alpha = Math.max(0, Math.sin(p * Math.PI) * 0.95);
+          splashFx.style.display = "inline";
+          splashFx.setAttribute("opacity", alpha.toFixed(2));
+          const drops = [
+            { part: "gf-drop-0", x0: -4, vx: -8.5, peak: 11.5 },
+            { part: "gf-drop-1", x0: -1.5, vx: -3.2, peak: 14.5 },
+            { part: "gf-drop-2", x0: 1.5, vx: 3.6, peak: 13.5 },
+            { part: "gf-drop-3", x0: 4, vx: 8.2, peak: 10.5 }
+          ];
+          drops.forEach((d) => {
+            const el = splashFx.querySelector(`[data-part="${d.part}"]`);
+            if (!el) return;
+            const cx = d.x0 + d.vx * p;
+            const cy = -26.5 - Math.sin(p * Math.PI) * d.peak;
+            el.setAttribute("cx", cx.toFixed(1));
+            el.setAttribute("cy", cy.toFixed(1));
+          });
+        } else {
+          splashFx.style.display = "none";
+        }
       }
 
       if (gf.bubbleTimer > 0) {
@@ -7979,6 +8266,22 @@
                   a.state = "idle";
                   a.stateTimer = 2.0;
                 }
+              } else if (a.nextActionAfterWalk === "tease_fish") {
+                a.nextActionAfterWalk = null;
+                const fb = this.getActiveGoldfishBowls().find(
+                  (b) => b.key === a.activeFishbowlKey && b.isFloor
+                );
+                if (fb) {
+                  a.moveDir = fb.x >= a.x ? 1 : -1;
+                  a.state = "tease_fish";
+                  a.teaseElapsed = 0;
+                  a.teaseTapCount = 0;
+                  a.stateTimer = 4.1 + Math.random() * 0.7; // 0.85초 관찰 + 3회 앞발 톡톡 (총 4.1~4.8초, 무음)
+                } else {
+                  this.releaseFishbowl(a);
+                  a.state = "idle";
+                  a.stateTimer = 2.0;
+                }
               } else if (a.nextActionAfterWalk === "rest_in_tent") {
                 a.nextActionAfterWalk = null;
                 a.finalActionAfterPath = null;
@@ -8029,6 +8332,31 @@
               a.stateTimer -= dt;
               if (a.stateTimer <= 0) {
                 this.pickNextAnimalState(id, a);
+              }
+            }
+          } else if (a.state === "tease_fish") {
+            const fb = this.getActiveGoldfishBowls().find(
+              (b) => b.key === a.activeFishbowlKey && b.isFloor
+            );
+            if (!fb) {
+              this.releaseFishbowl(a);
+              a.state = "idle";
+              a.stateTimer = 1.6;
+            } else {
+              a.moveDir = fb.x >= a.x ? 1 : -1;
+              a.teaseElapsed = (a.teaseElapsed || 0) + dt;
+              const tapTimes = [1.05, 2.15, 3.25];
+              const doneCount = a.teaseTapCount || 0;
+              if (doneCount < tapTimes.length && a.teaseElapsed >= tapTimes[doneCount]) {
+                a.teaseTapCount = doneCount + 1;
+                this.triggerFishbowlSplash(fb.key);
+              }
+              if (a.userHoldTimer <= 0) {
+                a.stateTimer -= dt;
+                if (a.stateTimer <= 0) {
+                  this.releaseFishbowl(a);
+                  this.pickNextAnimalState(id, a);
+                }
               }
             }
           } else if (a.state === "climb_ladder") {
@@ -8222,6 +8550,7 @@
         const visual = root.querySelector('[data-part="wcat-visual"]');
         const legs = root.querySelector('[data-part="wcat-walk-legs"]');
         const groomPaw = root.querySelector('[data-part="wcat-groom-paw"]');
+        const teasePaw = root.querySelector('[data-part="wcat-tease-paw"]');
         const head = root.querySelector('[data-part="wcat-head"]');
         const tail = root.querySelector('[data-part="cat-tail-path"]');
         const zzz = root.querySelector('[data-part="cat-zzz"]');
@@ -8270,16 +8599,37 @@
           }
         }
 
-        // 앞발로 얼굴 닦기(그루밍)
+        // 앞발로 얼굴 닦기(그루밍) & 금붕어 어항 장난(관찰 후 앞발 톡톡 3회)
         if (groomPaw && head) {
-          if (a.state === "play" && a.playType === 0) {
-            groomPaw.style.display = "block";
-            const rubY = -12 + Math.sin(elapsedSec * 12) * 2.5;
-            groomPaw.setAttribute("cy", rubY.toFixed(1));
-            head.setAttribute("transform", `rotate(${(Math.sin(elapsedSec * 6) * 5).toFixed(1)} -13 -15)`);
-          } else {
+          if (a.state === "tease_fish") {
             groomPaw.style.display = "none";
-            head.setAttribute("transform", "rotate(0)");
+            const te = a.teaseElapsed || 0;
+            const headLean = te < 0.85 ? -7.5 : -5.5 + Math.sin((te - 0.85) * 5.7) * 3.5;
+            head.setAttribute("transform", `rotate(${headLean.toFixed(1)} -13 -15)`);
+            if (teasePaw) {
+              if (te >= 0.85) {
+                const cycle = (te - 0.85) % 1.1;
+                const dip = cycle < 0.45 ? Math.sin((cycle / 0.45) * Math.PI) : 0;
+                teasePaw.style.display = "inline";
+                teasePaw.setAttribute(
+                  "transform",
+                  `translate(${(-dip * 4.5).toFixed(1)}, ${(dip * 2.4).toFixed(1)}) rotate(${(-dip * 14).toFixed(1)} -21 -11)`
+                );
+              } else {
+                teasePaw.style.display = "none";
+              }
+            }
+          } else {
+            if (teasePaw) teasePaw.style.display = "none";
+            if (a.state === "play" && a.playType === 0) {
+              groomPaw.style.display = "block";
+              const rubY = -12 + Math.sin(elapsedSec * 12) * 2.5;
+              groomPaw.setAttribute("cy", rubY.toFixed(1));
+              head.setAttribute("transform", `rotate(${(Math.sin(elapsedSec * 6) * 5).toFixed(1)} -13 -15)`);
+            } else {
+              groomPaw.style.display = "none";
+              head.setAttribute("transform", "rotate(0)");
+            }
           }
         }
 
@@ -8307,6 +8657,7 @@
         const visual = root.querySelector('[data-part="tuxedo-visual"]');
         const shadow = root.querySelector(".pet-contact-shadow");
         const groomPaw = root.querySelector('[data-part="tuxedo-groom-paw"]');
+        const teasePaw = root.querySelector('[data-part="tuxedo-tease-paw"]');
         const head = root.querySelector('[data-part="tuxedo-head"]');
         const tail = root.querySelector('[data-part="tuxedo-tail"]');
         const zzz = root.querySelector('[data-part="tuxedo-zzz"]');
@@ -8350,16 +8701,37 @@
           }
         }
 
-        // 앞발로 얼굴 닦기(그루밍) — window_cat과 동일하게 그루밍할 때만 표시
+        // 앞발로 얼굴 닦기(그루밍) & 금붕어 어항 장난(관찰 후 앞발 톡톡 3회)
         if (groomPaw && head) {
-          if (a.state === "play" && a.playType === 0) {
-            groomPaw.style.display = "block";
-            const rubY = -12 + Math.sin(elapsedSec * 12) * 2.5;
-            groomPaw.setAttribute("cy", rubY.toFixed(1));
-            head.setAttribute("transform", `rotate(${(Math.sin(elapsedSec * 6) * 5).toFixed(1)} -13 -15)`);
-          } else {
+          if (a.state === "tease_fish") {
             groomPaw.style.display = "none";
-            head.setAttribute("transform", "rotate(0)");
+            const te = a.teaseElapsed || 0;
+            const headLean = te < 0.85 ? -7.5 : -5.5 + Math.sin((te - 0.85) * 5.7) * 3.5;
+            head.setAttribute("transform", `rotate(${headLean.toFixed(1)} -13 -15)`);
+            if (teasePaw) {
+              if (te >= 0.85) {
+                const cycle = (te - 0.85) % 1.1;
+                const dip = cycle < 0.45 ? Math.sin((cycle / 0.45) * Math.PI) : 0;
+                teasePaw.style.display = "inline";
+                teasePaw.setAttribute(
+                  "transform",
+                  `translate(${(-dip * 4.5).toFixed(1)}, ${(dip * 2.4).toFixed(1)}) rotate(${(-dip * 14).toFixed(1)} -21 -11)`
+                );
+              } else {
+                teasePaw.style.display = "none";
+              }
+            }
+          } else {
+            if (teasePaw) teasePaw.style.display = "none";
+            if (a.state === "play" && a.playType === 0) {
+              groomPaw.style.display = "block";
+              const rubY = -12 + Math.sin(elapsedSec * 12) * 2.5;
+              groomPaw.setAttribute("cy", rubY.toFixed(1));
+              head.setAttribute("transform", `rotate(${(Math.sin(elapsedSec * 6) * 5).toFixed(1)} -13 -15)`);
+            } else {
+              groomPaw.style.display = "none";
+              head.setAttribute("transform", "rotate(0)");
+            }
           }
         }
 
