@@ -2296,8 +2296,10 @@
             <ellipse cx="0" cy="-35" rx="64" ry="58" fill="url(#lampNaturalGlowGrad)" />
             <ellipse cx="0" cy="-36" rx="28" ry="24" fill="url(#lampCoreGlowGrad)" />
           </g>
-          <line x1="0" y1="-24" x2="0" y2="44" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-          <ellipse cx="0" cy="46" rx="16" ry="4.5" fill="#CBB89E" stroke="#1F1E1D" stroke-width="1.6" />
+          <!-- 슬림한 정통 삼발이(트라이포드) 다리: 가운데 뒤쪽 다리(원근) + 좌·우 앞다리 (지면선 y=49.5 정렬) -->
+          <line x1="0" y1="-24" x2="0" y2="44.5" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+          <line x1="-1.2" y1="-24" x2="-19" y2="49.5" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+          <line x1="1.2" y1="-24" x2="19" y2="49.5" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
           <path data-part="lamp-shade-path" class="lamp-shade-path" d="M-14 -48 L14 -48 L20 -24 L-20 -24 Z" fill="${shadeFill}" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
           <line x1="7" y1="-24" x2="7" y2="-14" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" />
           <circle cx="7" cy="-12.5" r="1.7" fill="#D97736" />
@@ -10670,7 +10672,8 @@
     cozy_tent_house:   { cx: 50, cy: 67, scale: 0.96 },
     wall_wood_branch:  { cx: 53, cy: 36, scale: 0.96 },
     wooden_bird_perch: { cx: 50, cy: 67, scale: 0.96 },
-    ceramic_bowl:      { cx: 50, cy: 44, scale: 1.55 }
+    ceramic_bowl:      { cx: 50, cy: 44, scale: 1.55 },
+    stand_lamp:        { cx: 50, cy: 40, scale: 0.68 }
   };
 
   function renderItemThumbSVG(itemId) {
