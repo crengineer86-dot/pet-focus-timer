@@ -2332,14 +2332,15 @@
         `;
 
       case "cozy_tent_house":
-        // 인디언(티피) 텐트 숨숨집 뒷면·내부 바닥 레이어 (앞면 삼각형 천막은 #tent-front-overlays-layer에 분리해 동물이 입구로 빼꼼 보이도록 연출)
+        // 미니멀 크로키 티피 텐트 뒷면·내부 바닥 레이어 (앞면 커튼 천막·미니 깃발 3개는 #tent-front-overlays-layer에 분리)
         return `
-          <line x1="-30" y1="0" x2="5" y2="-60" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
-          <line x1="30" y1="0" x2="-5" y2="-60" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
-          <line x1="0" y1="0" x2="0" y2="-62" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
-          <polygon points="0,-52 -31,0 31,0" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
-          <polygon points="0,-29 -14,0 14,0" fill="#DFD4C3" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
-          <ellipse cx="0" cy="-1.5" rx="12.5" ry="3.2" fill="#F6D5C1" stroke="#1F1E1D" stroke-width="1.35" />
+          <line x1="-31" y1="0" x2="5" y2="-62" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="31" y1="0" x2="-5" y2="-62" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="0" y1="0" x2="0" y2="-64" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M-4.5 -51.5 Q0 -49.5 4.5 -51.5" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+          <polygon points="0,-54 -34,0 34,0" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M0 -32 Q-12 -18 -16 0 L16 0 Q12 -18 0 -32 Z" fill="#DFD4C3" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+          <ellipse cx="0" cy="-2" rx="13.5" ry="3.2" fill="#F6D5C1" stroke="#1F1E1D" stroke-width="1.3" />
         `;
 
       case "yellow_duck_toy":
@@ -2806,6 +2807,7 @@
           <clipPath id="main_windowGlassClip">
             <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" />
           </clipPath>
+          <g id="tent-doorway-clip-defs"></g>
           <!-- 실내 동물·소품 및 점등 조명 본체의 정확한 픽셀 알파만 추출하는 필터 -->
           <filter id="indoorAlphaToWhite">
             <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
@@ -3825,13 +3827,115 @@
       return list;
     }
 
+    getTentSafeClipId(tentKey) {
+      return "tent-clip-" + String(tentKey || "primary").replace(/[^a-zA-Z0-9_-]/g, "_");
+    }
+
+    getEntityDomRoot(entity) {
+      if (!entity || !this.svg) return null;
+      if (entity === this.dog) return this.svg.querySelector("#dog-character");
+      if (entity.el) return entity.el;
+      const id = entity.itemId || Object.keys(this.animals).find((k) => this.animals[k] === entity);
+      return id ? this.svg.querySelector(`#prop-${id}`) : null;
+    }
+
+    clearAnimalTentVisual(rootEl) {
+      if (!rootEl) return;
+      if (rootEl.hasAttribute("clip-path")) {
+        rootEl.removeAttribute("clip-path");
+      }
+      const container =
+        rootEl.querySelector(".prop-drag-visual") ||
+        rootEl.querySelector(".extra-instance-inner") ||
+        rootEl;
+      if (container && container.dataset.tentScaleActive === "1") {
+        container.removeAttribute("transform");
+        delete container.dataset.tentScaleActive;
+      }
+    }
+
+    syncAnimalTentInsideVisual(rootEl, itemId, entity) {
+      if (!rootEl || !entity) return;
+      const tentKey = entity.activeTentKey;
+      const phase = entity.tentInsidePhase;
+      const isInside = Boolean(tentKey && (phase === "inside" || entity.state === "rest"));
+      const isTransition = Boolean(tentKey && (phase === "entering" || phase === "exiting"));
+
+      if (!isInside && !isTransition) {
+        this.clearAnimalTentVisual(rootEl);
+        return;
+      }
+
+      const tent = this.getActiveTeepeeTents().find((t) => t.key === tentKey);
+      if (!tent) {
+        this.clearAnimalTentVisual(rootEl);
+        return;
+      }
+
+      const defsGroup = this.svg?.querySelector("#tent-doorway-clip-defs");
+      if (defsGroup) {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const clipId = this.getTentSafeClipId(tent.key);
+        let clipEl = defsGroup.querySelector(`#${clipId}`);
+        if (!clipEl) {
+          clipEl = document.createElementNS(SVG_NS, "clipPath");
+          clipEl.setAttribute("id", clipId);
+          clipEl.setAttribute("clipPathUnits", "userSpaceOnUse");
+          const p = document.createElementNS(SVG_NS, "path");
+          clipEl.appendChild(p);
+          defsGroup.appendChild(clipEl);
+        }
+        const pathEl = clipEl.querySelector("path");
+        if (pathEl) {
+          const petX = entity.x;
+          const petY = entity === this.dog ? entity.baseY : entity.y;
+          const dx = tent.x - petX;
+          const dy = tent.y - petY;
+          // 내부 휴식 시: 아치형 커튼 입구(M0 -32 Q-12 -18 -16 0 L16 0 ...)로 엄격 마스킹 (귀·수염·꼬리·바닥 삐져나옴 0px)
+          // 정면 출입 이동 중: 입구 + 정면 앞 통로까지 열어두어 옆벽/지붕 관통은 막고 출입 모습은 자연스럽게 노출
+          const clipD = isInside
+            ? "M0 -32 Q-12 -18 -16 0 L16 0 Q12 -18 0 -32 Z"
+            : "M0 -32 Q-12 -18 -16 0 L-18 44 L18 44 L16 0 Q12 -18 0 -32 Z";
+          pathEl.setAttribute("d", clipD);
+          pathEl.setAttribute("transform", `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
+        }
+        rootEl.setAttribute("clip-path", `url(#${clipId})`);
+      }
+
+      const container =
+        rootEl.querySelector(".prop-drag-visual") ||
+        rootEl.querySelector(".extra-instance-inner") ||
+        rootEl;
+      if (!container || container.dataset.climbWobbleActive === "1" || container.dataset.drinkTiltActive === "1") {
+        return;
+      }
+
+      if (isInside) {
+        const largePets = new Set(["window_cat", "tuxedo_cat", "living_room_dog", "fennec_fox"]);
+        const s = largePets.has(itemId) ? 0.82 : 0.90;
+        if (itemId === "living_room_dog") {
+          container.setAttribute("transform", `translate(0, 2.2) scale(${s})`);
+        } else {
+          container.setAttribute("transform", `scale(${s})`);
+        }
+        container.dataset.tentScaleActive = "1";
+      } else if (container.dataset.tentScaleActive === "1") {
+        container.removeAttribute("transform");
+        delete container.dataset.tentScaleActive;
+      }
+    }
+
     claimTent(tentKey, entity) {
       if (!tentKey || !entity) return false;
       const cur = this.tentOccupants.get(tentKey);
       if (cur && cur !== entity) {
         const stillUsing =
           cur.activeTentKey === tentKey &&
-          (cur.state === "rest" || cur.nextActionAfterWalk === "rest_in_tent");
+          (cur.state === "rest" ||
+            cur.nextActionAfterWalk === "rest_in_tent" ||
+            cur.nextActionAfterWalk === "exit_tent_done" ||
+            cur.finalActionAfterPath === "rest_in_tent" ||
+            cur.finalActionAfterPath === "exit_tent_done");
         if (stillUsing) return false;
         this.tentOccupants.delete(tentKey);
       }
@@ -3844,12 +3948,26 @@
     }
 
     releaseTent(entity) {
-      if (!entity || !entity.activeTentKey) return;
+      if (!entity) return;
       const key = entity.activeTentKey;
       entity.activeTentKey = null;
-      if (this.tentOccupants.get(key) === entity) {
+      entity.tentInsidePhase = null;
+      if (
+        entity.finalActionAfterPath === "rest_in_tent" ||
+        entity.finalActionAfterPath === "exit_tent_done"
+      ) {
+        entity.finalActionAfterPath = null;
+      }
+      if (
+        entity.nextActionAfterWalk === "rest_in_tent" ||
+        entity.nextActionAfterWalk === "exit_tent_done"
+      ) {
+        entity.nextActionAfterWalk = null;
+      }
+      if (key && this.tentOccupants.get(key) === entity) {
         this.tentOccupants.delete(key);
       }
+      this.clearAnimalTentVisual(this.getEntityDomRoot(entity));
     }
 
     evictTentOccupant(tentKey) {
@@ -3858,9 +3976,23 @@
       this.tentOccupants.delete(tentKey);
       if (!occ) return;
       occ.activeTentKey = null;
-      if (occ.nextActionAfterWalk === "rest_in_tent") occ.nextActionAfterWalk = null;
+      occ.tentInsidePhase = null;
+      occ.pathQueue = [];
+      if (
+        occ.finalActionAfterPath === "rest_in_tent" ||
+        occ.finalActionAfterPath === "exit_tent_done"
+      ) {
+        occ.finalActionAfterPath = null;
+      }
+      if (
+        occ.nextActionAfterWalk === "rest_in_tent" ||
+        occ.nextActionAfterWalk === "exit_tent_done"
+      ) {
+        occ.nextActionAfterWalk = null;
+      }
       occ.state = "idle";
       occ.stateTimer = 1.8 + Math.random() * 1.4;
+      this.clearAnimalTentVisual(this.getEntityDomRoot(occ));
       if (occ === this.dog) {
         const safe = this.resolveValidLandingPosition(occ.x, Math.max(245, occ.baseY + 12), "living_room_dog");
         occ.x = safe.x;
@@ -3883,9 +4015,51 @@
       });
     }
 
+    getTentEntryPoint(tent, itemId) {
+      return this.clampPositionForItem(tent.x, tent.y + 18, itemId);
+    }
+
     getTentRestSpot(tent, itemId) {
-      const yOffset = itemId === "living_room_dog" ? 13 : 2;
+      const yOffset = itemId === "living_room_dog" ? 14 : 2;
       return this.clampPositionForItem(tent.x, tent.y - yOffset, itemId);
+    }
+
+    startTentEntryPath(entity, itemId, tent, isDog) {
+      if (!entity || !tent) return false;
+      const curX = entity.x;
+      const curY = isDog ? entity.baseY : entity.y;
+      const entryPoint = this.getTentEntryPoint(tent, itemId);
+      const restSpot = this.getTentRestSpot(tent, itemId);
+      const queue = [];
+
+      // 텐트 뒤쪽·옆면에 있는 경우: 천막 벽을 뚫지 않도록 텐트 바깥쪽 측면으로 먼저 우회해 정면 입구 앞으로 이동
+      if (curY < tent.y + 10 && Math.abs(curX - tent.x) < 42) {
+        const sideSign = curX <= tent.x ? -1 : 1;
+        const detour = this.clampPositionForItem(tent.x + sideSign * 44, tent.y + 18, itemId);
+        queue.push({ mode: "walk", x: detour.x, y: detour.y, tentPhase: null });
+      }
+      if (Math.hypot(curX - entryPoint.x, curY - entryPoint.y) > 4) {
+        queue.push({ mode: "walk", x: entryPoint.x, y: entryPoint.y, tentPhase: null });
+      }
+      queue.push({ mode: "walk", x: restSpot.x, y: restSpot.y, tentPhase: "entering" });
+
+      entity.pendingPath = [];
+      entity.pathQueue = queue;
+      entity.finalActionAfterPath = "rest_in_tent";
+      entity.tentInsidePhase = null;
+      if (!isDog) entity.pauseDuringWalk = 0;
+      return this.advanceEntityPath(entity, isDog);
+    }
+
+    startTentExitPath(entity, itemId, tent, isDog) {
+      if (!entity || !tent) return false;
+      const entryPoint = this.getTentEntryPoint(tent, itemId);
+      entity.tentInsidePhase = "exiting";
+      entity.pendingPath = [];
+      entity.pathQueue = [{ mode: "walk", x: entryPoint.x, y: entryPoint.y, tentPhase: "exiting" }];
+      entity.finalActionAfterPath = "exit_tent_done";
+      if (!isDog) entity.pauseDuringWalk = 0;
+      return this.advanceEntityPath(entity, isDog);
     }
 
     moveTentOccupantWithTent(tentKey, tentX, tentY, persist = false) {
@@ -3905,7 +4079,10 @@
         occ.targetX = spot.x;
         occ.targetY = spot.y;
         const dogEl = this.svg?.querySelector("#dog-character");
-        if (dogEl) dogEl.setAttribute("transform", `translate(${spot.x.toFixed(1)}, ${spot.y.toFixed(1)})`);
+        if (dogEl) {
+          dogEl.setAttribute("transform", `translate(${spot.x.toFixed(1)}, ${spot.y.toFixed(1)})`);
+          this.syncAnimalTentInsideVisual(dogEl, "living_room_dog", occ);
+        }
         if (persist && appStorage) appStorage.setItemPosition("living_room_dog", spot.x, spot.y);
       } else {
         occ.x = spot.x;
@@ -3913,7 +4090,10 @@
         occ.targetX = spot.x;
         occ.targetY = spot.y;
         const el = occ.el || this.svg?.querySelector(`#prop-${itemId}`);
-        if (el) el.setAttribute("transform", `translate(${spot.x.toFixed(1)}, ${spot.y.toFixed(1)})`);
+        if (el) {
+          el.setAttribute("transform", `translate(${spot.x.toFixed(1)}, ${spot.y.toFixed(1)})`);
+          this.syncAnimalTentInsideVisual(el, itemId, occ);
+        }
         if (persist && appStorage) {
           if (occ.instanceId) {
             appStorage.setInstancePosition(occ.instanceId, spot.x, spot.y);
@@ -3926,19 +4106,29 @@
 
     syncTentFrontOverlays(elapsedSec = 0) {
       const overlayLayer = this.svg?.querySelector("#tent-front-overlays-layer");
+      const defsGroup = this.svg?.querySelector("#tent-doorway-clip-defs");
       if (!overlayLayer) return;
       const tents = this.getActiveTeepeeTents();
       if (tents.length === 0) {
         if (overlayLayer.innerHTML) overlayLayer.innerHTML = "";
+        if (defsGroup && defsGroup.innerHTML) defsGroup.innerHTML = "";
         return;
       }
 
       const activeKeys = new Set(tents.map((t) => t.key));
+      const activeClipIds = new Set(tents.map((t) => this.getTentSafeClipId(t.key)));
       Array.from(overlayLayer.children).forEach((child) => {
         if (!activeKeys.has(child.getAttribute("data-tent-key"))) {
           child.remove();
         }
       });
+      if (defsGroup) {
+        Array.from(defsGroup.children).forEach((child) => {
+          if (!activeClipIds.has(child.getAttribute("id"))) {
+            child.remove();
+          }
+        });
+      }
 
       const SVG_NS = "http://www.w3.org/2000/svg";
       tents.forEach((t) => {
@@ -3946,14 +4136,21 @@
         if (!g) {
           g = document.createElementNS(SVG_NS, "g");
           g.setAttribute("data-tent-key", t.key);
-          // 열린 삼각형 입구(0,-29 -> -14,0 -> 14,0)만 투명하게 뚫린 앞면 천막 플랩 + 상단 zZ
+          // 미니멀 리뉴얼 앞면 커튼 플랩(아치형 입구만 투명하게 뚫림) + 미니 깃발 3개 + 상단 zZ
           g.innerHTML = `
-            <path d="M0 -52 L-31 0 L-13.8 0 L0 -29 L13.8 0 L31 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
-            <line x1="-15" y1="-26" x2="15" y2="-26" stroke="#E6DEC8" stroke-width="1.2" stroke-dasharray="3 2" />
-            <path d="M-13.8 0 L0 -29 L13.8 0" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+            <path d="M0 -54 L-34 0 L-16 0 Q-12 -18 0 -32 Q12 -18 16 0 L34 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
+            <line x1="-30.5" y1="-5" x2="-17.5" y2="-5" stroke="#D5C5AE" stroke-width="1.35" stroke-linecap="round" />
+            <line x1="17.5" y1="-5" x2="30.5" y2="-5" stroke="#D5C5AE" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M-16 0 Q-12 -18 0 -32 Q12 -18 16 0" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="-16.5" y1="-12.5" x2="-12" y2="-13.5" stroke="#C9B394" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="16.5" y1="-12.5" x2="12" y2="-13.5" stroke="#C9B394" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M-12.5 -37 Q0 -33.5 12.5 -37" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+            <polygon points="-9.5,-36.2 -5.2,-35.3 -7.6,-31.4" fill="#E8D5B8" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+            <polygon points="-2.2,-35 2.2,-35 0,-30.8" fill="#F3CFC0" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+            <polygon points="5.2,-35.3 9.5,-36.2 7.6,-31.4" fill="#D2DFC2" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
             <g data-part="tent-zzz" style="display:none;">
-              <text x="11" y="-56" fill="#1F1E1D" font-size="9.5" font-weight="600" font-family="sans-serif">z</text>
-              <text x="18" y="-65" fill="#D97736" font-size="11.5" font-weight="700" font-family="sans-serif">Z</text>
+              <text x="12" y="-58" fill="#1F1E1D" font-size="9.5" font-weight="600" font-family="sans-serif">z</text>
+              <text x="19" y="-67" fill="#D97736" font-size="11.5" font-weight="700" font-family="sans-serif">Z</text>
             </g>
           `;
           overlayLayer.appendChild(g);
@@ -4027,15 +4224,7 @@
       if (!tent || this.tentOccupants.get(tent.key)) return null;
       const picked = this.findNearestEligibleFloorPet(tent.x, tent.y);
       if (!picked || !this.claimTent(tent.key, picked.entity)) return null;
-      const spot = this.getTentRestSpot(tent, picked.id);
-      const ent = picked.entity;
-      ent.pendingPath = [];
-      ent.pathQueue = [];
-      ent.targetX = spot.x;
-      ent.targetY = spot.y;
-      ent.moveDir = spot.x >= ent.x ? 1 : -1;
-      ent.nextActionAfterWalk = "rest_in_tent";
-      ent.state = "walk";
+      this.startTentEntryPath(picked.entity, picked.id, tent, picked.isDog);
       return picked.id;
     }
 
@@ -6423,6 +6612,9 @@
       }
 
       // 기본 walk 스텝
+      if ("tentPhase" in nextStep) {
+        entity.tentInsidePhase = nextStep.tentPhase;
+      }
       entity.targetX = nextStep.x;
       entity.targetY = nextStep.y;
       if (Math.abs(nextStep.x - curX) > 1) {
@@ -6449,21 +6641,12 @@
       }
       if (d.activeTentKey) {
         const leftTent = this.getActiveTeepeeTents().find((t) => t.key === d.activeTentKey);
-        this.releaseTent(d);
         if (leftTent) {
-          // 티피 텐트 휴식이 끝나면 입구 밖으로 자연스럽게 걸어 나옴
-          const exitSpot = this.clampPositionForItem(
-            leftTent.x + (Math.random() - 0.5) * 28,
-            leftTent.y + 18,
-            "living_room_dog"
-          );
-          d.targetX = exitSpot.x;
-          d.targetY = exitSpot.y;
-          d.moveDir = exitSpot.x >= d.x ? 1 : -1;
-          d.nextActionAfterWalk = null;
-          d.state = "walk";
+          // 티피 텐트 휴식이 끝나면 반드시 정면 입구를 통해 앞으로 걸어 나온 뒤 점유 해제
+          this.startTentExitPath(d, "living_room_dog", leftTent, true);
           return;
         }
+        this.releaseTent(d);
       }
 
       const roll = Math.random();
@@ -6491,7 +6674,7 @@
         }
       }
 
-      // 티피 텐트(cozy_tent_house): 바닥에 빈 텐트가 있으면 일정 확률로 입구 안으로 들어가 빼꼼 휴식
+      // 티피 텐트(cozy_tent_house): 바닥에 빈 텐트가 있으면 정면 입구 앞 경유 후 안으로 들어가 빼꼼 휴식
       if (!dogOnSillInit && roll >= 0.16 && roll < 0.30) {
         const freeTents = this.getActiveTeepeeTents().filter(
           (t) => t.y >= FLOOR_MIN_Y - 12 && !this.tentOccupants.get(t.key)
@@ -6499,13 +6682,7 @@
         if (freeTents.length > 0) {
           const tent = freeTents[Math.floor(Math.random() * freeTents.length)];
           if (this.claimTent(tent.key, d)) {
-            const spot = this.getTentRestSpot(tent, "living_room_dog");
-            d.pathQueue = [];
-            d.targetX = spot.x;
-            d.targetY = spot.y;
-            d.moveDir = spot.x >= d.x ? 1 : -1;
-            d.nextActionAfterWalk = "rest_in_tent";
-            d.state = "walk";
+            this.startTentEntryPath(d, "living_room_dog", tent, true);
             return;
           }
         }
@@ -6634,21 +6811,12 @@
       }
       if (a.activeTentKey) {
         const leftTent = this.getActiveTeepeeTents().find((t) => t.key === a.activeTentKey);
-        this.releaseTent(a);
         if (leftTent) {
-          // 티피 텐트 휴식이 끝나면 입구 밖으로 자연스럽게 걸어 나옴
-          const exitSpot = this.clampPositionForItem(
-            leftTent.x + (Math.random() - 0.5) * 28,
-            leftTent.y + 18,
-            itemId
-          );
-          a.targetX = exitSpot.x;
-          a.targetY = exitSpot.y;
-          a.moveDir = exitSpot.x >= a.x ? 1 : -1;
-          a.nextActionAfterWalk = null;
-          a.state = "walk";
+          // 티피 텐트 휴식이 끝나면 반드시 정면 입구를 통해 앞으로 걸어 나온 뒤 점유 해제
+          this.startTentExitPath(a, itemId, leftTent, false);
           return;
         }
+        this.releaseTent(a);
       }
 
       const bounds = this.getStageSvgBounds();
@@ -6688,14 +6856,7 @@
           if (freeTents.length > 0) {
             const tent = freeTents[Math.floor(Math.random() * freeTents.length)];
             if (this.claimTent(tent.key, a)) {
-              const spot = this.getTentRestSpot(tent, itemId);
-              a.pathQueue = [];
-              a.pauseDuringWalk = 0;
-              a.targetX = spot.x;
-              a.targetY = spot.y;
-              a.moveDir = spot.x >= a.x ? 1 : -1;
-              a.nextActionAfterWalk = "rest_in_tent";
-              a.state = "walk";
+              this.startTentEntryPath(a, itemId, tent, false);
               return;
             }
           }
@@ -7574,8 +7735,23 @@
                 }
               } else if (a.nextActionAfterWalk === "rest_in_tent") {
                 a.nextActionAfterWalk = null;
+                a.finalActionAfterPath = null;
+                a.tentInsidePhase = "inside";
                 a.state = "rest";
                 a.stateTimer = 10.0 + Math.random() * 8.0; // 티피 텐트 안에서 10~18초 포근히 빼꼼 휴식
+              } else if (a.nextActionAfterWalk === "exit_tent_done") {
+                a.nextActionAfterWalk = null;
+                a.finalActionAfterPath = null;
+                this.releaseTent(a);
+                const stroll = this.clampPositionForItem(
+                  a.x + (Math.random() < 0.5 ? -1 : 1) * (24 + Math.random() * 24),
+                  a.y + 4 + Math.random() * 14,
+                  id
+                );
+                a.targetX = stroll.x;
+                a.targetY = stroll.y;
+                a.moveDir = stroll.x >= a.x ? 1 : -1;
+                a.state = "walk";
               } else if (a.nextActionAfterWalk === "perch_settle") {
                 a.nextActionAfterWalk = null;
                 if (a.perchFaceDir) {
@@ -7782,11 +7958,13 @@
       if (!root) return;
       if (a.state === "climb_ladder") {
         this.syncAnimalDrinkPose(root, id, false);
+        this.syncAnimalTentInsideVisual(root, id, a);
         this.syncAnimalClimbPose(root, id, true, a.climbPhase || 0, (a.targetY || 0) < a.y);
         return;
       }
       this.syncAnimalClimbPose(root, id, false);
       this.syncAnimalDrinkPose(root, id, a.state === "drink", a.drinkPhase || 0, a.moveDir);
+      this.syncAnimalTentInsideVisual(root, id, a);
       const seed = a.animSeed || 0;
       const scaleX = this.getScaleXForDir(id, a.moveDir);
       // 기본 호흡(idle/rest 시 미세한 상하 호흡)
@@ -8653,9 +8831,24 @@
                 this.setDogLegs(0, dogGroup);
               } else if (d.nextActionAfterWalk === "rest_in_tent") {
                 d.nextActionAfterWalk = null;
+                d.finalActionAfterPath = null;
+                d.tentInsidePhase = "inside";
                 d.state = "rest";
                 d.stateTimer = 10.0 + Math.random() * 8.0; // 티피 텐트 안에서 10~18초 포근히 빼꼼 휴식
                 this.setDogLegs(0, dogGroup);
+              } else if (d.nextActionAfterWalk === "exit_tent_done") {
+                d.nextActionAfterWalk = null;
+                d.finalActionAfterPath = null;
+                this.releaseTent(d);
+                const stroll = this.clampPositionForItem(
+                  d.x + (Math.random() < 0.5 ? -1 : 1) * (26 + Math.random() * 24),
+                  d.baseY + 4 + Math.random() * 14,
+                  "living_room_dog"
+                );
+                d.targetX = stroll.x;
+                d.targetY = stroll.y;
+                d.moveDir = stroll.x >= d.x ? 1 : -1;
+                d.state = "walk";
               } else if (d.nextActionAfterWalk === "rest_on_cot") {
                 d.nextActionAfterWalk = null;
                 d.state = "rest";
@@ -8818,13 +9011,15 @@
         dogVisual.setAttribute("transform", `scale(${dogScaleX}, ${dogBreathSy.toFixed(3)})`);
       }
 
-      // 사다리 타기 & 물 마시기 모션 적용
+      // 사다리 타기 & 물 마시기 & 티피 텐트 내부 마스킹 모션 적용
       if (d.state === "climb_ladder") {
         this.syncAnimalDrinkPose(dogGroup, "living_room_dog", false);
+        this.syncAnimalTentInsideVisual(dogGroup, "living_room_dog", d);
         this.syncAnimalClimbPose(dogGroup, "living_room_dog", true, d.climbPhase || 0, (d.targetY || 0) < d.baseY);
       } else {
         this.syncAnimalClimbPose(dogGroup, "living_room_dog", false);
         this.syncAnimalDrinkPose(dogGroup, "living_room_dog", d.state === "drink", d.drinkPhase || 0, d.moveDir);
+        this.syncAnimalTentInsideVisual(dogGroup, "living_room_dog", d);
       }
 
       d.y = d.baseY;
@@ -9474,6 +9669,22 @@
         <g transform="translate(-11.5, 0)">${coral}</g>
         <g transform="translate(11.5, 0) scale(-1, 1)">${yellow}</g>
       `;
+    } else if (itemId === "cozy_tent_house") {
+      // 상점 썸네일에도 미니멀 리뉴얼 티피 텐트(커튼 입구·미니 깃발 3개·단순 포인트 선) 동일 반영
+      rawMarkup =
+        getRawItemLocalSVGMarkup("cozy_tent_house", false, false) +
+        `
+          <path d="M0 -54 L-34 0 L-16 0 Q-12 -18 0 -32 Q12 -18 16 0 L34 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
+          <line x1="-30.5" y1="-5" x2="-17.5" y2="-5" stroke="#D5C5AE" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="17.5" y1="-5" x2="30.5" y2="-5" stroke="#D5C5AE" stroke-width="1.35" stroke-linecap="round" />
+          <path d="M-16 0 Q-12 -18 0 -32 Q12 -18 16 0" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
+          <line x1="-16.5" y1="-12.5" x2="-12" y2="-13.5" stroke="#C9B394" stroke-width="1.4" stroke-linecap="round" />
+          <line x1="16.5" y1="-12.5" x2="12" y2="-13.5" stroke="#C9B394" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M-12.5 -37 Q0 -33.5 12.5 -37" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+          <polygon points="-9.5,-36.2 -5.2,-35.3 -7.6,-31.4" fill="#E8D5B8" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+          <polygon points="-2.2,-35 2.2,-35 0,-30.8" fill="#F3CFC0" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+          <polygon points="5.2,-35.3 9.5,-36.2 7.6,-31.4" fill="#D2DFC2" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+        `;
     } else {
       rawMarkup = getRawItemLocalSVGMarkup(itemId, false, false);
     }
