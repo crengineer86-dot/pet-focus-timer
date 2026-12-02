@@ -1758,9 +1758,9 @@
     welsh_corgi: 0.75,
     hamster_friend: 0.80,
     little_turtle: 0.94,
-    // 알콩달콩 미니 앵무새 1쌍: 햄스터 체급 초소형(0.78) / 포근한 사막여우: 토끼~강아지 사이 중·소중형(0.94)
-    lovebird_pair: 0.78,
-    lovebird_pair_mate: 0.78,
+    // 알콩달콩 미니 앵무새 1쌍: 기존 대비 10% 축소(0.70) / 포근한 북극여우: 토끼~강아지 사이 중·소중형(0.94)
+    lovebird_pair: 0.70,
+    lovebird_pair_mate: 0.70,
     fennec_fox: 0.94,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
     starlight_garland: 0.78
@@ -2122,10 +2122,9 @@
             <!-- 통통하고 사랑스러운 사랑새 몸통 + 배 깃털 -->
             <path d="M-7.8 -2.8 C-10.6 -9.6, -8.2 -20.8, 0.2 -22.6 C6.8 -23.6, 10.2 -17.6, 9.6 -10.8 C9.0 -3.2, 4.4 0.6, -1.4 0.6 C-4.8 0.6, -6.8 -0.6, -7.8 -2.8 Z" fill="${bodyFill}" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
             <path d="M-0.4 -18.2 C4.2 -18.2, 7.2 -12.6, 6.8 -5.4 C6.4 -1.4, 2.8 -0.6, -0.6 -1.2 C-2.4 -4.6, -2.6 -13.2, -0.4 -18.2 Z" fill="${bellyFill}" />
-            <!-- 물결 깃털 무늬가 들어간 둥근 날개 -->
+            <!-- 깔끔한 단색 둥근 날개 (안쪽 패턴 없음) -->
             <g data-part="lovebird-wing">
               <path d="M-6.8 -14.8 C-2.6 -14.2, -1.2 -7.4, -4.4 -2.0 C-6.2 0.2, -9.2 -0.6, -9.8 -3.4 C-10.4 -7.4, -9.4 -12.8, -6.8 -14.8 Z" fill="${wingFill}" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-              <path d="M-8.4 -10.2 Q-7.2 -8.8 -6.0 -10.2 M-8.2 -7.2 Q-7.0 -5.8 -5.8 -7.2" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" />
             </g>
             <!-- 또렷하게 돌출된 둥근 부리 -->
             <path d="M8.6 -16.8 C12.0 -16.8, 13.6 -14.2, 12.0 -12.2 C10.4 -11.4, 8.4 -12.4, 8.0 -14.2 Z" fill="${beakFill}" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
@@ -10640,7 +10639,7 @@
     hedgehog_friend:  { cx: 50, cy: 57, scale: 1.38 },
     white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
     goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
-    lovebird_pair:     { cx: 50, cy: 56, scale: 1.14 },
+    lovebird_pair:     { cx: 50, cy: 56, scale: 1.03 },
     fennec_fox:        { cx: 44, cy: 61, scale: 1.16 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
