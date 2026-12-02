@@ -539,60 +539,6 @@
         </svg>
       `
     },
-    {
-      id: "rabbit_temp",
-      name: "토끼(임시)",
-      shortName: "토끼(임시)",
-      category: "pet",
-      categoryLabel: "🐾 동물",
-      zoneLabel: "반려동물",
-      price: 150,
-      boostPercent: 5,
-      defaultOwned: false,
-      defaultPlaced: false,
-      defaultPos: { x: 86, y: 360 },
-      badge: "임시",
-      description: "깡총 뛰어오르는 통통한 하얀 토끼 시안",
-      reactionQuote: "깡총깡총! 신나게 뛰는 토끼(임시) 🐰",
-      cardBg: "#FBF7F2",
-      svgThumb: ""
-    },
-    {
-      id: "hamster_temp",
-      name: "햄스터(임시)",
-      shortName: "햄스터(임시)",
-      category: "pet",
-      categoryLabel: "🐾 동물",
-      zoneLabel: "반려동물",
-      price: 120,
-      boostPercent: 4,
-      defaultOwned: false,
-      defaultPlaced: false,
-      defaultPos: { x: 162, y: 362 },
-      badge: "임시",
-      description: "통통한 볼주머니와 수염의 햄스터 시안",
-      reactionQuote: "찍찍! 볼이 빵빵한 햄스터(임시) 🐹",
-      cardBg: "#FBF5EC",
-      svgThumb: ""
-    },
-    {
-      id: "lovebird_temp",
-      name: "미니 앵무새(임시)",
-      shortName: "미니 앵무새(임시)",
-      category: "pet",
-      categoryLabel: "🐾 동물",
-      zoneLabel: "반려동물",
-      price: 170,
-      boostPercent: 5,
-      defaultOwned: false,
-      defaultPlaced: false,
-      defaultPos: { x: 222, y: 92 },
-      badge: "임시",
-      description: "알콩달콩 볼을 맞댄 미니 앵무새 1쌍 시안",
-      reactionQuote: "짹짹♪ 알콩달콩 미니 앵무새(임시) 🐦",
-      cardBg: "#FDF6EE",
-      svgThumb: ""
-    },
 
     /* =========================================================================
        [2. 🧸 펫 용품 (pet_goods) — 총 10종 (기존 5종 + 신규 5종)]

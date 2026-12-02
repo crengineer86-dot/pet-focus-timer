@@ -117,35 +117,29 @@
   // 동물별 이동/휴식 영역 4그룹 분류
   // 1) 바닥 전용 고정: 거북이 (사다리·창틀 선반·창문 위 절대 진입 금지)
   const FLOOR_ONLY_PETS = new Set(["little_turtle"]);
-  // 2) 지상 + 사다리↔창틀 선반 그룹: 강아지, 아기 오리(welsh_corgi), 토끼, 햄스터, 사막여우(fennec_fox) + 임시 토끼·햄스터
+  // 2) 지상 + 사다리↔창틀 선반 그룹: 강아지, 아기 오리(welsh_corgi), 토끼, 햄스터, 사막여우(fennec_fox)
   const GROUND_LADDER_PETS = new Set([
     "living_room_dog",
     "welsh_corgi",
     "white_rabbit",
     "hamster_friend",
-    "fennec_fox",
-    "rabbit_temp",
-    "hamster_temp"
+    "fennec_fox"
   ]);
   // 3) 고양이 그룹: 바닥 + 사다리/창틀 선반 + 점프로 창문 중간 가로대·상단 프레임·캣타워
   const CLIMBER_PETS = new Set([
     "window_cat",
     "tuxedo_cat"
   ]);
-  // 4) 비행/고지대 그룹: 왕관앵무, 밤샘 아기 부엉이(hedgehog_friend), 알콩달콩 미니 앵무새 1쌍 + 임시 미니 앵무새
+  // 4) 비행/고지대 그룹: 왕관앵무, 밤샘 아기 부엉이(hedgehog_friend), 알콩달콩 미니 앵무새 1쌍(lovebird_pair + lovebird_pair_mate)
   const FLYER_PETS = new Set([
     "cockatiel_bird",
     "hedgehog_friend",
     "lovebird_pair",
-    "lovebird_pair_mate",
-    "lovebird_temp",
-    "lovebird_temp_mate"
+    "lovebird_pair_mate"
   ]);
   const MINI_FLYER_PETS = new Set([
     "lovebird_pair",
-    "lovebird_pair_mate",
-    "lovebird_temp",
-    "lovebird_temp_mate"
+    "lovebird_pair_mate"
   ]);
   const ALL_LIVING_PETS = new Set([
     ...FLOOR_ONLY_PETS,
@@ -161,11 +155,9 @@
     "white_rabbit",
     "hamster_friend",
     "welsh_corgi",
-    "fennec_fox",
-    "rabbit_temp",
-    "hamster_temp"
+    "fennec_fox"
   ]);
-  // 물그릇(ceramic_bowl)·티피 텐트(cozy_tent_house) 이용 가능 육지 동물 (새·금붕어 제외)
+  // 물그릇(ceramic_bowl)·티피 텐트(cozy_tent_house) 이용 가능 육지 동물 8종 (새·금붕어 제외)
   const GROUND_INTERACT_PETS = new Set([
     "living_room_dog",
     "window_cat",
@@ -174,9 +166,7 @@
     "hamster_friend",
     "welsh_corgi",
     "little_turtle",
-    "fennec_fox",
-    "rabbit_temp",
-    "hamster_temp"
+    "fennec_fox"
   ]);
   // 원목 소품 데스크(wooden_tea_table) 상판 자석 스냅 대상 소품 (탁상 조명·소형 소품류, 대형 바닥 가구·벽걸이·동물 제외)
   const DESK_TOP_SURFACE_OFFSET = 26;
@@ -246,10 +236,6 @@
     "lovebird_pair",
     "lovebird_pair_mate",
     "fennec_fox",
-    "rabbit_temp",
-    "hamster_temp",
-    "lovebird_temp",
-    "lovebird_temp_mate",
     "tuxedo_cat",
     "goldfish_bowl",
     "monstera_pot",
@@ -277,10 +263,6 @@
     lovebird_pair: 1.2,
     lovebird_pair_mate: 1.2,
     fennec_fox: 0,
-    rabbit_temp: 0,
-    hamster_temp: 1,
-    lovebird_temp: 1.2,
-    lovebird_temp_mate: 1.2,
     tuxedo_cat: 0,
     welsh_corgi: 1.5,
     little_turtle: 0,
@@ -319,10 +301,6 @@
     lovebird_pair:       { top: 24, bottom: 5,  left: 14, right: 14 },
     lovebird_pair_mate:  { top: 24, bottom: 5,  left: 14, right: 14 },
     fennec_fox:          { top: 42, bottom: 5,  left: 26, right: 26 },
-    rabbit_temp:         { top: 40, bottom: 5,  left: 22, right: 22 },
-    hamster_temp:        { top: 28, bottom: 5,  left: 16, right: 16 },
-    lovebird_temp:       { top: 26, bottom: 6,  left: 14, right: 14 },
-    lovebird_temp_mate:  { top: 26, bottom: 6,  left: 14, right: 14 },
     goldfish_bowl:       { top: 36, bottom: 4,  left: 23, right: 23 },
     monstera_pot:        { top: 68, bottom: 4,  left: 20, right: 20 },
     wall_clock:          { top: 21, bottom: 21, left: 21, right: 21 },
@@ -369,10 +347,6 @@
     white_rabbit: 1,
     hamster_friend: 1,
     fennec_fox: -1,
-    rabbit_temp: 1,
-    hamster_temp: 1,
-    lovebird_temp: 1,
-    lovebird_temp_mate: -1,
     lovebird_pair: 1,
     lovebird_pair_mate: -1,
     window_cat: -1,
@@ -433,11 +407,7 @@
     "cockatiel_bird",
     "lovebird_pair",
     "lovebird_pair_mate",
-    "fennec_fox",
-    "rabbit_temp",
-    "hamster_temp",
-    "lovebird_temp",
-    "lovebird_temp_mate"
+    "fennec_fox"
   ];
 
   const DOG_QUOTES_IDLE = [
@@ -1792,10 +1762,6 @@
     lovebird_pair: 0.78,
     lovebird_pair_mate: 0.78,
     fennec_fox: 0.94,
-    rabbit_temp: 0.91,
-    hamster_temp: 0.80,
-    lovebird_temp: 0.78,
-    lovebird_temp_mate: 0.78,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
     starlight_garland: 0.78
   };
@@ -1869,40 +1835,45 @@
         `;
 
       case "hamster_friend":
-        // 햄스터: 통통한 볼주머니 + 핑크 귀 안쪽 + 해바라기씨 오물오물 + 바닥 그림자
+        // 햄스터: 기존 색감(#FAF0E2/#FFFDF8/#F2DEC5/#F4C7C0/#F2B8A2) + 둥글고 폭신한 모찌형 볼살 실루엣 (먹이·수염 제외)
         return `
           <g data-part="ham-visual">
-            <circle cx="-7.5" cy="-21.2" r="3.4" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.6" />
-            <circle cx="-7.5" cy="-21.2" r="1.6" fill="#F4C7C0" opacity="0.85" />
-            <circle cx="7.5" cy="-21.2" r="3.4" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.6" />
-            <circle cx="7.5" cy="-21.2" r="1.6" fill="#F4C7C0" opacity="0.85" />
-            <path d="M-11.5 0 C-13.5 -12.5, -9 -23.5, 0 -23.5 C9 -23.5, 13.5 -12.5, 11.5 0 Z" fill="#FAF0E2" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-            <!-- 하얀 배 털 무늬 -->
-            <path d="M-7.5 0 C-8.2 -8, -5.2 -13.5, 0 -13.5 C5.2 -13.5, 8.2 -8, 7.5 0 Z" fill="#FFFDF8" />
+            <!-- 동그란 두 귀 (#F2DEC5 + 핑크 속귀 #F4C7C0) -->
+            <circle cx="-7.8" cy="-22.6" r="3.2" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.55" />
+            <circle cx="-7.8" cy="-22.6" r="1.5" fill="#F4C7C0" opacity="0.85" />
+            <circle cx="7.8" cy="-22.6" r="3.2" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.55" />
+            <circle cx="7.8" cy="-22.6" r="1.5" fill="#F4C7C0" opacity="0.85" />
+            <!-- 부드러운 둥근 모찌형 몸통 & 통통한 볼살 곡선 -->
+            <path d="M-9.2 -18.2 C-8.6 -22.8, -4.6 -24.6, 0 -24.6 C4.6 -24.6, 8.6 -22.8, 9.2 -18.2 C11.4 -14.8, 12.6 -10.4, 12.2 -5.6 C11.8 -1.6, 9.2 -0.2, 5.2 0.4 C1.8 0.8, -1.8 0.8, -5.2 0.4 C-9.2 -0.2, -11.8 -1.6, -12.2 -5.6 C-12.6 -10.4, -11.4 -14.8, -9.2 -18.2 Z" fill="#FAF0E2" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+            <!-- 하얀 배 털 -->
+            <path d="M-7.2 -0.6 C-8.0 -7.2, -5.2 -11.8, 0 -11.8 C5.2 -11.8, 8.0 -7.2, 7.2 -0.6 Z" fill="#FFFDF8" />
+            <!-- 눈 (기본 / 눈웃음 전환) -->
             <g data-part="ham-eyes-open">
-              <circle cx="-4.2" cy="-14.4" r="1.45" fill="#1F1E1D" />
-              <circle cx="-4.6" cy="-14.9" r="0.45" fill="#FFFFFF" />
-              <circle cx="4.2" cy="-14.4" r="1.45" fill="#1F1E1D" />
-              <circle cx="3.8" cy="-14.9" r="0.45" fill="#FFFFFF" />
+              <circle cx="-4.2" cy="-16.4" r="1.45" fill="#1F1E1D" />
+              <circle cx="-4.6" cy="-16.9" r="0.45" fill="#FFFFFF" />
+              <circle cx="4.2" cy="-16.4" r="1.45" fill="#1F1E1D" />
+              <circle cx="3.8" cy="-16.9" r="0.45" fill="#FFFFFF" />
             </g>
             <g data-part="ham-eyes-closed" style="display:none;">
-              <path d="M-6 -14.2 Q-4.2 -12.4 -2.4 -14.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
-              <path d="M2.4 -14.2 Q4.2 -12.4 6 -14.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M-6.0 -16.2 Q-4.2 -14.4 -2.4 -16.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M2.4 -16.2 Q4.2 -14.4 6.0 -16.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
             </g>
-            <ellipse cx="-7" cy="-11.6" rx="2.3" ry="1.35" fill="#F2B8A2" opacity="0.86" />
-            <ellipse cx="7" cy="-11.6" rx="2.3" ry="1.35" fill="#F2B8A2" opacity="0.86" />
-            <circle cx="0" cy="-12.5" r="0.95" fill="#E88D7A" />
+            <!-- 발그레 볼터치 + 작은 코 & 오물오물 입 -->
+            <ellipse cx="-7.0" cy="-13.6" rx="2.2" ry="1.3" fill="#F2B8A2" opacity="0.82" />
+            <ellipse cx="7.0" cy="-13.6" rx="2.2" ry="1.3" fill="#F2B8A2" opacity="0.82" />
+            <circle cx="0" cy="-14.4" r="0.95" fill="#E88D7A" />
+            <path d="M-2.2 -13.0 Q-1.1 -11.8 0 -13.2 Q1.1 -11.8 2.2 -13.0" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+            <!-- 배 위에 가지런히 모은 작은 앞발 (먹이 없음) -->
             <g data-part="ham-hands-seed">
-              <path data-part="ham-seed" d="M-2.2 -7.6 L0 -11.6 L2.2 -7.6 Z" fill="#46423D" stroke="#1F1E1D" stroke-width="0.9" stroke-linejoin="round" />
-              <line x1="0" y1="-10.5" x2="0" y2="-8.2" stroke="#FEF9F1" stroke-width="0.7" stroke-linecap="round" />
-              <circle cx="-3" cy="-8.5" r="1.75" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.25" />
-              <circle cx="3" cy="-8.5" r="1.75" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.25" />
+              <path d="M-6.6 -9.4 C-4.2 -9.4, -2.4 -8.6, -2.2 -7.4 C-2.4 -6.4, -4.4 -6.2, -6.2 -7.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M6.6 -9.4 C4.2 -9.4, 2.4 -8.6, 2.2 -7.4 C2.4 -6.4, 4.4 -6.2, 6.2 -7.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
             </g>
-            <ellipse data-part="ham-foot-l" cx="-4.6" cy="0" rx="2.5" ry="1.45" fill="#F7E4CE" stroke="#1F1E1D" stroke-width="1.3" />
-            <ellipse data-part="ham-foot-r" cx="4.6" cy="0" rx="2.5" ry="1.45" fill="#F7E4CE" stroke="#1F1E1D" stroke-width="1.3" />
+            <!-- 동그란 두 뒷발 -->
+            <ellipse data-part="ham-foot-l" cx="-5.6" cy="-1.2" rx="2.2" ry="3.0" transform="rotate(-14 -5.6 -1.2)" fill="#F7E4CE" stroke="#1F1E1D" stroke-width="1.3" />
+            <ellipse data-part="ham-foot-r" cx="5.6" cy="-1.2" rx="2.2" ry="3.0" transform="rotate(14 5.6 -1.2)" fill="#F7E4CE" stroke="#1F1E1D" stroke-width="1.3" />
           </g>
           <g data-part="ham-zzz" style="display:none;">
-            <text x="9" y="-24" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
+            <text x="9" y="-26" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
           </g>
         `;
 
@@ -2108,7 +2079,7 @@
         `;
 
       case "white_rabbit":
-        // 하얀 토끼: 원래 외형 유지 + 바닥 접지 그림자 + 깡총 점프 + 귀 쫑긋 + 코 찡긋 + 옆으로 누워 쉬기
+        // 하얀 토끼: 기존 외형(몸통·꼬리·얼굴) 그대로 + 핑크 속귀가 들어간 도톰한 둥근 귀 적용
         return `
           <g data-part="rabbit-visual">
             <g data-part="rabbit-body-group">
@@ -2116,8 +2087,10 @@
               <path d="M-13.5 0 C-15.5 -11.5, -7.5 -19.5, 4 -17.5 C12.5 -16.5, 16.5 -8.5, 13.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
               <circle cx="8.5" cy="-15.5" r="8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" />
               <g data-part="rabbit-ears">
-                <path d="M5 -22 C2 -34, 6 -38, 8 -23" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
-                <path d="M9.8 -22 C11 -35, 15.5 -37, 13.8 -22" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+                <path d="M4.6 -22.2 C2.8 -29.2, 4.4 -35.6, 7.4 -35.0 C10.0 -34.4, 9.4 -27.8, 8.0 -22.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M6.0 -23.4 C5.0 -28.0, 5.8 -32.2, 7.2 -32.0 C8.4 -31.8, 8.2 -27.6, 7.4 -23.4 Z" fill="#F2B8A2" opacity="0.58" />
+                <path d="M9.4 -22.0 C10.4 -28.8, 14.4 -34.6, 17.0 -33.2 C19.2 -32.0, 16.6 -25.8, 12.6 -21.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M10.8 -22.8 C11.8 -27.4, 14.4 -31.2, 15.8 -30.4 C16.8 -29.8, 15.2 -25.6, 12.4 -22.0 Z" fill="#F2B8A2" opacity="0.58" />
               </g>
               <circle data-part="rabbit-eye-open" cx="12" cy="-16.5" r="1.35" fill="#1F1E1D" />
               <path data-part="rabbit-eye-closed" d="M10.4 -16.5 Q12 -15 13.6 -16.5" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" style="display:none;" />
@@ -2134,7 +2107,7 @@
 
       case "lovebird_pair":
       case "lovebird_pair_mate": {
-        // 알콩달콩 미니 앵무새 1쌍 (A: 복숭아 코랄 / B: 연노랑 — 햄스터 체급 초소형, 바닥 그림자 없음)
+        // 알콩달콩 미니 앵무새 1쌍 (A: 복숭아 코랄 / B: 연노랑 — 물결 깃털 날개·돌출 부리·윙크/점 눈 사랑새)
         const isYellow = itemId === "lovebird_pair_mate";
         const bodyFill = isYellow ? "#FBE79C" : "#F6B7A2";
         const bellyFill = isYellow ? "#FFFDF2" : "#FFF4E6";
@@ -2144,22 +2117,34 @@
         const cheekFill = isYellow ? "#F2B39C" : "#F2967C";
         return `
           <g data-part="lovebird-visual">
-            <path data-part="lovebird-tail" d="M-7.5 -3.5 L-13.5 3.8 L-8.8 4.8 L-3.8 -0.8 Z" fill="${tailFill}" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
-            <path d="M-7.5 -1 C-10.5 -8.5, -7.5 -19.5, 0 -20.5 C7 -20.5, 9.8 -11.5, 7.8 -2.8 C5.8 0, -4.8 0.8, -7.5 -1 Z" fill="${bodyFill}" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-            <path d="M-0.8 -16.8 C3.8 -16.8, 6.8 -10.8, 5.8 -3.8 C2.8 -1, -2 -1.8, -2 -7.8 C-2 -12.8, -2.8 -15.8, -0.8 -16.8 Z" fill="${bellyFill}" />
-            <path data-part="lovebird-wing" d="M-5.8 -11.5 C-0.8 -11.5, 1.2 -6.8, -0.8 -2 C-3.8 -1, -7.8 -3.8, -5.8 -11.5 Z" fill="${wingFill}" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-            <path d="M7.6 -13.5 C10.6 -13.5, 12.2 -11, 10.6 -9.2 C9.2 -8.6, 7.2 -9.6, 6.8 -11.2 Z" fill="${beakFill}" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
-            <g data-part="lovebird-eye-open">
-              <circle cx="3.2" cy="-13.2" r="1.4" fill="#1F1E1D" />
-              <circle cx="2.8" cy="-13.7" r="0.45" fill="#FFFFFF" />
+            <!-- 아래로 뻗은 깔끔한 2갈래 꼬리깃 -->
+            <path data-part="lovebird-tail" d="M-6.4 -2.2 L-8.6 7.8 C-7.4 8.6, -5.8 7.8, -5.0 5.8 L-4.0 6.8 C-2.8 6.8, -2.0 5.2, -1.8 1.2 Z" fill="${tailFill}" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+            <!-- 통통하고 사랑스러운 사랑새 몸통 + 배 깃털 -->
+            <path d="M-7.8 -2.8 C-10.6 -9.6, -8.2 -20.8, 0.2 -22.6 C6.8 -23.6, 10.2 -17.6, 9.6 -10.8 C9.0 -3.2, 4.4 0.6, -1.4 0.6 C-4.8 0.6, -6.8 -0.6, -7.8 -2.8 Z" fill="${bodyFill}" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M-0.4 -18.2 C4.2 -18.2, 7.2 -12.6, 6.8 -5.4 C6.4 -1.4, 2.8 -0.6, -0.6 -1.2 C-2.4 -4.6, -2.6 -13.2, -0.4 -18.2 Z" fill="${bellyFill}" />
+            <!-- 물결 깃털 무늬가 들어간 둥근 날개 -->
+            <g data-part="lovebird-wing">
+              <path d="M-6.8 -14.8 C-2.6 -14.2, -1.2 -7.4, -4.4 -2.0 C-6.2 0.2, -9.2 -0.6, -9.8 -3.4 C-10.4 -7.4, -9.4 -12.8, -6.8 -14.8 Z" fill="${wingFill}" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+              <path d="M-8.4 -10.2 Q-7.2 -8.8 -6.0 -10.2 M-8.2 -7.2 Q-7.0 -5.8 -5.8 -7.2" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" />
             </g>
-            <path data-part="lovebird-eye-closed" d="M1.6 -13 Q3.2 -14.8 4.8 -13" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" style="display:none;" />
-            <ellipse cx="4.6" cy="-10.2" rx="1.8" ry="1" fill="${cheekFill}" opacity="0.85" />
-            <path d="M-2.2 0 L-2.6 1.5 M-4 1.3 L-1.2 1.3" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
-            <path d="M2.2 0 L2.6 1.5 M1.2 1.3 L4 1.3" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+            <!-- 또렷하게 돌출된 둥근 부리 -->
+            <path d="M8.6 -16.8 C12.0 -16.8, 13.6 -14.2, 12.0 -12.2 C10.4 -11.4, 8.4 -12.4, 8.0 -14.2 Z" fill="${beakFill}" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
+            <!-- 눈 (코랄: 윙크 눈웃음 기본 / 옐로우: 동그란 점 눈 기본) -->
+            <g data-part="lovebird-eye-open">
+              ${
+                isYellow
+                  ? `<circle cx="3.2" cy="-16.4" r="1.45" fill="#1F1E1D" /><circle cx="2.8" cy="-16.9" r="0.45" fill="#FFFFFF" />`
+                  : `<path d="M1.6 -16.2 Q3.2 -18.2 4.8 -16.2" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />`
+              }
+            </g>
+            <path data-part="lovebird-eye-closed" d="M1.6 -16.0 Q3.2 -18.0 4.8 -16.0" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" style="display:none;" />
+            <!-- 볼터치 -->
+            <ellipse cx="2.6" cy="-13.4" rx="2.0" ry="1.15" fill="${cheekFill}" opacity="0.88" />
+            <!-- 횃대에 안착하는 작은 발가락 -->
+            <path d="M-2.2 0.2 L-2.4 1.8 M-0.8 0.2 L-1.0 1.8 M2.4 0.2 L2.6 1.8 M3.8 0.2 L4.0 1.8" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" />
           </g>
           <g data-part="lovebird-zzz" style="display:none;">
-            <text x="6" y="-24" fill="#D97736" font-size="8.5" font-family="sans-serif" font-weight="700">z</text>
+            <text x="6" y="-25" fill="#D97736" font-size="8.5" font-family="sans-serif" font-weight="700">z</text>
           </g>
         `;
       }
@@ -2317,120 +2302,6 @@
             </g>
           </g>
         `;
-
-      case "rabbit_temp":
-        // 토끼(임시) — 기존 하얀 토끼 외형(몸통·꼬리·얼굴) 그대로 + 핑크 속귀가 들어간 도톰한 둥근 귀 적용
-        return `
-          <g data-part="rabbit-visual">
-            <g data-part="rabbit-body-group">
-              <circle cx="-15.5" cy="-6" r="4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-              <path d="M-13.5 0 C-15.5 -11.5, -7.5 -19.5, 4 -17.5 C12.5 -16.5, 16.5 -8.5, 13.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
-              <circle cx="8.5" cy="-15.5" r="8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" />
-              <g data-part="rabbit-ears">
-                <path d="M4.6 -22.2 C2.8 -29.2, 4.4 -35.6, 7.4 -35.0 C10.0 -34.4, 9.4 -27.8, 8.0 -22.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M6.0 -23.4 C5.0 -28.0, 5.8 -32.2, 7.2 -32.0 C8.4 -31.8, 8.2 -27.6, 7.4 -23.4 Z" fill="#F2B8A2" opacity="0.58" />
-                <path d="M9.4 -22.0 C10.4 -28.8, 14.4 -34.6, 17.0 -33.2 C19.2 -32.0, 16.6 -25.8, 12.6 -21.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M10.8 -22.8 C11.8 -27.4, 14.4 -31.2, 15.8 -30.4 C16.8 -29.8, 15.2 -25.6, 12.4 -22.0 Z" fill="#F2B8A2" opacity="0.58" />
-              </g>
-              <circle data-part="rabbit-eye-open" cx="12" cy="-16.5" r="1.35" fill="#1F1E1D" />
-              <path data-part="rabbit-eye-closed" d="M10.4 -16.5 Q12 -15 13.6 -16.5" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" style="display:none;" />
-              <ellipse cx="10.5" cy="-13.8" rx="1.9" ry="1.05" fill="#F2B8A2" opacity="0.85" />
-              <g data-part="rabbit-nose">
-                <circle cx="16.5" cy="-15" r="1.15" fill="#E8845B" />
-              </g>
-            </g>
-          </g>
-          <g data-part="rabbit-zzz" style="display:none;">
-            <text x="15" y="-28" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
-          </g>
-        `;
-
-      case "hamster_temp":
-        // 햄스터(임시) — 기존 햄스터 색감(#FAF0E2/#FFFDF8/#F2DEC5/#F4C7C0/#F2B8A2) + 둥글고 폭신한 모찌형 볼살 실루엣 (먹이·수염 제외)
-        return `
-          <g data-part="ham-visual">
-            <!-- 동그란 두 귀 (#F2DEC5 + 핑크 속귀 #F4C7C0) -->
-            <circle cx="-7.8" cy="-22.6" r="3.2" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.55" />
-            <circle cx="-7.8" cy="-22.6" r="1.5" fill="#F4C7C0" opacity="0.85" />
-            <circle cx="7.8" cy="-22.6" r="3.2" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.55" />
-            <circle cx="7.8" cy="-22.6" r="1.5" fill="#F4C7C0" opacity="0.85" />
-            <!-- 부드러운 둥근 모찌형 몸통 & 통통한 볼살 곡선 -->
-            <path d="M-9.2 -18.2 C-8.6 -22.8, -4.6 -24.6, 0 -24.6 C4.6 -24.6, 8.6 -22.8, 9.2 -18.2 C11.4 -14.8, 12.6 -10.4, 12.2 -5.6 C11.8 -1.6, 9.2 -0.2, 5.2 0.4 C1.8 0.8, -1.8 0.8, -5.2 0.4 C-9.2 -0.2, -11.8 -1.6, -12.2 -5.6 C-12.6 -10.4, -11.4 -14.8, -9.2 -18.2 Z" fill="#FAF0E2" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-            <!-- 하얀 배 털 -->
-            <path d="M-7.2 -0.6 C-8.0 -7.2, -5.2 -11.8, 0 -11.8 C5.2 -11.8, 8.0 -7.2, 7.2 -0.6 Z" fill="#FFFDF8" />
-            <!-- 눈 (기본 / 눈웃음 전환) -->
-            <g data-part="ham-eyes-open">
-              <circle cx="-4.2" cy="-16.4" r="1.45" fill="#1F1E1D" />
-              <circle cx="-4.6" cy="-16.9" r="0.45" fill="#FFFFFF" />
-              <circle cx="4.2" cy="-16.4" r="1.45" fill="#1F1E1D" />
-              <circle cx="3.8" cy="-16.9" r="0.45" fill="#FFFFFF" />
-            </g>
-            <g data-part="ham-eyes-closed" style="display:none;">
-              <path d="M-6.0 -16.2 Q-4.2 -14.4 -2.4 -16.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
-              <path d="M2.4 -16.2 Q4.2 -14.4 6.0 -16.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
-            </g>
-            <!-- 발그레 볼터치 + 작은 코 & 오물오물 입 -->
-            <ellipse cx="-7.0" cy="-13.6" rx="2.2" ry="1.3" fill="#F2B8A2" opacity="0.82" />
-            <ellipse cx="7.0" cy="-13.6" rx="2.2" ry="1.3" fill="#F2B8A2" opacity="0.82" />
-            <circle cx="0" cy="-14.4" r="0.95" fill="#E88D7A" />
-            <path d="M-2.2 -13.0 Q-1.1 -11.8 0 -13.2 Q1.1 -11.8 2.2 -13.0" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
-            <!-- 배 위에 가지런히 모은 작은 앞발 (먹이 없음) -->
-            <g data-part="ham-hands-seed">
-              <path d="M-6.6 -9.4 C-4.2 -9.4, -2.4 -8.6, -2.2 -7.4 C-2.4 -6.4, -4.4 -6.2, -6.2 -7.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M6.6 -9.4 C4.2 -9.4, 2.4 -8.6, 2.2 -7.4 C2.4 -6.4, 4.4 -6.2, 6.2 -7.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-            <!-- 동그란 두 뒷발 -->
-            <ellipse data-part="ham-foot-l" cx="-5.6" cy="-1.2" rx="2.2" ry="3.0" transform="rotate(-14 -5.6 -1.2)" fill="#F7E4CE" stroke="#1F1E1D" stroke-width="1.3" />
-            <ellipse data-part="ham-foot-r" cx="5.6" cy="-1.2" rx="2.2" ry="3.0" transform="rotate(14 5.6 -1.2)" fill="#F7E4CE" stroke="#1F1E1D" stroke-width="1.3" />
-          </g>
-          <g data-part="ham-zzz" style="display:none;">
-            <text x="9" y="-26" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
-          </g>
-        `;
-
-      case "lovebird_temp":
-      case "lovebird_temp_mate": {
-        // 미니 앵무새(임시) 1쌍 (A: 복숭아 코랄 / B: 연노랑 — 나뭇가지 제외, 겹깃털 날개·볼터치·사랑새 실루엣)
-        const isYellow = itemId === "lovebird_temp_mate";
-        const bodyFill = isYellow ? "#FBE79C" : "#F6B7A2";
-        const bellyFill = isYellow ? "#FFFDF2" : "#FFF4E6";
-        const wingFill = isYellow ? "#F4D87B" : "#F1A086";
-        const tailFill = isYellow ? "#F2D272" : "#F29E84";
-        const beakFill = isYellow ? "#F0A554" : "#F2BD63";
-        const cheekFill = isYellow ? "#F2B39C" : "#F2967C";
-        return `
-          <g data-part="lovebird-visual">
-            <!-- 아래로 뻗은 깔끔한 2갈래 꼬리깃 -->
-            <path data-part="lovebird-tail" d="M-6.4 -2.2 L-8.6 7.8 C-7.4 8.6, -5.8 7.8, -5.0 5.8 L-4.0 6.8 C-2.8 6.8, -2.0 5.2, -1.8 1.2 Z" fill="${tailFill}" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-            <!-- 통통하고 사랑스러운 사랑새 몸통 + 배 깃털 -->
-            <path d="M-7.8 -2.8 C-10.6 -9.6, -8.2 -20.8, 0.2 -22.6 C6.8 -23.6, 10.2 -17.6, 9.6 -10.8 C9.0 -3.2, 4.4 0.6, -1.4 0.6 C-4.8 0.6, -6.8 -0.6, -7.8 -2.8 Z" fill="${bodyFill}" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-            <path d="M-0.4 -18.2 C4.2 -18.2, 7.2 -12.6, 6.8 -5.4 C6.4 -1.4, 2.8 -0.6, -0.6 -1.2 C-2.4 -4.6, -2.6 -13.2, -0.4 -18.2 Z" fill="${bellyFill}" />
-            <!-- 물결 깃털 무늬가 들어간 둥근 날개 -->
-            <g data-part="lovebird-wing">
-              <path d="M-6.8 -14.8 C-2.6 -14.2, -1.2 -7.4, -4.4 -2.0 C-6.2 0.2, -9.2 -0.6, -9.8 -3.4 C-10.4 -7.4, -9.4 -12.8, -6.8 -14.8 Z" fill="${wingFill}" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-              <path d="M-8.4 -10.2 Q-7.2 -8.8 -6.0 -10.2 M-8.2 -7.2 Q-7.0 -5.8 -5.8 -7.2" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" />
-            </g>
-            <!-- 원래 미니 앵무새처럼 또렷하게 돌출된 둥근 부리 -->
-            <path d="M8.6 -16.8 C12.0 -16.8, 13.6 -14.2, 12.0 -12.2 C10.4 -11.4, 8.4 -12.4, 8.0 -14.2 Z" fill="${beakFill}" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
-            <!-- 눈 (코랄: 윙크 눈웃음 기본 / 옐로우: 동그란 점 눈 기본) -->
-            <g data-part="lovebird-eye-open">
-              ${
-                isYellow
-                  ? `<circle cx="3.2" cy="-16.4" r="1.45" fill="#1F1E1D" /><circle cx="2.8" cy="-16.9" r="0.45" fill="#FFFFFF" />`
-                  : `<path d="M1.6 -16.2 Q3.2 -18.2 4.8 -16.2" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />`
-              }
-            </g>
-            <path data-part="lovebird-eye-closed" d="M1.6 -16.0 Q3.2 -18.0 4.8 -16.0" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" style="display:none;" />
-            <!-- 볼터치 -->
-            <ellipse cx="2.6" cy="-13.4" rx="2.0" ry="1.15" fill="${cheekFill}" opacity="0.88" />
-            <!-- 횃대에 안착하는 작은 발가락 -->
-            <path d="M-2.2 0.2 L-2.4 1.8 M-0.8 0.2 L-1.0 1.8 M2.4 0.2 L2.6 1.8 M3.8 0.2 L4.0 1.8" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" />
-          </g>
-          <g data-part="lovebird-zzz" style="display:none;">
-            <text x="6" y="-25" fill="#D97736" font-size="8.5" font-family="sans-serif" font-weight="700">z</text>
-          </g>
-        `;
-      }
 
       case "wall_clock":
         return `
@@ -2924,10 +2795,6 @@
         lovebird_pair: this.createAnimalState(166, WINDOW_MID_Y - 1.2, 1, 38),
         lovebird_pair_mate: this.createAnimalState(184, WINDOW_MID_Y - 1.2, -1, 38),
         fennec_fox: this.createAnimalState(148, 342, 1, 52),
-        rabbit_temp: this.createAnimalState(86, 360, -1, 48),
-        hamster_temp: this.createAnimalState(162, 362, 1, 52),
-        lovebird_temp: this.createAnimalState(212, WINDOW_MID_Y - 1.2, 1, 38),
-        lovebird_temp_mate: this.createAnimalState(232, WINDOW_MID_Y - 1.2, -1, 38),
         goldfish_bowl: {
           x: 312,
           y: WINDOW_SILL_Y,
@@ -5757,15 +5624,13 @@
       ALL_PROP_IDS.forEach((id) => {
         const el = this.svg.querySelector(`#prop-${id}`);
         if (el) {
-          // 알콩달콩 미니 앵무새 짝꿍(lovebird_pair_mate / lovebird_temp_mate)은 본체 배치 여부와 1:1 자동 연동
+          // 알콩달콩 미니 앵무새 짝꿍(lovebird_pair_mate)은 lovebird_pair 배치 여부와 1:1 자동 연동
           const isPlaced =
             id === "lovebird_pair_mate"
               ? this.placedItems.has("lovebird_pair")
-              : id === "lovebird_temp_mate"
-                ? this.placedItems.has("lovebird_temp")
-                : this.placedItems.has(id);
+              : this.placedItems.has(id);
           el.style.display = isPlaced ? "block" : "none";
-          if (!isPlaced && (id === "lovebird_pair" || id === "lovebird_pair_mate" || id === "lovebird_temp" || id === "lovebird_temp_mate") && this.animals[id]) {
+          if (!isPlaced && (id === "lovebird_pair" || id === "lovebird_pair_mate") && this.animals[id]) {
             this.leavePerch(this.animals[id]);
           }
           if (isPlaced && appStorage && typeof appStorage.getPrimaryInstanceId === "function") {
@@ -5979,11 +5844,7 @@
         white_rabbit: 46,
         lovebird_pair: 38,
         lovebird_pair_mate: 38,
-        fennec_fox: 42,
-        rabbit_temp: 46,
-        hamster_temp: 50,
-        lovebird_temp: 38,
-        lovebird_temp_mate: 38
+        fennec_fox: 42
       };
 
       const SVG_NS = "http://www.w3.org/2000/svg";
@@ -6805,22 +6666,6 @@
 
         case "fennec_fox": {
           this.showSmartSpeechBubble("쫑긋! 복슬복슬 하얀 꼬리를 흔드는 북극여우 🦊", el);
-          break;
-        }
-
-        case "rabbit_temp": {
-          this.showSmartSpeechBubble("깡총깡총! 신나게 뛰는 토끼(임시) 🐰", el);
-          break;
-        }
-
-        case "hamster_temp": {
-          this.showSmartSpeechBubble("찍찍! 볼이 빵빵한 햄스터(임시) 🐹", el);
-          break;
-        }
-
-        case "lovebird_temp":
-        case "lovebird_temp_mate": {
-          this.showSmartSpeechBubble("짹짹♪ 알콩달콩 미니 앵무새(임시) 🐦", el);
           break;
         }
 
@@ -8667,7 +8512,7 @@
         this.updateGoldfishInstance(bowlEl, this.animals.goldfish_bowl, dt, elapsedSec);
       }
 
-      // 2. 이동형 동물 (1번 원본)
+      // 2. 이동형 동물 8종 (1번 원본)
       const movingPetIds = [
         "window_cat",
         "tuxedo_cat",
@@ -8679,20 +8524,14 @@
         "white_rabbit",
         "lovebird_pair",
         "lovebird_pair_mate",
-        "fennec_fox",
-        "rabbit_temp",
-        "hamster_temp",
-        "lovebird_temp",
-        "lovebird_temp_mate"
+        "fennec_fox"
       ];
 
       movingPetIds.forEach((id) => {
         const isPlaced =
           id === "lovebird_pair_mate"
             ? this.placedItems.has("lovebird_pair")
-            : id === "lovebird_temp_mate"
-              ? this.placedItems.has("lovebird_temp")
-              : this.placedItems.has(id);
+            : this.placedItems.has(id);
         if (!isPlaced) return;
         const el = this.svg.querySelector(`#prop-${id}`);
         if (!el) return;
@@ -9007,10 +8846,10 @@
 
         // 루트 그룹 위치 적용 (방향 반전은 내부 visual 그룹에서 수행하여 Zzz 텍스트 반전 방지)
         let rootOffsetY = 0;
-        if ((id === "white_rabbit" || id === "rabbit_temp") && a.state === "walk") {
+        if (id === "white_rabbit" && a.state === "walk") {
           // 토끼: 걸을 때 깡총깡총 연속 작은 포물선 점프
           rootOffsetY = -Math.abs(Math.sin(a.walkPhase)) * 8.5;
-        } else if ((id === "hamster_friend" || id === "hamster_temp") && a.state === "wheel_run") {
+        } else if (id === "hamster_friend" && a.state === "wheel_run") {
           // 햄스터가 쳇바퀴 안에서 신나게 달릴 때 통통거리는 리듬감
           rootOffsetY = -Math.abs(Math.sin(a.walkPhase * 1.4)) * 2.2;
         }
@@ -9277,7 +9116,7 @@
       }
 
       // 2.5) 알콩달콩 미니 앵무새 한 쌍 (lovebird_pair & lovebird_pair_mate)
-      if (id === "lovebird_pair" || id === "lovebird_pair_mate" || id === "lovebird_temp" || id === "lovebird_temp_mate") {
+      if (id === "lovebird_pair" || id === "lovebird_pair_mate") {
         const visual = root.querySelector('[data-part="lovebird-visual"]');
         const wing = root.querySelector('[data-part="lovebird-wing"]');
         const eyeOpen = root.querySelector('[data-part="lovebird-eye-open"]');
@@ -9402,7 +9241,7 @@
       }
 
       // 3) 해바라기씨 햄스터 (hamster_friend)
-      if (id === "hamster_friend" || id === "hamster_temp") {
+      if (id === "hamster_friend") {
         const visual = root.querySelector('[data-part="ham-visual"]');
         const eyesOpen = root.querySelector('[data-part="ham-eyes-open"]');
         const eyesClosed = root.querySelector('[data-part="ham-eyes-closed"]');
@@ -9734,7 +9573,7 @@
       }
 
       // 8) 하얀 토끼 (white_rabbit)
-      if (id === "white_rabbit" || id === "rabbit_temp") {
+      if (id === "white_rabbit") {
         const visual = root.querySelector('[data-part="rabbit-visual"]');
         const bodyGroup = root.querySelector('[data-part="rabbit-body-group"]');
         const ears = root.querySelector('[data-part="rabbit-ears"]');
@@ -10794,18 +10633,15 @@
     living_room_dog:  { cx: 48, cy: 46, scale: 1.06 },
     window_cat:       { cx: 48, cy: 52, scale: 1.02 },
     tuxedo_cat:       { cx: 48, cy: 52, scale: 1.02 },
-    hamster_friend:   { cx: 50, cy: 56, scale: 1.48 },
+    hamster_friend:   { cx: 50, cy: 58, scale: 1.42 },
     cockatiel_bird:   { cx: 51, cy: 54, scale: 1.04 },
     welsh_corgi:      { cx: 50, cy: 61, scale: 1.22 },
     little_turtle:    { cx: 51, cy: 52, scale: 1.24 },
     hedgehog_friend:  { cx: 50, cy: 57, scale: 1.38 },
     white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
     goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
-    lovebird_pair:     { cx: 50, cy: 55, scale: 1.18 },
+    lovebird_pair:     { cx: 50, cy: 56, scale: 1.14 },
     fennec_fox:        { cx: 44, cy: 61, scale: 1.16 },
-    rabbit_temp:       { cx: 50, cy: 60, scale: 1.16 },
-    hamster_temp:      { cx: 50, cy: 58, scale: 1.42 },
-    lovebird_temp:     { cx: 50, cy: 56, scale: 1.14 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
     wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },
@@ -10830,16 +10666,9 @@
       const coral = getRawItemLocalSVGMarkup("lovebird_pair", false, false);
       const yellow = getRawItemLocalSVGMarkup("lovebird_pair_mate", false, false);
       rawMarkup = `
-        <line x1="-26" y1="1.2" x2="26" y2="1.2" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
-        <g transform="translate(-11.5, 0)">${coral}</g>
-        <g transform="translate(11.5, 0) scale(-1, 1)">${yellow}</g>
-      `;
-    } else if (itemId === "lovebird_temp") {
-      const coral = getRawItemLocalSVGMarkup("lovebird_temp", false, false);
-      const yellow = getRawItemLocalSVGMarkup("lovebird_temp_mate", false, false);
-      rawMarkup = `
-        <g transform="translate(-9.5, 0)">${coral}</g>
-        <g transform="translate(9.5, 0) scale(-1, 1)">${yellow}</g>
+        <line x1="-26" y1="1.6" x2="26" y2="1.6" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+        <g transform="translate(-12, 0)">${coral}</g>
+        <g transform="translate(12, 0) scale(-1, 1)">${yellow}</g>
       `;
     } else if (itemId === "cozy_tent_house") {
       // 상점 썸네일에도 미니멀 리뉴얼 티피 텐트(커튼 입구·미니 깃발 3개·단순 포인트 선) 동일 반영
