@@ -116,25 +116,23 @@
 
   // 동물별 이동/휴식 영역 4그룹 분류
   // 1) 바닥 전용 고정: 거북이 (사다리·창틀 선반·창문 위 절대 진입 금지)
-  const FLOOR_ONLY_PETS = new Set(["little_turtle", "turtle_temp"]);
-  // 2) 지상 + 사다리↔창틀 선반 그룹: 강아지, 아기 오리(welsh_corgi), 토끼, 햄스터, 사막여우(fennec_fox), 오리(임시)
+  const FLOOR_ONLY_PETS = new Set(["little_turtle"]);
+  // 2) 지상 + 사다리↔창틀 선반 그룹: 강아지, 아기 오리(welsh_corgi), 토끼, 햄스터, 사막여우(fennec_fox)
   const GROUND_LADDER_PETS = new Set([
     "living_room_dog",
     "welsh_corgi",
     "white_rabbit",
     "hamster_friend",
-    "fennec_fox",
-    "duck_temp"
+    "fennec_fox"
   ]);
   // 3) 고양이 그룹: 바닥 + 사다리/창틀 선반 + 점프로 창문 중간 가로대·상단 프레임·캣타워
   const CLIMBER_PETS = new Set([
     "window_cat",
     "tuxedo_cat"
   ]);
-  // 4) 비행/고지대 그룹: 왕관앵무, 밤샘 아기 부엉이(hedgehog_friend), 알콩달콩 미니 앵무새 1쌍, 앵무새(임시)
+  // 4) 비행/고지대 그룹: 왕관앵무, 밤샘 아기 부엉이(hedgehog_friend), 알콩달콩 미니 앵무새 1쌍(lovebird_pair + lovebird_pair_mate)
   const FLYER_PETS = new Set([
     "cockatiel_bird",
-    "cockatiel_temp",
     "hedgehog_friend",
     "lovebird_pair",
     "lovebird_pair_mate"
@@ -157,10 +155,9 @@
     "white_rabbit",
     "hamster_friend",
     "welsh_corgi",
-    "fennec_fox",
-    "duck_temp"
+    "fennec_fox"
   ]);
-  // 물그릇(ceramic_bowl)·티피 텐트(cozy_tent_house) 이용 가능 육지 동물 (새·금붕어 제외)
+  // 물그릇(ceramic_bowl)·티피 텐트(cozy_tent_house) 이용 가능 육지 동물 8종 (새·금붕어 제외)
   const GROUND_INTERACT_PETS = new Set([
     "living_room_dog",
     "window_cat",
@@ -169,9 +166,7 @@
     "hamster_friend",
     "welsh_corgi",
     "little_turtle",
-    "fennec_fox",
-    "turtle_temp",
-    "duck_temp"
+    "fennec_fox"
   ]);
   // 원목 소품 데스크(wooden_tea_table) 상판 자석 스냅 대상 소품 (탁상 조명·소형 소품류, 대형 바닥 가구·벽걸이·동물 제외)
   const DESK_TOP_SURFACE_OFFSET = 26;
@@ -241,8 +236,6 @@
     "lovebird_pair",
     "lovebird_pair_mate",
     "fennec_fox",
-    "cockatiel_temp",
-    "duck_temp",
     "tuxedo_cat",
     "goldfish_bowl",
     "monstera_pot",
@@ -270,11 +263,8 @@
     lovebird_pair: 1.2,
     lovebird_pair_mate: 1.2,
     fennec_fox: 0,
-    turtle_temp: 0,
-    cockatiel_temp: 1.5,
-    duck_temp: 1.5,
     tuxedo_cat: 0,
-    welsh_corgi: 3.6,
+    welsh_corgi: 1.5,
     little_turtle: 0,
     hedgehog_friend: 3.2,
     white_rabbit: 0,
@@ -311,9 +301,6 @@
     lovebird_pair:       { top: 24, bottom: 5,  left: 14, right: 14 },
     lovebird_pair_mate:  { top: 24, bottom: 5,  left: 14, right: 14 },
     fennec_fox:          { top: 42, bottom: 5,  left: 26, right: 26 },
-    turtle_temp:         { top: 24, bottom: 5,  left: 26, right: 24 },
-    cockatiel_temp:      { top: 44, bottom: 6,  left: 20, right: 20 },
-    duck_temp:           { top: 36, bottom: 5,  left: 20, right: 20 },
     goldfish_bowl:       { top: 36, bottom: 4,  left: 23, right: 23 },
     monstera_pot:        { top: 68, bottom: 4,  left: 20, right: 20 },
     wall_clock:          { top: 21, bottom: 21, left: 21, right: 21 },
@@ -354,20 +341,17 @@
    */
   const NATURAL_FACING_DIR = {
     living_room_dog: 1,
-    welsh_corgi: 1,
-    little_turtle: 1,
+    welsh_corgi: -1,
+    little_turtle: -1,
     hedgehog_friend: 1,
     white_rabbit: 1,
     hamster_friend: 1,
     fennec_fox: -1,
-    turtle_temp: -1,
-    cockatiel_temp: 1,
-    duck_temp: -1,
     lovebird_pair: 1,
     lovebird_pair_mate: -1,
     window_cat: -1,
     tuxedo_cat: -1,
-    cockatiel_bird: -1
+    cockatiel_bird: 1
   };
 
   const LIGHT_ITEM_IDS = [
@@ -423,10 +407,7 @@
     "cockatiel_bird",
     "lovebird_pair",
     "lovebird_pair_mate",
-    "fennec_fox",
-    "turtle_temp",
-    "cockatiel_temp",
-    "duck_temp"
+    "fennec_fox"
   ];
 
   const DOG_QUOTES_IDLE = [
@@ -1774,16 +1755,13 @@
     white_rabbit: 0.91,
     cockatiel_bird: 0.91,
     hedgehog_friend: 0.91,
-    welsh_corgi: 0.81,
+    welsh_corgi: 0.75,
     hamster_friend: 0.80,
     little_turtle: 0.94,
     // 알콩달콩 미니 앵무새 1쌍: 햄스터 체급 초소형(0.78) / 포근한 사막여우: 토끼~강아지 사이 중·소중형(0.94)
     lovebird_pair: 0.78,
     lovebird_pair_mate: 0.78,
     fennec_fox: 0.94,
-    turtle_temp: 0.94,
-    cockatiel_temp: 0.91,
-    duck_temp: 0.75,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
     starlight_garland: 0.78
   };
@@ -1895,55 +1873,51 @@
         `;
 
       case "cockatiel_bird":
-        // 왕관앵무: 펭귄 느낌 완전 탈피 — 우아한 3가닥 왕관 깃털 + 갈고리 부리 + 또렷한 파스텔 연두 날개 + 횃대 아래로 길게 뻗은 꼬리깃
+        // 왕관앵무: 기존 색감(#FFFDF4/#FFF7D6/#CFE2B6/#F2BE63/#F09474) + 통통한 노래하는 3가닥 벼슬 앵무새 + 긴 2갈래 꼬리깃
         return `
           <g data-part="cockatiel-visual">
-            <!-- 횃대 아래로 슬림하게 뻗어 내린 긴 꼬리깃 3갈래 -->
+            <!-- 횃대 아래로 길고 우아하게 뻗은 파스텔 연두 꼬리깃 2갈래 -->
             <g data-part="cockatiel-tail">
-              <path d="M5 -2.5 L15.5 13.5 C14.5 14.8, 12.2 14.5, 11 12.8 L2.5 -0.5 Z" fill="#C4DBA8" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
-              <path d="M3.5 -1.5 L10.2 15.8 C8.8 16.5, 7 15.8, 6.2 14 L1.2 0 Z" fill="#DCECC7" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+              <path d="M-8.5 -3.5 L-19.5 11.8 C-18.5 13.2, -16.2 13.0, -15.0 11.4 L-6.2 -1.2 Z" fill="#C4DBA8" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M-6.8 -2.2 L-14.2 14.2 C-12.8 15.0, -11.0 14.4, -10.2 12.6 L-4.4 -0.4 Z" fill="#DCECC7" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
             </g>
-            <!-- 늘씬하고 자연스럽게 기울어진 앵무새 몸통 (연레몬 크림 톤) -->
-            <path d="M-5.5 -0.5 C-10 -6.5, -9.5 -17.5, -2.5 -21.5 C3 -23, 8.5 -17, 7.8 -7.5 C7.2 -2, 3.5 0.5, -1 0.5 C-3 0.5, -4.5 0.2, -5.5 -0.5 Z" fill="#FFFDF4" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-            <!-- 부드러운 연레몬 가슴 음영 -->
-            <path d="M-7 -6.5 C-8.2 -13, -5.5 -19.2, -1 -20.4 C-2.5 -15, -2.8 -8.5, -1.5 -1.2 C-4.2 -1.2, -6 -3.5, -7 -6.5 Z" fill="#F9F0C8" opacity="0.85" />
-            <!-- 옆으로 겹쳐진 또렷한 날개 라인 (파스텔 연두 포인트 + 깃털 선) -->
+            <!-- 3가닥 왕관 벼슬 -->
+            <g data-part="cockatiel-crest">
+              <path d="M-3.8 -28.4 C-6.2 -29.2, -7.8 -30.6, -7.4 -32.0 C-5.8 -32.2, -4.6 -31.8, -3.6 -31.4 C-6.2 -33.0, -7.8 -35.4, -6.6 -37.2 C-4.6 -36.4, -3.2 -35.0, -2.0 -33.6 C-3.6 -36.8, -3.8 -40.2, -1.8 -42.2 C-0.2 -39.6, 1.2 -36.6, 2.2 -33.8" fill="#FFF7D6" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M-1.2 -39.4 C-0.4 -37.2, 0.4 -35.4, 1.0 -33.8" fill="none" stroke="#E5B94E" stroke-width="1.35" stroke-linecap="round" />
+            </g>
+            <!-- 통통한 레몬 크림 몸통 + 연레몬 머리 음영 -->
+            <path d="M-4.6 -28.6 C-2.4 -33.2, 4.4 -34.2, 9.2 -30.4 C12.4 -27.8, 13.4 -23.6, 12.2 -20.0 C15.2 -16.8, 16.2 -10.8, 14.0 -5.6 C11.4 -0.4, 3.8 1.2, -3.2 -0.2 C-10.2 -1.6, -13.4 -7.4, -11.4 -14.8 C-10.2 -19.2, -6.4 -21.2, -5.6 -24.4 C-5.4 -26.0, -5.2 -27.4, -4.6 -28.6 Z" fill="#FFFDF4" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+            <path d="M-4.2 -27.8 C-2.0 -32.0, 4.0 -32.8, 8.4 -29.4 C11.0 -27.2, 11.8 -23.4, 10.6 -20.2 C6.2 -18.8, -0.8 -19.2, -4.6 -22.0 Z" fill="#FFF7D6" opacity="0.9" />
+            <path d="M-6.4 -14.2 C-2.4 -15.6, 5.4 -15.4, 9.8 -11.2 C11.4 -7.2, 9.6 -2.2, 4.4 -1.0 C-1.8 0.0, -7.2 -2.6, -8.2 -8.2 C-8.4 -10.6, -7.6 -12.8, -6.4 -14.2 Z" fill="#F9F0C8" opacity="0.65" />
+            <!-- 파스텔 연두 둥근 날개 (깃털 끝 곡선 디테일) -->
             <g data-part="cockatiel-wing-group">
-              <path data-part="cockatiel-wing" d="M-1.5 -16.5 C4.5 -16.2, 9.2 -10.5, 7.8 -2.5 C5.8 0.5, 1.8 -0.8, 0.2 -4.8 C-1.2 -8.5, -2.5 -13, -1.5 -16.5 Z" fill="#CFE2B6" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-              <path d="M1.2 -11.5 C3.8 -10.2, 5.5 -7.2, 5.2 -3.6" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" opacity="0.6" />
+              <path data-part="cockatiel-wing" d="M-3.4 -19.2 C1.4 -17.6, 2.2 -10.4, -1.6 -5.0 C-4.2 -1.6, -9.2 -0.6, -11.6 -2.6 C-13.2 -4.0, -12.2 -7.6, -10.6 -11.6 C-8.8 -16.0, -6.4 -20.0, -3.4 -19.2 Z" fill="#CFE2B6" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M-9.8 -7.8 C-8.6 -6.2, -8.2 -4.6, -9.6 -3.2 M-6.8 -6.4 C-5.8 -4.8, -5.8 -3.4, -7.0 -2.2" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
             </g>
-            <!-- 앵무새 머리: 왕관 깃털(3가닥) + 갈고리형 부리 + 코랄 볼터치 -->
-            <g data-part="cockatiel-head" transform="translate(-3, -24)">
-              <!-- 머리 위 우아하게 휘어진 왕관 깃털(벼슬 3가닥) -->
-              <g data-part="cockatiel-crest">
-                <path d="M-1 -7.2 C-2.5 -15.5, 2.2 -19.8, 6.8 -17.8" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
-                <path d="M0.8 -7.2 C1.2 -13.8, 5.5 -16.5, 9.5 -14.2" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-                <path d="M2.2 -6.6 C4 -11.2, 7.4 -12.6, 10.2 -10.8" fill="none" stroke="#E5B94E" stroke-width="1.45" stroke-linecap="round" />
-              </g>
-              <!-- 둥근 레몬 파스텔 머리 -->
-              <path d="M-6.8 -0.5 C-7.2 -5.5, -3.5 -8.2, 1 -7.8 C5.5 -7.4, 7.8 -3.8, 7.2 1 C6.6 5.5, 2.5 7.2, -1.8 6.8 C-5.5 6.4, -6.6 3.2, -6.8 -0.5 Z" fill="#FFF7D6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <!-- 아래로 둥글게 굽은 갈고리형 앵무새 부리 (윗부리 + 아랫부리) -->
-              <path d="M-6.4 -2.2 C-10.5 -2.6, -12.8 0.2, -11.6 3.5 C-10.6 1.8, -8.5 1.4, -6.2 1.8 Z" fill="#F2BE63" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-              <path d="M-6.4 1.6 C-8.2 1.8, -9.2 3.1, -8.2 4.1 C-7.2 4.4, -6.2 3.5, -5.8 2.4" fill="#E3A84B" stroke="#1F1E1D" stroke-width="1.3" stroke-linejoin="round" />
-              <!-- 눈 (깜빡임 / 눈웃음 전환 지원) -->
+            <!-- 얼굴 (노래하는 반달 눈웃음 + 코랄 볼터치 + 활짝 웃는 앵무새 부리) -->
+            <g data-part="cockatiel-head">
+              <circle cx="0.2" cy="-22.6" r="2.4" fill="#F09474" opacity="0.82" />
+              <circle cx="11.4" cy="-23.6" r="2.1" fill="#F09474" opacity="0.82" />
               <g data-part="cockatiel-eye">
-                <circle cx="-2.4" cy="-1.6" r="1.45" fill="#1F1E1D" />
-                <circle cx="-2.8" cy="-2.1" r="0.45" fill="#FFFFFF" />
+                <path d="M-0.6 -25.4 Q1.0 -27.4 2.6 -25.4 M8.8 -26.2 Q10.2 -28.0 11.4 -26.2" fill="none" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
               </g>
-              <path data-part="cockatiel-eye-happy" d="M-4 -1.4 Q-2.4 -3.2 -0.8 -1.4" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
-              <!-- 앵무새 코랄 볼터치 -->
-              <circle cx="0.6" cy="1.4" r="2.35" fill="#F09474" opacity="0.88" />
+              <path data-part="cockatiel-eye-happy" d="M-0.8 -25.2 Q1.0 -28.0 2.8 -25.2 M8.6 -26.0 Q10.2 -28.4 11.6 -26.0" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" style="display:none;" />
+              <path d="M3.8 -25.2 C4.2 -27.8, 7.6 -28.0, 8.2 -25.2 C7.2 -24.2, 4.8 -24.2, 3.8 -25.2 Z" fill="#F2BE63" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+              <path d="M4.2 -24.8 C4.0 -21.8, 7.8 -21.6, 8.0 -24.8 Z" fill="#1F1E1D" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M4.6 -22.2 C5.6 -21.0, 7.0 -21.2, 7.6 -22.4" fill="#E3A84B" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M14.2 -27.4 L16.2 -28.8 M14.8 -24.8 L17.0 -24.8" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" opacity="0.75" />
             </g>
-            <!-- 횃대를 야무지게 감싸 쥐는 발가락 -->
+            <!-- 야무진 작은 발가락 2개 -->
             <g data-part="cockatiel-foot-l">
-              <path d="M-3.5 0 L-4 1.8 M-5.2 1.6 L-2.4 1.6" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+              <path d="M0.4 0.2 L1.0 2.0 M2.2 0.2 L2.8 1.8" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
             </g>
             <g data-part="cockatiel-foot-r">
-              <path d="M1.8 0 L2.2 1.8 M0.8 1.6 L3.6 1.6" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+              <path d="M7.6 -0.2 L8.2 1.6 M9.4 -0.4 L10.0 1.4" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
             </g>
           </g>
           <g data-part="cockatiel-zzz" style="display:none;">
-            <text x="8" y="-33" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
+            <text x="10" y="-36" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
           </g>
         `;
 
@@ -1976,65 +1950,80 @@
         `;
 
       case "welsh_corgi":
-        // 뒤뚱뒤뚱 아기 오리 (기존 id welsh_corgi 호환): 둥근 머리·작은 주둥이·날개·물갈퀴 발
+        // 뒤뚱뒤뚱 아기 오리 (기존 id welsh_corgi 호환): 기존 아기 오리 색감(#FBE8A6/#F5DA82/#F0A054) + 활기차게 뒤뚱걷는 물갈퀴 아기 오리
         return `
           <g data-part="corgi-visual">
             <g data-part="duck-body-wrap">
-              <!-- 물갈퀴 발 (오리(임시)와 동일한 밝은 주황 물갈퀴 · 휴식/수면 시 깔끔하게 접혀 숨김) -->
+              <!-- 밝고 산뜻한 주황 물갈퀴 발 2개 (휴식/수면 시 깔끔하게 접혀 숨김) -->
               <g data-part="duck-feet-group">
                 <g data-part="duck-foot-l">
-                  <path d="M-5.2 -0.6 L-7.2 1.8 L-4.4 2.8 L-6.2 3.4 L-7.8 2.6 L-9.6 3.2 L-9.8 0.8 L-6.8 -0.8 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
+                  <path d="M-4.6 -5.2 L-6.8 -1.6 L-11.2 -2.2 L-10.2 -0.6 L-11.0 0.8 L-5.8 0.8 L-3.2 -4.6 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
                 </g>
                 <g data-part="duck-foot-r">
-                  <path d="M4.2 -0.6 L6.0 1.8 L9.8 1.2 L9.0 2.4 L9.6 3.4 L5.0 3.4 L2.8 -0.2 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
+                  <path d="M5.2 -5.2 L7.4 -2.0 L4.4 0.6 L6.8 1.2 L8.4 0.4 L10.2 1.0 L10.6 -2.0 L7.2 -5.4 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
                 </g>
               </g>
-              <!-- 통통하고 포근한 아기 오리 몸통 -->
-              <path d="M-15 -7 C-19 -11, -18 -14, -13 -12 C-9 -17, 6 -18, 12 -11 C16 -5, 13 0, 2 0 C-9 0, -14 -2, -15 -7 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <!-- 귀여운 날개 (장난·터치 시 파닥파닥) -->
-              <path data-part="duck-wing" d="M-6 -10 C1 -11, 6 -7, 4 -3 C0 -1, -6 -3, -6 -10 Z" fill="#F5DA82" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-              <!-- 둥근 아기 오리 머리 + 작은 주둥이 + 머리 깃털 -->
-              <g data-part="duck-head" transform="translate(9, -20)">
-                <path d="M-1 -8.5 C-1 -12, 2 -12.5, 2.5 -9.5" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-                <circle cx="0" cy="0" r="8.6" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.65" />
-                <path d="M7.6 -1.4 C12.4 -2, 13.8 0.2, 13.2 1.8 C12.2 3.3, 8 3, 7 1.7 Z" fill="#F0A054" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+              <!-- 통통하고 포근한 아기 오리 몸통 + 앙증맞은 꼬리 깃털 (좌측 진행 방향) -->
+              <path d="M-8.8 -20.2 C-12.8 -16.8, -13.4 -9.4, -8.4 -6.0 C-3.2 -3.4, 5.8 -3.4, 10.6 -6.8 C14.6 -9.8, 16.4 -14.8, 15.6 -18.2 L13.8 -17.6 L13.6 -19.2 C10.6 -18.0, 8.2 -19.4, 5.4 -21.0 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 둥근 물결 날개 (#F5DA82) -->
+              <path data-part="duck-wing" d="M-0.6 -15.6 C-0.2 -11.4, 4.4 -9.4, 8.2 -11.2 C9.6 -12.0, 9.4 -13.2, 8.2 -13.6 C10.0 -14.2, 10.2 -15.8, 8.0 -16.6 L5.8 -17.4" fill="#F5DA82" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 둥근 아기 오리 머리 + 2가닥 머리 깃털 + 활짝 웃는 주황 부리 -->
+              <g data-part="duck-head">
+                <path d="M-4.6 -35.6 C-5.4 -37.8, -3.4 -38.4, -2.6 -36.4 C-2.2 -38.8, 0.2 -38.6, 0.4 -35.8 C5.8 -34.8, 8.8 -29.8, 7.2 -24.4 C6.4 -22.2, 5.0 -21.0, 3.6 -20.2 C-0.8 -18.8, -6.2 -19.2, -9.0 -21.2 C-11.8 -23.4, -12.4 -28.4, -10.2 -32.2 C-8.8 -34.4, -6.8 -35.4, -4.6 -35.6 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M-8.6 -27.2 C-11.4 -26.8, -14.2 -25.8, -14.6 -24.6 C-14.6 -23.4, -11.2 -22.8, -6.8 -23.6 C-6.2 -25.0, -7.2 -27.2, -8.6 -27.2 Z" fill="#F0A054" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+                <path d="M-12.2 -23.6 C-12.4 -21.2, -9.2 -20.8, -7.0 -23.4 Z" fill="#E08B43" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
                 <g data-part="duck-eye-open">
-                  <circle cx="3.1" cy="-1.6" r="1.4" fill="#1F1E1D" />
-                  <circle cx="2.7" cy="-2.1" r="0.45" fill="#FFFFFF" />
+                  <circle cx="-10.2" cy="-28.6" r="1.25" fill="#1F1E1D" />
+                  <circle cx="-3.6" cy="-27.4" r="1.4" fill="#1F1E1D" />
                 </g>
-                <path data-part="duck-eye-closed" d="M1.4 -1.4 Q3.1 -3.1 4.8 -1.4" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
-                <ellipse cx="1.2" cy="1.8" rx="2.1" ry="1.15" fill="#F2B8A2" opacity="0.85" />
+                <path data-part="duck-eye-closed" d="M-11.4 -28.4 Q-10.2 -30.0 -9.0 -28.4 M-5.2 -27.2 Q-3.6 -29.0 -2.0 -27.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
+                <ellipse cx="-2.4" cy="-24.6" rx="1.8" ry="1.0" fill="#F2B8A2" opacity="0.78" />
               </g>
             </g>
           </g>
           <g data-part="corgi-zzz" style="display:none;">
-            <text x="16" y="-31" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
+            <text x="10" y="-36" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
           </g>
         `;
 
       case "little_turtle":
-        // 꼬마 거북이: 원래 외형 유지 + 바닥 접지 그림자 + 네 발 기어가기 + 목 빼고 두리번거리기 + 등껍질 휴식
+        // 꼬마 거북이: 기존 색감(#DFECC6/#FEF9F1) + 단순화된 돔 등껍질 + 방긋 웃는 둥근 머리 + 지느러미형 네 발
         return `
           <g data-part="turtle-visual">
             <g data-part="turtle-body-wrap">
               <g data-part="turtle-limbs">
-                <ellipse data-part="turtle-leg-bl" cx="-11.5" cy="-1.8" rx="3.8" ry="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-                <ellipse data-part="turtle-leg-fl" cx="9.5" cy="-1.8" rx="3.8" ry="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-                <path d="M-17.5 -4 L-22.5 -3 L-17.5 -6 Z" fill="#1F1E1D" />
+                <!-- 뒤쪽 원거리 앞발 + 꼬리 -->
+                <path d="M-13.2 -5.8 C-14.2 -2.2, -12.4 0.4, -10.2 0.2 C-8.8 0.0, -8.6 -2.4, -9.2 -5.2 Z" fill="#EFE6D8" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M13.5 -6.2 C16.4 -5.8, 18.6 -6.6, 19.6 -7.8 C17.8 -4.4, 15.8 -3.4, 13.0 -4.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+                <!-- 둥글고 순하게 웃는 거북이 머리 & 등껍질 아래로 자연스럽게 이어지는 목 (좌측 진행 방향) -->
                 <g data-part="turtle-head-group">
-                  <path d="M13.5 -9 C20.5 -12, 23.5 -9, 22.5 -5 C21.5 -2, 15.5 -3, 13.5 -5" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
-                  <circle cx="19.5" cy="-8" r="1.2" fill="#1F1E1D" />
+                  <path d="M-8.2 -9.4 C-10.2 -10.8, -11.8 -14.8, -15.8 -15.4 C-19.6 -16.0, -22.4 -13.2, -22.2 -9.6 C-22.0 -6.4, -18.8 -4.6, -13.4 -4.6 C-10.6 -4.6, -8.2 -4.8, -6.4 -5.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                  <circle cx="-19.8" cy="-10.0" r="1.2" fill="#1F1E1D" />
+                  <circle cx="-14.8" cy="-9.6" r="1.3" fill="#1F1E1D" />
+                  <path d="M-18.8 -7.6 Q-17.6 -6.5 -16.4 -7.6" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
                 </g>
               </g>
-              <path d="M-17.5 -4 C-17.5 -17.5, 15.5 -17.5, 15.5 -4 Z" fill="#DFECC6" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
-              <path d="M-18.5 -4 L16.5 -4" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
-              <path d="M-6 -13.5 L4 -13.5 L7.5 -8 L4 -4 L-6 -4 L-9.5 -8 Z" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linejoin="round" />
-              <line x1="-6" y1="-13.5" x2="-8.8" y2="-16" stroke="#1F1E1D" stroke-width="1.25" />
-              <line x1="4" y1="-13.5" x2="6.8" y2="-16" stroke="#1F1E1D" stroke-width="1.25" />
+              <!-- 둥근 하단 배갑 -->
+              <path d="M-10.2 -5.4 C-6.2 -2.2, 6.2 -2.0, 12.6 -5.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+              <!-- 단순화된 돔 등껍질 (#DFECC6) + 둥근 테두리 림 -->
+              <path d="M-10.5 -8.5 C-9.2 -19.2, 10.2 -19.6, 14.2 -8.2 C15.6 -7.4, 15.2 -5.2, 12.6 -4.6 C5.8 -3.0, -5.6 -3.2, -10.8 -5.6 C-12.6 -6.4, -12.4 -8.2, -10.5 -8.5 Z" fill="#DFECC6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 등껍질 하단 림 곡선 + 단순화 3분할 무늬선 -->
+              <path d="M-10.8 -6.6 C-4.8 -4.4, 6.4 -4.4, 13.8 -6.6" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+              <path d="M-6.4 -12.4 C-1.8 -10.8, 5.2 -10.8, 10.6 -12.2" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" opacity="0.82" />
+              <path d="M-2.8 -17.0 L-3.6 -11.4 L-5.2 -5.6 M5.6 -16.8 L6.2 -11.4 L7.4 -5.6" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" />
+              <!-- 근거리 앞·뒷발 (지느러미형 둥근 다리, 보행 시 교차 스텝) -->
+              <g data-part="turtle-limbs-front">
+                <g data-part="turtle-leg-fl">
+                  <path d="M-7.2 -6.2 C-7.4 -1.8, -3.2 1.2, 0.2 0.2 C1.6 -0.2, 0.4 -2.8, -2.4 -5.6 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+                </g>
+                <g data-part="turtle-leg-bl">
+                  <path d="M8.8 -5.0 C10.4 -1.6, 14.4 -0.2, 16.4 -1.4 C17.4 -2.2, 15.8 -4.2, 12.6 -5.8 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+                </g>
+              </g>
             </g>
           </g>
           <g data-part="turtle-zzz" style="display:none;">
-            <text x="12" y="-20" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
+            <text x="10" y="-22" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
           </g>
         `;
 
@@ -2266,139 +2255,6 @@
           <g data-part="fox-zzz" style="display:none;">
             <text x="8" y="-32" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
             <text x="14" y="-40" fill="#D97736" font-size="11" font-family="sans-serif" font-weight="700">Z</text>
-          </g>
-        `;
-
-      case "turtle_temp":
-        // 거북이(임시) — 기존 거북이 색감(#DFECC6/#FEF9F1) + 단순화된 돔 등껍질 + 방긋 웃는 둥근 머리 + 지느러미형 네 발
-        return `
-          <g data-part="turtle-visual">
-            <g data-part="turtle-body-wrap">
-              <g data-part="turtle-limbs">
-                <!-- 뒤쪽 원거리 앞발 + 꼬리 -->
-                <path d="M-13.2 -5.8 C-14.2 -2.2, -12.4 0.4, -10.2 0.2 C-8.8 0.0, -8.6 -2.4, -9.2 -5.2 Z" fill="#EFE6D8" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
-                <path d="M13.5 -6.2 C16.4 -5.8, 18.6 -6.6, 19.6 -7.8 C17.8 -4.4, 15.8 -3.4, 13.0 -4.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
-                <!-- 둥글고 순하게 웃는 거북이 머리 & 등껍질 아래로 자연스럽게 이어지는 목 (좌측 진행 방향) -->
-                <g data-part="turtle-head-group">
-                  <path d="M-8.2 -9.4 C-10.2 -10.8, -11.8 -14.8, -15.8 -15.4 C-19.6 -16.0, -22.4 -13.2, -22.2 -9.6 C-22.0 -6.4, -18.8 -4.6, -13.4 -4.6 C-10.6 -4.6, -8.2 -4.8, -6.4 -5.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                  <circle cx="-19.8" cy="-10.0" r="1.2" fill="#1F1E1D" />
-                  <circle cx="-14.8" cy="-9.6" r="1.3" fill="#1F1E1D" />
-                  <path d="M-18.8 -7.6 Q-17.6 -6.5 -16.4 -7.6" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
-                </g>
-              </g>
-              <!-- 둥근 하단 배갑 -->
-              <path d="M-10.2 -5.4 C-6.2 -2.2, 6.2 -2.0, 12.6 -5.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-              <!-- 단순화된 돔 등껍질 (#DFECC6) + 둥근 테두리 림 -->
-              <path d="M-10.5 -8.5 C-9.2 -19.2, 10.2 -19.6, 14.2 -8.2 C15.6 -7.4, 15.2 -5.2, 12.6 -4.6 C5.8 -3.0, -5.6 -3.2, -10.8 -5.6 C-12.6 -6.4, -12.4 -8.2, -10.5 -8.5 Z" fill="#DFECC6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <!-- 등껍질 하단 림 곡선 + 단순화 3분할 무늬선 -->
-              <path d="M-10.8 -6.6 C-4.8 -4.4, 6.4 -4.4, 13.8 -6.6" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-              <path d="M-6.4 -12.4 C-1.8 -10.8, 5.2 -10.8, 10.6 -12.2" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" opacity="0.82" />
-              <path d="M-2.8 -17.0 L-3.6 -11.4 L-5.2 -5.6 M5.6 -16.8 L6.2 -11.4 L7.4 -5.6" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" />
-              <!-- 근거리 앞·뒷발 (지느러미형 둥근 다리, 보행 시 교차 스텝) -->
-              <g data-part="turtle-limbs-front">
-                <g data-part="turtle-leg-fl">
-                  <path d="M-7.2 -6.2 C-7.4 -1.8, -3.2 1.2, 0.2 0.2 C1.6 -0.2, 0.4 -2.8, -2.4 -5.6 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-                </g>
-                <g data-part="turtle-leg-bl">
-                  <path d="M8.8 -5.0 C10.4 -1.6, 14.4 -0.2, 16.4 -1.4 C17.4 -2.2, 15.8 -4.2, 12.6 -5.8 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-                </g>
-              </g>
-            </g>
-          </g>
-          <g data-part="turtle-zzz" style="display:none;">
-            <text x="10" y="-22" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
-          </g>
-        `;
-
-      case "cockatiel_temp":
-        // 앵무새(임시) — 기존 왕관앵무 색감(#FFFDF4/#FFF7D6/#CFE2B6/#F2BE63/#F09474) + 통통한 노래하는 3가닥 벼슬 앵무새
-        return `
-          <g data-part="cockatiel-visual">
-            <!-- 기존 왕관앵무처럼 횃대 아래로 길고 우아하게 뻗은 파스텔 연두 꼬리깃 2갈래 -->
-            <g data-part="cockatiel-tail">
-              <path d="M-8.5 -3.5 L-19.5 11.8 C-18.5 13.2, -16.2 13.0, -15.0 11.4 L-6.2 -1.2 Z" fill="#C4DBA8" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
-              <path d="M-6.8 -2.2 L-14.2 14.2 C-12.8 15.0, -11.0 14.4, -10.2 12.6 L-4.4 -0.4 Z" fill="#DCECC7" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-            </g>
-            <!-- 통통하고 포근한 앵무새 몸통 + 3가닥 왕관 벼슬 일체 실루엣 -->
-            <g data-part="cockatiel-crest">
-              <path d="M-3.8 -28.4 C-6.2 -29.2, -7.8 -30.6, -7.4 -32.0 C-5.8 -32.2, -4.6 -31.8, -3.6 -31.4 C-6.2 -33.0, -7.8 -35.4, -6.6 -37.2 C-4.6 -36.4, -3.2 -35.0, -2.0 -33.6 C-3.6 -36.8, -3.8 -40.2, -1.8 -42.2 C-0.2 -39.6, 1.2 -36.6, 2.2 -33.8" fill="#FFF7D6" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M-1.2 -39.4 C-0.4 -37.2, 0.4 -35.4, 1.0 -33.8" fill="none" stroke="#E5B94E" stroke-width="1.35" stroke-linecap="round" />
-            </g>
-            <!-- 통통한 레몬 크림 몸통 + 연레몬 머리 음영 -->
-            <path d="M-4.6 -28.6 C-2.4 -33.2, 4.4 -34.2, 9.2 -30.4 C12.4 -27.8, 13.4 -23.6, 12.2 -20.0 C15.2 -16.8, 16.2 -10.8, 14.0 -5.6 C11.4 -0.4, 3.8 1.2, -3.2 -0.2 C-10.2 -1.6, -13.4 -7.4, -11.4 -14.8 C-10.2 -19.2, -6.4 -21.2, -5.6 -24.4 C-5.4 -26.0, -5.2 -27.4, -4.6 -28.6 Z" fill="#FFFDF4" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-            <path d="M-4.2 -27.8 C-2.0 -32.0, 4.0 -32.8, 8.4 -29.4 C11.0 -27.2, 11.8 -23.4, 10.6 -20.2 C6.2 -18.8, -0.8 -19.2, -4.6 -22.0 Z" fill="#FFF7D6" opacity="0.9" />
-            <path d="M-6.4 -14.2 C-2.4 -15.6, 5.4 -15.4, 9.8 -11.2 C11.4 -7.2, 9.6 -2.2, 4.4 -1.0 C-1.8 0.0, -7.2 -2.6, -8.2 -8.2 C-8.4 -10.6, -7.6 -12.8, -6.4 -14.2 Z" fill="#F9F0C8" opacity="0.65" />
-            <!-- 파스텔 연두 둥근 날개 (깃털 끝 곡선 디테일) -->
-            <g data-part="cockatiel-wing-group">
-              <path data-part="cockatiel-wing" d="M-3.4 -19.2 C1.4 -17.6, 2.2 -10.4, -1.6 -5.0 C-4.2 -1.6, -9.2 -0.6, -11.6 -2.6 C-13.2 -4.0, -12.2 -7.6, -10.6 -11.6 C-8.8 -16.0, -6.4 -20.0, -3.4 -19.2 Z" fill="#CFE2B6" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-              <path d="M-9.8 -7.8 C-8.6 -6.2, -8.2 -4.6, -9.6 -3.2 M-6.8 -6.4 C-5.8 -4.8, -5.8 -3.4, -7.0 -2.2" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
-            </g>
-            <!-- 얼굴 (노래하는 반달 눈웃음 + 코랄 볼터치 + 활짝 웃는 앵무새 부리) -->
-            <g data-part="cockatiel-head">
-              <!-- 코랄 볼터치 -->
-              <circle cx="0.2" cy="-22.6" r="2.4" fill="#F09474" opacity="0.82" />
-              <circle cx="11.4" cy="-23.6" r="2.1" fill="#F09474" opacity="0.82" />
-              <!-- 눈웃음 (기본 / 행복) -->
-              <g data-part="cockatiel-eye">
-                <path d="M-0.6 -25.4 Q1.0 -27.4 2.6 -25.4 M8.8 -26.2 Q10.2 -28.0 11.4 -26.2" fill="none" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
-              </g>
-              <path data-part="cockatiel-eye-happy" d="M-0.8 -25.2 Q1.0 -28.0 2.8 -25.2 M8.6 -26.0 Q10.2 -28.4 11.6 -26.0" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" style="display:none;" />
-              <!-- 노래 부르는 갈고리형 부리 (#F2BE63 / #E3A84B) -->
-              <path d="M3.8 -25.2 C4.2 -27.8, 7.6 -28.0, 8.2 -25.2 C7.2 -24.2, 4.8 -24.2, 3.8 -25.2 Z" fill="#F2BE63" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-              <path d="M4.2 -24.8 C4.0 -21.8, 7.8 -21.6, 8.0 -24.8 Z" fill="#1F1E1D" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
-              <path d="M4.6 -22.2 C5.6 -21.0, 7.0 -21.2, 7.6 -22.4" fill="#E3A84B" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
-              <!-- 신나는 지저귐 라인 -->
-              <path d="M14.2 -27.4 L16.2 -28.8 M14.8 -24.8 L17.0 -24.8" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" opacity="0.75" />
-            </g>
-            <!-- 야무진 작은 발가락 2개 -->
-            <g data-part="cockatiel-foot-l">
-              <path d="M0.4 0.2 L1.0 2.0 M2.2 0.2 L2.8 1.8" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-            </g>
-            <g data-part="cockatiel-foot-r">
-              <path d="M7.6 -0.2 L8.2 1.6 M9.4 -0.4 L10.0 1.4" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-            </g>
-          </g>
-          <g data-part="cockatiel-zzz" style="display:none;">
-            <text x="10" y="-36" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
-          </g>
-        `;
-
-      case "duck_temp":
-        // 오리(임시) — 기존 아기 오리 색감(#FBE8A6/#F5DA82/#F0A054) + 활기차게 뒤뚱걷는 물갈퀴 아기 오리
-        return `
-          <g data-part="corgi-visual">
-            <g data-part="duck-body-wrap">
-              <!-- 밝고 산뜻한 주황 물갈퀴 발 2개 (휴식/수면 시 깔끔하게 접혀 숨김) -->
-              <g data-part="duck-feet-group">
-                <g data-part="duck-foot-l">
-                  <path d="M-4.6 -5.2 L-6.8 -1.6 L-11.2 -2.2 L-10.2 -0.6 L-11.0 0.8 L-5.8 0.8 L-3.2 -4.6 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
-                </g>
-                <g data-part="duck-foot-r">
-                  <path d="M5.2 -5.2 L7.4 -2.0 L4.4 0.6 L6.8 1.2 L8.4 0.4 L10.2 1.0 L10.6 -2.0 L7.2 -5.4 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
-                </g>
-              </g>
-              <!-- 통통하고 포근한 아기 오리 몸통 + 앙증맞은 꼬리 깃털 (좌측 진행 방향) -->
-              <path d="M-8.8 -20.2 C-12.8 -16.8, -13.4 -9.4, -8.4 -6.0 C-3.2 -3.4, 5.8 -3.4, 10.6 -6.8 C14.6 -9.8, 16.4 -14.8, 15.6 -18.2 L13.8 -17.6 L13.6 -19.2 C10.6 -18.0, 8.2 -19.4, 5.4 -21.0 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <!-- 둥근 물결 날개 (#F5DA82) -->
-              <path data-part="duck-wing" d="M-0.6 -15.6 C-0.2 -11.4, 4.4 -9.4, 8.2 -11.2 C9.6 -12.0, 9.4 -13.2, 8.2 -13.6 C10.0 -14.2, 10.2 -15.8, 8.0 -16.6 L5.8 -17.4" fill="#F5DA82" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- 둥근 아기 오리 머리 + 2가닥 머리 깃털 + 활짝 웃는 주황 부리 -->
-              <g data-part="duck-head">
-                <path d="M-4.6 -35.6 C-5.4 -37.8, -3.4 -38.4, -2.6 -36.4 C-2.2 -38.8, 0.2 -38.6, 0.4 -35.8 C5.8 -34.8, 8.8 -29.8, 7.2 -24.4 C6.4 -22.2, 5.0 -21.0, 3.6 -20.2 C-0.8 -18.8, -6.2 -19.2, -9.0 -21.2 C-11.8 -23.4, -12.4 -28.4, -10.2 -32.2 C-8.8 -34.4, -6.8 -35.4, -4.6 -35.6 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <!-- 활짝 웃는 주황 부리 (#F0A054) -->
-                <path d="M-8.6 -27.2 C-11.4 -26.8, -14.2 -25.8, -14.6 -24.6 C-14.6 -23.4, -11.2 -22.8, -6.8 -23.6 C-6.2 -25.0, -7.2 -27.2, -8.6 -27.2 Z" fill="#F0A054" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-                <path d="M-12.2 -23.6 C-12.4 -21.2, -9.2 -20.8, -7.0 -23.4 Z" fill="#E08B43" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
-                <!-- 눈 (깜빡임 / 눈웃음 전환) -->
-                <g data-part="duck-eye-open">
-                  <circle cx="-10.2" cy="-28.6" r="1.25" fill="#1F1E1D" />
-                  <circle cx="-3.6" cy="-27.4" r="1.4" fill="#1F1E1D" />
-                </g>
-                <path data-part="duck-eye-closed" d="M-11.4 -28.4 Q-10.2 -30.0 -9.0 -28.4 M-5.2 -27.2 Q-3.6 -29.0 -2.0 -27.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
-                <ellipse cx="-2.4" cy="-24.6" rx="1.8" ry="1.0" fill="#F2B8A2" opacity="0.78" />
-              </g>
-            </g>
-          </g>
-          <g data-part="corgi-zzz" style="display:none;">
-            <text x="10" y="-36" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
           </g>
         `;
 
@@ -2920,9 +2776,6 @@
         lovebird_pair: this.createAnimalState(166, WINDOW_MID_Y - 1.2, 1, 38),
         lovebird_pair_mate: this.createAnimalState(184, WINDOW_MID_Y - 1.2, -1, 38),
         fennec_fox: this.createAnimalState(148, 342, 1, 52),
-        turtle_temp: this.createAnimalState(108, 382, -1, 12),
-        cockatiel_temp: this.createAnimalState(192, WINDOW_SILL_Y - 1.5, 1, 40),
-        duck_temp: this.createAnimalState(268, 368, -1, 68),
         goldfish_bowl: {
           x: 312,
           y: WINDOW_SILL_Y,
@@ -5558,8 +5411,8 @@
                     a.moveDir = landPos.x >= state.currentX ? 1 : -1;
                   }
                   a.jumpProgress = 0;
-                  a.jumpDuration = state.itemId === "cockatiel_bird" || state.itemId === "cockatiel_temp" ? 0.42 : 0.32;
-                  a.state = state.itemId === "cockatiel_bird" || state.itemId === "cockatiel_temp" ? "fly" : "jump_arc";
+                  a.jumpDuration = state.itemId === "cockatiel_bird" ? 0.42 : 0.32;
+                  a.state = state.itemId === "cockatiel_bird" ? "fly" : "jump_arc";
                 } else {
                   a.x = landPos.x;
                   a.y = landPos.y;
@@ -5972,10 +5825,7 @@
         white_rabbit: 46,
         lovebird_pair: 38,
         lovebird_pair_mate: 38,
-        fennec_fox: 42,
-        turtle_temp: 12,
-        cockatiel_temp: 40,
-        duck_temp: 64
+        fennec_fox: 42
       };
 
       const SVG_NS = "http://www.w3.org/2000/svg";
@@ -6516,7 +6366,7 @@
       const animalEntity = extraState || this.animals[propId] || null;
       if (animalEntity && propId !== "goldfish_bowl" && !this.shouldPreservePetBehaviorOnTouch(animalEntity)) {
         animalEntity.state = "react";
-        animalEntity.reactTimer = propId === "little_turtle" || propId === "turtle_temp" ? 1.8 : 1.2;
+        animalEntity.reactTimer = propId === "little_turtle" ? 1.8 : 1.2;
         animalEntity.stateTimer = animalEntity.reactTimer + 0.5;
       }
 
@@ -6797,21 +6647,6 @@
 
         case "fennec_fox": {
           this.showSmartSpeechBubble("쫑긋! 복슬복슬 하얀 꼬리를 흔드는 북극여우 🦊", el);
-          break;
-        }
-
-        case "turtle_temp": {
-          this.showSmartSpeechBubble("느릿느릿~ 방긋 웃으며 걷는 거북이(임시) 🐢", el);
-          break;
-        }
-
-        case "cockatiel_temp": {
-          this.showSmartSpeechBubble("삐약삐약♪ 신나게 노래하는 앵무새(임시) 🦜", el);
-          break;
-        }
-
-        case "duck_temp": {
-          this.showSmartSpeechBubble("꽥꽥! 뒤뚱뒤뚱 신나게 걷는 오리(임시) 🐥", el);
           break;
         }
 
@@ -8670,10 +8505,7 @@
         "white_rabbit",
         "lovebird_pair",
         "lovebird_pair_mate",
-        "fennec_fox",
-        "turtle_temp",
-        "cockatiel_temp",
-        "duck_temp"
+        "fennec_fox"
       ];
 
       movingPetIds.forEach((id) => {
@@ -9455,9 +9287,8 @@
         return;
       }
 
-      // 4) 왕관앵무 (cockatiel_bird) + 앵무새(임시) (cockatiel_temp)
-      if (id === "cockatiel_bird" || id === "cockatiel_temp") {
-        const isTempCockatiel = id === "cockatiel_temp";
+      // 4) 왕관앵무 (cockatiel_bird)
+      if (id === "cockatiel_bird") {
         const visual = root.querySelector('[data-part="cockatiel-visual"]');
         const head = root.querySelector('[data-part="cockatiel-head"]');
         const crest = root.querySelector('[data-part="cockatiel-crest"]');
@@ -9474,21 +9305,19 @@
 
         // 날갯짓 비행, 깃털 다듬기 또는 가끔 날개 살짝 털기
         if (wingGroup) {
-          const wPivot = isTempCockatiel ? "-5 -14" : "0 -14";
           if (a.state === "fly") {
             const flap = Math.sin(elapsedSec * 28) * 26;
-            wingGroup.setAttribute("transform", `rotate(${flap.toFixed(1)} ${wPivot})`);
+            wingGroup.setAttribute("transform", `rotate(${flap.toFixed(1)} -5 -14)`);
           } else if (a.state === "play" && a.playType === 0) {
             const preen = Math.abs(Math.sin(elapsedSec * 13)) * 12;
-            wingGroup.setAttribute("transform", `rotate(${(-preen).toFixed(1)} ${wPivot})`);
+            wingGroup.setAttribute("transform", `rotate(${(-preen).toFixed(1)} -5 -14)`);
           } else if (a.state === "react") {
             const flutter = Math.sin(elapsedSec * 22) * 10;
-            wingGroup.setAttribute("transform", `rotate(${flutter.toFixed(1)} ${wPivot})`);
+            wingGroup.setAttribute("transform", `rotate(${flutter.toFixed(1)} -5 -14)`);
           } else {
-            // 평소 가끔 날개 살짝 털기
             const cycle = (elapsedSec + seed * 1.7) % 7.5;
             const rustle = cycle < 0.45 ? Math.sin(cycle * 28) * 6 : 0;
-            wingGroup.setAttribute("transform", `rotate(${rustle.toFixed(1)} ${wPivot})`);
+            wingGroup.setAttribute("transform", `rotate(${rustle.toFixed(1)} -5 -14)`);
           }
         }
 
@@ -9497,33 +9326,21 @@
           const crestFreq = a.state === "react" ? 14 : 3.2;
           const crestAmp = a.state === "react" ? 7 : 3.2;
           const crestDeg = Math.sin(elapsedSec * crestFreq + seed) * crestAmp;
-          crest.setAttribute("transform", isTempCockatiel ? `rotate(${crestDeg.toFixed(1)} -2 -31)` : `rotate(${crestDeg.toFixed(1)} 0 -7)`);
+          crest.setAttribute("transform", `rotate(${crestDeg.toFixed(1)} -2 -31)`);
         }
 
         // 고개 갸웃거리기 / 깃털 다듬기 시 고개 돌리기
         if (head) {
-          if (isTempCockatiel) {
-            if (a.state === "react" || (a.state === "play" && a.playType === 1)) {
-              const tilt = Math.sin(elapsedSec * 10.5) * 9;
-              head.setAttribute("transform", `rotate(${tilt.toFixed(1)} 5 -24)`);
-            } else if (a.state === "play" && a.playType === 0) {
-              head.setAttribute("transform", "rotate(10 5 -24)");
-            } else if (a.state === "rest") {
-              head.setAttribute("transform", "translate(0, 1) rotate(5 5 -24)");
-            } else {
-              const idleTilt = Math.sin(elapsedSec * 1.3 + seed) * 3.2;
-              head.setAttribute("transform", `rotate(${idleTilt.toFixed(1)} 5 -24)`);
-            }
-          } else if (a.state === "react" || (a.state === "play" && a.playType === 1)) {
-            const tilt = Math.sin(elapsedSec * 10.5) * 17;
-            head.setAttribute("transform", `translate(-3, -24) rotate(${tilt.toFixed(1)})`);
+          if (a.state === "react" || (a.state === "play" && a.playType === 1)) {
+            const tilt = Math.sin(elapsedSec * 10.5) * 9;
+            head.setAttribute("transform", `rotate(${tilt.toFixed(1)} 5 -24)`);
           } else if (a.state === "play" && a.playType === 0) {
-            head.setAttribute("transform", "translate(-2, -23) rotate(20)");
+            head.setAttribute("transform", "rotate(10 5 -24)");
           } else if (a.state === "rest") {
-            head.setAttribute("transform", "translate(-2.2, -22.8) rotate(8)");
+            head.setAttribute("transform", "translate(0, 1) rotate(5 5 -24)");
           } else {
-            const idleTilt = Math.sin(elapsedSec * 1.3 + seed) * 5;
-            head.setAttribute("transform", `translate(-3, -24) rotate(${idleTilt.toFixed(1)})`);
+            const idleTilt = Math.sin(elapsedSec * 1.3 + seed) * 3.2;
+            head.setAttribute("transform", `rotate(${idleTilt.toFixed(1)} 5 -24)`);
           }
         }
 
@@ -9546,9 +9363,8 @@
         return;
       }
 
-      // 5) 뒤뚱뒤뚱 아기 오리 (welsh_corgi) + 오리(임시) (duck_temp)
-      if (id === "welsh_corgi" || id === "duck_temp") {
-        const isTempDuck = id === "duck_temp";
+      // 5) 뒤뚱뒤뚱 아기 오리 (기존 id welsh_corgi 호환)
+      if (id === "welsh_corgi") {
         const visual = root.querySelector('[data-part="corgi-visual"]');
         const bodyWrap = root.querySelector('[data-part="duck-body-wrap"]');
         const feetGroup = root.querySelector('[data-part="duck-feet-group"]');
@@ -9567,7 +9383,7 @@
         if (a.state === "rest") {
           // 물갈퀴 발을 쏙 접고 포근하게 낮잠
           if (feetGroup) feetGroup.style.display = "none";
-          offsetY = isTempDuck ? 4.2 : 2.5;
+          offsetY = 4.2;
           sy = 0.94 + Math.sin(elapsedSec * 2.6 + seed) * 0.022;
         } else {
           if (feetGroup) feetGroup.style.display = "block";
@@ -9587,29 +9403,20 @@
         if (wing) {
           if (a.state === "play" || a.state === "react") {
             const flap = Math.sin(elapsedSec * 20) * 16;
-            wing.setAttribute("transform", isTempDuck ? `rotate(${flap.toFixed(1)} 3 -15)` : `rotate(${flap.toFixed(1)} -2 -8)`);
+            wing.setAttribute("transform", `rotate(${flap.toFixed(1)} 3 -15)`);
           } else {
             wing.setAttribute("transform", "rotate(0)");
           }
         }
 
         if (head) {
-          if (isTempDuck) {
-            if (a.state === "play" || a.state === "react") {
-              const bob = Math.sin(elapsedSec * 12) * 7;
-              head.setAttribute("transform", `rotate(${bob.toFixed(1)} -2 -22)`);
-            } else if (a.state === "rest") {
-              head.setAttribute("transform", "translate(0, 1.2) rotate(-6 -2 -22)");
-            } else {
-              head.setAttribute("transform", "translate(0, 0)");
-            }
-          } else if (a.state === "play" || a.state === "react") {
+          if (a.state === "play" || a.state === "react") {
             const bob = Math.sin(elapsedSec * 12) * 7;
-            head.setAttribute("transform", `translate(9, -20) rotate(${bob.toFixed(1)})`);
+            head.setAttribute("transform", `rotate(${bob.toFixed(1)} -2 -22)`);
           } else if (a.state === "rest") {
-            head.setAttribute("transform", "translate(8.5, -18.8) rotate(8)");
+            head.setAttribute("transform", "translate(0, 1.2) rotate(-6 -2 -22)");
           } else {
-            head.setAttribute("transform", "translate(9, -20)");
+            head.setAttribute("transform", "translate(0, 0)");
           }
         }
 
@@ -9631,9 +9438,8 @@
         return;
       }
 
-      // 6) 꼬마 거북이 (little_turtle) + 거북이(임시) (turtle_temp)
-      if (id === "little_turtle" || id === "turtle_temp") {
-        const isTempTurtle = id === "turtle_temp";
+      // 6) 꼬마 거북이 (little_turtle)
+      if (id === "little_turtle") {
         const visual = root.querySelector('[data-part="turtle-visual"]');
         const limbs = root.querySelector('[data-part="turtle-limbs"]');
         const limbsFront = root.querySelector('[data-part="turtle-limbs-front"]');
@@ -9662,29 +9468,19 @@
         if (zzz) zzz.style.display = "none";
 
         // 아주 느긋하게 네 발을 번갈아 움직이며 기어가기
-        if (isTempTurtle) {
-          if (a.state === "walk") {
-            const step = Math.sin(a.walkPhase * 2.2) * 10;
-            legFl?.setAttribute("transform", `rotate(${step.toFixed(1)} -5 -5)`);
-            legBl?.setAttribute("transform", `rotate(${(-step).toFixed(1)} 11 -5)`);
-          } else {
-            legFl?.setAttribute("transform", "rotate(0)");
-            legBl?.setAttribute("transform", "rotate(0)");
-          }
-        } else if (a.state === "walk") {
-          const step = Math.sin(a.walkPhase * 2.2) * 2.2;
-          legBl?.setAttribute("cx", (-11.5 + step).toFixed(1));
-          legFl?.setAttribute("cx", (9.5 - step).toFixed(1));
+        if (a.state === "walk") {
+          const step = Math.sin(a.walkPhase * 2.2) * 10;
+          legFl?.setAttribute("transform", `rotate(${step.toFixed(1)} -5 -5)`);
+          legBl?.setAttribute("transform", `rotate(${(-step).toFixed(1)} 11 -5)`);
         } else {
-          legBl?.setAttribute("cx", "-11.5");
-          legFl?.setAttribute("cx", "9.5");
+          legFl?.setAttribute("transform", "rotate(0)");
+          legBl?.setAttribute("transform", "rotate(0)");
         }
 
         // 목을 쭉 빼고 좌우 두리번거리기 (play)
         if (headGroup) {
           if (a.state === "play") {
-            const dirSign = isTempTurtle ? -1 : 1;
-            const stretchX = dirSign * (2.5 + Math.sin(elapsedSec * 3) * 1.2);
+            const stretchX = -(2.5 + Math.sin(elapsedSec * 3) * 1.2);
             const lookY = -2 + Math.cos(elapsedSec * 5) * 1.5;
             headGroup.setAttribute("transform", `translate(${stretchX.toFixed(1)}, ${lookY.toFixed(1)})`);
           } else {
@@ -10819,17 +10615,14 @@
     window_cat:       { cx: 48, cy: 52, scale: 1.02 },
     tuxedo_cat:       { cx: 48, cy: 52, scale: 1.02 },
     hamster_friend:   { cx: 50, cy: 56, scale: 1.48 },
-    cockatiel_bird:   { cx: 49, cy: 53, scale: 1.02 },
-    welsh_corgi:      { cx: 48, cy: 57, scale: 1.24 },
-    little_turtle:    { cx: 50, cy: 51, scale: 1.25 },
+    cockatiel_bird:   { cx: 51, cy: 54, scale: 1.04 },
+    welsh_corgi:      { cx: 50, cy: 61, scale: 1.22 },
+    little_turtle:    { cx: 51, cy: 52, scale: 1.24 },
     hedgehog_friend:  { cx: 50, cy: 57, scale: 1.38 },
     white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
     goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
     lovebird_pair:     { cx: 50, cy: 55, scale: 1.18 },
     fennec_fox:        { cx: 44, cy: 61, scale: 1.16 },
-    turtle_temp:       { cx: 51, cy: 52, scale: 1.24 },
-    cockatiel_temp:    { cx: 51, cy: 54, scale: 1.04 },
-    duck_temp:         { cx: 50, cy: 61, scale: 1.22 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
     wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },
