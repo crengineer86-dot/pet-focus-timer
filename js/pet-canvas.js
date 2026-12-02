@@ -1783,7 +1783,7 @@
     fennec_fox: 0.94,
     turtle_temp: 0.94,
     cockatiel_temp: 0.91,
-    duck_temp: 0.68,
+    duck_temp: 0.75,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
     starlight_garland: 0.78
   };
@@ -1980,13 +1980,13 @@
         return `
           <g data-part="corgi-visual">
             <g data-part="duck-body-wrap">
-              <!-- 물갈퀴 발 (휴식/수면 시 깔끔하게 접혀 숨김) -->
+              <!-- 물갈퀴 발 (오리(임시)와 동일한 밝은 주황 물갈퀴 · 휴식/수면 시 깔끔하게 접혀 숨김) -->
               <g data-part="duck-feet-group">
                 <g data-part="duck-foot-l">
-                  <path d="M-5.5 -0.5 L-7 2.2 M-9.2 2.2 L-3.8 2.2" stroke="#E08B43" stroke-width="1.85" stroke-linecap="round" />
+                  <path d="M-5.2 -0.6 L-7.2 1.8 L-4.4 2.8 L-6.2 3.4 L-7.8 2.6 L-9.6 3.2 L-9.8 0.8 L-6.8 -0.8 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
                 </g>
                 <g data-part="duck-foot-r">
-                  <path d="M4.5 -0.5 L5.5 2.2 M2.6 2.2 L8 2.2" stroke="#E08B43" stroke-width="1.85" stroke-linecap="round" />
+                  <path d="M4.2 -0.6 L6.0 1.8 L9.8 1.2 L9.0 2.4 L9.6 3.4 L5.0 3.4 L2.8 -0.2 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
                 </g>
               </g>
               <!-- 통통하고 포근한 아기 오리 몸통 -->
