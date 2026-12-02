@@ -495,8 +495,8 @@
     },
     {
       id: "fennec_fox",
-      name: "포근한 사막여우",
-      shortName: "사막여우",
+      name: "포동포동 아기 판다",
+      shortName: "아기 판다",
       category: "pet",
       categoryLabel: "🐾 동물",
       zoneLabel: "반려동물",
@@ -506,9 +506,9 @@
       defaultPlaced: false,
       defaultPos: { x: 148, y: 342 },
       badge: "신규",
-      description: "커다란 귀와 풍성한 꼬리의 사막여우",
-      reactionQuote: "쫑긋! 커다란 귀를 펄럭이며 꼬리를 흔드는 사막여우 🦊 (부스트 +6%)",
-      cardBg: "#FBF4E6",
+      description: "대나무 잎을 오물오물 먹는 아기 판다",
+      reactionQuote: "오물오물! 대나무 잎을 들고 방긋 웃는 아기 판다 🐼 (부스트 +6%)",
+      cardBg: "#F4F6F2",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(50, 60)">
