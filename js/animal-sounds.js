@@ -20,7 +20,10 @@
     hedgehog_friend: "owl",
     lovebird_pair: "lovebird_coral",
     lovebird_pair_mate: "lovebird_yellow",
-    fennec_fox: "fennec"
+    fennec_fox: "fennec",
+    turtle_temp: "turtle",
+    cockatiel_temp: "cockatiel",
+    duck_temp: "duck"
   };
 
   const COOLDOWN_MS = 650;

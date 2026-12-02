@@ -539,6 +539,60 @@
         </svg>
       `
     },
+    {
+      id: "turtle_temp",
+      name: "거북이(임시)",
+      shortName: "거북이(임시)",
+      category: "pet",
+      categoryLabel: "🐾 동물",
+      zoneLabel: "반려동물",
+      price: 120,
+      boostPercent: 4,
+      defaultOwned: false,
+      defaultPlaced: false,
+      defaultPos: { x: 108, y: 382 },
+      badge: "임시",
+      description: "단순한 등껍질과 방긋 웃는 얼굴의 거북이 시안",
+      reactionQuote: "느릿느릿~ 방긋 웃으며 걷는 거북이(임시) 🐢",
+      cardBg: "#F4F8EC",
+      svgThumb: ""
+    },
+    {
+      id: "cockatiel_temp",
+      name: "앵무새(임시)",
+      shortName: "앵무새(임시)",
+      category: "pet",
+      categoryLabel: "🐾 동물",
+      zoneLabel: "반려동물",
+      price: 140,
+      boostPercent: 5,
+      defaultOwned: false,
+      defaultPlaced: false,
+      defaultPos: { x: 192, y: 158 },
+      badge: "임시",
+      description: "통통하게 노래 부르는 3가닥 벼슬 앵무새 시안",
+      reactionQuote: "삐약삐약♪ 신나게 노래하는 앵무새(임시) 🦜",
+      cardBg: "#FAF9EC",
+      svgThumb: ""
+    },
+    {
+      id: "duck_temp",
+      name: "오리(임시)",
+      shortName: "오리(임시)",
+      category: "pet",
+      categoryLabel: "🐾 동물",
+      zoneLabel: "반려동물",
+      price: 130,
+      boostPercent: 4,
+      defaultOwned: false,
+      defaultPlaced: false,
+      defaultPos: { x: 268, y: 368 },
+      badge: "임시",
+      description: "뒤뚱뒤뚱 활기차게 걷는 아기 오리 시안",
+      reactionQuote: "꽥꽥! 뒤뚱뒤뚱 신나게 걷는 오리(임시) 🐥",
+      cardBg: "#FDF8E8",
+      svgThumb: ""
+    },
 
     /* =========================================================================
        [2. 🧸 펫 용품 (pet_goods) — 총 10종 (기존 5종 + 신규 5종)]
