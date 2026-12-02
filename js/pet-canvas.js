@@ -1565,7 +1565,7 @@
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <!-- 천장등 전선 위쪽 자연스러운 페이드아웃 그라데이션 (상단 UI 영역 침범 방지) -->
-      <linearGradient id="${prefix}ceilingWireFadeGrad" gradientUnits="userSpaceOnUse" x1="190" y1="-72" x2="190" y2="-25">
+      <linearGradient id="${prefix}ceilingWireFadeGrad" gradientUnits="userSpaceOnUse" x1="190" y1="-82" x2="190" y2="-43">
         <stop offset="0%" stop-color="#1F1E1D" stop-opacity="0"/>
         <stop offset="32%" stop-color="#1F1E1D" stop-opacity="0.42"/>
         <stop offset="76%" stop-color="#1F1E1D" stop-opacity="0.95"/>
@@ -1693,23 +1693,22 @@
   }
 
   function getCeilingPendantLightMarkup() {
-    // 창문 정중앙 위쪽 여유 공간(cx=190, y=-22~-9)에 배치된 미니멀 펜던트 기본 천장등
-    // 상단 UI 영역을 침범하지 않도록 등 본체 위로 약 47유닛(~50px)만 올라가며 위쪽으로 자연스럽게 페이드아웃
+    // 창문 정중앙 위쪽 여유 공간(cx=190, y=-40~-27)에 배치된 미니멀 펜던트 기본 천장등 (맨 위 창틀 동물과 여유 간격 확보)
     const cx = 190;
     return `
       <!-- 천장 연결 짧은 페이드 전선 (클릭 히트박스에 영향을 주지 않도록 분리) -->
-      <line id="ceiling-pendant-wire" x1="${cx}" y1="-72" x2="${cx}" y2="-25" stroke="url(#ceilingWireFadeGrad)" stroke-width="1.45" stroke-linecap="round" style="pointer-events:none;" />
+      <line id="ceiling-pendant-wire" x1="${cx}" y1="-82" x2="${cx}" y2="-43" stroke="url(#ceilingWireFadeGrad)" stroke-width="1.45" stroke-linecap="round" style="pointer-events:none;" />
       <g id="ceiling-pendant-light" role="button" tabindex="0" aria-label="중앙 천장등 켜기/끄기" aria-pressed="false" style="cursor:pointer; touch-action:none; pointer-events:auto; outline:none; -webkit-tap-highlight-color:transparent;">
         <!-- 낮 모드 점등 시 은은하게 퍼지는 따뜻한 전구 후광 -->
-        <ellipse class="ceiling-day-glow" cx="${cx}" cy="-4" rx="34" ry="22" fill="url(#lampNaturalGlowGrad)" opacity="0" style="pointer-events:none;" />
+        <ellipse class="ceiling-day-glow" cx="${cx}" cy="-22" rx="34" ry="22" fill="url(#lampNaturalGlowGrad)" opacity="0" style="pointer-events:none;" />
         <!-- 소켓 캡 -->
-        <rect class="ceiling-stroke ceiling-cap-fill" x="${cx - 3.5}" y="-26" width="7" height="4.2" rx="1.5" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.35" />
+        <rect class="ceiling-stroke ceiling-cap-fill" x="${cx - 3.5}" y="-44" width="7" height="4.2" rx="1.5" fill="#EAE0D0" stroke="#1F1E1D" stroke-width="1.35" />
         <!-- 전구 알 -->
-        <circle class="ceiling-stroke ceiling-bulb-fill" cx="${cx}" cy="-7.8" r="3.5" fill="#EFE9DD" stroke="#1F1E1D" stroke-width="1.25" />
+        <circle class="ceiling-stroke ceiling-bulb-fill" cx="${cx}" cy="-25.8" r="3.5" fill="#EFE9DD" stroke="#1F1E1D" stroke-width="1.25" />
         <!-- 미니멀 돔 갓 -->
-        <path class="ceiling-stroke ceiling-shade-fill" d="M${cx - 14.5} -9 C${cx - 14.5} -18.5, ${cx - 7.8} -22, ${cx} -22 C${cx + 7.8} -22, ${cx + 14.5} -18.5, ${cx + 14.5} -9 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+        <path class="ceiling-stroke ceiling-shade-fill" d="M${cx - 14.5} -27 C${cx - 14.5} -36.5, ${cx - 7.8} -40, ${cx} -40 C${cx + 7.8} -40, ${cx + 14.5} -36.5, ${cx + 14.5} -27 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
         <!-- 터치 편의를 위한 투명 히트 영역 -->
-        <rect x="${cx - 24}" y="-34" width="48" height="36" fill="transparent" />
+        <rect x="${cx - 24}" y="-52" width="48" height="36" fill="transparent" />
       </g>
     `;
   }
@@ -2918,7 +2917,7 @@
               <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />
             </g>
             <g id="darkness-mask-ceiling">
-              <ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#ceilingMaskConeGrad)" />
+              <ellipse cx="190" cy="132" rx="184" ry="200" fill="url(#ceilingMaskConeGrad)" />
             </g>
             <g id="darkness-mask-lamps"></g>
           </mask>
@@ -2931,7 +2930,7 @@
         <g id="room-warm-glow-back" style="pointer-events:none;">
           <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
           <g id="ceiling-warm-cone-back" style="pointer-events:none;">
-            <ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#ceilingWarmBackGrad)" />
+            <ellipse cx="190" cy="132" rx="184" ry="200" fill="url(#ceilingWarmBackGrad)" />
           </g>
           <g id="dynamic-shop-lamp-glows-back" style="pointer-events:none;"></g>
         </g>
@@ -3004,7 +3003,7 @@
         <!-- ================= [레이어 4-A: 앞쪽 얇은 웜톤 물듦 틴트 (동물·소품 위, 어둠 막 바로 아래 · filter/blend/mask 미사용)] ================= -->
         <g id="room-warm-glow-front" style="pointer-events:none;">
           <g id="ceiling-warm-cone-front" style="pointer-events:none;">
-            <ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#ceilingWarmFrontGrad)" />
+            <ellipse cx="190" cy="132" rx="184" ry="200" fill="url(#ceilingWarmFrontGrad)" />
           </g>
           <g id="dynamic-shop-lamp-glows-front" style="pointer-events:none;"></g>
         </g>
@@ -10392,13 +10391,13 @@
       });
 
       const ceilingMaskMarkup = ceilingLightOn
-        ? `<ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#${idPrefix}ceilingMaskConeGrad)" />`
+        ? `<ellipse cx="190" cy="132" rx="184" ry="200" fill="url(#${idPrefix}ceilingMaskConeGrad)" />`
         : "";
       const ceilingWarmBackMarkup = ceilingLightOn
-        ? `<ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#${idPrefix}ceilingWarmBackGrad)" />`
+        ? `<ellipse cx="190" cy="132" rx="184" ry="200" fill="url(#${idPrefix}ceilingWarmBackGrad)" />`
         : "";
       const ceilingWarmFrontMarkup = ceilingLightOn
-        ? `<ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#${idPrefix}ceilingWarmFrontGrad)" />`
+        ? `<ellipse cx="190" cy="132" rx="184" ry="200" fill="url(#${idPrefix}ceilingWarmFrontGrad)" />`
         : "";
 
       darkMaskDef = `
@@ -10510,11 +10509,11 @@
 
     return `
       <!-- 중앙 천장등 (짧은 페이드 전선 + 돔 갓 + 전구) -->
-      <line x1="${cx}" y1="-64" x2="${cx}" y2="-25" stroke="url(#${idPrefix}ceilingWireFadeGrad)" stroke-width="1.45" stroke-linecap="round" opacity="${wireOpacity}" />
+      <line x1="${cx}" y1="-76" x2="${cx}" y2="-43" stroke="url(#${idPrefix}ceilingWireFadeGrad)" stroke-width="1.45" stroke-linecap="round" opacity="${wireOpacity}" />
       <g>
-        <rect x="${cx - 3.5}" y="-26" width="7" height="4.2" rx="1.5" fill="${capFill}" stroke="${strokeCol}" stroke-width="1.35" />
-        <circle cx="${cx}" cy="-7.8" r="3.5" fill="${bulbFill}" stroke="${strokeCol}" stroke-width="1.25" />
-        <path d="M${cx - 14.5} -9 C${cx - 14.5} -18.5, ${cx - 7.8} -22, ${cx} -22 C${cx + 7.8} -22, ${cx + 14.5} -18.5, ${cx + 14.5} -9 Z" fill="${shadeFill}" stroke="${strokeCol}" stroke-width="1.5" stroke-linejoin="round" />
+        <rect x="${cx - 3.5}" y="-44" width="7" height="4.2" rx="1.5" fill="${capFill}" stroke="${strokeCol}" stroke-width="1.35" />
+        <circle cx="${cx}" cy="-25.8" r="3.5" fill="${bulbFill}" stroke="${strokeCol}" stroke-width="1.25" />
+        <path d="M${cx - 14.5} -27 C${cx - 14.5} -36.5, ${cx - 7.8} -40, ${cx} -40 C${cx + 7.8} -40, ${cx + 14.5} -36.5, ${cx + 14.5} -27 Z" fill="${shadeFill}" stroke="${strokeCol}" stroke-width="1.5" stroke-linejoin="round" />
       </g>
       <!-- 좌측 상단 벽 스위치 -->
       <g>
