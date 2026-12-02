@@ -2197,46 +2197,53 @@
               </g>
             </g>
 
-            <!-- [B] 네 발 보행(walking) 포즈: 볼터치 없는 리뉴얼 얼굴·아이보리 몸통·뽀송 꼬리 통일 -->
+            <!-- [B] 네 발 보행(walking) 포즈: 반측면 여우 얼굴·강아지 화풍의 통통한 몸통/짧고 도톰한 다리·등선에서 부드럽게 이어지는 S곡선 풍성한 꼬리 -->
             <g data-part="fox-pose-walk" style="display:none;">
-              <!-- 뒤쪽 원거리 다리 (BL, FL) -->
+              <!-- 뒤쪽 원거리 다리 (BL, FL) — 짧고 도톰한 둥근 발 -->
               <g data-part="fox-leg-bl">
-                <path d="M10.5 -9.5 C11.0 -5.5, 11.4 -2.2, 11.0 -0.2 C10.6 0.6, 8.2 0.6, 8.0 -0.4 C7.8 -2.8, 7.6 -6.0, 7.4 -9.2" fill="#FAF5EE" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10.4 -8.2 C10.8 -4.8, 10.6 -1.8, 9.6 -0.2 C9.0 0.5, 6.6 0.5, 6.2 -0.3 C5.8 -1.8, 6.2 -5.0, 6.6 -8.0 Z" fill="#F2EAE0" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
               </g>
               <g data-part="fox-leg-fl">
-                <path d="M-7.5 -9.5 C-7.8 -5.5, -8.2 -2.2, -8.6 -0.2 C-9.0 0.6, -11.4 0.6, -11.5 -0.4 C-11.6 -2.8, -11.0 -6.0, -10.4 -9.2" fill="#FAF5EE" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M-6.4 -8.2 C-6.8 -4.8, -7.2 -1.8, -8.2 -0.2 C-8.8 0.5, -11.2 0.5, -11.6 -0.3 C-12.0 -1.8, -11.4 -5.0, -10.8 -8.0 Z" fill="#F2EAE0" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
               </g>
 
-              <!-- 뒤에서 몽실몽실 살랑이는 뽀송한 아이보리 왕꼬리 -->
+              <!-- 등선에서 엉덩이를 지나 부드럽게 이어지는 S곡선 물방울형 풍성한 꼬리 -->
               <g data-part="fox-walk-tail">
-                <path d="M12.0 -14.2 C17.6 -20.4, 27.6 -21.2, 32.0 -15.4 C35.8 -10.4, 33.4 -3.6, 26.6 -2.8 C20.4 -2.2, 15.2 -4.8, 11.8 -8.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <path d="M15.6 -8.8 C20.8 -8.2, 27.2 -9.0, 30.8 -12.6 C31.2 -8.2, 28.6 -4.6, 23.6 -4.4 C19.4 -4.2, 16.8 -6.0, 15.6 -8.8 Z" fill="#EFE6D8" opacity="0.72" />
+                <path d="M11.2 -15.6 C15.2 -16.8, 19.8 -21.2, 25.4 -19.8 C28.2 -19.0, 29.0 -16.8, 27.8 -14.2 C26.2 -10.6, 21.8 -7.8, 16.4 -8.2 C13.6 -8.4, 11.4 -9.8, 10.6 -11.4 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M12.8 -10.8 C16.6 -9.8, 21.6 -10.4, 25.6 -13.6 C25.2 -10.6, 21.6 -8.6, 16.8 -8.8 C14.6 -9.0, 13.4 -9.8, 12.8 -10.8 Z" fill="#EFE6D8" opacity="0.7" />
               </g>
 
-              <!-- 네 발로 선 따뜻한 아이보리 몸통 -->
-              <path d="M-12.5 -14.5 C-11.5 -19.5, -5.5 -21.8, 2.5 -21.2 C9.5 -20.6, 14.5 -17.5, 14.8 -12.8 C15.0 -8.5, 11.8 -6.6, 6.2 -6.8 C1.5 -7.0, -4.5 -7.0, -9.8 -7.2 C-13.2 -7.4, -14.2 -10.8, -12.5 -14.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 강아지 화풍과 통일된 둥글고 통통한 따뜻한 아이보리 몸통 -->
+              <path d="M-13.5 -14.0 C-13.8 -19.2, -7.2 -21.8, 1.5 -21.2 C9.2 -20.6, 13.8 -17.2, 13.6 -11.8 C13.4 -7.4, 9.6 -5.8, 3.0 -5.8 C-3.2 -5.8, -8.8 -6.0, -12.0 -7.6 C-14.2 -8.8, -14.0 -11.4, -13.5 -14.0 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
 
-              <!-- 앞쪽 근거리 다리 (BR, FR) -->
+              <!-- 앞쪽 근거리 다리 (BR, FR) — 허벅지·어깨에서 자연스럽게 이어지는 짧고 도톰한 다리 -->
               <g data-part="fox-leg-br">
-                <path d="M12.6 -9.8 C13.2 -5.8, 13.4 -2.2, 12.8 -0.2 C12.4 0.6, 9.8 0.6, 9.6 -0.4 C9.4 -3.0, 9.2 -6.2, 9.2 -9.4" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12.0 -9.5 C12.4 -5.8, 12.0 -2.0, 11.0 -0.2 C10.4 0.6, 7.6 0.6, 7.1 -0.2 C6.6 -1.2, 7.2 -4.8, 7.4 -9.2 Z" fill="#FFFDF9" stroke="none" />
+                <path d="M12.0 -7.2 C12.2 -4.6, 11.8 -1.8, 11.0 -0.2 C10.4 0.6, 7.6 0.6, 7.1 -0.2 C6.7 -1.0, 7.1 -4.0, 7.4 -6.6" fill="none" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
               </g>
               <g data-part="fox-leg-fr">
-                <path d="M-4.6 -9.8 C-4.8 -5.8, -5.2 -2.2, -5.8 -0.2 C-6.2 0.6, -8.8 0.6, -8.9 -0.4 C-9.0 -3.0, -8.4 -6.2, -7.8 -9.4" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M-4.6 -9.5 C-4.8 -5.8, -5.2 -2.0, -6.2 -0.2 C-6.8 0.6, -9.6 0.6, -10.1 -0.2 C-10.6 -1.2, -9.8 -4.8, -9.2 -9.2 Z" fill="#FFFDF9" stroke="none" />
+                <path d="M-4.8 -7.0 C-5.0 -4.4, -5.4 -1.8, -6.2 -0.2 C-6.8 0.6, -9.6 0.6, -10.1 -0.2 C-10.4 -1.0, -9.8 -4.0, -9.2 -6.8" fill="none" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
               </g>
 
-              <!-- 보행 시 리뉴얼 여우 얼굴 & 귀 + 순한 눈웃음 (볼터치 없음) -->
-              <g data-part="fox-walk-head" transform="translate(-5.5, -2.5)">
+              <!-- 진행 방향(좌측)을 향하는 자연스러운 반측면 여우 얼굴 & 도톰한 귀 (볼터치 없음) -->
+              <g data-part="fox-walk-head">
                 <g data-part="fox-walk-ears">
-                  <path d="M-15.4 -20.4 C-16.4 -24.4, -16.0 -29.0, -14.0 -31.2 C-11.2 -29.6, -9.2 -26.8, -8.4 -23.8" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M-14.2 -22.4 C-14.6 -25.0, -14.4 -27.6, -13.4 -29.2 C-11.6 -27.8, -10.4 -25.8, -9.8 -23.6 Z" fill="#EFE3D2" />
-                  <path d="M-4.0 -23.8 C-2.8 -26.8, -0.4 -29.6, 2.0 -31.2 C3.8 -28.8, 3.8 -24.0, 2.4 -20.0" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M-2.6 -23.4 C-1.6 -25.6, -0.2 -27.8, 1.2 -29.0 C2.0 -27.2, 2.0 -24.8, 1.4 -22.2 Z" fill="#EFE3D2" />
+                  <!-- 원거리 왼쪽 귀 -->
+                  <path d="M-20.4 -24.0 C-21.6 -27.4, -21.4 -31.2, -19.4 -32.8 C-17.2 -31.2, -15.8 -28.6, -15.2 -25.8" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M-19.4 -25.6 C-19.8 -27.8, -19.6 -29.6, -18.8 -30.8 C-17.4 -29.6, -16.6 -27.8, -16.2 -25.8 Z" fill="#EFE3D2" />
+                  <!-- 근거리 오른쪽 귀 -->
+                  <path d="M-11.2 -26.2 C-9.8 -29.6, -7.2 -32.6, -4.6 -33.4 C-3.2 -30.6, -3.4 -26.2, -5.0 -22.8" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M-9.8 -25.8 C-8.8 -28.2, -7.2 -30.2, -5.6 -31.2 C-4.8 -29.2, -5.0 -26.6, -5.8 -24.2 Z" fill="#EFE3D2" />
                 </g>
-                <path d="M-15.4 -20.4 C-16.4 -18.6, -17.2 -16.8, -18.2 -15.8 C-17.4 -14.8, -17.0 -14.0, -17.6 -13.2 C-16.0 -11.0, -11.6 -9.4, -6.2 -9.4 C-0.8 -9.4, 3.4 -11.2, 4.8 -13.4 C4.2 -14.2, 4.6 -14.8, 5.2 -15.6 C4.0 -16.8, 3.2 -18.4, 2.4 -20.0 C0.6 -22.4, -1.6 -23.6, -4.0 -23.8 C-5.6 -24.2, -7.0 -24.2, -8.4 -23.8 C-11.0 -23.6, -13.4 -22.4, -15.4 -20.4 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M-12.8 -16.8 Q-10.6 -18.6 -8.4 -16.8" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-                <path d="M-3.8 -16.8 Q-1.6 -18.6 0.6 -16.8" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-                <ellipse cx="-6.1" cy="-14.4" rx="1.45" ry="1.05" fill="#1F1E1D" />
-                <path d="M-8.4 -12.6 Q-7.2 -11.3 -6.1 -12.4 Q-5.0 -11.3 -3.8 -12.6" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- 과한 볼털 없이 부드럽고 둥글게 이어지는 반측면 여우 얼굴 -->
+                <path d="M-20.4 -24.0 C-21.6 -22.0, -21.8 -20.2, -23.0 -18.2 C-23.8 -16.8, -23.2 -14.8, -20.6 -13.6 C-17.6 -12.4, -12.4 -12.0, -8.2 -13.4 C-4.6 -14.6, -3.2 -18.0, -5.0 -22.8 C-6.8 -25.0, -9.0 -26.0, -11.2 -26.2 C-12.6 -26.6, -14.0 -26.6, -15.2 -25.8 C-17.4 -25.8, -19.2 -25.2, -20.4 -24.0 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <!-- 반측면 시선에 맞춘 순한 아치형 실눈 (⌒ ⌒) -->
+                <path d="M-20.2 -19.2 Q-18.8 -20.8 -17.4 -19.2" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+                <path d="M-13.8 -19.0 Q-11.8 -20.8 -9.8 -19.0" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+                <!-- 주둥이 끝 작은 까만 코 & 순한 미소선 -->
+                <ellipse cx="-22.4" cy="-16.8" rx="1.45" ry="1.1" fill="#1F1E1D" />
+                <path d="M-21.4 -15.0 Q-19.6 -13.8 -18.0 -15.2" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
               </g>
             </g>
 
@@ -9170,10 +9177,10 @@
 
         if (visual) {
           if (isWalking) {
-            // 앉은 채 통통 튀는 점프 없이 네 발 걸음에 맞춘 미세하고 자연스러운 보행 리듬
-            const strideWave = Math.sin(a.walkPhase * 1.65);
-            const strideBob = -Math.abs(strideWave) * 0.85;
-            const bodyTilt = strideWave * 1.25;
+            // 짧고 도톰한 다리에 맞춘 부드럽고 아장아장한 보행 리듬
+            const strideWave = Math.sin(a.walkPhase * 1.55);
+            const strideBob = -Math.abs(strideWave) * 0.65;
+            const bodyTilt = strideWave * 1.0;
             visual.setAttribute(
               "transform",
               `translate(0, ${strideBob.toFixed(2)}) rotate(${bodyTilt.toFixed(2)}) scale(${scaleX}, 1)`
@@ -9187,19 +9194,19 @@
         }
 
         if (isWalking) {
-          const swing = Math.sin(a.walkPhase * 1.65) * 19;
-          // 자연스러운 대각선 4족 교차 보행 (FL+BR 동조, FR+BL 교차)
-          legFL?.setAttribute("transform", `rotate(${swing.toFixed(1)} -9 -9)`);
-          legBR?.setAttribute("transform", `rotate(${swing.toFixed(1)} 11 -9)`);
-          legFR?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} -6.5 -9)`);
-          legBL?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} 9 -9)`);
+          const swing = Math.sin(a.walkPhase * 1.55) * 11.5;
+          // 아장아장 부드러운 대각선 4족 교차 보행 (FL+BR 동조, FR+BL 교차)
+          legFL?.setAttribute("transform", `rotate(${swing.toFixed(1)} -8.5 -8)`);
+          legBR?.setAttribute("transform", `rotate(${swing.toFixed(1)} 9.5 -8)`);
+          legFR?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} -6.5 -8)`);
+          legBL?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} 8.5 -8)`);
           if (walkTail) {
-            const tailSway = Math.sin(a.walkPhase * 1.65) * 6.5;
-            walkTail.setAttribute("transform", `rotate(${tailSway.toFixed(1)} 13 -12)`);
+            const tailSway = Math.sin(a.walkPhase * 1.55 - 0.5) * 5.0;
+            walkTail.setAttribute("transform", `rotate(${tailSway.toFixed(1)} 12 -13)`);
           }
           if (walkEars) {
-            const earBob = Math.sin(a.walkPhase * 1.65) * 2.2;
-            walkEars.setAttribute("transform", `rotate(${earBob.toFixed(1)} -2 -27)`);
+            const earBob = Math.sin(a.walkPhase * 1.55) * 1.8;
+            walkEars.setAttribute("transform", `rotate(${earBob.toFixed(1)} -13 -25)`);
           }
         } else if (!isSleeping) {
           if (tail) {
