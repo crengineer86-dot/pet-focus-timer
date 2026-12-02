@@ -21,9 +21,7 @@
     lovebird_pair: "lovebird_coral",
     lovebird_pair_mate: "lovebird_yellow",
     fennec_fox: "fennec",
-    goldfish_temp: "goldfish",
     rabbit_temp: "rabbit",
-    owl_temp: "owl",
     hamster_temp: "hamster",
     lovebird_temp: "lovebird_coral",
     lovebird_temp_mate: "lovebird_yellow"

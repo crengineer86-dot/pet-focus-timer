@@ -540,24 +540,6 @@
       `
     },
     {
-      id: "goldfish_temp",
-      name: "금붕어(임시)",
-      shortName: "금붕어(임시)",
-      category: "pet",
-      categoryLabel: "🐾 동물",
-      zoneLabel: "반려동물",
-      price: 110,
-      boostPercent: 4,
-      defaultOwned: false,
-      defaultPlaced: false,
-      defaultPos: { x: 64, y: 160 },
-      badge: "임시",
-      description: "둥근 유리 어항 속 통통한 금붕어 시안",
-      reactionQuote: "뻐끔뻐끔~ 맑은 어항 속 금붕어(임시) 🐠",
-      cardBg: "#EFF7FA",
-      svgThumb: ""
-    },
-    {
       id: "rabbit_temp",
       name: "토끼(임시)",
       shortName: "토끼(임시)",
@@ -573,24 +555,6 @@
       description: "깡총 뛰어오르는 통통한 하얀 토끼 시안",
       reactionQuote: "깡총깡총! 신나게 뛰는 토끼(임시) 🐰",
       cardBg: "#FBF7F2",
-      svgThumb: ""
-    },
-    {
-      id: "owl_temp",
-      name: "부엉이(임시)",
-      shortName: "부엉이(임시)",
-      category: "pet",
-      categoryLabel: "🐾 동물",
-      zoneLabel: "반려동물",
-      price: 160,
-      boostPercent: 5,
-      defaultOwned: false,
-      defaultPlaced: false,
-      defaultPos: { x: 156, y: 24 },
-      badge: "임시",
-      description: "동그란 큰 눈과 배 깃털 무늬의 아기 부엉이 시안",
-      reactionQuote: "부엉~ 동그란 눈을 깜빡이는 부엉이(임시) 🦉",
-      cardBg: "#F7F2EA",
       svgThumb: ""
     },
     {
