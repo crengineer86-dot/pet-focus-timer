@@ -2149,77 +2149,67 @@
       }
 
       case "fennec_fox":
-        // 복슬복슬 북극여우 (둥근 솜털 귀·양볼 복슬털·풍성한 목털 러프·통통한 왕꼬리·네 발 보행/앉기/수면 3포즈)
+        // 포근한 북극여우 (둥글게 웅크려 엎드린 포즈·앞아래를 감싸는 풍성한 뽀송 꼬리·순한 아치형 눈웃음·따뜻한 아이보리)
         return `
           <g data-part="fox-visual">
-            <!-- [A] 멈춤·휴식(앉기) 포즈 (상점 썸네일과 100% 동기화) -->
+            <!-- [A] 기본 휴식(둥글게 웅크린) 포즈 (상점 썸네일·프리뷰와 100% 동기화) -->
             <g data-part="fox-pose-active">
-              <!-- 엉덩이 옆에서 몽실몽실 위로 솟아 기대어 있는 시그니처 왕꼬리 (앞발·지면선 아래로 깔리지 않음) -->
+              <!-- 온몸을 둥글게 웅크려 엎드린 따뜻한 아이보리 몸통 -->
+              <path d="M-16.5 -9.5 C-17.5 -16.2, -11.8 -22.8, -1.2 -23.2 C9.8 -23.6, 19.6 -19.0, 21.8 -10.4 C23.0 -5.0, 20.4 -0.8, 14.8 -0.4 L-12.5 -0.4 C-16.2 -0.6, -17.4 -4.8, -16.5 -9.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+
+              <!-- 몸의 앞쪽과 아래쪽을 둥글게 감싸 안은 풍성하고 뽀송한 꼬리 (손그림 외곽선 질감) -->
               <g data-part="fox-tail">
-                <path d="M11.5 -5.5 C12.5 -16.5, 21.5 -23.5, 28.8 -19.2 C34.8 -15.4, 34.6 -5.4, 27.6 -1.2 C23.2 0.2, 16.8 0.1, 12.2 -0.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <path d="M13.5 -3.6 C19.5 -4.6, 26.2 -7.8, 28.8 -13.6 C30.6 -9.0, 28.4 -3.2, 23.2 -1.2 C19.5 -0.4, 15.8 -0.6, 13.0 -1.0 Z" fill="#EFE7DC" />
-                <path d="M17.0 -14.2 C20.8 -16.8, 25.2 -16.4, 27.4 -13.2" fill="none" stroke="#E2D8CA" stroke-width="1.2" stroke-linecap="round" />
+                <path d="M18.2 -11.6 C22.6 -11.0, 24.8 -7.0, 23.0 -2.6 C21.2 0.4, 15.6 0.6, 8.2 0.5 C1.5 0.4, -6.2 0.5, -12.6 -0.2 C-16.8 -0.7, -19.8 -3.0, -20.0 -6.2 C-20.1 -8.4, -18.8 -10.2, -16.8 -10.6 C-17.6 -11.8, -16.4 -13.2, -14.2 -12.2 C-11.4 -10.8, -7.2 -9.4, -1.8 -9.2 C4.6 -9.0, 11.8 -9.8, 18.2 -11.6 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M-13.2 -5.0 C-10.0 -3.8, -5.6 -3.6, -2.4 -4.4 M7.8 -4.6 C11.2 -4.2, 15.0 -5.0, 17.6 -6.6" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" opacity="0.42" />
               </g>
 
-              <!-- 차분하게 앉은 뽀얀 아이보리 몸통 -->
-              <path d="M-12.5 -4.5 C-14.5 -11.5, -13.5 -18.5, -9 -22.5 C-3.5 -25.5, 5.5 -24, 11.5 -17.5 C15.8 -12.8, 17.2 -5.5, 14.5 -0.5 L-11.5 -0.5 C-12.6 -1.5, -12.8 -3, -12.5 -4.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-
-              <!-- 가지런히 모은 앞발 2개 -->
-              <path d="M-8.8 -5.5 C-9.2 -2.2, -8.8 -0.2, -6.5 0 C-4.2 0.2, -3.8 -1.8, -4.2 -5.2" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M-2.2 -5.2 C-2.4 -2.0, -2.0 -0.2, 0.3 0 C2.5 0.2, 3.0 -1.8, 2.5 -5.2" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-
-              <!-- 구름처럼 몽글몽글한 풍성한 가슴·목털(러프) 3곡선 -->
-              <path d="M-12.2 -14.2 C-13.6 -11.2, -11.4 -8.6, -8.6 -9.4 C-7.4 -6.8, -3.4 -6.6, -2.0 -9.0 C0.8 -8.0, 3.6 -10.2, 2.4 -13.6" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M-10.2 -10.2 C-7.8 -8.2, -3.2 -8.2, 0.2 -10.4" fill="none" stroke="#EAE1D4" stroke-width="1.25" stroke-linecap="round" />
-
-              <!-- 얼굴 & 뾰족한 여우 귀 + 눈웃음 (눈썹 점 없음 · 양볼 대칭 복슬 볼털 유지) -->
+              <!-- 둥글고 턱 끝으로 살짝 갸름해지는 여우 두상 + 도톰한 뾰족 귀 + 순한 눈웃음 + 살구분홍 볼터치 -->
               <g data-part="fox-head">
                 <g data-part="fox-ears">
-                  <!-- 왼쪽 뾰족한 삼각형 여우 귀 -->
-                  <path d="M-14.2 -27.2 Q-14.4 -34.2 -12.4 -40.2 Q-7.8 -36.2 -4.8 -31.0" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M-12.4 -29.8 Q-12.4 -34.0 -11.4 -37.2 Q-8.8 -34.5 -7.2 -30.8 Z" fill="#E8DFD3" />
-                  <!-- 오른쪽 뾰족한 삼각형 여우 귀 -->
-                  <path d="M-0.2 -31.0 Q3.4 -35.8 7.8 -39.6 Q9.2 -33.2 7.6 -26.8" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M2.2 -30.6 Q4.4 -33.8 6.4 -36.4 Q7.2 -32.8 5.8 -28.6 Z" fill="#E8DFD3" />
+                  <!-- 왼쪽 뾰족하고 도톰한 귀 -->
+                  <path d="M-16.2 -23.5 C-17.2 -27.4, -16.8 -31.0, -15.2 -33.2 C-12.4 -31.6, -10.4 -29.0, -9.4 -26.6" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M-14.8 -25.4 C-15.2 -27.8, -15.0 -29.8, -14.2 -31.0 C-12.6 -29.6, -11.4 -28.0, -10.8 -26.4 Z" fill="#F4E7DC" />
+                  <!-- 오른쪽 뾰족하고 도톰한 귀 -->
+                  <path d="M-4.6 -26.6 C-3.2 -29.0, -1.0 -31.4, 1.4 -33.0 C2.8 -30.6, 3.0 -26.8, 1.8 -23.2" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M-3.0 -26.4 C-2.0 -28.0, -0.6 -29.6, 0.6 -30.8 C1.4 -29.4, 1.4 -27.4, 0.8 -25.4 Z" fill="#F4E7DC" />
                 </g>
-                <!-- 양쪽 볼을 부드럽고 둥글게 감싸는 복슬복슬 여우 얼굴 -->
-                <path d="M-14.2 -27.2 C-16.4 -24.8, -17.0 -21.8, -16.4 -19.8 C-18.8 -18.2, -18.8 -15.4, -15.8 -14.4 C-14.2 -11.8, -10.2 -10.4, -5.2 -10.4 C0.2 -10.4, 5.2 -11.8, 7.2 -14.6 C10.4 -15.6, 10.6 -18.6, 8.2 -20.2 C9.0 -22.4, 8.8 -25.0, 7.6 -26.8 C5.2 -29.8, 2.0 -31.0, -0.2 -31.0 C-1.8 -31.6, -3.4 -31.6, -4.8 -31.0 C-8.2 -31.2, -11.8 -29.8, -14.2 -27.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <!-- 볼 은은한 크림 솜털 음영 -->
-                <ellipse cx="-12.6" cy="-16.4" rx="2.3" ry="1.4" fill="#F2E4DA" opacity="0.85" />
-                <ellipse cx="3.2" cy="-16.4" rx="2.3" ry="1.4" fill="#F2E4DA" opacity="0.85" />
-                <!-- 여우 특유의 부드러운 반달 눈웃음 (^ ^) -->
+                <!-- 자연스럽게 턱 끝으로 갸름해지는 부드러운 여우 얼굴 -->
+                <path d="M-16.2 -23.5 C-18.2 -21.2, -18.8 -18.0, -17.4 -15.4 C-15.6 -12.2, -11.4 -9.8, -7.2 -9.6 C-3.0 -9.8, 1.2 -12.2, 3.0 -15.4 C4.4 -18.0, 3.8 -21.2, 1.8 -23.2 C-0.2 -25.4, -2.4 -26.4, -4.6 -26.6 C-6.2 -27.1, -7.8 -27.1, -9.4 -26.6 C-11.8 -26.4, -14.2 -25.4, -16.2 -23.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <!-- 양 볼 옅은 살구분홍빛 볼터치 -->
+                <ellipse cx="-13.6" cy="-15.4" rx="2.5" ry="1.45" fill="#F4B6A4" opacity="0.68" />
+                <ellipse cx="-0.8" cy="-15.4" rx="2.5" ry="1.45" fill="#F4B6A4" opacity="0.68" />
+                <!-- 지긋이 감은 순한 아치형 실눈 (⌒ ⌒) -->
                 <g data-part="fox-eye-open">
-                  <path d="M-12.8 -19.6 Q-10.6 -22.2 -8.4 -19.8" fill="none" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
-                  <path d="M-1.6 -19.8 Q0.6 -22.2 2.8 -19.6" fill="none" stroke="#1F1E1D" stroke-width="1.75" stroke-linecap="round" />
+                  <path d="M-13.8 -18.2 Q-11.6 -20.6 -9.4 -18.2" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+                  <path d="M-5.0 -18.2 Q-2.8 -20.6 -0.6 -18.2" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
                 </g>
                 <g data-part="fox-eye-happy" style="display:none;">
-                  <path d="M-13.0 -19.4 Q-10.6 -23.0 -8.2 -19.6" fill="none" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-                  <path d="M-1.8 -19.6 Q0.6 -23.0 3.0 -19.4" fill="none" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M-14.0 -18.0 Q-11.6 -21.2 -9.2 -18.0" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
+                  <path d="M-5.2 -18.0 Q-2.8 -21.2 -0.4 -18.0" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
                 </g>
-                <!-- 작은 까만 코 & 순한 여우 미소 -->
-                <ellipse cx="-5.0" cy="-16.8" rx="1.55" ry="1.2" fill="#1F1E1D" />
-                <path d="M-7.0 -14.8 Q-5.0 -13.4 -3.0 -14.8" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+                <!-- 작은 까만 코 & 자연스럽게 이어진 가벼운 w 미소선 -->
+                <path d="M-8.5 -15.8 Q-7.2 -16.3 -5.9 -15.8 Q-6.4 -14.4 -7.2 -14.3 Q-8.0 -14.4 -8.5 -15.8 Z" fill="#1F1E1D" />
+                <path d="M-7.2 -14.4 L-7.2 -13.4 M-9.1 -13.6 Q-8.1 -12.3 -7.2 -13.4 Q-6.3 -12.3 -5.3 -13.6" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
               </g>
             </g>
 
-            <!-- [B] 네 발 보행(walking) 포즈: 네 다리 교차 스텝 + 뒤에서 살랑이는 왕꼬리 -->
+            <!-- [B] 네 발 보행(walking) 포즈: 리뉴얼 얼굴·아이보리 몸통·뽀송 꼬리 통일 -->
             <g data-part="fox-pose-walk" style="display:none;">
               <!-- 뒤쪽 원거리 다리 (BL, FL) -->
               <g data-part="fox-leg-bl">
-                <path d="M10.5 -9.5 C11.0 -5.5, 11.4 -2.2, 11.0 -0.2 C10.6 0.6, 8.2 0.6, 8.0 -0.4 C7.8 -2.8, 7.6 -6.0, 7.4 -9.2" fill="#F2ECE2" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10.5 -9.5 C11.0 -5.5, 11.4 -2.2, 11.0 -0.2 C10.6 0.6, 8.2 0.6, 8.0 -0.4 C7.8 -2.8, 7.6 -6.0, 7.4 -9.2" fill="#FAF5EE" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
               </g>
               <g data-part="fox-leg-fl">
-                <path d="M-7.5 -9.5 C-7.8 -5.5, -8.2 -2.2, -8.6 -0.2 C-9.0 0.6, -11.4 0.6, -11.5 -0.4 C-11.6 -2.8, -11.0 -6.0, -10.4 -9.2" fill="#F2ECE2" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M-7.5 -9.5 C-7.8 -5.5, -8.2 -2.2, -8.6 -0.2 C-9.0 0.6, -11.4 0.6, -11.5 -0.4 C-11.6 -2.8, -11.0 -6.0, -10.4 -9.2" fill="#FAF5EE" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
               </g>
 
-              <!-- 뒤에서 몽실몽실 살랑이는 시그니처 왕꼬리 -->
+              <!-- 뒤에서 몽실몽실 살랑이는 뽀송한 아이보리 왕꼬리 -->
               <g data-part="fox-walk-tail">
-                <path d="M12 -14.5 C17.5 -20.5, 27.5 -21.5, 32.2 -15.8 C36.2 -10.8, 33.8 -3.6, 26.8 -2.8 C20.5 -2.2, 15.2 -4.8, 11.8 -8.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <path d="M15 -9.2 C20.5 -8.5, 27.5 -9.2, 31.2 -13.2 C31.8 -8.5, 29.2 -4.4, 24.0 -4.2 C19.5 -4.0, 16.5 -6.0, 15 -9.2 Z" fill="#EFE7DC" />
-                <path d="M19.5 -15.5 C23.2 -17.2, 27.2 -16.2, 29.2 -13.6" fill="none" stroke="#E2D8CA" stroke-width="1.15" stroke-linecap="round" />
+                <path d="M12.0 -14.2 C17.6 -20.4, 27.6 -21.2, 32.0 -15.4 C35.8 -10.4, 33.4 -3.6, 26.6 -2.8 C20.4 -2.2, 15.2 -4.8, 11.8 -8.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M19.2 -14.6 C22.8 -16.0, 26.8 -15.2, 28.8 -12.6" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" opacity="0.4" />
               </g>
 
-              <!-- 네 발로 선 복슬복슬 가로 몸통 + 앞가슴 러프 -->
+              <!-- 네 발로 선 따뜻한 아이보리 몸통 -->
               <path d="M-12.5 -14.5 C-11.5 -19.5, -5.5 -21.8, 2.5 -21.2 C9.5 -20.6, 14.5 -17.5, 14.8 -12.8 C15.0 -8.5, 11.8 -6.6, 6.2 -6.8 C1.5 -7.0, -4.5 -7.0, -9.8 -7.2 C-13.2 -7.4, -14.2 -10.8, -12.5 -14.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
 
               <!-- 앞쪽 근거리 다리 (BR, FR) -->
@@ -2230,49 +2220,48 @@
                 <path d="M-4.6 -9.8 C-4.8 -5.8, -5.2 -2.2, -5.8 -0.2 C-6.2 0.6, -8.8 0.6, -8.9 -0.4 C-9.0 -3.0, -8.4 -6.2, -7.8 -9.4" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
               </g>
 
-              <!-- 보행 시 가슴 아래 몽글한 목털 러프 -->
-              <path d="M-14.0 -14.8 C-15.2 -12.0, -13.2 -9.4, -10.4 -10.2 C-9.0 -8.2, -5.8 -8.6, -5.4 -11.4" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-
-              <!-- 보행 시 얼굴 & 뾰족한 여우 귀 + 눈웃음 (좌측 진행 방향) -->
-              <g data-part="fox-walk-head" transform="translate(-7, -3.5)">
+              <!-- 보행 시 리뉴얼 여우 얼굴 & 귀 + 순한 눈웃음 + 살구분홍 볼터치 -->
+              <g data-part="fox-walk-head" transform="translate(-5.5, -2.5)">
                 <g data-part="fox-walk-ears">
-                  <path d="M-12.0 -24.5 Q-12.2 -30.8 -10.4 -36.0 Q-6.2 -32.2 -3.2 -27.5" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M-10.4 -26.6 Q-10.4 -30.2 -9.5 -33.2 Q-7.0 -30.8 -5.4 -27.4 Z" fill="#E8DFD3" />
-                  <path d="M0.8 -27.2 Q4.0 -31.8 8.0 -35.2 Q9.2 -29.4 7.6 -23.5" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M2.8 -26.8 Q4.8 -29.8 6.6 -32.2 Q7.4 -29.0 6.0 -25.2 Z" fill="#E8DFD3" />
+                  <path d="M-14.6 -21.6 C-15.4 -25.2, -15.0 -28.4, -13.6 -30.4 C-11.0 -29.0, -9.2 -26.6, -8.4 -24.4" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M-13.4 -23.4 C-13.8 -25.6, -13.6 -27.4, -12.8 -28.4 C-11.4 -27.2, -10.2 -25.8, -9.6 -24.2 Z" fill="#F4E7DC" />
+                  <path d="M-4.0 -24.4 C-2.8 -26.6, -0.8 -28.8, 1.4 -30.2 C2.6 -28.0, 2.8 -24.6, 1.6 -21.4" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M-2.6 -24.2 C-1.6 -25.6, -0.4 -27.0, 0.6 -28.2 C1.4 -27.0, 1.4 -25.2, 0.8 -23.4 Z" fill="#F4E7DC" />
                 </g>
-                <path d="M-12.0 -24.5 C-14.2 -22.2, -14.8 -19.5, -14.4 -17.6 C-16.6 -16.2, -16.6 -13.6, -13.8 -12.8 C-12.2 -10.5, -8.4 -9.4, -3.8 -9.4 C1.2 -9.4, 5.6 -10.8, 7.4 -13.2 C10.2 -14.2, 10.2 -16.8, 8.0 -18.2 C8.8 -20.2, 8.6 -22.2, 7.6 -23.5 C5.4 -26.2, 2.6 -27.2, 0.8 -27.2 C-0.6 -27.8, -2.0 -27.8, -3.2 -27.5 C-6.4 -27.6, -9.8 -26.6, -12.0 -24.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <ellipse cx="-11.0" cy="-14.6" rx="2.0" ry="1.25" fill="#F2E4DA" opacity="0.85" />
-                <ellipse cx="3.2" cy="-14.6" rx="2.0" ry="1.25" fill="#F2E4DA" opacity="0.85" />
-                <path d="M-11.2 -17.4 Q-9.2 -19.8 -7.2 -17.6" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-                <path d="M-1.4 -17.6 Q0.6 -19.8 2.6 -17.4" fill="none" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
-                <ellipse cx="-4.4" cy="-14.8" rx="1.45" ry="1.15" fill="#1F1E1D" />
-                <path d="M-6.2 -13.0 Q-4.4 -11.8 -2.6 -13.0" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+                <path d="M-14.6 -21.6 C-16.4 -19.6, -16.8 -16.6, -15.6 -14.2 C-14.0 -11.4, -10.2 -9.2, -6.2 -9.0 C-2.4 -9.2, 1.2 -11.4, 2.8 -14.2 C4.0 -16.6, 3.6 -19.6, 1.6 -21.4 C-0.2 -23.4, -2.0 -24.2, -4.0 -24.4 C-5.4 -24.8, -7.0 -24.8, -8.4 -24.4 C-10.6 -24.2, -12.8 -23.4, -14.6 -21.6 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <ellipse cx="-12.0" cy="-14.2" rx="2.2" ry="1.3" fill="#F4B6A4" opacity="0.68" />
+                <ellipse cx="-0.6" cy="-14.2" rx="2.2" ry="1.3" fill="#F4B6A4" opacity="0.68" />
+                <path d="M-12.2 -16.8 Q-10.2 -19.0 -8.2 -16.8" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M-4.4 -16.8 Q-2.4 -19.0 -0.4 -16.8" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M-7.5 -14.6 Q-6.3 -15.0 -5.1 -14.6 Q-5.6 -13.3 -6.3 -13.2 Q-7.0 -13.3 -7.5 -14.6 Z" fill="#1F1E1D" />
+                <path d="M-6.3 -13.3 L-6.3 -12.4 M-8.0 -12.6 Q-7.1 -11.4 -6.3 -12.4 Q-5.5 -11.4 -4.6 -12.6" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
               </g>
             </g>
 
-            <!-- [C] 취침(sleeping) 포즈: 통통한 왕꼬리에 얼굴을 파묻고 동그랗게 말아 자는 포근한 자세 -->
+            <!-- [C] 취침(sleeping) 포즈: 풍성한 뽀송 꼬리에 얼굴을 포근히 기대고 자는 자세 -->
             <g data-part="fox-pose-sleep" style="display:none;">
-              <!-- 동그랗게 만 뽀얀 몸통 -->
-              <path d="M-15.5 -1 C-18.5 -10.5, -10.5 -20.5, 2.5 -19.8 C15.5 -19.0, 24.5 -10.5, 22.0 -0.5 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <!-- 뾰족한 여우 귀 & 고요히 잠든 얼굴 -->
-              <g transform="translate(-5.5, -11.5)">
-                <path d="M-7.5 -5.8 Q-7.8 -11.0 -5.6 -15.8 Q-2.2 -12.4 0.4 -8.2" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M-6.0 -7.6 Q-6.0 -10.6 -5.0 -13.2 Q-3.0 -11.0 -1.6 -8.2 Z" fill="#E8DFD3" />
-                <path d="M3.2 -8.0 Q6.0 -11.8 9.6 -14.6 Q10.8 -9.6 9.4 -4.8" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4.8 -7.8 Q6.6 -10.4 8.4 -12.2 Q9.0 -9.4 7.8 -6.2 Z" fill="#E8DFD3" />
-                <path d="M-8.0 -5.2 C-10.2 -2.4, -10.2 1.8, -6.4 4.2 C-2.2 6.2, 5.8 5.4, 8.8 1.6 C10.6 -0.8, 10.2 -3.8, 8.6 -5.4 C5.2 -8.0, -3.8 -8.4, -8.0 -5.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M-6.4 -0.4 Q-4.4 1.4 -2.4 -0.4 M1.6 -0.2 Q3.6 1.6 5.6 -0.2" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-                <ellipse cx="-0.4" cy="2.2" rx="1.35" ry="1.05" fill="#1F1E1D" />
+              <!-- 둥글게 웅크린 따뜻한 아이보리 몸통 -->
+              <path d="M-16.0 -1.2 C-18.0 -11.2, -10.8 -21.2, 1.5 -21.0 C13.8 -20.8, 22.8 -12.0, 21.6 -1.0 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 고요히 잠든 리뉴얼 얼굴 & 귀 -->
+              <g transform="translate(-7.2, -13.0)">
+                <path d="M-8.0 -6.4 C-8.8 -9.6, -8.4 -12.8, -7.0 -14.6 C-4.6 -13.2, -2.8 -11.0, -1.8 -8.8" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M-6.8 -8.0 C-7.2 -10.0, -7.0 -11.6, -6.2 -12.6 C-4.8 -11.4, -3.8 -10.0, -3.2 -8.6 Z" fill="#F4E7DC" />
+                <path d="M2.2 -8.8 C3.4 -11.0, 5.4 -13.0, 7.6 -14.4 C8.8 -12.4, 9.0 -9.2, 8.0 -6.0" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3.6 -8.6 C4.4 -10.0, 5.6 -11.4, 6.8 -12.4 C7.4 -11.2, 7.4 -9.6, 6.8 -7.8 Z" fill="#F4E7DC" />
+                <path d="M-8.0 -6.4 C-9.8 -4.2, -10.2 -1.2, -8.8 1.2 C-7.2 4.0, -3.4 6.0, 0.2 6.2 C3.8 6.0, 7.6 4.0, 9.2 1.2 C10.6 -1.2, 10.0 -4.2, 8.0 -6.0 C6.2 -8.0, 4.2 -8.8, 2.2 -8.8 C0.8 -9.2, -0.6 -9.2, -1.8 -8.8 C-4.0 -8.8, -6.2 -8.0, -8.0 -6.4 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <ellipse cx="-5.6" cy="1.2" rx="2.2" ry="1.25" fill="#F4B6A4" opacity="0.65" />
+                <ellipse cx="6.0" cy="1.2" rx="2.2" ry="1.25" fill="#F4B6A4" opacity="0.65" />
+                <path d="M-6.0 -1.4 Q-4.0 0.4 -2.0 -1.4 M2.2 -1.4 Q4.2 0.4 6.2 -1.4" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M-1.0 0.8 Q0.2 0.4 1.4 0.8 Q0.9 2.0 0.2 2.1 Q-0.5 2.0 -1.0 0.8 Z" fill="#1F1E1D" />
               </g>
-              <!-- 얼굴 앞까지 포근하게 덮고 감싼 통통한 왕꼬리 -->
-              <path d="M17.5 -10.2 C10.5 -12.8, 1.5 -11.2, -6.8 -7.8 C-12.8 -5.4, -17.2 -2.6, -17.8 0.2 C-10.5 1.8, 5.5 1.6, 16.5 0.8 C23.2 0.2, 26.2 -3.5, 24.8 -7.6 C23.8 -9.8, 21.0 -10.2, 17.5 -10.2 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <path d="M13.5 -6.8 C6.5 -8.5, -1.5 -7.2, -8.8 -4.4 C-2.5 -2.2, 8.2 -1.8, 16.2 -2.6 C20.2 -3.0, 21.5 -5.4, 19.2 -7.0 C17.5 -7.5, 15.5 -7.2, 13.5 -6.8 Z" fill="#EFE7DC" />
+              <!-- 앞과 아래를 포근하게 감싸 안은 풍성한 뽀송 꼬리 -->
+              <path d="M18.2 -10.8 C22.6 -10.2, 24.8 -6.4, 23.0 -2.2 C21.2 0.6, 15.6 0.8, 8.2 0.6 C1.5 0.5, -6.2 0.6, -12.6 -0.1 C-16.8 -0.6, -19.8 -2.8, -20.0 -5.8 C-20.1 -8.0, -18.8 -9.8, -16.8 -10.2 C-17.6 -11.4, -16.4 -12.6, -14.2 -11.6 C-11.4 -10.2, -7.2 -8.8, -1.8 -8.6 C4.6 -8.4, 11.8 -9.2, 18.2 -10.8 Z" fill="#FFFDF9" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M-12.8 -4.6 C-9.6 -3.5, -5.2 -3.4, -2.0 -4.2 M8.0 -4.2 C11.4 -3.8, 15.2 -4.6, 17.8 -6.2" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" opacity="0.42" />
             </g>
           </g>
           <g data-part="fox-zzz" style="display:none;">
-            <text x="8" y="-32" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
-            <text x="14" y="-40" fill="#D97736" font-size="11" font-family="sans-serif" font-weight="700">Z</text>
+            <text x="8" y="-30" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
+            <text x="14" y="-38" fill="#D97736" font-size="11" font-family="sans-serif" font-weight="700">Z</text>
           </g>
         `;
 
@@ -9216,15 +9205,15 @@
           }
         } else if (!isSleeping) {
           if (tail) {
-            const wag = Math.sin(elapsedSec * (a.state === "react" ? 10 : 2.8) + seed) * 3.0;
-            tail.setAttribute("transform", `rotate(${wag.toFixed(1)} 12 -6)`);
+            const wag = Math.sin(elapsedSec * (a.state === "react" ? 9 : 2.6) + seed) * (a.state === "react" ? 2.2 : 1.1);
+            tail.setAttribute("transform", `rotate(${wag.toFixed(1)} 16 -5)`);
           }
           if (ears) {
             const perk =
               a.state === "react"
-                ? Math.sin(elapsedSec * 12) * 4.5
-                : Math.sin(elapsedSec * 2.0 + seed) * 1.8;
-            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} -4 -30)`);
+                ? Math.sin(elapsedSec * 12) * 4.0
+                : Math.sin(elapsedSec * 2.0 + seed) * 1.6;
+            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} -7 -26)`);
           }
           const happyOrBlink = a.state === "react" || isBlink;
           if (eyeOpen) eyeOpen.style.display = happyOrBlink ? "none" : "block";
@@ -10640,7 +10629,7 @@
     white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
     goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
     lovebird_pair:     { cx: 50, cy: 56, scale: 1.03 },
-    fennec_fox:        { cx: 44, cy: 61, scale: 1.16 },
+    fennec_fox:        { cx: 47, cy: 63, scale: 1.38 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
     wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },
