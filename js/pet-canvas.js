@@ -3270,36 +3270,28 @@
       // 2) destination-out: 중심(0%) 불투명(alpha 1) → 외곽(100%) 투명(alpha 0)으로 켜진 조명 주변만 부드럽게 어둠 제거
       ctx.globalCompositeOperation = "destination-out";
 
-      // 2-A) 중앙 천장등: 켜진 경우에만 갓·전구 본체를 100% 선명하게 개방하고 아래쪽으로 부드럽게 확산 (OFF 시 잔류 빛 0%)
-      const drawSoftCeilingGlow = (stopsUpper, stopsLower) => {
+      // 2-A) 중앙 천장등: 갓 꼭짓점에서 부드럽게 시작해 창문·거실 중하단으로 넓게 퍼지는 원뿔형 빛번짐 (직선 clip 없음)
+      const drawSoftCeilingGlow = (stops) => {
         const cx = toSx(190);
-        // 상부 전구~중단 집중 광원
-        const uCy = toSy(30);
-        const uRx = toSr(92);
-        const uRy = toSr(64);
+        const bulbY = toSy(-24);
+        const coneR = toSr(395);
         ctx.save();
-        ctx.translate(cx, uCy);
-        ctx.scale(1, uRy / Math.max(1, uRx));
-        const ug = ctx.createRadialGradient(0, -uRx * 0.42, 0, 0, 0, uRx);
-        stopsUpper.forEach(([pos, col]) => ug.addColorStop(pos, col));
-        ctx.fillStyle = ug;
+        if ("filter" in ctx) {
+          ctx.filter = `blur(${Math.max(8, Math.round(toSr(14)))}px)`;
+        }
         ctx.beginPath();
-        ctx.arc(0, 0, uRx, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        ctx.moveTo(toSx(190), toSy(-42));
+        ctx.bezierCurveTo(toSx(208), toSy(-42), toSx(222), toSy(-22), toSx(256), toSy(28));
+        ctx.bezierCurveTo(toSx(304), toSy(102), toSx(358), toSy(210), toSx(352), toSy(298));
+        ctx.bezierCurveTo(toSx(346), toSy(354), toSx(274), toSy(378), toSx(190), toSy(378));
+        ctx.bezierCurveTo(toSx(106), toSy(378), toSx(34), toSy(354), toSx(28), toSy(298));
+        ctx.bezierCurveTo(toSx(22), toSy(210), toSx(76), toSy(102), toSx(124), toSy(28));
+        ctx.bezierCurveTo(toSx(158), toSy(-22), toSx(172), toSy(-42), toSx(190), toSy(-42));
+        ctx.closePath();
 
-        // 하부 거실로 넓게 퍼져 내려가는 원뿔형 확산 광원 (직선 경계 0건)
-        const lCy = toSy(142);
-        const lRx = toSr(168);
-        const lRy = toSr(164);
-        ctx.save();
-        ctx.translate(cx, lCy);
-        ctx.scale(1, lRy / Math.max(1, lRx));
-        const lg = ctx.createRadialGradient(0, -lRx * 0.48, 0, 0, 0, lRx);
-        stopsLower.forEach(([pos, col]) => lg.addColorStop(pos, col));
-        ctx.fillStyle = lg;
-        ctx.beginPath();
-        ctx.arc(0, 0, lRx, 0, Math.PI * 2);
+        const g = ctx.createRadialGradient(cx, bulbY, toSr(6), cx, bulbY + toSr(46), coneR);
+        stops.forEach(([pos, col]) => g.addColorStop(pos, col));
+        ctx.fillStyle = g;
         ctx.fill();
         ctx.restore();
       };
@@ -3323,21 +3315,13 @@
         ctx.fill();
         ctx.restore();
 
-        drawSoftCeilingGlow(
-          [
-            [0, "rgba(0,0,0,0.92)"],
-            [0.32, "rgba(0,0,0,0.66)"],
-            [0.65, "rgba(0,0,0,0.24)"],
-            [1, "rgba(0,0,0,0)"]
-          ],
-          [
-            [0, "rgba(0,0,0,0.84)"],
-            [0.28, "rgba(0,0,0,0.64)"],
-            [0.58, "rgba(0,0,0,0.30)"],
-            [0.82, "rgba(0,0,0,0.08)"],
-            [1, "rgba(0,0,0,0)"]
-          ]
-        );
+        drawSoftCeilingGlow([
+          [0, "rgba(0,0,0,0.96)"],
+          [0.24, "rgba(0,0,0,0.86)"],
+          [0.52, "rgba(0,0,0,0.46)"],
+          [0.78, "rgba(0,0,0,0.14)"],
+          [1, "rgba(0,0,0,0)"]
+        ]);
       }
 
       // 2-B) 상점 조명: 본체 100% 깨끗한 개방 + 5단계 다중 컬러 스톱 부드러운 빛 번짐
@@ -3377,18 +3361,11 @@
       ctx.globalCompositeOperation = "source-over";
 
       if (this.ceilingLightOn) {
-        drawSoftCeilingGlow(
-          [
-            [0, "rgba(255, 205, 120, 0.22)"],
-            [0.45, "rgba(255, 190, 100, 0.09)"],
-            [1, "rgba(255, 190, 100, 0)"]
-          ],
-          [
-            [0, "rgba(255, 205, 120, 0.24)"],
-            [0.45, "rgba(255, 190, 100, 0.10)"],
-            [1, "rgba(255, 190, 100, 0)"]
-          ]
-        );
+        drawSoftCeilingGlow([
+          [0, "rgba(255, 205, 120, 0.24)"],
+          [0.45, "rgba(255, 190, 100, 0.10)"],
+          [1, "rgba(255, 190, 100, 0)"]
+        ]);
       }
 
       litLamps.forEach((l) => {
