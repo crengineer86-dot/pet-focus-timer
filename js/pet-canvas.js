@@ -369,7 +369,7 @@
     white_rabbit: 1,
     hamster_friend: 1,
     fennec_fox: -1,
-    rabbit_temp: -1,
+    rabbit_temp: 1,
     hamster_temp: 1,
     lovebird_temp: 1,
     lovebird_temp_mate: -1,
@@ -2319,51 +2319,43 @@
         `;
 
       case "rabbit_temp":
-        // 토끼(임시) — 기존 하얀 토끼의 포근한 앉은 몸통·솜방울 꼬리 + 임시 버전의 긴 핑크 속귀·통통한 얼굴형 (좌측 진행 방향)
+        // 토끼(임시) — 기존 하얀 토끼 외형(몸통·꼬리·얼굴) 그대로 + 핑크 속귀가 들어간 도톰한 둥근 귀 적용
         return `
           <g data-part="rabbit-visual">
             <g data-part="rabbit-body-group">
-              <!-- 기존 하얀 토끼와 동일한 솜방울 꼬리 + 포근한 앉은 몸통 -->
-              <circle cx="15.5" cy="-6" r="4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-              <path d="M13.5 0 C15.5 -11.5, 7.5 -19.5, -4 -17.5 C-12.5 -16.5, -16.5 -8.5, -13.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
-              <!-- 임시 버전의 기다란 핑크 속귀 2개 -->
+              <circle cx="-15.5" cy="-6" r="4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
+              <path d="M-13.5 0 C-15.5 -11.5, -7.5 -19.5, 4 -17.5 C12.5 -16.5, 16.5 -8.5, 13.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
+              <circle cx="8.5" cy="-15.5" r="8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" />
               <g data-part="rabbit-ears">
-                <path d="M-12.4 -21.2 C-14.2 -28.6, -11.4 -35.6, -8.2 -34.8 C-5.4 -34.0, -6.4 -27.0, -8.6 -21.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M-10.8 -22.4 C-11.8 -27.2, -10.4 -31.8, -8.8 -31.6 C-7.4 -31.4, -8.0 -26.8, -9.2 -22.4 Z" fill="#F2B8A2" opacity="0.55" />
-                <path d="M-7.8 -21.2 C-6.4 -28.2, -1.6 -34.2, 1.4 -32.6 C3.8 -31.2, 1.2 -24.4, -3.4 -19.8 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M-6.0 -21.8 C-4.8 -26.8, -1.6 -30.6, 0.0 -29.8 C1.2 -29.0, -0.8 -24.4, -3.8 -20.8 Z" fill="#F2B8A2" opacity="0.55" />
+                <path d="M4.6 -22.2 C2.8 -29.2, 4.4 -35.6, 7.4 -35.0 C10.0 -34.4, 9.4 -27.8, 8.0 -22.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M6.0 -23.4 C5.0 -28.0, 5.8 -32.2, 7.2 -32.0 C8.4 -31.8, 8.2 -27.6, 7.4 -23.4 Z" fill="#F2B8A2" opacity="0.58" />
+                <path d="M9.4 -22.0 C10.4 -28.8, 14.4 -34.6, 17.0 -33.2 C19.2 -32.0, 16.6 -25.8, 12.6 -21.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M10.8 -22.8 C11.8 -27.4, 14.4 -31.2, 15.8 -30.4 C16.8 -29.8, 15.2 -25.6, 12.4 -22.0 Z" fill="#F2B8A2" opacity="0.58" />
               </g>
-              <!-- 임시 버전의 동그랗고 통통한 토끼 얼굴 -->
-              <path d="M-15.4 -15.4 C-16.2 -19.8, -12.6 -22.6, -8.0 -22.2 C-3.2 -21.8, -0.4 -18.2, -1.6 -13.6 C-2.6 -9.8, -7.2 -8.2, -11.8 -8.8 C-15.8 -9.4, -18.2 -11.8, -17.2 -14.8 C-16.8 -15.4, -16.0 -15.6, -15.4 -15.4 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <!-- 눈 / 볼터치 / 코 & :3 입 -->
-              <g data-part="rabbit-eye-open">
-                <circle cx="-14.4" cy="-14.8" r="1.25" fill="#1F1E1D" />
-                <circle cx="-8.8" cy="-14.2" r="1.35" fill="#1F1E1D" />
-              </g>
-              <path data-part="rabbit-eye-closed" d="M-15.6 -14.8 Q-14.4 -13.2 -13.2 -14.8 M-10.2 -14.2 Q-8.8 -12.6 -7.4 -14.2" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" style="display:none;" />
-              <ellipse cx="-7.6" cy="-11.8" rx="1.8" ry="1.0" fill="#F2B8A2" opacity="0.82" />
+              <circle data-part="rabbit-eye-open" cx="12" cy="-16.5" r="1.35" fill="#1F1E1D" />
+              <path data-part="rabbit-eye-closed" d="M10.4 -16.5 Q12 -15 13.6 -16.5" fill="none" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" style="display:none;" />
+              <ellipse cx="10.5" cy="-13.8" rx="1.9" ry="1.05" fill="#F2B8A2" opacity="0.85" />
               <g data-part="rabbit-nose">
-                <path d="M-13.2 -13.2 L-11.2 -13.2 L-12.2 -12.0 Z" fill="#E8845B" />
-                <path d="M-13.6 -11.4 Q-12.8 -10.6 -12.2 -11.6 Q-11.4 -10.6 -10.6 -11.4" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+                <circle cx="16.5" cy="-15" r="1.15" fill="#E8845B" />
               </g>
             </g>
           </g>
           <g data-part="rabbit-zzz" style="display:none;">
-            <text x="12" y="-28" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
+            <text x="15" y="-28" fill="#D97736" font-size="9.5" font-family="sans-serif" font-weight="700">z</text>
           </g>
         `;
 
       case "hamster_temp":
-        // 햄스터(임시) — 기존 햄스터 색감(#FAF0E2/#FFFDF8/#F2DEC5/#F4C7C0/#F2B8A2) + 빵빵한 볼주머니·수염 (먹이 제외)
+        // 햄스터(임시) — 기존 햄스터 색감(#FAF0E2/#FFFDF8/#F2DEC5/#F4C7C0/#F2B8A2) + 둥글고 폭신한 모찌형 볼살 실루엣 (먹이·수염 제외)
         return `
           <g data-part="ham-visual">
             <!-- 동그란 두 귀 (#F2DEC5 + 핑크 속귀 #F4C7C0) -->
-            <circle cx="-7.8" cy="-22.8" r="3.2" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.55" />
-            <circle cx="-7.8" cy="-22.8" r="1.5" fill="#F4C7C0" opacity="0.85" />
-            <circle cx="7.8" cy="-22.8" r="3.2" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.55" />
-            <circle cx="7.8" cy="-22.8" r="1.5" fill="#F4C7C0" opacity="0.85" />
-            <!-- 통통한 햄스터 몸통 + 빵빵하게 튀어나온 양쪽 볼주머니 -->
-            <path d="M-9.6 -17.6 C-9.6 -22.2, -5.2 -24.4, 0 -24.4 C5.2 -24.4, 9.6 -22.2, 9.6 -17.6 C12.8 -17.2, 14.2 -13.6, 11.4 -10.8 C13.2 -7.0, 12.8 -1.8, 8.8 -0.2 C4.2 1.0, -4.2 1.0, -8.8 -0.2 C-12.8 -1.8, -13.2 -7.0, -11.4 -10.8 C-14.2 -13.6, -12.8 -17.2, -9.6 -17.6 Z" fill="#FAF0E2" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+            <circle cx="-7.8" cy="-22.6" r="3.2" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.55" />
+            <circle cx="-7.8" cy="-22.6" r="1.5" fill="#F4C7C0" opacity="0.85" />
+            <circle cx="7.8" cy="-22.6" r="3.2" fill="#F2DEC5" stroke="#1F1E1D" stroke-width="1.55" />
+            <circle cx="7.8" cy="-22.6" r="1.5" fill="#F4C7C0" opacity="0.85" />
+            <!-- 부드러운 둥근 모찌형 몸통 & 통통한 볼살 곡선 -->
+            <path d="M-9.2 -18.2 C-8.6 -22.8, -4.6 -24.6, 0 -24.6 C4.6 -24.6, 8.6 -22.8, 9.2 -18.2 C11.4 -14.8, 12.6 -10.4, 12.2 -5.6 C11.8 -1.6, 9.2 -0.2, 5.2 0.4 C1.8 0.8, -1.8 0.8, -5.2 0.4 C-9.2 -0.2, -11.8 -1.6, -12.2 -5.6 C-12.6 -10.4, -11.4 -14.8, -9.2 -18.2 Z" fill="#FAF0E2" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
             <!-- 하얀 배 털 -->
             <path d="M-7.2 -0.6 C-8.0 -7.2, -5.2 -11.8, 0 -11.8 C5.2 -11.8, 8.0 -7.2, 7.2 -0.6 Z" fill="#FFFDF8" />
             <!-- 눈 (기본 / 눈웃음 전환) -->
@@ -2378,8 +2370,8 @@
               <path d="M2.4 -16.2 Q4.2 -14.4 6.0 -16.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
             </g>
             <!-- 발그레 볼터치 + 작은 코 & 오물오물 입 -->
-            <ellipse cx="-8.2" cy="-13.6" rx="2.2" ry="1.3" fill="#F2B8A2" opacity="0.82" />
-            <ellipse cx="8.2" cy="-13.6" rx="2.2" ry="1.3" fill="#F2B8A2" opacity="0.82" />
+            <ellipse cx="-7.0" cy="-13.6" rx="2.2" ry="1.3" fill="#F2B8A2" opacity="0.82" />
+            <ellipse cx="7.0" cy="-13.6" rx="2.2" ry="1.3" fill="#F2B8A2" opacity="0.82" />
             <circle cx="0" cy="-14.4" r="0.95" fill="#E88D7A" />
             <path d="M-2.2 -13.0 Q-1.1 -11.8 0 -13.2 Q1.1 -11.8 2.2 -13.0" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
             <!-- 배 위에 가지런히 모은 작은 앞발 (먹이 없음) -->
