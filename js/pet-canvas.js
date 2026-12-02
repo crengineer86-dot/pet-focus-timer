@@ -9209,12 +9209,15 @@
         const isStretching = !isSleeping && !isWalking && ((a.state === "play" && gimmickSlot === 0) || (isStandingIdle && gimmickSlot === 0 && gimmickT >= 4.4 && gimmickT < 6.8));
         const isHopping = !isSleeping && !isWalking && (a.state === "react" || (a.state === "play" && gimmickSlot === 1) || (isStandingIdle && gimmickSlot === 1 && gimmickT >= 4.6 && gimmickT < 6.2));
 
+        // 강아지 보행 주기(10 rad/s)와 1:1로 맞춘 여유로운 보행 위상 (a.walkPhase는 speed*0.35 ≈ 18.2/s 증가)
+        const dogSyncWalkPhase = a.walkPhase * 0.55;
+
         if (visual) {
           if (isWalking) {
-            // 짧고 도톰한 다리가 탄력 있게 걷는 아장아장 보행 리듬
-            const strideWave = Math.sin(a.walkPhase * 1.6);
-            const strideBob = -Math.abs(strideWave) * 1.1;
-            const bodyTilt = strideWave * 1.3;
+            // 강아지 보폭 리듬에 맞춰 발을 내디딜 때마다 몸통이 부드럽게 위아래로 들썩임
+            const strideWave = Math.sin(dogSyncWalkPhase);
+            const strideBob = -Math.abs(strideWave) * 1.85;
+            const bodyTilt = strideWave * 1.6;
             visual.setAttribute(
               "transform",
               `translate(0, ${strideBob.toFixed(2)}) rotate(${bodyTilt.toFixed(2)}) scale(${scaleX}, 1)`
@@ -9246,19 +9249,24 @@
 
         if (showStandingPose) {
           if (isWalking) {
-            const swing = Math.sin(a.walkPhase * 1.6) * 12.0;
+            // 강아지 setDogLegs(±18.2°)와 동일한 교차 스윙 폭 & 여유로운 아장아장 보폭
+            const strideWave = Math.sin(dogSyncWalkPhase);
+            const swing = strideWave * 18.2;
             legFL?.setAttribute("transform", `rotate(${swing.toFixed(1)} -9.5 -8)`);
             legBR?.setAttribute("transform", `rotate(${swing.toFixed(1)} 8.5 -8)`);
             legFR?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} -7.5 -8)`);
             legBL?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} 6.5 -8)`);
             if (walkTail) {
-              const tailSway = Math.sin(a.walkPhase * 1.6 - 0.55) * 6.5;
-              const tailBounce = -Math.abs(Math.sin(a.walkPhase * 1.6)) * 0.9;
+              const tailSway = Math.sin(dogSyncWalkPhase - 0.6) * 8.5;
+              const tailBounce = -Math.abs(strideWave) * 1.1;
               walkTail.setAttribute("transform", `translate(0, ${tailBounce.toFixed(2)}) rotate(${tailSway.toFixed(1)} 10 -13)`);
             }
-            walkHead?.setAttribute("transform", "");
+            if (walkHead) {
+              const headBob = -Math.abs(strideWave) * 0.65;
+              walkHead.setAttribute("transform", `translate(0, ${headBob.toFixed(2)})`);
+            }
             if (walkEars) {
-              const earBob = Math.sin(a.walkPhase * 1.6) * 2.2;
+              const earBob = Math.sin(dogSyncWalkPhase - 0.35) * 2.6;
               walkEars.setAttribute("transform", `rotate(${earBob.toFixed(1)} -10 -24)`);
             }
             walkEarR?.setAttribute("transform", "");
