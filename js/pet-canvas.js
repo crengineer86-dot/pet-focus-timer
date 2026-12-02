@@ -3263,26 +3263,26 @@
       // 2) destination-out: 어둠만 깨끗하게 뚫어 조명 근처 소품·동물의 본래 선과 색감이 선명하게 드러나도록 처리 (하얀 링/후광 없음)
       ctx.globalCompositeOperation = "destination-out";
 
-      // 2-A) 중앙 천장등: 갓 바로 아래 아늑한 구역만 짧고 컴팩트하게 비추는 원뿔형 빛번짐 (창문·거실 중반부까지 길게 내려오지 않음)
+      // 2-A) 중앙 천장등: 좌우 폭은 컴팩트하게 유지하면서 캣타워 높이(y≈265)까지 부드럽게 내려오는 원뿔형 빛번짐
       const drawSoftCeilingGlow = (stops) => {
         const cx = toSx(190);
         const bulbY = toSy(-24);
-        const coneR = toSr(138);
+        const coneR = toSr(265);
         ctx.save();
         if ("filter" in ctx) {
-          ctx.filter = `blur(${Math.max(5, Math.round(toSr(8)))}px)`;
+          ctx.filter = `blur(${Math.max(6, Math.round(toSr(10)))}px)`;
         }
         ctx.beginPath();
         ctx.moveTo(toSx(190), toSy(-38));
-        ctx.bezierCurveTo(toSx(204), toSy(-38), toSx(214), toSy(-26), toSx(232), toSy(4));
-        ctx.bezierCurveTo(toSx(252), toSy(38), toSx(266), toSy(74), toSx(256), toSy(104));
-        ctx.bezierCurveTo(toSx(246), toSy(126), toSx(220), toSy(134), toSx(190), toSy(134));
-        ctx.bezierCurveTo(toSx(160), toSy(134), toSx(134), toSy(126), toSx(124), toSy(104));
-        ctx.bezierCurveTo(toSx(114), toSy(74), toSx(128), toSy(38), toSx(148), toSy(4));
-        ctx.bezierCurveTo(toSx(166), toSy(-26), toSx(176), toSy(-38), toSx(190), toSy(-38));
+        ctx.bezierCurveTo(toSx(204), toSy(-38), toSx(214), toSy(-24), toSx(236), toSy(18));
+        ctx.bezierCurveTo(toSx(264), toSy(74), toSx(294), toSy(156), toSx(286), toSy(222));
+        ctx.bezierCurveTo(toSx(278), toSy(258), toSx(238), toSy(272), toSx(190), toSy(272));
+        ctx.bezierCurveTo(toSx(142), toSy(272), toSx(102), toSy(258), toSx(94), toSy(222));
+        ctx.bezierCurveTo(toSx(86), toSy(156), toSx(116), toSy(74), toSx(144), toSy(18));
+        ctx.bezierCurveTo(toSx(166), toSy(-24), toSx(176), toSy(-38), toSx(190), toSy(-38));
         ctx.closePath();
 
-        const g = ctx.createRadialGradient(cx, bulbY, toSr(4), cx, bulbY + toSr(24), coneR);
+        const g = ctx.createRadialGradient(cx, bulbY, toSr(4), cx, bulbY + toSr(34), coneR);
         stops.forEach(([pos, col]) => g.addColorStop(pos, col));
         ctx.fillStyle = g;
         ctx.fill();
@@ -3292,9 +3292,9 @@
       if (this.ceilingLightOn) {
         drawSoftCeilingGlow([
           [0, "rgba(0,0,0,0.96)"],
-          [0.32, "rgba(0,0,0,0.72)"],
-          [0.64, "rgba(0,0,0,0.28)"],
-          [0.86, "rgba(0,0,0,0.06)"],
+          [0.28, "rgba(0,0,0,0.78)"],
+          [0.56, "rgba(0,0,0,0.38)"],
+          [0.82, "rgba(0,0,0,0.10)"],
           [1, "rgba(0,0,0,0)"]
         ]);
       }
