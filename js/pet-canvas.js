@@ -1750,18 +1750,18 @@
    */
   const PET_ROOM_SCALE = {
     living_room_dog: 1.0,
-    window_cat: 1.0,
-    tuxedo_cat: 1.0,
+    window_cat: 0.90,
+    tuxedo_cat: 0.90,
     white_rabbit: 0.91,
     cockatiel_bird: 0.91,
     hedgehog_friend: 0.91,
-    welsh_corgi: 0.75,
+    welsh_corgi: 0.58,
     hamster_friend: 0.80,
     little_turtle: 0.94,
-    // 알콩달콩 미니 앵무새 1쌍: 기존 대비 10% 축소(0.70) / 포근한 북극여우: 토끼~강아지 사이 중·소중형(0.94)
+    // 알콩달콩 미니 앵무새 1쌍: 기존 대비 10% 축소(0.70) / 포근한 북극여우: 토끼(3단계)~강아지(5단계) 중간 체급(1.03, 고양이와 동일 4단계)
     lovebird_pair: 0.70,
     lovebird_pair_mate: 0.70,
-    fennec_fox: 0.94,
+    fennec_fox: 1.03,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
     starlight_garland: 0.78
   };
@@ -10619,17 +10619,17 @@
   const SHOP_THUMB_LAYOUT = {
     // 🐾 동물 12종 전체 (거실 최신 SVG와 100% 동기화, 바닥 그림자 없음)
     living_room_dog:  { cx: 48, cy: 46, scale: 1.06 },
-    window_cat:       { cx: 48, cy: 52, scale: 1.02 },
-    tuxedo_cat:       { cx: 48, cy: 52, scale: 1.02 },
+    window_cat:       { cx: 48, cy: 51, scale: 0.92 },
+    tuxedo_cat:       { cx: 48, cy: 51, scale: 0.92 },
     hamster_friend:   { cx: 50, cy: 58, scale: 1.42 },
     cockatiel_bird:   { cx: 51, cy: 54, scale: 1.04 },
-    welsh_corgi:      { cx: 50, cy: 61, scale: 1.22 },
+    welsh_corgi:      { cx: 50, cy: 58, scale: 0.95 },
     little_turtle:    { cx: 51, cy: 52, scale: 1.24 },
     hedgehog_friend:  { cx: 50, cy: 57, scale: 1.38 },
     white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
     goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
     lovebird_pair:     { cx: 50, cy: 56, scale: 1.03 },
-    fennec_fox:        { cx: 47, cy: 63, scale: 1.38 },
+    fennec_fox:        { cx: 47, cy: 65, scale: 1.48 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
     wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },
