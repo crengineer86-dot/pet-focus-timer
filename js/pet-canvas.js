@@ -3074,10 +3074,310 @@
       this.ceilingLightOn = false;
       this.daytimeLightSnapshot = null;
       document.body.classList.add("ceiling-light-off");
+      this.initNightLightingCanvas();
       this.syncPositionsFromStorage();
       this.applyPlacedItemsVisibility();
       this.bindRoomLightControls();
       this.syncRoomLightingOverlay();
+    }
+
+    initNightLightingCanvas() {
+      const screenMain = document.getElementById("screen-main");
+      if (!screenMain) return;
+      let canvas = screenMain.querySelector("#night-lighting-canvas");
+      if (!canvas) {
+        canvas = document.createElement("canvas");
+        canvas.id = "night-lighting-canvas";
+        canvas.className = "night-lighting-canvas";
+        canvas.setAttribute("aria-hidden", "true");
+        screenMain.appendChild(canvas);
+      }
+      this.nightCanvas = canvas;
+      this.nightCtx = canvas.getContext("2d");
+      if (!this.nightCacheCanvas) {
+        this.nightCacheCanvas = document.createElement("canvas");
+        this.nightCacheCtx = this.nightCacheCanvas.getContext("2d");
+      }
+      this.nightCacheDirty = true;
+      this.nightFlickerLamps = [];
+      this.nightLastDims = { w: 0, h: 0 };
+
+      if (!this._nightResizeBound) {
+        this._nightResizeBound = true;
+        const onResize = () => {
+          this.nightCacheDirty = true;
+          if (!this.roomLightsOn) {
+            this.rebuildNightLightCache();
+            this.renderNightLightingFrame(performance.now() / 1000, true);
+          }
+        };
+        window.addEventListener("resize", onResize, { passive: true });
+        if (typeof ResizeObserver === "function") {
+          this._nightResizeObserver = new ResizeObserver(onResize);
+          this._nightResizeObserver.observe(screenMain);
+        }
+      }
+    }
+
+    invalidateNightLightCache() {
+      this.nightCacheDirty = true;
+      if (!this.roomLightsOn) {
+        this.rebuildNightLightCache();
+        this.renderNightLightingFrame(performance.now() / 1000, true);
+      }
+    }
+
+    getNightLightScreenMetrics() {
+      const screenMain = document.getElementById("screen-main");
+      if (!screenMain || !this.svg) return null;
+      const screenRect = screenMain.getBoundingClientRect();
+      const svgRect = this.svg.getBoundingClientRect();
+      if (screenRect.width < 2 || screenRect.height < 2 || svgRect.width < 2 || svgRect.height < 2) {
+        return null;
+      }
+      const scale = Math.min(svgRect.width / VIEWBOX_W, svgRect.height / VIEWBOX_H);
+      const offsetX = svgRect.left - screenRect.left + (svgRect.width - VIEWBOX_W * scale) * 0.5;
+      const offsetY = svgRect.top - screenRect.top + (svgRect.height - VIEWBOX_H * scale) * 0.5;
+      return {
+        w: Math.max(1, Math.round(screenRect.width)),
+        h: Math.max(1, Math.round(screenRect.height)),
+        scale,
+        offsetX,
+        offsetY
+      };
+    }
+
+    rebuildNightLightCache() {
+      if (!this.nightCanvas || !this.nightCacheCanvas || !this.nightCacheCtx) {
+        this.initNightLightingCanvas();
+      }
+      const metrics = this.getNightLightScreenMetrics();
+      if (!metrics || !this.nightCacheCtx) return;
+
+      const { w, h, scale, offsetX, offsetY } = metrics;
+      const CACHE_SCALE = 0.5;
+      const cw = Math.max(1, Math.round(w * CACHE_SCALE));
+      const ch = Math.max(1, Math.round(h * CACHE_SCALE));
+
+      if (this.nightCanvas.width !== w || this.nightCanvas.height !== h) {
+        this.nightCanvas.width = w;
+        this.nightCanvas.height = h;
+      }
+      if (this.nightCacheCanvas.width !== cw || this.nightCacheCanvas.height !== ch) {
+        this.nightCacheCanvas.width = cw;
+        this.nightCacheCanvas.height = ch;
+      }
+      this.nightLastDims = { w, h };
+
+      const ctx = this.nightCacheCtx;
+      const toCx = (sx) => (offsetX + (sx - VIEWBOX_MIN_X) * scale) * CACHE_SCALE;
+      const toCy = (sy) => (offsetY + (sy - VIEWBOX_MIN_Y) * scale) * CACHE_SCALE;
+      const toCr = (r) => r * scale * CACHE_SCALE;
+
+      // 1) 전체 화면(최상단~최하단) 따뜻한 짙은 차콜/브라운 어둠 레이어 채우기
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.fillStyle = "rgba(22, 19, 17, 0.78)";
+      ctx.fillRect(0, 0, cw, ch);
+
+      // 현재 켜진 상점 조명 목록 수집 (반경 +28% 넉넉하게 확장)
+      const litLamps = [];
+      const flickerLamps = [];
+      const lampNodes = this.svg ? this.svg.querySelectorAll('[data-is-lamp="true"]') : [];
+      lampNodes.forEach((node) => {
+        if (node.style.display === "none") return;
+        const itemId = node.getAttribute("data-item-id");
+        const spec = LAMP_GLOW_SPECS[itemId];
+        if (!spec) return;
+        const instId = node.getAttribute("data-instance-id") || null;
+        const isLit =
+          node.dataset.lampLit !== undefined
+            ? node.dataset.lampLit !== "false"
+            : appStorage
+              ? appStorage.getLampLit(itemId, instId)
+              : true;
+        if (!isLit) return;
+
+        const tf = node.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return;
+        const sx = parseFloat(m[1]);
+        const sy = parseFloat(m[2]) + spec.ambientDy;
+        if (Number.isNaN(sx) || Number.isNaN(sy)) return;
+
+        const expand = 1.32;
+        litLamps.push({
+          itemId,
+          cx: toCx(sx),
+          cy: toCy(sy),
+          rx: toCr(spec.maskRx * expand),
+          ry: toCr(spec.maskRy * expand),
+          directionalDown: Boolean(spec.directionalDown)
+        });
+        if (itemId === "starlight_garland" || itemId === "aroma_candle") {
+          flickerLamps.push({
+            x: offsetX + (sx - VIEWBOX_MIN_X) * scale,
+            y: offsetY + (sy - VIEWBOX_MIN_Y) * scale,
+            r: Math.max(10, 22 * scale)
+          });
+        }
+      });
+      this.nightFlickerLamps = flickerLamps;
+
+      // 2) destination-out: 창문(부드러운 페더링) + 천장등(아래쪽 원뿔/부채꼴) + 상점 조명(5단계 다중 스톱) 어둠 제거
+      ctx.globalCompositeOperation = "destination-out";
+
+      // 2-A) 창문 영역: 사각형 칼절단 없이 창틀 바깥쪽으로 부드럽게 페더링되는 타원형 그라데이션
+      if (Boolean(this.currentWindowViewId)) {
+        const wx = toCx(190);
+        const wy = toCy(92);
+        const wrx = toCr(118);
+        const wry = toCr(112);
+        ctx.save();
+        ctx.translate(wx, wy);
+        ctx.scale(1, wry / Math.max(1, wrx));
+        const wg = ctx.createRadialGradient(0, 0, 0, 0, 0, wrx);
+        wg.addColorStop(0, "rgba(0,0,0,0.88)");
+        wg.addColorStop(0.32, "rgba(0,0,0,0.74)");
+        wg.addColorStop(0.58, "rgba(0,0,0,0.40)");
+        wg.addColorStop(0.80, "rgba(0,0,0,0.12)");
+        wg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = wg;
+        ctx.beginPath();
+        ctx.arc(0, 0, wrx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2-B) 중앙 천장등: 갓 위쪽(y < -27)으로는 빛이 새지 않고 아래 거실로 넓게 쭉 퍼지는 원뿔형/부채꼴 빛번짐
+      const drawCeilingCone = (fillGrad) => {
+        const rimY = toCy(-27);
+        const bulbX = toCx(190);
+        const bottomY = toCy(445);
+        const topHalfW = toCr(15);
+        const botHalfW = toCr(235);
+        ctx.save();
+        // 갓 하단선 아래쪽만 엄격히 클리핑하여 전등 갓 위쪽으로 빛 번짐 차단
+        ctx.beginPath();
+        ctx.rect(0, rimY, cw, ch - rimY);
+        ctx.clip();
+        if ("filter" in ctx) {
+          ctx.filter = `blur(${Math.max(4, Math.round(toCr(11)))}px)`;
+        }
+        ctx.beginPath();
+        ctx.moveTo(bulbX - topHalfW, rimY);
+        ctx.lineTo(bulbX + topHalfW, rimY);
+        ctx.lineTo(bulbX + botHalfW, bottomY);
+        ctx.lineTo(bulbX - botHalfW, bottomY);
+        ctx.closePath();
+        ctx.fillStyle = fillGrad;
+        ctx.fill();
+        ctx.restore();
+      };
+
+      if (this.ceilingLightOn) {
+        const bulbX = toCx(190);
+        const bulbY = toCy(-24);
+        const coneR = toCr(425);
+        const cg = ctx.createRadialGradient(bulbX, bulbY, toCr(6), bulbX, bulbY + toCr(68), coneR);
+        cg.addColorStop(0, "rgba(0,0,0,1)");
+        cg.addColorStop(0.24, "rgba(0,0,0,0.90)");
+        cg.addColorStop(0.52, "rgba(0,0,0,0.54)");
+        cg.addColorStop(0.78, "rgba(0,0,0,0.16)");
+        cg.addColorStop(1, "rgba(0,0,0,0)");
+        drawCeilingCone(cg);
+      }
+
+      // 2-C) 상점 조명: 넉넉한 반경 + 5단계 다중 컬러 스톱 부드러운 확산
+      litLamps.forEach((l) => {
+        ctx.save();
+        ctx.translate(l.cx, l.cy);
+        ctx.scale(1, l.ry / Math.max(1, l.rx));
+        const fy = l.directionalDown ? -l.rx * 0.14 : 0;
+        const g = ctx.createRadialGradient(0, fy, 0, 0, 0, l.rx);
+        g.addColorStop(0, "rgba(0,0,0,1)");
+        g.addColorStop(0.28, "rgba(0,0,0,0.84)");
+        g.addColorStop(0.56, "rgba(0,0,0,0.44)");
+        g.addColorStop(0.80, "rgba(0,0,0,0.12)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, l.rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 3) source-over: 켜진 조명 중심부에 아주 연하고 아늑한 따뜻한 노란빛 한 겹 추가
+      ctx.globalCompositeOperation = "source-over";
+
+      if (this.ceilingLightOn) {
+        const bulbX = toCx(190);
+        const bulbY = toCy(-24);
+        const coneR = toCr(415);
+        const warmCg = ctx.createRadialGradient(bulbX, bulbY, toCr(6), bulbX, bulbY + toCr(64), coneR);
+        warmCg.addColorStop(0, "rgba(255, 222, 152, 0.14)");
+        warmCg.addColorStop(0.30, "rgba(255, 212, 138, 0.095)");
+        warmCg.addColorStop(0.65, "rgba(250, 194, 116, 0.035)");
+        warmCg.addColorStop(1, "rgba(250, 194, 116, 0)");
+        drawCeilingCone(warmCg);
+      }
+
+      litLamps.forEach((l) => {
+        ctx.save();
+        ctx.translate(l.cx, l.cy);
+        ctx.scale(1, l.ry / Math.max(1, l.rx));
+        const fy = l.directionalDown ? -l.rx * 0.12 : 0;
+        const wg = ctx.createRadialGradient(0, fy, 0, 0, 0, l.rx * 0.92);
+        wg.addColorStop(0, "rgba(255, 220, 150, 0.15)");
+        wg.addColorStop(0.30, "rgba(255, 208, 134, 0.095)");
+        wg.addColorStop(0.65, "rgba(248, 190, 112, 0.032)");
+        wg.addColorStop(1, "rgba(248, 190, 112, 0)");
+        ctx.fillStyle = wg;
+        ctx.beginPath();
+        ctx.arc(0, 0, l.rx * 0.92, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      ctx.restore();
+      this.nightCacheDirty = false;
+    }
+
+    renderNightLightingFrame(elapsedSec = 0, force = false) {
+      if (!this.nightCanvas || !this.nightCtx || !this.nightCacheCanvas) return;
+      if (this.roomLightsOn && !force) return;
+      if (this.nightCacheDirty) {
+        this.rebuildNightLightCache();
+      }
+      const w = this.nightCanvas.width;
+      const h = this.nightCanvas.height;
+      if (w < 2 || h < 2) return;
+
+      const ctx = this.nightCtx;
+      ctx.clearRect(0, 0, w, h);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      // 60fps 메인 루프에서는 미리 캐싱된 0.5x 오프스크린 캔버스를 drawImage 1회로 부드럽게 확대 덮어씌우기
+      ctx.drawImage(this.nightCacheCanvas, 0, 0, w, h);
+
+      // 랜턴/아로마 캔들 등 불꽃 심지의 미세한 실시간 일렁임만 가볍게 합성
+      if (this.nightFlickerLamps && this.nightFlickerLamps.length > 0) {
+        for (let i = 0; i < this.nightFlickerLamps.length; i += 1) {
+          const fl = this.nightFlickerLamps[i];
+          const pulse = Math.sin(elapsedSec * 7.2 + i * 2.3) * 0.5 + Math.sin(elapsedSec * 12.7 + i) * 0.5;
+          const alpha = 0.05 + pulse * 0.024;
+          const r = fl.r * (1 + pulse * 0.06);
+          const fg = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, r);
+          fg.addColorStop(0, `rgba(255, 228, 162, ${alpha.toFixed(3)})`);
+          fg.addColorStop(0.55, `rgba(255, 206, 130, ${(alpha * 0.4).toFixed(3)})`);
+          fg.addColorStop(1, "rgba(255, 206, 130, 0)");
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(fl.x, fl.y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
     }
 
     captureAllShopLampStates() {
@@ -3491,6 +3791,9 @@
       syncEllipsesInGroup(maskLampsGroup, "mask");
       syncEllipsesInGroup(warmBackGroup, "back");
       syncEllipsesInGroup(warmFrontGroup, "front");
+
+      // 0.5x 오프스크린 밤 모드 조명 캐시 갱신 (스위치·조명·창밖 풍경·모드 변경 시에만 1회 재렌더링)
+      this.invalidateNightLightCache();
     }
 
     bindRoomLightControls() {
@@ -6886,7 +7189,11 @@
       const step = (now) => {
         const dt = Math.min(0.05, (now - this.lastFrameTime) / 1000);
         this.lastFrameTime = now;
-        this.update(dt, now / 1000);
+        const elapsedSec = now / 1000;
+        this.update(dt, elapsedSec);
+        if (!this.roomLightsOn) {
+          this.renderNightLightingFrame(elapsedSec);
+        }
         this.rafId = requestAnimationFrame(step);
       };
       this.rafId = requestAnimationFrame(step);

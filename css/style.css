@@ -4474,7 +4474,30 @@ body.room-lights-off .polaroid-photo-frame {
 
 body.room-lights-off .app-shell,
 body.room-lights-off #screen-main {
-  background-color: #22211F;
+  background-color: #FEF9F1;
+}
+
+/* 0.5x 오프스크린 캔버스 캐싱 기반 풀스크린 밤 모드 조명 오버레이 (상단 끝~하단 끝 경계선 0건) */
+.night-lighting-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 18;
+  pointer-events: none !important;
+  opacity: 0;
+  transition: opacity 0.22s ease-out;
+}
+
+body.room-lights-off .night-lighting-canvas {
+  opacity: 1;
+}
+
+/* 기존 SVG 어둠 마스크·글로우 레이어는 실시간 거실에서는 비활성화 (오프스크린 캔버스로 단일화) */
+#living-room-svg #room-darkness-overlay,
+#living-room-svg #room-warm-glow-back,
+#living-room-svg #room-warm-glow-front {
+  display: none !important;
 }
 
 /* 브라우저 기본 노란색 포커스 박스 및 탭 하이라이트 완전 제거 */
