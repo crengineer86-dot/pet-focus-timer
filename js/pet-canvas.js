@@ -1755,7 +1755,7 @@
     white_rabbit: 0.91,
     cockatiel_bird: 0.91,
     hedgehog_friend: 0.91,
-    welsh_corgi: 0.58,
+    welsh_corgi: 0.71,
     hamster_friend: 0.80,
     little_turtle: 0.94,
     // 알콩달콩 미니 앵무새 1쌍: 기존 대비 10% 축소(0.70) / 포근한 북극여우: 토끼(3단계)~강아지(5단계) 중간 체급(1.03, 고양이와 동일 4단계)
@@ -1962,26 +1962,26 @@
               <!-- 밝고 산뜻한 주황 물갈퀴 발 2개 (휴식/수면 시 깔끔하게 접혀 숨김) -->
               <g data-part="duck-feet-group">
                 <g data-part="duck-foot-l">
-                  <path d="M-4.6 -5.2 L-6.8 -1.6 L-11.2 -2.2 L-10.2 -0.6 L-11.0 0.8 L-5.8 0.8 L-3.2 -4.6 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
+                  <path d="M-4.6 -5.2 L-6.8 -1.6 L-11.2 -2.2 L-10.2 -0.6 L-11.0 0.8 L-5.8 0.8 L-3.2 -4.6 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.05" stroke-linejoin="round" />
                 </g>
                 <g data-part="duck-foot-r">
-                  <path d="M5.2 -5.2 L7.4 -2.0 L4.4 0.6 L6.8 1.2 L8.4 0.4 L10.2 1.0 L10.6 -2.0 L7.2 -5.4 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
+                  <path d="M5.2 -5.2 L7.4 -2.0 L4.4 0.6 L6.8 1.2 L8.4 0.4 L10.2 1.0 L10.6 -2.0 L7.2 -5.4 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.05" stroke-linejoin="round" />
                 </g>
               </g>
               <!-- 통통하고 포근한 아기 오리 몸통 + 앙증맞은 꼬리 깃털 (좌측 진행 방향) -->
-              <path d="M-8.8 -20.2 C-12.8 -16.8, -13.4 -9.4, -8.4 -6.0 C-3.2 -3.4, 5.8 -3.4, 10.6 -6.8 C14.6 -9.8, 16.4 -14.8, 15.6 -18.2 L13.8 -17.6 L13.6 -19.2 C10.6 -18.0, 8.2 -19.4, 5.4 -21.0 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <path d="M-8.8 -20.2 C-12.8 -16.8, -13.4 -9.4, -8.4 -6.0 C-3.2 -3.4, 5.8 -3.4, 10.6 -6.8 C14.6 -9.8, 16.4 -14.8, 15.6 -18.2 L13.8 -17.6 L13.6 -19.2 C10.6 -18.0, 8.2 -19.4, 5.4 -21.0 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
               <!-- 둥근 물결 날개 (#F5DA82) -->
-              <path data-part="duck-wing" d="M-0.6 -15.6 C-0.2 -11.4, 4.4 -9.4, 8.2 -11.2 C9.6 -12.0, 9.4 -13.2, 8.2 -13.6 C10.0 -14.2, 10.2 -15.8, 8.0 -16.6 L5.8 -17.4" fill="#F5DA82" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path data-part="duck-wing" d="M-0.6 -15.6 C-0.2 -11.4, 4.4 -9.4, 8.2 -11.2 C9.6 -12.0, 9.4 -13.2, 8.2 -13.6 C10.0 -14.2, 10.2 -15.8, 8.0 -16.6 L5.8 -17.4" fill="#F5DA82" stroke="#1F1E1D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
               <!-- 둥근 아기 오리 머리 + 2가닥 머리 깃털 + 활짝 웃는 주황 부리 -->
               <g data-part="duck-head">
-                <path d="M-4.6 -35.6 C-5.4 -37.8, -3.4 -38.4, -2.6 -36.4 C-2.2 -38.8, 0.2 -38.6, 0.4 -35.8 C5.8 -34.8, 8.8 -29.8, 7.2 -24.4 C6.4 -22.2, 5.0 -21.0, 3.6 -20.2 C-0.8 -18.8, -6.2 -19.2, -9.0 -21.2 C-11.8 -23.4, -12.4 -28.4, -10.2 -32.2 C-8.8 -34.4, -6.8 -35.4, -4.6 -35.6 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-                <path d="M-8.6 -27.2 C-11.4 -26.8, -14.2 -25.8, -14.6 -24.6 C-14.6 -23.4, -11.2 -22.8, -6.8 -23.6 C-6.2 -25.0, -7.2 -27.2, -8.6 -27.2 Z" fill="#F0A054" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-                <path d="M-12.2 -23.6 C-12.4 -21.2, -9.2 -20.8, -7.0 -23.4 Z" fill="#E08B43" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M-4.6 -35.6 C-5.4 -37.8, -3.4 -38.4, -2.6 -36.4 C-2.2 -38.8, 0.2 -38.6, 0.4 -35.8 C5.8 -34.8, 8.8 -29.8, 7.2 -24.4 C6.4 -22.2, 5.0 -21.0, 3.6 -20.2 C-0.8 -18.8, -6.2 -19.2, -9.0 -21.2 C-11.8 -23.4, -12.4 -28.4, -10.2 -32.2 C-8.8 -34.4, -6.8 -35.4, -4.6 -35.6 Z" fill="#FBE8A6" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+                <path d="M-8.6 -27.2 C-11.4 -26.8, -14.2 -25.8, -14.6 -24.6 C-14.6 -23.4, -11.2 -22.8, -6.8 -23.6 C-6.2 -25.0, -7.2 -27.2, -8.6 -27.2 Z" fill="#F0A054" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+                <path d="M-12.2 -23.6 C-12.4 -21.2, -9.2 -20.8, -7.0 -23.4 Z" fill="#E08B43" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
                 <g data-part="duck-eye-open">
                   <circle cx="-10.2" cy="-28.6" r="1.25" fill="#1F1E1D" />
                   <circle cx="-3.6" cy="-27.4" r="1.4" fill="#1F1E1D" />
                 </g>
-                <path data-part="duck-eye-closed" d="M-11.4 -28.4 Q-10.2 -30.0 -9.0 -28.4 M-5.2 -27.2 Q-3.6 -29.0 -2.0 -27.2" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" style="display:none;" />
+                <path data-part="duck-eye-closed" d="M-11.4 -28.4 Q-10.2 -30.0 -9.0 -28.4 M-5.2 -27.2 Q-3.6 -29.0 -2.0 -27.2" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" style="display:none;" />
                 <ellipse cx="-2.4" cy="-24.6" rx="1.8" ry="1.0" fill="#F2B8A2" opacity="0.78" />
               </g>
             </g>
@@ -10621,7 +10621,7 @@
     tuxedo_cat:       { cx: 48, cy: 51, scale: 0.92 },
     hamster_friend:   { cx: 50, cy: 58, scale: 1.42 },
     cockatiel_bird:   { cx: 51, cy: 54, scale: 1.04 },
-    welsh_corgi:      { cx: 50, cy: 58, scale: 0.95 },
+    welsh_corgi:      { cx: 50, cy: 60, scale: 1.15 },
     little_turtle:    { cx: 51, cy: 52, scale: 1.24 },
     hedgehog_friend:  { cx: 50, cy: 57, scale: 1.38 },
     white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
