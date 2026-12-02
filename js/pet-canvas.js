@@ -267,9 +267,9 @@
     lovebird_pair_mate: 1.2,
     fennec_fox: 0,
     tuxedo_cat: 0,
-    welsh_corgi: 2,
+    welsh_corgi: 3.6,
     little_turtle: 0,
-    hedgehog_friend: 1.5,
+    hedgehog_friend: 3.2,
     white_rabbit: 0,
     goldfish_bowl: 0,
     living_room_dog: 17,
@@ -2522,8 +2522,8 @@
           </g>
           <path d="M-7 0 L-5 -14 L5 -14 L7 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
           <path data-part="light-body-mushroom_stand_lamp" class="lamp-shade-path" d="M-16 -14 C-16 -27, 16 -27, 16 -14 Z" fill="${bodyFill}" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-          <line x1="6" y1="-14" x2="6" y2="-9" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
-          <circle cx="6" cy="-8" r="1.4" fill="#D97736" />
+          <line x1="11.5" y1="-14" x2="11.5" y2="-7.5" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
+          <circle cx="11.5" cy="-6.2" r="1.45" fill="#D97736" />
         `;
       }
 
@@ -2953,7 +2953,7 @@
             <use href="#living-pets-occluder-group" filter="url(#indoorAlphaToWhite)" />
             <g id="darkness-mask-window" style="display:none;">
               <ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#windowMaskGrad)" />
-              <rect x="123" y="${WINDOW_TOP_Y + 1}" width="134" height="134" fill="#000000" />
+              <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />
             </g>
             <g id="darkness-mask-ceiling">
               <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
@@ -3634,6 +3634,7 @@
         let ladderDown = false;
         const triggerLadderTap = () => {
           audioEngine.playPetReactionSound("meow");
+          PetFocus.feedbackEngine?.triggerTapHaptic(12);
           this.showSmartSpeechBubble("원목 사다리를 타고 2층 창틀로 오르내려요 🪜", ladderEl);
         };
         ladderEl.addEventListener("pointerdown", (e) => {
@@ -5741,18 +5742,28 @@
           <!-- [A] 걷기 / 대기 / 배 깔고 앞발 꼼지락 / 기지개 포즈 그룹 -->
           <g data-part="dog-pose-active">
             <g data-part="dog-body-anim-wrap">
-              <!-- 뒷다리 & 앞다리 (둥근 끝처리) -->
-              <line data-part="dog-leg-bl" x1="-12" y1="4.5" x2="-14" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-              <line data-part="dog-leg-br" x1="-6" y1="4.5" x2="-4" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-              <line data-part="dog-leg-fl" x1="10" y1="4.5" x2="8" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-              <line data-part="dog-leg-fr" x1="16" y1="4.5" x2="18" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
+              <!-- 뒤쪽 원거리 다리 (BL, FL) — 면이 채워진 짧고 둥글둥글한 크로키 다리 -->
+              <g data-part="dog-leg-bl">
+                <path d="M-14.5 3.5 C-15.4 8.5, -15.6 13.5, -14.8 16.0 C-14.2 17.2, -10.8 17.2, -10.4 15.8 C-10.0 13.2, -9.8 8.5, -9.8 3.8 Z" fill="#EFE6D8" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+              </g>
+              <g data-part="dog-leg-fl">
+                <path d="M7.6 3.5 C6.8 8.5, 6.6 13.5, 7.2 16.0 C7.8 17.2, 11.2 17.2, 11.6 15.8 C12.0 13.2, 12.2 8.5, 12.2 3.8 Z" fill="#EFE6D8" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+              </g>
 
-              <!-- 살랑이는 곡선 꼬리 -->
-              <path data-part="dog-tail" d="M-19 -6 C-27 -12, -29 -19, -23 -21" fill="none" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
+              <!-- 끝이 살짝 둥글고 도톰하게 면이 채워진 귀여운 강아지 꼬리 -->
+              <path data-part="dog-tail" d="M-18.5 -4.5 C-24.5 -7.5, -28.5 -14.5, -25.8 -19.2 C-24.2 -21.8, -20.5 -21.2, -20.0 -18.2 C-19.6 -14.8, -19.0 -11.0, -16.8 -8.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
 
               <!-- 포근한 강아지 몸통 + 따뜻한 베이지 등 털 음영 -->
               <path data-part="dog-torso" d="M-20.5 -3.5 C-21.5 -14, -9 -16.2, 8 -14.5 C18.5 -13.4, 22.5 -5.5, 20 3 C18 7.8, -16.8 8.2, -20.5 -3.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
               <path d="M-14 -13.2 C-5 -14.8, 5 -14.5, 11.5 -12.5 C10 -6.8, -1 -5.2, -11.5 -6.8 C-14.5 -8.5, -15.5 -11, -14 -13.2 Z" fill="#EFE2CE" opacity="0.72" />
+
+              <!-- 앞쪽 근거리 다리 (BR, FR) — 면이 채워진 짧고 둥글둥글한 크로키 다리 -->
+              <g data-part="dog-leg-br">
+                <path d="M-8.8 4.2 C-9.2 9.0, -9.2 13.8, -8.4 16.1 C-7.8 17.2, -4.4 17.2, -4.0 15.9 C-3.6 13.4, -3.6 8.8, -4.0 4.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+              </g>
+              <g data-part="dog-leg-fr">
+                <path d="M12.6 4.2 C12.4 9.0, 12.6 13.8, 13.4 16.1 C14.0 17.2, 17.4 17.2, 17.8 15.9 C18.2 13.4, 18.0 8.8, 17.4 4.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+              </g>
 
               <!-- 포인트 테라코타 목줄 + 골드 방울 인식표 -->
               <path d="M9.5 -12.5 C12 -6.2, 16.5 -3.8, 20.5 -5.2" fill="none" stroke="#D97736" stroke-width="2.2" stroke-linecap="round" />
@@ -6395,6 +6406,9 @@
       } else {
         audioEngine.playPetReactionSound("bark");
       }
+      if (!customText) {
+        PetFocus.feedbackEngine?.triggerTapHaptic(12);
+      }
 
       this.triggerPetTouchBounce(dogEl);
       this.spawnPetTouchEffect(dogEl, "note");
@@ -6440,6 +6454,9 @@
         }
         this.triggerPetTouchBounce(el);
         this.spawnPetTouchEffect(el, "note");
+      }
+      if (!LAMP_ITEM_IDS.has(propId)) {
+        PetFocus.feedbackEngine?.triggerTapHaptic(12);
       }
 
       switch (propId) {
@@ -9976,16 +9993,12 @@
           } else if (d.state === "play" || d.state === "react") {
             if (d.playSubMode === "patter" && d.state !== "react") {
               // 바닥에 배 깔고 엎드려 앞발 꼼지락 장난치기
-              if (bodyAnimWrap) bodyAnimWrap.setAttribute("transform", "translate(0, 6)");
-              const patter = Math.sin(elapsedSec * 22 + seed) * 3.5;
-              dogGroup.querySelector('[data-part="dog-leg-bl"]')?.setAttribute("x2", "-16");
-              dogGroup.querySelector('[data-part="dog-leg-bl"]')?.setAttribute("y2", "11");
-              dogGroup.querySelector('[data-part="dog-leg-br"]')?.setAttribute("x2", "-8");
-              dogGroup.querySelector('[data-part="dog-leg-br"]')?.setAttribute("y2", "11");
-              dogGroup.querySelector('[data-part="dog-leg-fl"]')?.setAttribute("x2", (19 + patter).toFixed(1));
-              dogGroup.querySelector('[data-part="dog-leg-fl"]')?.setAttribute("y2", "11");
-              dogGroup.querySelector('[data-part="dog-leg-fr"]')?.setAttribute("x2", (23 - patter).toFixed(1));
-              dogGroup.querySelector('[data-part="dog-leg-fr"]')?.setAttribute("y2", "11");
+              if (bodyAnimWrap) bodyAnimWrap.setAttribute("transform", "translate(0, 5)");
+              const patterDeg = Math.sin(elapsedSec * 22 + seed) * 14;
+              dogGroup.querySelector('[data-part="dog-leg-bl"]')?.setAttribute("transform", "rotate(34 -12 5)");
+              dogGroup.querySelector('[data-part="dog-leg-br"]')?.setAttribute("transform", "rotate(26 -6 5)");
+              dogGroup.querySelector('[data-part="dog-leg-fl"]')?.setAttribute("transform", `rotate(${(-42 + patterDeg).toFixed(1)} 10 5)`);
+              dogGroup.querySelector('[data-part="dog-leg-fr"]')?.setAttribute("transform", `rotate(${(-46 - patterDeg).toFixed(1)} 15 5)`);
               if (dogHead) {
                 const dip = Math.sin(elapsedSec * 8 + seed) * 2;
                 dogHead.setAttribute("transform", `translate(19, ${(-12 + dip).toFixed(1)})`);
@@ -9996,12 +10009,10 @@
               if (bodyAnimWrap) {
                 bodyAnimWrap.setAttribute("transform", `translate(0, 2) rotate(${bowAngle.toFixed(1)})`);
               }
-              dogGroup.querySelector('[data-part="dog-leg-fl"]')?.setAttribute("x2", "20");
-              dogGroup.querySelector('[data-part="dog-leg-fr"]')?.setAttribute("x2", "24");
-              dogGroup.querySelector('[data-part="dog-leg-fl"]')?.setAttribute("y2", "16");
-              dogGroup.querySelector('[data-part="dog-leg-fr"]')?.setAttribute("y2", "16");
-              dogGroup.querySelector('[data-part="dog-leg-bl"]')?.setAttribute("y2", "17");
-              dogGroup.querySelector('[data-part="dog-leg-br"]')?.setAttribute("y2", "17");
+              dogGroup.querySelector('[data-part="dog-leg-bl"]')?.setAttribute("transform", "rotate(4 -12 5)");
+              dogGroup.querySelector('[data-part="dog-leg-br"]')?.setAttribute("transform", "rotate(2 -6 5)");
+              dogGroup.querySelector('[data-part="dog-leg-fl"]')?.setAttribute("transform", "rotate(-26 10 5)");
+              dogGroup.querySelector('[data-part="dog-leg-fr"]')?.setAttribute("transform", "rotate(-30 15 5)");
             }
 
             if (d.state === "play" && d.userHoldTimer <= 0) {
@@ -10049,14 +10060,12 @@
         dogEar.setAttribute("transform", `rotate(${earPerk.toFixed(1)} -4 -9)`);
       }
 
-      // 강아지 꼬리 살랑임 (개체별 시드 분산)
+      // 강아지 꼬리 살랑임 (도톰한 크로키 꼬리 자연 회전, 개체별 시드 분산)
       if (tailEl) {
-        const wagFreq = d.state === "play" || d.state === "react" ? 18 : 7.5;
-        const wag = Math.sin(elapsedSec * wagFreq + seed) * 3.8;
-        tailEl.setAttribute(
-          "d",
-          `M-19 -6 C-27 ${-12 + wag}, -29 ${-19 + wag}, -23 ${-21 + wag}`
-        );
+        const wagFreq = d.state === "play" || d.state === "react" ? 16 : 6.8;
+        const wagAmp = d.state === "play" || d.state === "react" ? 14 : 8.5;
+        const wagDeg = Math.sin(elapsedSec * wagFreq + seed) * wagAmp;
+        tailEl.setAttribute("transform", `rotate(${wagDeg.toFixed(1)} -18.5 -6)`);
       }
 
       if (sleepZzz) {
@@ -10110,14 +10119,11 @@
       const fr = root.querySelector('[data-part="dog-leg-fr"]');
       if (!bl || !br || !fl || !fr) return;
 
-      bl.setAttribute("x2", String(-14 + swing));
-      bl.setAttribute("y2", "17");
-      br.setAttribute("x2", String(-4 - swing));
-      br.setAttribute("y2", "17");
-      fl.setAttribute("x2", String(8 - swing));
-      fl.setAttribute("y2", "17");
-      fr.setAttribute("x2", String(18 + swing));
-      fr.setAttribute("y2", "17");
+      const deg = (Number(swing) || 0) * 3.8;
+      bl.setAttribute("transform", `rotate(${(-deg).toFixed(1)} -12 5)`);
+      br.setAttribute("transform", `rotate(${deg.toFixed(1)} -6 5)`);
+      fl.setAttribute("transform", `rotate(${deg.toFixed(1)} 10 5)`);
+      fr.setAttribute("transform", `rotate(${(-deg).toFixed(1)} 15 5)`);
     }
   }
 
@@ -10315,10 +10321,47 @@
         )
       : null;
 
-    const FLOOR_MAT_IDS = new Set(["beige_cushion"]);
+    const FLOOR_MAT_IDS = new Set(["beige_cushion", "wooden_tea_table"]);
+    const shopLampsBackChunks = [];
     const floorMatChunks = [];
     const furnitureChunks = [];
-    const livingPetChunks = [];
+    const depthSortedEntries = [];
+    let depthOrderSeq = 0;
+
+    const TENT_FRONT_CURTAIN_MARKUP = `
+      <path d="M0 -54 L-34 0 L-16 0 Q-12 -18 0 -32 Q12 -18 16 0 L34 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round" />
+      <line x1="-30.5" y1="-5" x2="-17.5" y2="-5" stroke="#D5C5AE" stroke-width="1.35" stroke-linecap="round" />
+      <line x1="17.5" y1="-5" x2="30.5" y2="-5" stroke="#D5C5AE" stroke-width="1.35" stroke-linecap="round" />
+      <path d="M-16 0 Q-12 -18 0 -32 Q12 -18 16 0" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" />
+      <line x1="-16.5" y1="-12.5" x2="-12" y2="-13.5" stroke="#C9B394" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="16.5" y1="-12.5" x2="12" y2="-13.5" stroke="#C9B394" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M-12.5 -37 Q0 -33.5 12.5 -37" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+      <polygon points="-9.5,-36.2 -5.2,-35.3 -7.6,-31.4" fill="#E8D5B8" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+      <polygon points="-2.2,-35 2.2,-35 0,-30.8" fill="#F3CFC0" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+      <polygon points="5.2,-35.3 9.5,-36.2 7.6,-31.4" fill="#D2DFC2" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+    `;
+
+    const pushItemToPreviewLayer = (id, pos, markup, flipAttr = "") => {
+      const chunk = `<g transform="translate(${pos.x}, ${pos.y})${flipAttr}">${markup}</g>`;
+      if (SHOP_LAMP_BACK_IDS.has(id)) {
+        shopLampsBackChunks.push(chunk);
+      } else if (FLOOR_MAT_IDS.has(id)) {
+        floorMatChunks.push(chunk);
+      } else if (id === "cozy_tent_house") {
+        depthSortedEntries.push({ chunk, sortY: pos.y, sub: 0, origIdx: depthOrderSeq++ });
+        depthSortedEntries.push({
+          chunk: `<g transform="translate(${pos.x}, ${pos.y})">${TENT_FRONT_CURTAIN_MARKUP}</g>`,
+          sortY: pos.y,
+          sub: 2,
+          origIdx: depthOrderSeq++
+        });
+      } else if (ALL_LIVING_PETS.has(id) || FLOOR_YSORT_LAMP_IDS.has(id)) {
+        const bottomY = pos.y + (ITEM_BOTTOM_OFFSET[id] || 0);
+        depthSortedEntries.push({ chunk, sortY: bottomY, sub: 3, origIdx: depthOrderSeq++ });
+      } else {
+        furnitureChunks.push(chunk);
+      }
+    };
 
     ALL_PROP_IDS.forEach((id) => {
       if (!set.has(id)) return;
@@ -10367,47 +10410,20 @@
           .replace(/url\(#lampCoreGlowGrad\)/g, `url(#${idPrefix}lampCoreGlowGrad)`);
       }
       const flipAttr = id === "wall_wood_branch" && pos.x < VIEWBOX_W / 2 ? " scale(-1, 1)" : "";
-      const chunk = `<g transform="translate(${pos.x}, ${pos.y})${flipAttr}">${markup}</g>`;
-      if (FLOOR_MAT_IDS.has(id)) {
-        floorMatChunks.push(chunk);
-      } else if (ALL_LIVING_PETS.has(id)) {
-        livingPetChunks.push(chunk);
-      } else {
-        furnitureChunks.push(chunk);
-      }
+      pushItemToPreviewLayer(id, pos, markup, flipAttr);
     });
 
     const rawDogPos = appStorage
       ? appStorage.getItemPosition("living_room_dog")
       : { x: 196, y: 296 };
     const dogPos = resolvePreviewLandingPosition("living_room_dog", rawDogPos.x, rawDogPos.y, set);
-
-    const staticDogSvg = `
-      <line x1="-12" y1="4.5" x2="-14" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-      <line x1="-6" y1="4.5" x2="-4" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-      <line x1="10" y1="4.5" x2="8" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-      <line x1="16" y1="4.5" x2="18" y2="17" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round" />
-      <path d="M-19 -6 C-27 -12, -29 -19, -23 -21" fill="none" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" />
-      <path d="M-20.5 -3.5 C-21.5 -14, -9 -16.2, 8 -14.5 C18.5 -13.4, 22.5 -5.5, 20 3 C18 7.8, -16.8 8.2, -20.5 -3.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-      <path d="M-14 -13.2 C-5 -14.8, 5 -14.5, 11.5 -12.5 C10 -6.8, -1 -5.2, -11.5 -6.8 C-14.5 -8.5, -15.5 -11, -14 -13.2 Z" fill="#EFE2CE" opacity="0.72" />
-      <path d="M9.5 -12.5 C12 -6.2, 16.5 -3.8, 20.5 -5.2" fill="none" stroke="#D97736" stroke-width="2.2" stroke-linecap="round" />
-      <circle cx="16.4" cy="-3.8" r="2.5" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.15" />
-      <g transform="translate(18, -14)">
-        <circle cx="2" cy="-2" r="12.5" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" />
-        <path d="M-5 -10 C-11 -9, -13 1, -7 4 C-3 5, -2 -3, -4 -8 Z" fill="#E6D6BE" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-        <ellipse cx="7" cy="-4" rx="1.65" ry="1.7" fill="#1F1E1D" />
-        <circle cx="6.5" cy="-4.6" r="0.5" fill="#FFFFFF" />
-        <ellipse cx="14" cy="-1.5" rx="2.4" ry="1.85" fill="#1F1E1D" />
-        <path d="M10 2.5 Q12 5 14 2.5" fill="none" stroke="#1F1E1D" stroke-width="1.35" stroke-linecap="round" />
-        <ellipse cx="5" cy="1" rx="2.7" ry="1.5" fill="#F2B8A2" opacity="0.78" />
-      </g>
-    `;
+    const staticDogSvg = LivingRoomScene.prototype.getDuplicateDogMarkup();
 
     if (set.has("living_room_dog")) {
-      livingPetChunks.push(`<g transform="translate(${dogPos.x}, ${dogPos.y})">${staticDogSvg}</g>`);
+      pushItemToPreviewLayer("living_room_dog", dogPos, staticDogSvg, "");
     }
 
-    // 2~3번째 중복 배치 인스턴스들도 바닥 소품 < 가구 < 동물 레이어 순서로 반영
+    // 2~3번째 중복 배치 인스턴스들도 메인 거실과 100% 동일한 레이어·Y-sorting 규칙으로 반영
     if (appStorage && typeof appStorage.getPlacedInstances === "function") {
       const seenCount = {};
       appStorage.getPlacedInstances().forEach((inst) => {
@@ -10420,7 +10436,8 @@
           pos = resolvePreviewLandingPosition(inst.itemId, pos.x, pos.y, set);
         }
         const isPet = ALL_LIVING_PETS.has(inst.itemId);
-        const flipTransform = isPet && inst.flipX ? ' transform="scale(-1, 1)"' : "";
+        const branchFlip = inst.itemId === "wall_wood_branch" && pos.x < VIEWBOX_W / 2;
+        const flipAttr = branchFlip || (isPet && inst.flipX) ? " scale(-1, 1)" : "";
 
         let markup = "";
         if (inst.itemId === "living_room_dog") {
@@ -10434,16 +10451,12 @@
               .replace(/url\(#lampCoreGlowGrad\)/g, `url(#${idPrefix}lampCoreGlowGrad)`);
           }
         }
-        const chunk = `<g transform="translate(${pos.x}, ${pos.y})"><g${flipTransform}>${markup}</g></g>`;
-        if (FLOOR_MAT_IDS.has(inst.itemId)) {
-          floorMatChunks.push(chunk);
-        } else if (isPet) {
-          livingPetChunks.push(chunk);
-        } else {
-          furnitureChunks.push(chunk);
-        }
+        pushItemToPreviewLayer(inst.itemId, pos, markup, flipAttr);
       });
     }
+
+    depthSortedEntries.sort((a, b) => a.sortY - b.sortY || a.sub - b.sub || a.origIdx - b.origIdx);
+    const livingPetChunks = depthSortedEntries.map((e) => e.chunk);
 
     const activeViewId = getActiveWindowViewFromPlaced(placedItemIds);
     const isDarkMode = Boolean(options && options.isDarkMode);
@@ -10558,7 +10571,6 @@
           <g style="mix-blend-mode:screen;">${lampGlowParts.join("")}</g>
         </g>
         ${staticWindowIndoorDark}
-        ${staticRimMarkup}
       `;
     }
 
@@ -10571,6 +10583,15 @@
             ? ' style="filter:brightness(0.92) contrast(1.02);"'
             : ""
         : "";
+
+    const staticRimBehindPets = isDarkMode && activeViewId
+      ? `
+        <g opacity="${ceilingLightOn ? "1" : "0.45"}">
+          <rect x="123" y="${WINDOW_TOP_Y + 1}" width="134" height="134" fill="none" stroke="rgba(255, 206, 134, 0.28)" stroke-width="1.35" />
+          <line x1="123.5" y1="${WINDOW_TOP_Y + 1.5}" x2="256.5" y2="${WINDOW_TOP_Y + 1.5}" stroke="rgba(255, 224, 172, 0.36)" stroke-width="1.1" />
+        </g>
+      `
+      : "";
 
     return `
       <defs>
@@ -10589,9 +10610,11 @@
         <line x1="122" y1="${WINDOW_MID_Y}" x2="258" y2="${WINDOW_MID_Y}" stroke="#1F1E1D" stroke-width="1.5" />
         <line x1="24" y1="${WINDOW_SILL_Y}" x2="356" y2="${WINDOW_SILL_Y}" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
       </g>
+      ${staticRimBehindPets}
       ${getFixedWoodenLadderMarkup()}
       ${getWindowSunbeamOverlayMarkup(activeViewId, idPrefix, true)}
       <g id="${idPrefix}indoorForeground">
+        ${shopLampsBackChunks.join("")}
         ${floorMatChunks.join("")}
         ${furnitureChunks.join("")}
         ${livingPetChunks.join("")}
@@ -10714,7 +10737,8 @@
     wall_wood_branch:  { cx: 53, cy: 36, scale: 0.96 },
     wooden_bird_perch: { cx: 50, cy: 67, scale: 0.96 },
     ceramic_bowl:      { cx: 50, cy: 44, scale: 1.55 },
-    stand_lamp:        { cx: 50, cy: 40, scale: 0.68 }
+    stand_lamp:        { cx: 50, cy: 40, scale: 0.68 },
+    mushroom_stand_lamp: { cx: 50, cy: 56, scale: 1.48 }
   };
 
   function renderItemThumbSVG(itemId) {

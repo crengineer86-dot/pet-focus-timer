@@ -127,37 +127,86 @@
 
     /**
      * 진동(햅틱) 공용 안전 래퍼
-     * - navigator.vibrate 및 WebView 브릿지(AndroidBridge / Capacitor Haptics) 안전 호출
+     * - 1순위: Android 네이티브 브릿지(PetFocusNative.vibrate / Capacitor Haptics / AndroidBridge)
+     * - 2순위: 브라우저 navigator.vibrate
      * - 미지원 환경(PC, iOS Safari 등)에서는 콘솔 에러 없이 조용히 false 반환
      */
     triggerHaptic(pattern) {
       if (pattern == null) return false;
+      const totalMs = Array.isArray(pattern)
+        ? pattern.reduce((acc, v, idx) => (idx % 2 === 0 ? acc + Number(v || 0) : acc), 0)
+        : Number(pattern || 0);
+      const clampedMs = Math.max(10, Math.min(400, Math.round(totalMs || 12)));
+
+      // 1) Android WebView 네이티브 브릿지 최우선 호출 (WebView에서 navigator.vibrate 무시 우회)
+      try {
+        if (global.PetFocusNative && typeof global.PetFocusNative.vibrate === "function") {
+          global.PetFocusNative.vibrate(clampedMs);
+          return true;
+        }
+      } catch (_) {}
+
+      try {
+        const Haptics = global.Capacitor?.Plugins?.Haptics;
+        if (Haptics) {
+          if (clampedMs <= 20 && typeof Haptics.impact === "function") {
+            Haptics.impact({ style: "LIGHT" });
+            return true;
+          }
+          if (typeof Haptics.vibrate === "function") {
+            Haptics.vibrate({ duration: clampedMs });
+            return true;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        if (global.AndroidBridge && typeof global.AndroidBridge.vibrate === "function") {
+          global.AndroidBridge.vibrate(clampedMs);
+          return true;
+        }
+      } catch (_) {}
+
+      // 2) 일반 모바일 웹 브라우저 폴백
       try {
         if (
           typeof global.navigator !== "undefined" &&
           typeof global.navigator.vibrate === "function"
         ) {
-          global.navigator.vibrate(pattern);
-          return true;
-        }
-      } catch (_) {}
-
-      try {
-        const totalMs = Array.isArray(pattern)
-          ? pattern.reduce((acc, v, idx) => (idx % 2 === 0 ? acc + Number(v || 0) : acc), 0)
-          : Number(pattern || 0);
-        if (global.AndroidBridge && typeof global.AndroidBridge.vibrate === "function") {
-          global.AndroidBridge.vibrate(Math.max(10, totalMs));
-          return true;
-        }
-        const Haptics = global.Capacitor?.Plugins?.Haptics;
-        if (Haptics && typeof Haptics.vibrate === "function") {
-          Haptics.vibrate({ duration: Math.max(10, totalMs) });
-          return true;
+          return Boolean(global.navigator.vibrate(pattern));
         }
       } catch (_) {}
 
       return false;
+    }
+
+    /**
+     * 동물·일반 소품·사다리 터치용 미세 단발 진동(10~15ms)
+     * - '소리 + 진동' 및 '진동' 모드에서만 작동, '무음' 모드에서는 완전 차단
+     */
+    triggerTapHaptic(durationMs = 12) {
+      if (this.mode === "silent") {
+        this.lastDispatch = {
+          eventType: "tap_haptic",
+          mode: this.mode,
+          playedSound: false,
+          playedVibrate: false,
+          vibratePattern: null,
+          timestamp: Date.now()
+        };
+        return false;
+      }
+      const ms = Math.max(10, Math.min(15, Number(durationMs) || 12));
+      const playedVibrate = this.triggerHaptic(ms);
+      this.lastDispatch = {
+        eventType: "tap_haptic",
+        mode: this.mode,
+        playedSound: false,
+        playedVibrate,
+        vibratePattern: ms,
+        timestamp: Date.now()
+      };
+      return playedVibrate;
     }
 
     /**

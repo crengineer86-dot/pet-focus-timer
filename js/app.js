@@ -605,6 +605,16 @@
         this.closeSlotExpandModal();
       });
 
+      document.getElementById("btn-close-slot-expand")?.addEventListener("click", () => {
+        this.closeSlotExpandModal();
+      });
+
+      this.modalSlotExpandEl?.addEventListener("click", (e) => {
+        if (e.target === this.modalSlotExpandEl) {
+          this.closeSlotExpandModal();
+        }
+      });
+
       this.btnConfirmSlotExpandEl?.addEventListener("click", () => {
         this.confirmSlotExpand();
       });
@@ -2258,8 +2268,21 @@
         this.slotExpandDeltaEl.textContent = `+${tier.delta}`;
       }
 
-      // 단계 상태별 안내 문구 & 하단 버튼 분기 (오클릭 방지)
-      if (selectedStep === activeStep) {
+      // 단계 상태별 안내 문구 & 하단 버튼 분기 (오클릭 방지 · MAX 도달 시 연속 확장 마무리 표시)
+      if (!nextTier) {
+        // 0) 최대 슬롯(MAX) 모두 확장 완료
+        this.slotExpandStatusBoneEl?.classList.add("hidden");
+        this.slotExpandBtnBoneEl?.classList.add("hidden");
+        if (this.slotExpandStatusTextEl) {
+          this.slotExpandStatusTextEl.textContent = `최대 배치 한도(${appStorage.getMaxPlacementSlots()}칸)까지 모두 확장했어요 ✨`;
+        }
+        if (this.slotExpandConfirmLabelEl) {
+          this.slotExpandConfirmLabelEl.textContent = "최대 확장 완료";
+        }
+        if (this.btnConfirmSlotExpandEl) {
+          this.btnConfirmSlotExpandEl.disabled = true;
+        }
+      } else if (selectedStep === activeStep) {
         // ① 현재 확장 가능한 차례
         this.slotExpandStatusBoneEl?.classList.remove("hidden");
         this.slotExpandBtnBoneEl?.classList.remove("hidden");
@@ -2328,10 +2351,15 @@
         return;
       }
 
-      this.closeSlotExpandModal();
-      audioEngine.playPetReactionSound("bark");
+      // 연속 확장 지원: 모달을 닫지 않고 다음 단계·잔여 뼈다귀·상단 도트를 즉시 갱신
+      const afterTier = appStorage.getNextSlotExpansionTier();
+      this.previewExpandStep = afterTier ? afterTier.step : SLOT_EXPANSION_TIERS.length;
+      this.renderSlotExpandModalStep();
+      feedbackEngine?.playFeedback("shop_purchase");
       this.showMiniToast(
-        `🎉 거실 배치 한도가 ${res.maxSlots}칸(+${res.tier.delta}칸)으로 확장되었어요!`
+        afterTier
+          ? `🎉 거실 배치 한도가 ${res.maxSlots}칸(+${res.tier.delta}칸)으로 확장되었어요!`
+          : `🎉 최대 배치 한도(${res.maxSlots}칸)까지 모두 확장했어요!`
       );
     }
 
@@ -2929,8 +2957,8 @@
         if (document.fonts && document.fonts.ready) {
           try {
             await Promise.allSettled([
-              document.fonts.load("400 32px 'KyoboHand'"),
-              document.fonts.load("400 32px 'Gowun Dodum'")
+              document.fonts.load("400 39px 'KyoboHand'"),
+              document.fonts.load("400 39px 'Gowun Dodum'")
             ]);
             await document.fonts.ready;
           } catch (_) {}
@@ -2948,14 +2976,27 @@
         const svgBlob = new Blob([svgMarkup], {
           type: "image/svg+xml;charset=utf-8"
         });
-        const svgUrl = URL.createObjectURL(svgBlob);
-
-        const img = await new Promise((resolve, reject) => {
-          const image = new Image();
-          image.onload = () => resolve(image);
-          image.onerror = reject;
-          image.src = svgUrl;
-        });
+        let svgUrl = URL.createObjectURL(svgBlob);
+        let img = null;
+        try {
+          img = await new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = reject;
+            image.src = svgUrl;
+          });
+        } catch (_) {
+          if (svgUrl) URL.revokeObjectURL(svgUrl);
+          svgUrl = null;
+          // WebView 환경에서 Blob SVG 로드가 막힐 경우 data URI로 안전 폴백
+          const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
+          img = await new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = reject;
+            image.src = dataUrl;
+          });
+        }
 
         // 720 x 820 고화질 폴라로이드 엽서 캔버스 생성
         const canvas = document.createElement("canvas");
@@ -2992,7 +3033,7 @@
         const drawY = photoY + (photoH - drawH) / 2;
         ctx.drawImage(img, drawX, drawY, drawW, drawH);
         ctx.restore();
-        URL.revokeObjectURL(svgUrl);
+        if (svgUrl) URL.revokeObjectURL(svgUrl);
 
         this.drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 18, null, "#1F1E1D", 2.8);
 
@@ -3029,15 +3070,15 @@
         ctx.stroke();
         ctx.restore();
 
-        // 5. 중앙 손글씨 한 줄 일기 문구 (KyoboHand 교보 손글씨 + Gowun Dodum 폴백, 부드러운 차콜 #2C2A29, 정확히 2줄 중앙 정렬)
+        // 5. 중앙 손글씨 한 줄 일기 문구 (KyoboHand 교보 손글씨 + Gowun Dodum 폴백, 부드러운 차콜 #2C2A29, 2줄 확대 중앙 정렬)
         ctx.fillStyle = "#2C2A29";
-        ctx.font = "400 32px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
+        ctx.font = "400 39px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
         if ("letterSpacing" in ctx) {
-          ctx.letterSpacing = "0.32px";
+          ctx.letterSpacing = "0.35px";
         }
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        this.drawWrappedText(ctx, quoteStr, canvas.width / 2, 664, photoW - 24, 53);
+        this.drawWrappedText(ctx, quoteStr, canvas.width / 2, 662, photoW - 20, 58);
         if ("letterSpacing" in ctx) {
           ctx.letterSpacing = "0px";
         }
@@ -3047,15 +3088,43 @@
         ctx.font = "600 17px 'Space Grotesk', 'Pretendard', sans-serif";
         ctx.fillText("PET FOCUS TIMER · PICTURE DIARY", canvas.width / 2, 752);
 
+        const pngDataUrl = canvas.toDataURL("image/png", 1.0);
         const pngBlob = await new Promise((resolve) =>
           canvas.toBlob((b) => resolve(b), "image/png", 1.0)
         );
-        if (!pngBlob) throw new Error("PNG 생성 실패");
+        if (!pngBlob || pngBlob.size < 512) {
+          throw new Error("PNG 이미지 데이터가 비어 있습니다.");
+        }
 
         const fileName = `pet-focus-diary-${dateStr.replace(/\./g, "")}.png`;
         const file = new File([pngBlob], fileName, { type: "image/png" });
 
-        // 모바일 Web Share API 지원 시 공유 시트 오픈
+        // 1순위: Android 네이티브 브릿지(MediaStore 갤러리 실제 저장 + 시스템 공유 시트 오픈)
+        if (
+          window.PetFocusNative &&
+          typeof window.PetFocusNative.saveAndShareDiaryImage === "function"
+        ) {
+          const rawResult = window.PetFocusNative.saveAndShareDiaryImage(
+            pngDataUrl,
+            fileName,
+            quoteStr
+          );
+          let parsed = null;
+          try {
+            parsed = typeof rawResult === "string" ? JSON.parse(rawResult) : rawResult;
+          } catch (_) {}
+          if (parsed && parsed.saved) {
+            this.showMiniToast(
+              parsed.shared
+                ? "📷 갤러리(Pictures/PetFocusTimer)에 저장하고 공유 창을 열었어요!"
+                : "📷 갤러리(Pictures/PetFocusTimer)에 그림일기를 저장했어요!"
+            );
+            return;
+          }
+          throw new Error(parsed?.error || "안드로이드 갤러리 저장 실패");
+        }
+
+        // 2순위: 모바일 Web Share API 지원 시 공유 시트 오픈
         if (
           navigator.canShare &&
           navigator.share &&
@@ -3074,7 +3143,12 @@
           }
         }
 
-        // 데스크탑 및 일반 브라우저: 즉시 고화질 PNG 다운로드
+        // Capacitor 네이티브 WebView에서 네이티브 브릿지 없이 <a download>로 허위 성공 토스트가 뜨는 것 차단
+        if (nativeBridge && typeof nativeBridge.isNative === "function" && nativeBridge.isNative()) {
+          throw new Error("네이티브 갤러리 저장 브릿지가 연결되지 않았습니다. 최신 안드로이드 빌드를 적용해 주세요.");
+        }
+
+        // 3순위: 데스크탑 및 일반 웹 브라우저 고화질 PNG 다운로드
         const downloadUrl = URL.createObjectURL(pngBlob);
         const link = document.createElement("a");
         link.href = downloadUrl;
@@ -3087,7 +3161,7 @@
         this.showMiniToast("📷 그림일기 폴라로이드 카드를 이미지로 저장했어요!");
       } catch (err) {
         console.error("[DiaryExport]", err);
-        this.showMiniToast("이미지 저장 중 오류가 발생했어요.");
+        this.showMiniToast(`이미지 저장/공유에 실패했어요 (${err?.message || "오류"})`);
       }
     }
 

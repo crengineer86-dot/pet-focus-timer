@@ -22,10 +22,11 @@ const mainActivityPath = path.join(
 );
 
 const REQUIRED_PERMISSIONS = [
-  "android.permission.POST_NOTIFICATIONS",
-  "android.permission.SCHEDULE_EXACT_ALARM",
-  "android.permission.WAKE_LOCK",
-  "android.permission.VIBRATE"
+  { name: "android.permission.POST_NOTIFICATIONS" },
+  { name: "android.permission.SCHEDULE_EXACT_ALARM" },
+  { name: "android.permission.WAKE_LOCK" },
+  { name: "android.permission.VIBRATE" },
+  { name: "android.permission.WRITE_EXTERNAL_STORAGE", maxSdkVersion: "28" }
 ];
 
 function patchAndroidManifest() {
@@ -35,15 +36,19 @@ function patchAndroidManifest() {
   }
 
   let xml = fs.readFileSync(manifestPath, "utf8");
-  const missing = REQUIRED_PERMISSIONS.filter((perm) => !xml.includes(perm));
+  const missing = REQUIRED_PERMISSIONS.filter((perm) => !xml.includes(perm.name));
 
   if (missing.length > 0) {
     const lines = missing
-      .map((perm) => `    <uses-permission android:name="${perm}" />`)
+      .map((perm) =>
+        perm.maxSdkVersion
+          ? `    <uses-permission android:name="${perm.name}" android:maxSdkVersion="${perm.maxSdkVersion}" />`
+          : `    <uses-permission android:name="${perm.name}" />`
+      )
       .join("\n");
     xml = xml.replace("<application", `${lines}\n\n    <application`);
     fs.writeFileSync(manifestPath, xml, "utf8");
-    console.log("[configure-android] AndroidManifest.xml 권한 추가:", missing.join(", "));
+    console.log("[configure-android] AndroidManifest.xml 권한 추가:", missing.map((p) => p.name).join(", "));
   } else {
     console.log("[configure-android] AndroidManifest.xml 필수 권한 이미 적용됨");
   }
@@ -57,12 +62,25 @@ function patchMainActivity() {
 
   const desiredSource = `package com.petfocustimer.app;
 
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.media.MediaScannerConnection;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
+import android.provider.MediaStore;
+import android.util.Base64;
 import android.view.View;
 import android.view.Window;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.core.graphics.Insets;
@@ -71,8 +89,12 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 
 public class MainActivity extends BridgeActivity {
+    private boolean nativeBridgeAttached = false;
     @Override
     protected void attachBaseContext(Context newBase) {
         // OS 글자 크기 설정이 앱 레이아웃으로 유입되지 않도록 fontScale을 1.0f로 원천 고정
@@ -141,11 +163,131 @@ public class MainActivity extends BridgeActivity {
 
     private void configureWebView() {
         if (getBridge() != null && getBridge().getWebView() != null) {
-            WebSettings settings = getBridge().getWebView().getSettings();
+            WebView webView = getBridge().getWebView();
+            WebSettings settings = webView.getSettings();
             // 시스템 글자 배율 원천 차단
             settings.setTextZoom(100);
             settings.setMediaPlaybackRequiresUserGesture(false);
             settings.setDomStorageEnabled(true);
+            if (!nativeBridgeAttached) {
+                webView.addJavascriptInterface(new PetFocusNativeBridge(this), "PetFocusNative");
+                nativeBridgeAttached = true;
+            }
+        }
+    }
+
+    private static class PetFocusNativeBridge {
+        private final MainActivity activity;
+
+        PetFocusNativeBridge(MainActivity activity) {
+            this.activity = activity;
+        }
+
+        @JavascriptInterface
+        public void vibrate(int durationMs) {
+            int ms = Math.max(10, Math.min(400, durationMs));
+            try {
+                Vibrator vibrator = null;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    VibratorManager vm = (VibratorManager) activity.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                    if (vm != null) {
+                        vibrator = vm.getDefaultVibrator();
+                    }
+                } else {
+                    vibrator = (Vibrator) activity.getSystemService(Context.VIBRATOR_SERVICE);
+                }
+                if (vibrator != null && vibrator.hasVibrator()) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        vibrator.vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE));
+                    } else {
+                        vibrator.vibrate(ms);
+                    }
+                }
+            } catch (Exception ignored) {}
+        }
+
+        @JavascriptInterface
+        public String saveAndShareDiaryImage(String base64Png, String fileName, String shareText) {
+            try {
+                if (base64Png == null || base64Png.isEmpty()) {
+                    return "{\\"saved\\":false,\\"shared\\":false,\\"error\\":\\"empty_image\\"}";
+                }
+                String cleanBase64 = base64Png;
+                int commaIdx = cleanBase64.indexOf(',');
+                if (commaIdx >= 0) {
+                    cleanBase64 = cleanBase64.substring(commaIdx + 1);
+                }
+                byte[] bytes = Base64.decode(cleanBase64, Base64.DEFAULT);
+                if (bytes == null || bytes.length < 256) {
+                    return "{\\"saved\\":false,\\"shared\\":false,\\"error\\":\\"invalid_png\\"}";
+                }
+                String safeName = (fileName != null && !fileName.trim().isEmpty())
+                    ? fileName.trim()
+                    : ("pet-focus-diary-" + System.currentTimeMillis() + ".png");
+                if (!safeName.endsWith(".png")) {
+                    safeName = safeName + ".png";
+                }
+
+                Uri savedUri = null;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.Images.Media.DISPLAY_NAME, safeName);
+                    values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                    values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/PetFocusTimer");
+                    values.put(MediaStore.Images.Media.IS_PENDING, 1);
+
+                    ContentResolver resolver = activity.getContentResolver();
+                    Uri uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                    if (uri == null) {
+                        return "{\\"saved\\":false,\\"shared\\":false,\\"error\\":\\"mediastore_insert_failed\\"}";
+                    }
+                    try (OutputStream os = resolver.openOutputStream(uri)) {
+                        if (os == null) {
+                            return "{\\"saved\\":false,\\"shared\\":false,\\"error\\":\\"stream_open_failed\\"}";
+                        }
+                        os.write(bytes);
+                        os.flush();
+                    }
+                    values.clear();
+                    values.put(MediaStore.Images.Media.IS_PENDING, 0);
+                    resolver.update(uri, values, null, null);
+                    savedUri = uri;
+                } else {
+                    File picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
+                    File appDir = new File(picturesDir, "PetFocusTimer");
+                    if (!appDir.exists()) {
+                        appDir.mkdirs();
+                    }
+                    File outFile = new File(appDir, safeName);
+                    try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                        fos.write(bytes);
+                        fos.flush();
+                    }
+                    MediaScannerConnection.scanFile(activity, new String[] { outFile.getAbsolutePath() }, new String[] { "image/png" }, null);
+                    savedUri = Uri.fromFile(outFile);
+                }
+
+                boolean shareLaunched = false;
+                if (savedUri != null) {
+                    final Uri shareUri = savedUri;
+                    final String caption = shareText != null ? shareText : "오늘의 한 줄 그림일기";
+                    activity.runOnUiThread(() -> {
+                        try {
+                            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                            shareIntent.setType("image/png");
+                            shareIntent.putExtra(Intent.EXTRA_STREAM, shareUri);
+                            shareIntent.putExtra(Intent.EXTRA_TEXT, caption);
+                            shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            activity.startActivity(Intent.createChooser(shareIntent, "그림일기 카드 공유"));
+                        } catch (Exception ignored) {}
+                    });
+                    shareLaunched = true;
+                }
+                return "{\\"saved\\":true,\\"shared\\":" + shareLaunched + "}";
+            } catch (Exception e) {
+                String msg = e.getMessage() != null ? e.getMessage().replace("\\"", "'") : "save_failed";
+                return "{\\"saved\\":false,\\"shared\\":false,\\"error\\":\\"" + msg + "\\"}";
+            }
         }
     }
 
