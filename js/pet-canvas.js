@@ -1783,7 +1783,7 @@
     fennec_fox: 0.94,
     turtle_temp: 0.94,
     cockatiel_temp: 0.91,
-    duck_temp: 0.84,
+    duck_temp: 0.68,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
     starlight_garland: 0.78
   };
@@ -2278,12 +2278,12 @@
                 <!-- 뒤쪽 원거리 앞발 + 꼬리 -->
                 <path d="M-13.2 -5.8 C-14.2 -2.2, -12.4 0.4, -10.2 0.2 C-8.8 0.0, -8.6 -2.4, -9.2 -5.2 Z" fill="#EFE6D8" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
                 <path d="M13.5 -6.2 C16.4 -5.8, 18.6 -6.6, 19.6 -7.8 C17.8 -4.4, 15.8 -3.4, 13.0 -4.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
-                <!-- 둥글고 순하게 웃는 거북이 머리 (좌측 진행 방향) -->
+                <!-- 둥글고 순하게 웃는 거북이 머리 & 등껍질 아래로 자연스럽게 이어지는 목 (좌측 진행 방향) -->
                 <g data-part="turtle-head-group">
-                  <path d="M-8.8 -12.2 C-12.2 -16.8, -19.8 -16.8, -21.8 -11.4 C-23.2 -7.4, -19.8 -4.4, -13.8 -4.6 C-11.2 -4.7, -8.8 -5.0, -6.8 -5.4 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                  <circle cx="-19.8" cy="-10.2" r="1.25" fill="#1F1E1D" />
-                  <circle cx="-14.4" cy="-9.8" r="1.35" fill="#1F1E1D" />
-                  <path d="M-18.8 -7.8 Q-17.6 -6.6 -16.4 -7.8" fill="none" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
+                  <path d="M-8.2 -9.4 C-10.2 -10.8, -11.8 -14.8, -15.8 -15.4 C-19.6 -16.0, -22.4 -13.2, -22.2 -9.6 C-22.0 -6.4, -18.8 -4.6, -13.4 -4.6 C-10.6 -4.6, -8.2 -4.8, -6.4 -5.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                  <circle cx="-19.8" cy="-10.0" r="1.2" fill="#1F1E1D" />
+                  <circle cx="-14.8" cy="-9.6" r="1.3" fill="#1F1E1D" />
+                  <path d="M-18.8 -7.6 Q-17.6 -6.5 -16.4 -7.6" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
                 </g>
               </g>
               <!-- 둥근 하단 배갑 -->
@@ -2314,9 +2314,10 @@
         // 앵무새(임시) — 기존 왕관앵무 색감(#FFFDF4/#FFF7D6/#CFE2B6/#F2BE63/#F09474) + 통통한 노래하는 3가닥 벼슬 앵무새
         return `
           <g data-part="cockatiel-visual">
-            <!-- 뒤로 살짝 뻗은 파스텔 연두 꼬리깃 -->
+            <!-- 기존 왕관앵무처럼 횃대 아래로 길고 우아하게 뻗은 파스텔 연두 꼬리깃 2갈래 -->
             <g data-part="cockatiel-tail">
-              <path d="M-10.2 -4.8 L-18.8 -1.2 C-20.0 -0.4, -19.2 1.0, -17.4 1.0 L-8.6 -1.4 Z" fill="#DCECC7" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+              <path d="M-8.5 -3.5 L-19.5 11.8 C-18.5 13.2, -16.2 13.0, -15.0 11.4 L-6.2 -1.2 Z" fill="#C4DBA8" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M-6.8 -2.2 L-14.2 14.2 C-12.8 15.0, -11.0 14.4, -10.2 12.6 L-4.4 -0.4 Z" fill="#DCECC7" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
             </g>
             <!-- 통통하고 포근한 앵무새 몸통 + 3가닥 왕관 벼슬 일체 실루엣 -->
             <g data-part="cockatiel-crest">
@@ -2367,13 +2368,13 @@
         return `
           <g data-part="corgi-visual">
             <g data-part="duck-body-wrap">
-              <!-- 뒤뚱뒤뚱 물갈퀴 발 2개 (휴식/수면 시 깔끔하게 접혀 숨김) -->
+              <!-- 밝고 산뜻한 주황 물갈퀴 발 2개 (휴식/수면 시 깔끔하게 접혀 숨김) -->
               <g data-part="duck-feet-group">
                 <g data-part="duck-foot-l">
-                  <path d="M-4.8 -5.4 L-6.8 -2.2 L-11.2 -3.0 L-10.2 -1.2 L-11.4 0.4 L-6.2 0.8 L-3.6 -4.6 Z" fill="#F0A054" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+                  <path d="M-4.6 -5.2 L-6.8 -1.6 L-11.2 -2.2 L-10.2 -0.6 L-11.0 0.8 L-5.8 0.8 L-3.2 -4.6 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
                 </g>
                 <g data-part="duck-foot-r">
-                  <path d="M5.4 -5.4 L7.6 -2.6 L4.6 0.2 L6.6 1.2 L8.2 0.2 L9.8 1.2 L10.8 -2.4 L7.4 -5.8 Z" fill="#F0A054" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+                  <path d="M5.2 -5.2 L7.4 -2.0 L4.4 0.6 L6.8 1.2 L8.4 0.4 L10.2 1.0 L10.6 -2.0 L7.2 -5.4 Z" fill="#F4AD60" stroke="#C87630" stroke-width="1.15" stroke-linejoin="round" />
                 </g>
               </g>
               <!-- 통통하고 포근한 아기 오리 몸통 + 앙증맞은 꼬리 깃털 (좌측 진행 방향) -->
@@ -10827,7 +10828,7 @@
     lovebird_pair:     { cx: 50, cy: 55, scale: 1.18 },
     fennec_fox:        { cx: 44, cy: 61, scale: 1.16 },
     turtle_temp:       { cx: 51, cy: 52, scale: 1.24 },
-    cockatiel_temp:    { cx: 49, cy: 61, scale: 1.18 },
+    cockatiel_temp:    { cx: 51, cy: 54, scale: 1.04 },
     duck_temp:         { cx: 50, cy: 61, scale: 1.22 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
