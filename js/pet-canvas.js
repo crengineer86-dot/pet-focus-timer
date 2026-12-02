@@ -1758,10 +1758,10 @@
     welsh_corgi: 0.71,
     hamster_friend: 0.80,
     little_turtle: 0.94,
-    // 알콩달콩 미니 앵무새 1쌍: 기존 대비 10% 축소(0.70) / 포근한 사막여우: 토끼(3단계)~강아지(5단계) 중간 체급(1.00, 고양이와 동일 4단계)
+    // 알콩달콩 미니 앵무새 1쌍: 기존 대비 10% 축소(0.70) / 포근한 사막여우: 토끼(3단계)~고양이(4단계) 정확히 중간 체급(0.88)
     lovebird_pair: 0.70,
     lovebird_pair_mate: 0.70,
-    fennec_fox: 1.00,
+    fennec_fox: 0.88,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
     starlight_garland: 0.78
   };
@@ -2166,10 +2166,12 @@
                   <path d="M-10.2 -24.2 C-15.4 -28.6, -21.2 -32.4, -25.4 -33.6 C-25.2 -28.4, -20.6 -21.2, -13.4 -18.2 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
                   <path d="M-11.8 -22.8 C-15.8 -26.4, -20.2 -29.6, -23.4 -31.0 C-22.4 -27.2, -18.6 -21.8, -13.6 -19.4 Z" fill="#FFFDF8" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
                   <path d="M-13.2 -20.4 C-14.8 -21.4, -15.6 -22.2, -14.6 -23.0 C-16.2 -23.4, -17.0 -24.2, -15.8 -25.0" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
-                  <!-- 오른쪽 커다랗고 넓적한 사막여우 귀 -->
-                  <path d="M-2.4 -24.6 C2.4 -29.8, 7.8 -34.6, 12.2 -36.8 C12.4 -31.0, 8.8 -23.2, 2.2 -19.2 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                  <path d="M-0.8 -23.4 C3.0 -27.6, 7.2 -31.4, 10.4 -33.6 C9.8 -29.4, 6.8 -23.6, 2.0 -20.4 Z" fill="#FFFDF8" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
-                  <path d="M1.2 -21.4 C2.6 -22.6, 3.2 -23.6, 2.2 -24.2 C3.6 -24.8, 4.2 -25.8, 3.0 -26.4" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- 오른쪽 커다랗고 넓적한 사막여우 귀 (한쪽 귀 쫑긋 반응용) -->
+                  <g data-part="fox-ear-r">
+                    <path d="M-2.4 -24.6 C2.4 -29.8, 7.8 -34.6, 12.2 -36.8 C12.4 -31.0, 8.8 -23.2, 2.2 -19.2 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M-0.8 -23.4 C3.0 -27.6, 7.2 -31.4, 10.4 -33.6 C9.8 -29.4, 6.8 -23.6, 2.0 -20.4 Z" fill="#FFFDF8" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
+                    <path d="M1.2 -21.4 C2.6 -22.6, 3.2 -23.6, 2.2 -24.2 C3.6 -24.8, 4.2 -25.8, 3.0 -26.4" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
                 </g>
                 <!-- 사막여우 얼굴 (연황토 윗얼굴 + 따뜻한 크림 입가) -->
                 <path d="M-12.4 -19.0 C-12.6 -21.6, -11.4 -23.6, -9.2 -24.6 C-8.2 -25.6, -7.2 -25.0, -6.4 -25.8 C-5.4 -25.0, -4.0 -25.2, -2.4 -24.4 C0.4 -23.2, 2.4 -21.0, 2.2 -18.2 C3.2 -16.8, 3.0 -15.4, 1.8 -14.6 C0.2 -12.0, -2.8 -10.8, -6.0 -10.8 C-9.4 -10.8, -12.6 -12.2, -14.2 -14.8 C-15.4 -15.6, -15.4 -17.0, -14.2 -17.8 C-13.6 -18.4, -13.0 -18.8, -12.4 -19.0 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
@@ -2235,10 +2237,12 @@
                 <g data-part="fox-walk-ears">
                   <!-- 원거리 왼쪽 귀 -->
                   <path d="M-15.4 -24.2 C-13.8 -29.8, -10.4 -34.8, -7.0 -36.8 C-5.6 -33.4, -6.0 -28.0, -8.4 -24.6 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                  <!-- 근거리 오른쪽 커다란 넓적 귀 + 하얀 속귀·솜털선 -->
-                  <path d="M-8.8 -24.4 C-4.4 -30.2, 0.8 -34.6, 5.2 -35.8 C5.8 -29.8, 2.6 -22.2, -4.4 -18.8 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-                  <path d="M-6.8 -23.0 C-3.2 -28.0, 1.0 -31.8, 3.6 -33.0 C3.4 -28.4, 0.8 -22.4, -4.2 -19.8 Z" fill="#FFFDF8" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
-                  <path d="M-4.4 -21.0 C-2.8 -22.0, -2.0 -22.8, -3.0 -23.6 C-1.4 -24.0, -0.8 -25.0, -2.0 -25.6" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- 근거리 오른쪽 커다란 넓적 귀 + 하얀 속귀·솜털선 (한쪽 귀 쫑긋 반응용) -->
+                  <g data-part="fox-walk-ear-r">
+                    <path d="M-8.8 -24.4 C-4.4 -30.2, 0.8 -34.6, 5.2 -35.8 C5.8 -29.8, 2.6 -22.2, -4.4 -18.8 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M-6.8 -23.0 C-3.2 -28.0, 1.0 -31.8, 3.6 -33.0 C3.4 -28.4, 0.8 -22.4, -4.2 -19.8 Z" fill="#FFFDF8" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
+                    <path d="M-4.4 -21.0 C-2.8 -22.0, -2.0 -22.8, -3.0 -23.6 C-1.4 -24.0, -0.8 -25.0, -2.0 -25.6" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
                 </g>
                 <!-- 부드러운 반측면 사막여우 얼굴 (연황토 + 크림 입가) -->
                 <path d="M-16.8 -22.6 C-18.0 -20.6, -18.4 -18.8, -19.6 -17.2 C-20.4 -16.0, -19.6 -13.8, -17.0 -12.8 C-14.2 -11.6, -9.6 -11.4, -5.8 -13.2 C-3.4 -14.4, -2.8 -17.2, -4.4 -20.8 C-5.8 -23.6, -8.2 -25.0, -11.4 -25.0 C-13.8 -25.0, -15.6 -24.0, -16.8 -22.6 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
@@ -2270,8 +2274,10 @@
                 <ellipse cx="-5.9" cy="-14.4" rx="1.2" ry="0.85" fill="#1F1E1D" />
                 <path d="M-7.5 -13.0 Q-6.7 -11.9 -5.9 -12.9 Q-5.1 -11.9 -4.3 -13.0" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
               </g>
-              <path d="M-17.8 -16.4 C-21.2 -12.8, -21.2 -6.6, -16.2 -2.4 C-10.6 1.2, 1.4 1.6, 10.6 -1.4 C15.2 -3.0, 18.4 -6.4, 19.6 -10.6 C15.8 -10.0, 11.4 -11.0, 7.6 -12.6 C3.4 -14.4, -1.6 -13.0, -5.8 -10.6 C-10.2 -8.4, -14.4 -9.2, -15.8 -12.2 C-16.6 -14.0, -16.4 -15.4, -17.8 -16.4 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M8.6 -12.2 C12.4 -10.6, 16.2 -10.0, 19.6 -10.6 C18.4 -6.4, 15.2 -2.8, 10.6 -1.4 L8.4 -3.2 L10.2 -5.0 L6.8 -6.4 L8.8 -8.2 L6.4 -10.0 Z" fill="#6E4322" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+              <g data-part="fox-sleep-tail">
+                <path d="M-17.8 -16.4 C-21.2 -12.8, -21.2 -6.6, -16.2 -2.4 C-10.6 1.2, 1.4 1.6, 10.6 -1.4 C15.2 -3.0, 18.4 -6.4, 19.6 -10.6 C15.8 -10.0, 11.4 -11.0, 7.6 -12.6 C3.4 -14.4, -1.6 -13.0, -5.8 -10.6 C-10.2 -8.4, -14.4 -9.2, -15.8 -12.2 C-16.6 -14.0, -16.4 -15.4, -17.8 -16.4 Z" fill="#F4CF7B" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M8.6 -12.2 C12.4 -10.6, 16.2 -10.0, 19.6 -10.6 C18.4 -6.4, 15.2 -2.8, 10.6 -1.4 L8.4 -3.2 L10.2 -5.0 L6.8 -6.4 L8.8 -8.2 L6.4 -10.0 Z" fill="#6E4322" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+              </g>
             </g>
           </g>
           <g data-part="fox-zzz" style="display:none;">
@@ -9161,18 +9167,22 @@
         return;
       }
 
-      // 2.6) 복슬복슬 북극여우 (fennec_fox) — 네 발 교차 보행 + 앉기/휴식/수면 3포즈 + 왕꼬리 살랑임
+      // 2.6) 포근한 사막여우 (fennec_fox) — 웅크린 수면 호흡 꼬리 들썩임 + 서기 꼬리 살랑임/한쪽 귀 쫑긋/고개 갸웃 + 아장아장 보행 + 기지개/제자리 총총 뛰기 기믹
       if (id === "fennec_fox") {
         const visual = root.querySelector('[data-part="fox-visual"]');
         const poseActive = root.querySelector('[data-part="fox-pose-active"]');
         const poseWalk = root.querySelector('[data-part="fox-pose-walk"]');
         const poseSleep = root.querySelector('[data-part="fox-pose-sleep"]');
         const tail = root.querySelector('[data-part="fox-tail"]');
+        const sleepTail = root.querySelector('[data-part="fox-sleep-tail"]');
         const ears = root.querySelector('[data-part="fox-ears"]');
+        const earR = root.querySelector('[data-part="fox-ear-r"]');
         const eyeOpen = root.querySelector('[data-part="fox-eye-open"]');
         const eyeHappy = root.querySelector('[data-part="fox-eye-happy"]');
+        const walkHead = root.querySelector('[data-part="fox-walk-head"]');
         const walkTail = root.querySelector('[data-part="fox-walk-tail"]');
         const walkEars = root.querySelector('[data-part="fox-walk-ears"]');
+        const walkEarR = root.querySelector('[data-part="fox-walk-ear-r"]');
         const legFL = root.querySelector('[data-part="fox-leg-fl"]');
         const legFR = root.querySelector('[data-part="fox-leg-fr"]');
         const legBL = root.querySelector('[data-part="fox-leg-bl"]');
@@ -9181,19 +9191,48 @@
 
         const isSleeping = a.state === "rest";
         const isWalking = !isSleeping && a.state === "walk";
-        if (poseActive) poseActive.style.display = !isSleeping && !isWalking ? "block" : "none";
-        if (poseWalk) poseWalk.style.display = isWalking ? "block" : "none";
+        const isPlayOrReact = !isSleeping && (a.state === "play" || a.state === "react");
+        // 대기(idle) 중에도 절반가량은 네 발로 서서 꼬리 흔들기·귀 쫑긋·고개 갸웃 반응을 보여주고 나머지는 포근히 웅크림
+        const standCycle = (elapsedSec + seed * 3.7) % 16;
+        const isStandingIdle = !isSleeping && !isWalking && !isPlayOrReact && standCycle < 7.5;
+        const showStandingPose = isWalking || isPlayOrReact || isStandingIdle;
+
+        if (poseActive) poseActive.style.display = !isSleeping && !showStandingPose ? "block" : "none";
+        if (poseWalk) poseWalk.style.display = showStandingPose ? "block" : "none";
         if (poseSleep) poseSleep.style.display = isSleeping ? "block" : "none";
+
+        // 랜덤 기믹 판정: play/react 또는 서 있는 대기 후반에 기지개(stretch) / 제자리 총총 뛰기(hop)
+        const gimmickSlot = Math.floor((elapsedSec + seed * 5.3) / 9) % 2; // 0: 기지개, 1: 총총 뛰기
+        const gimmickT = (elapsedSec + seed * 5.3) % 9;
+        const isStretching = !isSleeping && !isWalking && ((a.state === "play" && gimmickSlot === 0) || (isStandingIdle && gimmickSlot === 0 && gimmickT >= 4.4 && gimmickT < 6.8));
+        const isHopping = !isSleeping && !isWalking && (a.state === "react" || (a.state === "play" && gimmickSlot === 1) || (isStandingIdle && gimmickSlot === 1 && gimmickT >= 4.6 && gimmickT < 6.2));
 
         if (visual) {
           if (isWalking) {
-            // 짧고 도톰한 다리에 맞춘 부드럽고 아장아장한 보행 리듬
-            const strideWave = Math.sin(a.walkPhase * 1.55);
-            const strideBob = -Math.abs(strideWave) * 0.65;
-            const bodyTilt = strideWave * 1.0;
+            // 짧고 도톰한 다리가 탄력 있게 걷는 아장아장 보행 리듬
+            const strideWave = Math.sin(a.walkPhase * 1.6);
+            const strideBob = -Math.abs(strideWave) * 1.1;
+            const bodyTilt = strideWave * 1.3;
             visual.setAttribute(
               "transform",
               `translate(0, ${strideBob.toFixed(2)}) rotate(${bodyTilt.toFixed(2)}) scale(${scaleX}, 1)`
+            );
+          } else if (isStretching) {
+            // 앞발을 쭉 뻗고 엉덩이를 치켜올리는 시원한 기지개
+            const p = Math.sin(Math.min(1, Math.max(0, (gimmickT - 4.4) / 2.4)) * Math.PI);
+            const ease = a.state === "play" ? 0.5 + 0.5 * Math.sin(elapsedSec * 2.2 + seed) : p;
+            const tilt = -9.5 * ease;
+            const dipY = 1.2 * ease;
+            visual.setAttribute(
+              "transform",
+              `translate(0, ${dipY.toFixed(2)}) rotate(${tilt.toFixed(2)} 0 -8) scale(${scaleX}, 1)`
+            );
+          } else if (isHopping) {
+            // 제자리에서 가볍게 총총 뛰는 앙증맞은 점프
+            const hopY = -Math.abs(Math.sin(elapsedSec * 9.5 + seed)) * 5.0;
+            visual.setAttribute(
+              "transform",
+              `translate(0, ${hopY.toFixed(2)}) scale(${scaleX}, 1)`
             );
           } else {
             visual.setAttribute(
@@ -9203,32 +9242,92 @@
           }
         }
 
-        if (isWalking) {
-          const swing = Math.sin(a.walkPhase * 1.55) * 11.5;
-          // 아장아장 부드러운 대각선 4족 교차 보행 (FL+BR 동조, FR+BL 교차)
-          legFL?.setAttribute("transform", `rotate(${swing.toFixed(1)} -9.5 -8)`);
-          legBR?.setAttribute("transform", `rotate(${swing.toFixed(1)} 8.5 -8)`);
-          legFR?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} -7.5 -8)`);
-          legBL?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} 6.5 -8)`);
-          if (walkTail) {
-            const tailSway = Math.sin(a.walkPhase * 1.55 - 0.5) * 5.0;
-            walkTail.setAttribute("transform", `rotate(${tailSway.toFixed(1)} 10 -13)`);
+        if (showStandingPose) {
+          if (isWalking) {
+            const swing = Math.sin(a.walkPhase * 1.6) * 12.0;
+            legFL?.setAttribute("transform", `rotate(${swing.toFixed(1)} -9.5 -8)`);
+            legBR?.setAttribute("transform", `rotate(${swing.toFixed(1)} 8.5 -8)`);
+            legFR?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} -7.5 -8)`);
+            legBL?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} 6.5 -8)`);
+            if (walkTail) {
+              const tailSway = Math.sin(a.walkPhase * 1.6 - 0.55) * 6.5;
+              const tailBounce = -Math.abs(Math.sin(a.walkPhase * 1.6)) * 0.9;
+              walkTail.setAttribute("transform", `translate(0, ${tailBounce.toFixed(2)}) rotate(${tailSway.toFixed(1)} 10 -13)`);
+            }
+            walkHead?.setAttribute("transform", "");
+            if (walkEars) {
+              const earBob = Math.sin(a.walkPhase * 1.6) * 2.2;
+              walkEars.setAttribute("transform", `rotate(${earBob.toFixed(1)} -10 -24)`);
+            }
+            walkEarR?.setAttribute("transform", "");
+          } else if (isStretching) {
+            const p = Math.sin(Math.min(1, Math.max(0, (gimmickT - 4.4) / 2.4)) * Math.PI);
+            const ease = a.state === "play" ? 0.5 + 0.5 * Math.sin(elapsedSec * 2.2 + seed) : p;
+            const frontExt = -23 * ease;
+            const backBrace = 8 * ease;
+            legFL?.setAttribute("transform", `rotate(${frontExt.toFixed(1)} -9.5 -8)`);
+            legFR?.setAttribute("transform", `rotate(${frontExt.toFixed(1)} -7.5 -8)`);
+            legBL?.setAttribute("transform", `rotate(${backBrace.toFixed(1)} 6.5 -8)`);
+            legBR?.setAttribute("transform", `rotate(${backBrace.toFixed(1)} 8.5 -8)`);
+            walkTail?.setAttribute("transform", `rotate(${(16 * ease).toFixed(1)} 10 -13)`);
+            walkHead?.setAttribute("transform", `rotate(${(6 * ease).toFixed(1)} -11 -17)`);
+            walkEars?.setAttribute("transform", "");
+            walkEarR?.setAttribute("transform", "");
+          } else {
+            // 서 있는 포즈: 강아지처럼 꼬리 살랑살랑 + 가끔 한쪽 귀 쫑긋 + 고개 갸웃
+            const hopLeg = isHopping ? Math.sin(elapsedSec * 9.5 + seed) * 7 : 0;
+            legFL?.setAttribute("transform", hopLeg ? `rotate(${hopLeg.toFixed(1)} -9.5 -8)` : "");
+            legFR?.setAttribute("transform", hopLeg ? `rotate(${(-hopLeg).toFixed(1)} -7.5 -8)` : "");
+            legBL?.setAttribute("transform", hopLeg ? `rotate(${(-hopLeg).toFixed(1)} 6.5 -8)` : "");
+            legBR?.setAttribute("transform", hopLeg ? `rotate(${hopLeg.toFixed(1)} 8.5 -8)` : "");
+            if (walkTail) {
+              const wagSpeed = isHopping || a.state === "react" ? 15 : 8.5;
+              const wagAmp = isHopping || a.state === "react" ? 14.5 : 10.5;
+              const wagDeg = Math.sin(elapsedSec * wagSpeed + seed) * wagAmp;
+              walkTail.setAttribute("transform", `rotate(${wagDeg.toFixed(1)} 10 -13)`);
+            }
+            // 고개 갸웃 (주기적으로 부드럽게 갸웃거림)
+            const tiltPhase = (elapsedSec + seed * 2.1) % 6.0;
+            const headTilt = tiltPhase > 2.2 && tiltPhase < 3.6
+              ? Math.sin(((tiltPhase - 2.2) / 1.4) * Math.PI) * 6.5
+              : 0;
+            walkHead?.setAttribute("transform", headTilt ? `rotate(${headTilt.toFixed(1)} -11 -17)` : "");
+            walkEars?.setAttribute("transform", "");
+            // 한쪽 귀만 쫑긋 반응
+            const perkPhase = (elapsedSec + seed * 4.3) % 4.5;
+            const singleEarPerk = perkPhase < 0.75
+              ? -Math.sin((perkPhase / 0.75) * Math.PI) * 8.5
+              : 0;
+            walkEarR?.setAttribute("transform", singleEarPerk ? `rotate(${singleEarPerk.toFixed(1)} -6 -21)` : "");
           }
-          if (walkEars) {
-            const earBob = Math.sin(a.walkPhase * 1.55) * 1.8;
-            walkEars.setAttribute("transform", `rotate(${earBob.toFixed(1)} -10 -24)`);
+        } else if (isSleeping) {
+          // 웅크려 잠든 포즈: 호흡에 맞춰 풍성한 꼬리가 미세하게 들썩임(부풀어 오름)
+          if (sleepTail) {
+            const puff = Math.sin(elapsedSec * 1.9 + seed);
+            const sy = 1 + puff * 0.042;
+            const sx = 1 + puff * 0.022;
+            const dy = -puff * 0.45;
+            sleepTail.setAttribute("transform", `translate(0, ${dy.toFixed(2)}) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
           }
-        } else if (!isSleeping) {
+        } else {
+          // 웅크린 기본 휴식 포즈: 꼬리 미세 들썩임 + 가끔 한쪽 귀 쫑긋
           if (tail) {
-            const wag = Math.sin(elapsedSec * (a.state === "react" ? 9 : 2.6) + seed) * (a.state === "react" ? 2.0 : 1.0);
-            tail.setAttribute("transform", `rotate(${wag.toFixed(1)} 0 -6)`);
+            const puff = Math.sin(elapsedSec * 2.2 + seed);
+            const sy = 1 + puff * 0.038;
+            const sx = 1 + puff * 0.02;
+            const dy = -puff * 0.4;
+            tail.setAttribute("transform", `translate(0, ${dy.toFixed(2)}) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
           }
           if (ears) {
-            const perk =
-              a.state === "react"
-                ? Math.sin(elapsedSec * 12) * 3.8
-                : Math.sin(elapsedSec * 2.0 + seed) * 1.5;
-            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} -6 -24)`);
+            const gentle = Math.sin(elapsedSec * 1.8 + seed) * 1.2;
+            ears.setAttribute("transform", `rotate(${gentle.toFixed(1)} -6 -24)`);
+          }
+          if (earR) {
+            const perkPhase = (elapsedSec + seed * 3.1) % 5.0;
+            const singleEarPerk = perkPhase < 0.7
+              ? -Math.sin((perkPhase / 0.7) * Math.PI) * 7.5
+              : 0;
+            earR.setAttribute("transform", singleEarPerk ? `rotate(${singleEarPerk.toFixed(1)} -1 -22)` : "");
           }
           const happyOrBlink = a.state === "react" || isBlink;
           if (eyeOpen) eyeOpen.style.display = happyOrBlink ? "none" : "block";
@@ -10644,7 +10743,7 @@
     white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
     goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
     lovebird_pair:     { cx: 50, cy: 56, scale: 1.03 },
-    fennec_fox:        { cx: 55, cy: 67, scale: 1.42 },
+    fennec_fox:        { cx: 54, cy: 65, scale: 1.32 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
     wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },
