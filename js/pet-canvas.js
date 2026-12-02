@@ -3232,64 +3232,75 @@
       // 2) destination-out: 중심(0%) 불투명(alpha 1) → 외곽(100%) 투명(alpha 0)으로 조명 주변만 부드럽게 어둠 제거
       ctx.globalCompositeOperation = "destination-out";
 
-      // 2-A) 창문 영역: 사각형 칼절단 없이 창틀 바깥으로 부드럽게 페더링되는 타원형 그라데이션
+      // 2-A) 창문 영역: 벽면으로 번지는 큰 원형 빛 제거 — 창문 안쪽만 아주 은은한 밤창문 느낌으로 약하게 페더링
       if (Boolean(this.currentWindowViewId)) {
         const wx = toSx(190);
         const wy = toSy(92);
-        const wrx = toSr(96);
-        const wry = toSr(92);
+        const wr = toSr(70);
         ctx.save();
         ctx.translate(wx, wy);
-        ctx.scale(1, wry / Math.max(1, wrx));
-        const wg = ctx.createRadialGradient(0, 0, 0, 0, 0, wrx);
-        wg.addColorStop(0, "rgba(0,0,0,0.82)");
-        wg.addColorStop(0.35, "rgba(0,0,0,0.62)");
-        wg.addColorStop(0.62, "rgba(0,0,0,0.28)");
-        wg.addColorStop(0.84, "rgba(0,0,0,0.07)");
+        const wg = ctx.createRadialGradient(0, 0, 0, 0, 0, wr);
+        wg.addColorStop(0, "rgba(0,0,0,0.26)");
+        wg.addColorStop(0.50, "rgba(0,0,0,0.16)");
+        wg.addColorStop(0.82, "rgba(0,0,0,0.04)");
         wg.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = wg;
         ctx.beginPath();
-        ctx.arc(0, 0, wrx, 0, Math.PI * 2);
+        ctx.arc(0, 0, wr, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      // 2-B) 중앙 천장등: 갓 하단(y = -27) 위쪽 빛 샘 차단 + 아래 거실로 부드럽게 퍼지는 원뿔형 빛번짐
-      const drawCeilingCone = (fillGrad) => {
-        const rimY = toSy(-27);
-        const bulbX = toSx(190);
-        const bottomY = toSy(370);
-        const topHalfW = toSr(14);
-        const botHalfW = toSr(162);
+      // 2-B) 중앙 천장등: clip() 직선 잘림 없이 전구 아래쪽 중심으로 사방 자연 감쇠하는 부드러운 원뿔/타원형 빛번짐
+      const drawSoftCeilingGlow = (stopsUpper, stopsLower) => {
+        const cx = toSx(190);
+        // 상부 전구~중단 집중 광원 (갓 바로 아래 y=-32 부근에서 alpha 0으로 자연 감쇠)
+        const uCy = toSy(30);
+        const uRx = toSr(92);
+        const uRy = toSr(64);
         ctx.save();
+        ctx.translate(cx, uCy);
+        ctx.scale(1, uRy / Math.max(1, uRx));
+        const ug = ctx.createRadialGradient(0, -uRx * 0.42, 0, 0, 0, uRx);
+        stopsUpper.forEach(([pos, col]) => ug.addColorStop(pos, col));
+        ctx.fillStyle = ug;
         ctx.beginPath();
-        ctx.rect(0, rimY, w, h - rimY);
-        ctx.clip();
-        if ("filter" in ctx) {
-          ctx.filter = `blur(${Math.max(5, Math.round(toSr(10)))}px)`;
-        }
+        ctx.arc(0, 0, uRx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 하부 거실로 넓게 퍼져 내려가는 원뿔형 확산 광원 (직선 경계 0건)
+        const lCy = toSy(142);
+        const lRx = toSr(168);
+        const lRy = toSr(164);
+        ctx.save();
+        ctx.translate(cx, lCy);
+        ctx.scale(1, lRy / Math.max(1, lRx));
+        const lg = ctx.createRadialGradient(0, -lRx * 0.48, 0, 0, 0, lRx);
+        stopsLower.forEach(([pos, col]) => lg.addColorStop(pos, col));
+        ctx.fillStyle = lg;
         ctx.beginPath();
-        ctx.moveTo(bulbX - topHalfW, rimY);
-        ctx.lineTo(bulbX + topHalfW, rimY);
-        ctx.lineTo(bulbX + botHalfW, bottomY);
-        ctx.lineTo(bulbX - botHalfW, bottomY);
-        ctx.closePath();
-        ctx.fillStyle = fillGrad;
+        ctx.arc(0, 0, lRx, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       };
 
       if (this.ceilingLightOn) {
-        const bulbX = toSx(190);
-        const bulbY = toSy(-24);
-        const coneR = toSr(320);
-        const cg = ctx.createRadialGradient(bulbX, bulbY, toSr(6), bulbX, bulbY + toSr(54), coneR);
-        cg.addColorStop(0, "rgba(0,0,0,0.94)");
-        cg.addColorStop(0.26, "rgba(0,0,0,0.76)");
-        cg.addColorStop(0.55, "rgba(0,0,0,0.34)");
-        cg.addColorStop(0.80, "rgba(0,0,0,0.08)");
-        cg.addColorStop(1, "rgba(0,0,0,0)");
-        drawCeilingCone(cg);
+        drawSoftCeilingGlow(
+          [
+            [0, "rgba(0,0,0,0.88)"],
+            [0.32, "rgba(0,0,0,0.62)"],
+            [0.65, "rgba(0,0,0,0.22)"],
+            [1, "rgba(0,0,0,0)"]
+          ],
+          [
+            [0, "rgba(0,0,0,0.82)"],
+            [0.28, "rgba(0,0,0,0.62)"],
+            [0.58, "rgba(0,0,0,0.28)"],
+            [0.82, "rgba(0,0,0,0.07)"],
+            [1, "rgba(0,0,0,0)"]
+          ]
+        );
       }
 
       // 2-C) 상점 조명: 5단계 다중 컬러 스톱으로 경계 없이 은은하게 스며드는 빛 번짐
@@ -3315,15 +3326,20 @@
       ctx.globalCompositeOperation = "source-over";
 
       if (this.ceilingLightOn) {
-        const bulbX = toSx(190);
-        const bulbY = toSy(-24);
-        const coneR = toSr(310);
-        const warmCg = ctx.createRadialGradient(bulbX, bulbY, toSr(6), bulbX, bulbY + toSr(52), coneR);
-        warmCg.addColorStop(0, "rgba(255, 220, 150, 0.11)");
-        warmCg.addColorStop(0.30, "rgba(255, 210, 136, 0.07)");
-        warmCg.addColorStop(0.65, "rgba(248, 192, 114, 0.025)");
-        warmCg.addColorStop(1, "rgba(248, 192, 114, 0)");
-        drawCeilingCone(warmCg);
+        drawSoftCeilingGlow(
+          [
+            [0, "rgba(255, 222, 152, 0.09)"],
+            [0.42, "rgba(255, 212, 138, 0.05)"],
+            [0.78, "rgba(248, 192, 114, 0.015)"],
+            [1, "rgba(248, 192, 114, 0)"]
+          ],
+          [
+            [0, "rgba(255, 220, 150, 0.085)"],
+            [0.35, "rgba(255, 210, 136, 0.055)"],
+            [0.68, "rgba(248, 192, 114, 0.02)"],
+            [1, "rgba(248, 192, 114, 0)"]
+          ]
+        );
       }
 
       litLamps.forEach((l) => {
