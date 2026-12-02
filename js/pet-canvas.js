@@ -1483,83 +1483,87 @@
         <stop offset="100%" stop-color="#C8681C" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 어둠 마스크: 중앙 천장등 단일 통합 원뿔·물방울 빛 (중심부 어둠 0 완전 개방 + 자연 감쇠) -->
-      <linearGradient id="${prefix}ceilingMaskConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.34"/>
-        <stop offset="6%" stop-color="#000000" stop-opacity="1"/>
-        <stop offset="24%" stop-color="#000000" stop-opacity="0.78"/>
-        <stop offset="50%" stop-color="#000000" stop-opacity="0.36"/>
-        <stop offset="76%" stop-color="#000000" stop-opacity="0.10"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </linearGradient>
-
-      <!-- 중앙 천장등 단일 통합 맑은 전구색(소프트 골드·앰버) 글로우 (screen 블렌딩 전용) -->
-      <linearGradient id="${prefix}ceilingWarmConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-        <stop offset="0%" stop-color="#FFD482" stop-opacity="0.09"/>
-        <stop offset="6%" stop-color="#FFCA6E" stop-opacity="0.20"/>
-        <stop offset="24%" stop-color="#FFB854" stop-opacity="0.12"/>
-        <stop offset="50%" stop-color="#F5A13E" stop-opacity="0.048"/>
-        <stop offset="76%" stop-color="#E69032" stop-opacity="0.012"/>
-        <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
-      </linearGradient>
-
-      <!-- 상점 조명 본체 타이트 마스킹 (어둠 막을 본체 위에서 완전히 걷어내어 선화·실루엣 칼같이 선명하게 유지) -->
-      <radialGradient id="${prefix}shopLampBodyMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.98"/>
-        <stop offset="62%" stop-color="#000000" stop-opacity="0.96"/>
-        <stop offset="84%" stop-color="#000000" stop-opacity="0.42"/>
+      <!-- 어둠 마스크: 중앙 천장등 순수 다단계 radialGradient (타원 경계 내 완전 감쇠 · feGaussianBlur 미사용) -->
+      <radialGradient id="${prefix}ceilingMaskConeGrad" cx="50%" cy="46%" fx="50%" fy="24%" r="48%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+        <stop offset="26%" stop-color="#000000" stop-opacity="0.88"/>
+        <stop offset="52%" stop-color="#000000" stop-opacity="0.46"/>
+        <stop offset="76%" stop-color="#000000" stop-opacity="0.12"/>
+        <stop offset="92%" stop-color="#000000" stop-opacity="0.02"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- 상점 조명 어둠 마스크: 중심부 어둠 불투명도 0 완전 개방으로 동물·소품 본래 색감 선명하게 복원 -->
+      <!-- 중앙 천장등 뒤쪽 메인 웜톤 빛 볼륨 (배경 벽면 위, 동물·소품 뒤 — 순수 radialGradient) -->
+      <radialGradient id="${prefix}ceilingWarmBackGrad" cx="50%" cy="46%" fx="50%" fy="24%" r="48%">
+        <stop offset="0%" stop-color="#FFD482" stop-opacity="0.44"/>
+        <stop offset="28%" stop-color="#FFC062" stop-opacity="0.26"/>
+        <stop offset="56%" stop-color="#F5A644" stop-opacity="0.10"/>
+        <stop offset="80%" stop-color="#E69032" stop-opacity="0.025"/>
+        <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- 중앙 천장등 앞쪽 얇은 웜톤 물듦 틴트 (동물·소품 위, filter/blend/mask 미사용) -->
+      <radialGradient id="${prefix}ceilingWarmFrontGrad" cx="50%" cy="46%" fx="50%" fy="24%" r="48%">
+        <stop offset="0%" stop-color="#FFD98C" stop-opacity="1"/>
+        <stop offset="34%" stop-color="#FFC46B" stop-opacity="0.58"/>
+        <stop offset="68%" stop-color="#F5A848" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- 상점 조명 어둠 마스크: 중심부 어둠 불투명도 0 완전 개방 + 다단계 부드러운 감쇠 (feGaussianBlur 미사용) -->
       <radialGradient id="${prefix}shopLampMaskGrad" cx="50%" cy="50%" r="48%">
         <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
-        <stop offset="24%" stop-color="#000000" stop-opacity="0.94"/>
-        <stop offset="52%" stop-color="#000000" stop-opacity="0.54"/>
-        <stop offset="80%" stop-color="#000000" stop-opacity="0.14"/>
+        <stop offset="24%" stop-color="#000000" stop-opacity="0.90"/>
+        <stop offset="50%" stop-color="#000000" stop-opacity="0.46"/>
+        <stop offset="76%" stop-color="#000000" stop-opacity="0.11"/>
+        <stop offset="92%" stop-color="#000000" stop-opacity="0.02"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="${prefix}shopLampDownMaskGrad" cx="50%" cy="44%" r="48%">
         <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
-        <stop offset="24%" stop-color="#000000" stop-opacity="0.94"/>
-        <stop offset="52%" stop-color="#000000" stop-opacity="0.56"/>
-        <stop offset="80%" stop-color="#000000" stop-opacity="0.15"/>
+        <stop offset="24%" stop-color="#000000" stop-opacity="0.90"/>
+        <stop offset="50%" stop-color="#000000" stop-opacity="0.48"/>
+        <stop offset="76%" stop-color="#000000" stop-opacity="0.12"/>
+        <stop offset="92%" stop-color="#000000" stop-opacity="0.02"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
-      <!-- 어둠 속 동물 캐릭터 최소 시인성 보정용 초미세 로컬 마스크 (배경은 어둡게, 동물만 은은하게) -->
-      <radialGradient id="${prefix}petVisibilityMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
-        <stop offset="54%" stop-color="#000000" stop-opacity="0.11"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-      <!-- 상점 조명 확산 잔광: 탁한 회갈색 기운 없는 맑고 따뜻한 전구색(소프트 골드·앰버, screen 블렌딩) -->
-      <radialGradient id="${prefix}shopLampWarmOverlayGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#FFD27D" stop-opacity="0.20"/>
-        <stop offset="26%" stop-color="#FFC05E" stop-opacity="0.16"/>
-        <stop offset="54%" stop-color="#F5A442" stop-opacity="0.085"/>
-        <stop offset="80%" stop-color="#E69032" stop-opacity="0.025"/>
+
+      <!-- 상점 조명 뒤쪽 메인 웜톤 빛 볼륨 (탁한 기운 없는 맑은 전구색, 순수 radialGradient) -->
+      <radialGradient id="${prefix}shopLampWarmBackGrad" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#FFD480" stop-opacity="0.46"/>
+        <stop offset="30%" stop-color="#FFC05E" stop-opacity="0.28"/>
+        <stop offset="58%" stop-color="#F5A442" stop-opacity="0.11"/>
+        <stop offset="82%" stop-color="#E69032" stop-opacity="0.025"/>
         <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
       </radialGradient>
-      <radialGradient id="${prefix}shopLampDownWarmGrad" cx="50%" cy="44%" r="48%">
-        <stop offset="0%" stop-color="#FFD27D" stop-opacity="0.22"/>
-        <stop offset="26%" stop-color="#FFC05E" stop-opacity="0.17"/>
-        <stop offset="54%" stop-color="#F5A442" stop-opacity="0.09"/>
-        <stop offset="80%" stop-color="#E69032" stop-opacity="0.028"/>
+      <radialGradient id="${prefix}shopLampDownWarmBackGrad" cx="50%" cy="44%" r="48%">
+        <stop offset="0%" stop-color="#FFD480" stop-opacity="0.48"/>
+        <stop offset="30%" stop-color="#FFC05E" stop-opacity="0.30"/>
+        <stop offset="58%" stop-color="#F5A442" stop-opacity="0.12"/>
+        <stop offset="82%" stop-color="#E69032" stop-opacity="0.028"/>
         <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
       </radialGradient>
 
-      <radialGradient id="${prefix}windowMaskGrad" cx="50%" cy="50%" r="48%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.26"/>
-        <stop offset="38%" stop-color="#000000" stop-opacity="0.12"/>
-        <stop offset="72%" stop-color="#000000" stop-opacity="0.03"/>
+      <!-- 상점 조명 앞쪽 얇은 웜톤 물듦 틴트 (그룹 opacity 0.14로 제어, filter/blend/mask 미사용) -->
+      <radialGradient id="${prefix}shopLampWarmFrontGrad" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#FFD98C" stop-opacity="1"/>
+        <stop offset="34%" stop-color="#FFC46B" stop-opacity="0.58"/>
+        <stop offset="68%" stop-color="#F5A848" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${prefix}shopLampDownWarmFrontGrad" cx="50%" cy="44%" r="48%">
+        <stop offset="0%" stop-color="#FFD98C" stop-opacity="1"/>
+        <stop offset="34%" stop-color="#FFC46B" stop-opacity="0.60"/>
+        <stop offset="68%" stop-color="#F5A848" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#E69032" stop-opacity="0"/>
+      </radialGradient>
+
+      <radialGradient id="${prefix}windowMaskGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.28"/>
+        <stop offset="40%" stop-color="#000000" stop-opacity="0.13"/>
+        <stop offset="74%" stop-color="#000000" stop-opacity="0.035"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
-      <filter id="${prefix}ceilingConeBlur" x="-50%" y="-25%" width="200%" height="165%">
-        <feGaussianBlur stdDeviation="24" />
-      </filter>
-      <filter id="${prefix}ambientGlowFeather" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="9" />
-      </filter>
       <!-- 천장등 전선 위쪽 자연스러운 페이드아웃 그라데이션 (상단 UI 영역 침범 방지) -->
       <linearGradient id="${prefix}ceilingWireFadeGrad" gradientUnits="userSpaceOnUse" x1="190" y1="-72" x2="190" y2="-25">
         <stop offset="0%" stop-color="#1F1E1D" stop-opacity="0"/>
@@ -2906,54 +2910,31 @@
             <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" />
           </clipPath>
           <g id="tent-doorway-clip-defs"></g>
-          <!-- 실내 동물·소품 및 점등 조명 본체의 정확한 픽셀 알파만 추출하는 필터 -->
-          <filter id="indoorAlphaToWhite">
-            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
-          </filter>
-          <filter id="indoorAlphaToBlack">
-            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
-          </filter>
-          <!-- 어둠 모드 시 천장등·상점 조명·창문 빛이 어둠 막을 자연스럽게 뚫고 나오는 동적 마스크 -->
-          <!-- 점등(ON) 조명 본체 실루엣만 어둠 막을 100% 걷어내어 천장등 수준의 선명도를 확보하되, 앞쪽 소품·동물 가림 순서는 100% 보존 -->
-          <mask id="room-darkness-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2400" height="2600">
-            <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
-            <g id="darkness-mask-back-lit-lamps" filter="url(#indoorAlphaToBlack)"></g>
-            <use href="#front-occluders-layer" filter="url(#indoorAlphaToWhite)" />
-            <g id="darkness-mask-desk-lit-lamps" filter="url(#indoorAlphaToBlack)"></g>
-            <use href="#living-pets-occluder-group" filter="url(#indoorAlphaToWhite)" />
+          <!-- 단일 경량 어둠 마스크 (viewBox 맞춤 최소 영역 · <use href>/feColorMatrix/feGaussianBlur 완전 제거) -->
+          <mask id="room-darkness-mask" maskUnits="userSpaceOnUse" x="-40" y="-80" width="460" height="650">
+            <rect x="-40" y="-80" width="460" height="650" fill="#FFFFFF" />
             <g id="darkness-mask-window" style="display:none;">
               <ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#windowMaskGrad)" />
               <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />
             </g>
             <g id="darkness-mask-ceiling">
-              <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
+              <ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#ceilingMaskConeGrad)" />
             </g>
             <g id="darkness-mask-lamps"></g>
           </mask>
-          <!-- 창문 구멍이 없는 순수 실내 조명 마스크 (창문 앞을 지나는 동물·소품 픽셀에만 적용하여 경계 밝기 튐 0% 보장) -->
-          <mask id="room-indoor-lighting-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2400" height="2600">
-            <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
-            <g id="indoor-mask-back-lit-lamps" filter="url(#indoorAlphaToBlack)"></g>
-            <use href="#front-occluders-layer" filter="url(#indoorAlphaToWhite)" />
-            <g id="indoor-mask-desk-lit-lamps" filter="url(#indoorAlphaToBlack)"></g>
-            <use href="#living-pets-occluder-group" filter="url(#indoorAlphaToWhite)" />
-            <g id="indoor-mask-window-spill" style="display:none;">
-              <ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#windowMaskGrad)" />
-            </g>
-            <g id="indoor-mask-ceiling">
-              <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingMaskConeGrad)" filter="url(#ceilingConeBlur)" />
-            </g>
-            <g id="indoor-mask-lamps"></g>
-          </mask>
-          <mask id="indoor-objects-alpha-mask" maskUnits="userSpaceOnUse" x="122" y="${WINDOW_TOP_Y}" width="136" height="136">
-            <use href="#indoor-foreground-layer" filter="url(#indoorAlphaToWhite)" />
-          </mask>
-          <!-- 실내 조명 빛 번짐(Glow)에서 창문 안쪽 유리 영역을 완전히 제외하는 마스크 -->
-          <mask id="exclude-window-glow-mask" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2400" height="2600">
-            <rect x="-1000" y="-1000" width="2400" height="2600" fill="#FFFFFF" />
-            <rect id="glow-mask-window-cutout" x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" style="display:none;" />
-          </mask>
         </defs>
+
+        <!-- 거실 벽면 바탕 (어둠 막보다 안쪽 2px 축소해 서브픽셀 경계선 원천 방지) -->
+        <rect id="room-wall-bg" x="-38" y="-78" width="456" height="646" fill="#FEF9F1" style="pointer-events:none;" />
+
+        <!-- [뒤쪽 웜톤 메인 빛 볼륨 레이어: 벽면 바로 위, 창문·소품·동물 뒤 — 검은 크로키 선 선명도 100% 유지] -->
+        <g id="room-warm-glow-back" style="pointer-events:none;">
+          <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
+          <g id="ceiling-warm-cone-back" style="pointer-events:none;">
+            <ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#ceilingWarmBackGrad)" />
+          </g>
+          <g id="dynamic-shop-lamp-glows-back" style="pointer-events:none;"></g>
+        </g>
 
         <ellipse id="scene-sunbeam" cx="190" cy="245" rx="150" ry="110" fill="url(#sunbeamGrad)" opacity="0" style="pointer-events:none;" />
 
@@ -3020,35 +3001,17 @@
           </g>
         </g>
 
-        <!-- ================= [레이어 4: 소등(어둠 모드) 딥 블랙 오버레이 막 + 따뜻한 앰버 조명 발광 합성] ================= -->
-        <g id="room-darkness-overlay" style="pointer-events:none;">
-          <!-- 4-A) 벽·바닥·창밖 제외 영역 어둠 막 -->
-          <rect id="room-darkness-veil" x="-1000" y="-1000" width="2400" height="2600" fill="rgba(10, 9, 8, 0.90)" mask="url(#room-darkness-mask)" />
-          <!-- 4-B) 창문 영역 내부의 실내 동물·소품 픽셀에만 창문 구멍 없는 동일 어둠·조명 막 합성 -->
-          <g id="window-indoor-objects-veil-wrap" mask="url(#indoor-objects-alpha-mask)" style="display:none;">
-            <rect id="window-indoor-objects-veil" x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="rgba(10, 9, 8, 0.90)" mask="url(#room-indoor-lighting-mask)" />
+        <!-- ================= [레이어 4-A: 앞쪽 얇은 웜톤 물듦 틴트 (동물·소품 위, 어둠 막 바로 아래 · filter/blend/mask 미사용)] ================= -->
+        <g id="room-warm-glow-front" style="pointer-events:none;">
+          <g id="ceiling-warm-cone-front" style="pointer-events:none;">
+            <ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#ceilingWarmFrontGrad)" />
           </g>
+          <g id="dynamic-shop-lamp-glows-front" style="pointer-events:none;"></g>
         </g>
-        <g id="room-warm-glow-overlay" style="pointer-events:none;">
-          <g mask="url(#exclude-window-glow-mask)">
-            <g id="window-dark-glow-layer" style="pointer-events:none;"></g>
-            <g id="ceiling-warm-cone-group" style="pointer-events:none; mix-blend-mode:screen;">
-              <!-- 단일 통합 원뿔·물방울형 맑은 전구색 빛줄기 (어둠 마스크와 1:1 동일 실루엣) -->
-              <g class="lamp-ambient-breathe">
-                <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
-              </g>
-            </g>
-            <g id="dynamic-shop-lamp-glows" style="pointer-events:none; mix-blend-mode:screen;"></g>
-          </g>
-          <!-- 창문 영역 내부의 실내 동물·소품 픽셀에만 실내 조명 온기 합성 -->
-          <g id="window-indoor-objects-glow-wrap" mask="url(#indoor-objects-alpha-mask)" clip-path="url(#main_windowGlassClip)" style="display:none;">
-            <g id="indoor-ceiling-warm-cone-group" style="mix-blend-mode:screen;">
-              <g class="lamp-ambient-breathe">
-                <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#ceilingWarmConeGrad)" filter="url(#ceilingConeBlur)" />
-              </g>
-            </g>
-            <g id="indoor-dynamic-shop-lamp-glows" style="mix-blend-mode:screen;"></g>
-          </g>
+
+        <!-- ================= [레이어 4-B: 소등(어둠 모드) 단일 경량 어둠 오버레이 막] ================= -->
+        <g id="room-darkness-overlay" style="pointer-events:none;">
+          <rect id="room-darkness-veil" x="-40" y="-80" width="460" height="650" fill="rgba(10, 9, 8, 0.90)" mask="url(#room-darkness-mask)" />
         </g>
 
         <!-- ================= [레이어 5: 중앙 기본 천장등 + 벽 스위치 + 동물 터치 하트/음표 이펙트] ================= -->
@@ -3360,45 +3323,27 @@
       if (!this.svg) return;
 
       const ceilingMask = this.svg.querySelector("#darkness-mask-ceiling");
-      const indoorCeilingMask = this.svg.querySelector("#indoor-mask-ceiling");
-      const ceilingCone = this.svg.querySelector("#ceiling-warm-cone-group");
-      const indoorCeilingCone = this.svg.querySelector("#indoor-ceiling-warm-cone-group");
+      const ceilingBack = this.svg.querySelector("#ceiling-warm-cone-back");
+      const ceilingFront = this.svg.querySelector("#ceiling-warm-cone-front");
       const windowMask = this.svg.querySelector("#darkness-mask-window");
-      const indoorWindowSpill = this.svg.querySelector("#indoor-mask-window-spill");
-      const windowIndoorVeilWrap = this.svg.querySelector("#window-indoor-objects-veil-wrap");
-      const windowIndoorGlowWrap = this.svg.querySelector("#window-indoor-objects-glow-wrap");
-      const glowWindowCutout = this.svg.querySelector("#glow-mask-window-cutout");
       const windowRimHighlight = this.svg.querySelector("#window-indoor-rim-highlight");
       const showCeiling = !this.roomLightsOn && this.ceilingLightOn;
       const hasWindowView = Boolean(this.currentWindowViewId);
+
       if (ceilingMask) {
-        ceilingMask.style.display = "inline";
+        ceilingMask.style.display = showCeiling ? "inline" : "none";
         ceilingMask.style.opacity = showCeiling ? "1" : "0";
       }
-      if (indoorCeilingMask) {
-        indoorCeilingMask.style.display = "inline";
-        indoorCeilingMask.style.opacity = showCeiling ? "1" : "0";
+      if (ceilingBack) {
+        ceilingBack.style.display = showCeiling ? "inline" : "none";
+        ceilingBack.style.opacity = showCeiling ? "1" : "0";
       }
-      if (ceilingCone) {
-        ceilingCone.style.opacity = showCeiling ? "1" : "0";
-      }
-      if (indoorCeilingCone) {
-        indoorCeilingCone.style.opacity = showCeiling ? "1" : "0";
+      if (ceilingFront) {
+        ceilingFront.style.display = showCeiling ? "inline" : "none";
+        ceilingFront.style.opacity = showCeiling ? "1" : "0";
       }
       if (windowMask) {
         windowMask.style.display = hasWindowView ? "inline" : "none";
-      }
-      if (indoorWindowSpill) {
-        indoorWindowSpill.style.display = hasWindowView ? "inline" : "none";
-      }
-      if (windowIndoorVeilWrap) {
-        windowIndoorVeilWrap.style.display = hasWindowView ? "inline" : "none";
-      }
-      if (windowIndoorGlowWrap) {
-        windowIndoorGlowWrap.style.display = hasWindowView ? "inline" : "none";
-      }
-      if (glowWindowCutout) {
-        glowWindowCutout.style.display = hasWindowView ? "inline" : "none";
       }
       if (windowRimHighlight) {
         const showRim = !this.roomLightsOn && hasWindowView;
@@ -3407,20 +3352,13 @@
       }
 
       const maskLampsGroup = this.svg.querySelector("#darkness-mask-lamps");
-      const indoorMaskLampsGroup = this.svg.querySelector("#indoor-mask-lamps");
-      const backLitMaskGroup = this.svg.querySelector("#darkness-mask-back-lit-lamps");
-      const indoorBackLitMaskGroup = this.svg.querySelector("#indoor-mask-back-lit-lamps");
-      const deskLitMaskGroup = this.svg.querySelector("#darkness-mask-desk-lit-lamps");
-      const indoorDeskLitMaskGroup = this.svg.querySelector("#indoor-mask-desk-lit-lamps");
-      const warmLampsGroup = this.svg.querySelector("#dynamic-shop-lamp-glows");
-      const indoorWarmLampsGroup = this.svg.querySelector("#indoor-dynamic-shop-lamp-glows");
-      if (!maskLampsGroup || !warmLampsGroup) return;
+      const warmBackGroup = this.svg.querySelector("#dynamic-shop-lamp-glows-back");
+      const warmFrontGroup = this.svg.querySelector("#dynamic-shop-lamp-glows-front");
+      if (!maskLampsGroup || !warmBackGroup || !warmFrontGroup) return;
 
-      // 상점 조명 5종 레이어(방석 등 일반 소품 뒤 vs 원목 소품 데스크 상판 위) 최신 동기화
+      // 상점 조명 레이어(방석 등 일반 소품 뒤 vs 원목 소품 데스크 상판 위) 최신 동기화
       this.syncLampDeskLayerOrder();
 
-      const backLitUseParts = [];
-      const deskLitUseParts = [];
       const activeLamps = [];
       const lampNodes = this.svg.querySelectorAll('[data-is-lamp="true"]');
 
@@ -3450,24 +3388,10 @@
 
         const ambY = baseY + spec.ambientDy;
         const maskGrad = spec.directionalDown ? "shopLampDownMaskGrad" : "shopLampMaskGrad";
-        const warmGrad = spec.directionalDown ? "shopLampDownWarmGrad" : "shopLampWarmOverlayGrad";
-        const breatheDelay = ((lampIndex % 5) * -1.1).toFixed(1);
+        const warmBackGrad = spec.directionalDown ? "shopLampDownWarmBackGrad" : "shopLampWarmBackGrad";
+        const warmFrontGrad = spec.directionalDown ? "shopLampDownWarmFrontGrad" : "shopLampWarmFrontGrad";
         const lampKey = node.id || `${itemId}:${instId || lampIndex}`;
         lampIndex += 1;
-
-        // 0) 점등(ON)된 상점 조명 본체 정확한 실루엣만 어둠 막에서 제외 (플로어 스탠드는 위쪽 전등갓만 제외해 하단 받침대 자체 발광 방지)
-        if (isLit && node.id && SHOP_LAMP_BACK_IDS.has(itemId)) {
-          const onDeskLayer = Boolean(node.closest("#desk-snapped-lamps-layer"));
-          const litSilhouette =
-            itemId === "stand_lamp"
-              ? `<path d="M-14 -48 L14 -48 L20 -24 L-20 -24 Z" transform="translate(${cx.toFixed(1)}, ${baseY.toFixed(1)})" fill="#000000" />`
-              : `<use href="#${node.id}" />`;
-          if (onDeskLayer) {
-            deskLitUseParts.push(litSilhouette);
-          } else {
-            backLitUseParts.push(litSilhouette);
-          }
-        }
 
         activeLamps.push({
           key: lampKey,
@@ -3479,21 +3403,14 @@
           glowRx: spec.glowRx,
           glowRy: spec.glowRy,
           maskGrad,
-          warmGrad,
-          breatheDelay
+          warmBackGrad,
+          warmFrontGrad
         });
       });
 
-      const backLitHtml = backLitUseParts.join("");
-      const deskLitHtml = deskLitUseParts.join("");
-      if (backLitMaskGroup) backLitMaskGroup.innerHTML = backLitHtml;
-      if (indoorBackLitMaskGroup) indoorBackLitMaskGroup.innerHTML = backLitHtml;
-      if (deskLitMaskGroup) deskLitMaskGroup.innerHTML = deskLitHtml;
-      if (indoorDeskLitMaskGroup) indoorDeskLitMaskGroup.innerHTML = deskLitHtml;
-
-      // 조명별 래디얼 마스크·웜 글로우를 DOM 재사용(in-place 좌표 갱신)하여 드래그 실시간 추적 및 부드러운 ON/OFF 페이드 구현
+      // 조명별 래디얼 마스크·뒤/앞 웜 글로우를 DOM 재사용(in-place 속성 갱신, .innerHTML 교체 0건)
       const SVG_NS = "http://www.w3.org/2000/svg";
-      const syncEllipsesInGroup = (groupEl, isGlow) => {
+      const syncEllipsesInGroup = (groupEl, mode) => {
         if (!groupEl) return;
         const activeKeySet = new Set(activeLamps.map((l) => l.key));
         Array.from(groupEl.children).forEach((child) => {
@@ -3506,34 +3423,24 @@
           if (!el) {
             el = document.createElementNS(SVG_NS, "ellipse");
             el.setAttribute("data-lamp-key", l.key);
-            el.setAttribute("class", isGlow && l.isLit ? "lamp-ambient-breathe shop-lamp-fade" : "shop-lamp-fade");
-            el.setAttribute("filter", "url(#ambientGlowFeather)");
-            if (isGlow) {
-              el.style.animationDelay = `${l.breatheDelay}s`;
-            }
+            el.setAttribute("class", "shop-lamp-fade");
             groupEl.appendChild(el);
-          } else if (isGlow) {
-            el.setAttribute("class", l.isLit ? "lamp-ambient-breathe shop-lamp-fade" : "shop-lamp-fade");
           }
+          const isMask = mode === "mask";
+          const gradId = isMask ? l.maskGrad : mode === "back" ? l.warmBackGrad : l.warmFrontGrad;
           el.setAttribute("cx", l.cx.toFixed(1));
           el.setAttribute("cy", l.ambY.toFixed(1));
-          el.setAttribute("rx", String(isGlow ? l.glowRx : l.maskRx));
-          el.setAttribute("ry", String(isGlow ? l.glowRy : l.maskRy));
-          el.setAttribute("fill", `url(#${isGlow ? l.warmGrad : l.maskGrad})`);
-          el.style.opacity = l.isLit ? (isGlow ? "0.92" : "1") : "0";
+          el.setAttribute("rx", String(isMask ? l.maskRx : l.glowRx));
+          el.setAttribute("ry", String(isMask ? l.maskRy : l.glowRy));
+          el.setAttribute("fill", `url(#${gradId})`);
+          el.style.display = l.isLit ? "inline" : "none";
+          el.style.opacity = l.isLit ? "1" : "0";
         });
       };
 
-      syncEllipsesInGroup(maskLampsGroup, false);
-      syncEllipsesInGroup(indoorMaskLampsGroup, false);
-      syncEllipsesInGroup(warmLampsGroup, true);
-      syncEllipsesInGroup(indoorWarmLampsGroup, true);
-
-      // 어둠 막 기본 불투명도는 조명 개수와 무관하게 딥 블랙(90%)으로 단단하게 고정
-      const veilEl = this.svg.querySelector("#room-darkness-veil");
-      if (veilEl) {
-        veilEl.setAttribute("fill", "rgba(10, 9, 8, 0.90)");
-      }
+      syncEllipsesInGroup(maskLampsGroup, "mask");
+      syncEllipsesInGroup(warmBackGroup, "back");
+      syncEllipsesInGroup(warmFrontGroup, "front");
     }
 
     bindRoomLightControls() {
@@ -5055,7 +4962,7 @@
       }
     }
 
-    applyLampLitVisual(isLit, itemId = "stand_lamp", instanceId = null) {
+    applyLampLitVisual(isLit, itemId = "stand_lamp", instanceId = null, skipOverlaySync = false) {
       const lit = Boolean(isLit);
       if (itemId === "stand_lamp" && !instanceId) {
         this.lampLit = lit;
@@ -5105,7 +5012,9 @@
         }
       }
 
-      this.syncRoomLightingOverlay();
+      if (!skipOverlaySync) {
+        this.syncRoomLightingOverlay();
+      }
     }
 
     syncAllLightsFromStorage() {
@@ -5115,13 +5024,14 @@
       placedList.forEach((inst) => {
         if (!LAMP_ITEM_IDS.has(inst.itemId)) return;
         seenItemIds.add(inst.itemId);
-        this.applyLampLitVisual(appStorage.getLampLit(inst.itemId, inst.instanceId), inst.itemId, inst.instanceId);
+        this.applyLampLitVisual(appStorage.getLampLit(inst.itemId, inst.instanceId), inst.itemId, inst.instanceId, true);
       });
       LIGHT_ITEM_IDS.forEach((id) => {
         if (!seenItemIds.has(id)) {
-          this.applyLampLitVisual(appStorage.getLampLit(id, null), id, null);
+          this.applyLampLitVisual(appStorage.getLampLit(id, null), id, null, true);
         }
       });
+      this.syncRoomLightingOverlay();
     }
 
     getCurrentItemPosition(itemId) {
@@ -5484,8 +5394,10 @@
                 this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), state.currentX, state.currentY, true);
                 this.syncTentFrontOverlays(performance.now() / 1000);
               }
-              if (SHOP_LAMP_BACK_IDS.has(state.itemId) || FLOOR_YSORT_LAMP_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
+              if (LAMP_ITEM_IDS.has(state.itemId)) {
                 this.syncRoomLightingOverlay();
+              }
+              if (FLOOR_YSORT_LAMP_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
                 this.syncTentAndPetDepthOrder();
               }
             }
@@ -6246,8 +6158,10 @@
               this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), state.currentX, state.currentY, true);
               this.syncTentFrontOverlays(performance.now() / 1000);
             }
-            if (SHOP_LAMP_BACK_IDS.has(state.itemId) || FLOOR_YSORT_LAMP_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
+            if (LAMP_ITEM_IDS.has(state.itemId)) {
               this.syncRoomLightingOverlay();
+            }
+            if (FLOOR_YSORT_LAMP_IDS.has(state.itemId) || state.itemId === "wooden_tea_table") {
               this.syncTentAndPetDepthOrder();
             }
           }
@@ -10435,10 +10349,10 @@
     const ceilingLightOn = options && typeof options.ceilingLightOn === "boolean" ? options.ceilingLightOn : true;
 
     let darkMaskDef = "";
+    let darkBackGlowMarkup = "";
     let darkOverlayMarkup = "";
     if (isDarkMode) {
       const lampMaskParts = [];
-      const lampGlowParts = [];
       const allLamps = [];
       set.forEach((id) => {
         if (!LAMP_ITEM_IDS.has(id)) return;
@@ -10457,40 +10371,39 @@
           allLamps.push({ itemId: inst.itemId, x: inst.x, y: inst.y });
         });
       }
+      const lampGlowBackParts = [];
+      const lampGlowFrontParts = [];
       allLamps.forEach(({ itemId, x, y }) => {
         const spec = LAMP_GLOW_SPECS[itemId];
         if (!spec) return;
         const ambY = y + spec.ambientDy;
-        const bodyY = y + spec.bodyDy;
         const maskGrad = spec.directionalDown ? `${idPrefix}shopLampDownMaskGrad` : `${idPrefix}shopLampMaskGrad`;
-        const warmGrad = spec.directionalDown ? `${idPrefix}shopLampDownWarmGrad` : `${idPrefix}shopLampWarmOverlayGrad`;
+        const warmBackGrad = spec.directionalDown ? `${idPrefix}shopLampDownWarmBackGrad` : `${idPrefix}shopLampWarmBackGrad`;
+        const warmFrontGrad = spec.directionalDown ? `${idPrefix}shopLampDownWarmFrontGrad` : `${idPrefix}shopLampWarmFrontGrad`;
         lampMaskParts.push(
-          `<ellipse cx="${x.toFixed(1)}" cy="${bodyY.toFixed(1)}" rx="${spec.bodyRx}" ry="${spec.bodyRy}" fill="url(#${idPrefix}shopLampBodyMaskGrad)" />`,
-          `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#${maskGrad})" filter="url(#${idPrefix}ambientGlowFeather)" />`
+          `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#${maskGrad})" />`
         );
-        lampGlowParts.push(
-          `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmGrad})" filter="url(#${idPrefix}ambientGlowFeather)" />`
+        lampGlowBackParts.push(
+          `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmBackGrad})" />`
+        );
+        lampGlowFrontParts.push(
+          `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmFrontGrad})" />`
         );
       });
 
       const ceilingMaskMarkup = ceilingLightOn
-        ? `
-          <g>
-            <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#${idPrefix}ceilingMaskConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
-          </g>
-        `
+        ? `<ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#${idPrefix}ceilingMaskConeGrad)" />`
         : "";
-      const ceilingWarmMarkup = ceilingLightOn
-        ? `
-          <g style="mix-blend-mode:screen;">
-            <path d="M174 -10 Q190 -18 206 -10 C228 24, 296 175, 336 355 Q190 400 44 355 C84 175, 152 24, 174 -10 Z" fill="url(#${idPrefix}ceilingWarmConeGrad)" filter="url(#${idPrefix}ceilingConeBlur)" />
-          </g>
-        `
+      const ceilingWarmBackMarkup = ceilingLightOn
+        ? `<ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#${idPrefix}ceilingWarmBackGrad)" />`
+        : "";
+      const ceilingWarmFrontMarkup = ceilingLightOn
+        ? `<ellipse cx="190" cy="146" rx="184" ry="200" fill="url(#${idPrefix}ceilingWarmFrontGrad)" />`
         : "";
 
       darkMaskDef = `
-        <mask id="${idPrefix}staticDarkMask" maskUnits="userSpaceOnUse" x="-260" y="-120" width="900" height="720">
-          <rect x="-260" y="-120" width="900" height="720" fill="#FFFFFF" />
+        <mask id="${idPrefix}staticDarkMask" maskUnits="userSpaceOnUse" x="-40" y="-80" width="460" height="650">
+          <rect x="-40" y="-80" width="460" height="650" fill="#FFFFFF" />
           ${
             activeViewId
               ? `<ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#${idPrefix}windowMaskGrad)" />
@@ -10500,49 +10413,19 @@
           ${ceilingMaskMarkup}
           ${lampMaskParts.join("")}
         </mask>
-        <mask id="${idPrefix}staticIndoorLightingMask" maskUnits="userSpaceOnUse" x="-260" y="-120" width="900" height="720">
-          <rect x="-260" y="-120" width="900" height="720" fill="#FFFFFF" />
-          ${activeViewId ? `<ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#${idPrefix}windowMaskGrad)" />` : ""}
-          ${ceilingMaskMarkup}
-          ${lampMaskParts.join("")}
-        </mask>
-        <filter id="${idPrefix}indoorAlphaToWhite">
-          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
-        </filter>
-        <mask id="${idPrefix}staticIndoorAlphaMask" maskUnits="userSpaceOnUse" x="122" y="${WINDOW_TOP_Y}" width="136" height="136">
-          <use href="#${idPrefix}indoorForeground" filter="url(#${idPrefix}indoorAlphaToWhite)" />
-        </mask>
-        <mask id="${idPrefix}excludeWindowGlowMask" maskUnits="userSpaceOnUse" x="-260" y="-120" width="900" height="720">
-          <rect x="-260" y="-120" width="900" height="720" fill="#FFFFFF" />
-          ${activeViewId ? `<rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="#000000" />` : ""}
-        </mask>
       `;
-      const staticRimMarkup = activeViewId
-        ? `
-          <g opacity="${ceilingLightOn ? "1" : "0.45"}">
-            <rect x="123" y="${WINDOW_TOP_Y + 1}" width="134" height="134" fill="none" stroke="rgba(255, 206, 134, 0.34)" stroke-width="1.5" />
-            <line x1="123.5" y1="${WINDOW_TOP_Y + 1.5}" x2="256.5" y2="${WINDOW_TOP_Y + 1.5}" stroke="rgba(255, 224, 172, 0.42)" stroke-width="1.2" />
-          </g>
-        `
-        : "";
-      const staticWindowIndoorDark = activeViewId
-        ? `
-          <g mask="url(#${idPrefix}staticIndoorAlphaMask)">
-            <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticIndoorLightingMask)" />
-          </g>
-          <g mask="url(#${idPrefix}staticIndoorAlphaMask)" clip-path="url(#${idPrefix}windowGlassClip)">
-            ${ceilingWarmMarkup}
-            <g style="mix-blend-mode:screen;">${lampGlowParts.join("")}</g>
-          </g>
-        `
-        : "";
-      darkOverlayMarkup = `
-        <rect x="-260" y="-120" width="900" height="720" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticDarkMask)" />
-        <g mask="url(#${idPrefix}excludeWindowGlowMask)">
-          ${ceilingWarmMarkup}
-          <g style="mix-blend-mode:screen;">${lampGlowParts.join("")}</g>
+      darkBackGlowMarkup = `
+        <g>
+          ${ceilingWarmBackMarkup}
+          ${lampGlowBackParts.join("")}
         </g>
-        ${staticWindowIndoorDark}
+      `;
+      darkOverlayMarkup = `
+        <g opacity="0.14">
+          ${ceilingWarmFrontMarkup}
+          ${lampGlowFrontParts.join("")}
+        </g>
+        <rect x="-40" y="-80" width="460" height="650" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticDarkMask)" />
       `;
     }
 
@@ -10573,6 +10456,7 @@
         </clipPath>
         ${darkMaskDef}
       </defs>
+      ${darkBackGlowMarkup}
       <g clip-path="url(#${idPrefix}windowGlassClip)"${staticWindowFilter}>
         ${activeViewId ? getWindowViewSVGMarkup(activeViewId, idPrefix, true) : ""}
       </g>

@@ -4464,7 +4464,17 @@ body.room-lights-off .polaroid-photo-frame {
 #screen-main .pill-btn-primary,
 #screen-main .focus-serenity-quote,
 #screen-main .text-btn-giveup {
-  transition: background-color 0.42s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.app-shell,
+#screen-main {
+  transition: background-color 0.18s ease-out;
+}
+
+body.room-lights-off .app-shell,
+body.room-lights-off #screen-main {
+  background-color: #22211F;
 }
 
 /* 브라우저 기본 노란색 포커스 박스 및 탭 하이라이트 완전 제거 */
@@ -4480,35 +4490,37 @@ body.room-lights-off .polaroid-photo-frame {
   user-select: none;
 }
 
-/* 어둠 막 & 따뜻한 발광 오버레이 페이드 전환 */
-#room-darkness-veil {
-  transition: fill 0.45s ease;
-}
-
+/* 어둠 막 & 2단 경량 웜톤 빛 오버레이 즉각 페이드 전환 (순수 opacity · 블러/필터 미사용) */
 #room-darkness-overlay,
-#room-warm-glow-overlay {
+#room-warm-glow-back,
+#room-warm-glow-front {
   opacity: 0;
-  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.18s ease-out;
   pointer-events: none;
 }
 
 body.room-lights-off #room-darkness-overlay,
-body.room-lights-off #room-warm-glow-overlay {
+body.room-lights-off #room-warm-glow-back {
   opacity: 1;
   pointer-events: none !important;
 }
 
+/* 동물·소품 위 얇은 웜톤 물듦 틴트 레이어 (opacity 0.14 고정, filter/blend/mask 미사용) */
+body.room-lights-off #room-warm-glow-front {
+  opacity: 0.14;
+  pointer-events: none !important;
+}
+
 #darkness-mask-ceiling,
-#indoor-mask-ceiling,
-#ceiling-warm-cone-group,
-#indoor-ceiling-warm-cone-group,
+#ceiling-warm-cone-back,
+#ceiling-warm-cone-front,
 .shop-lamp-fade {
-  transition: opacity 0.34s ease;
+  transition: opacity 0.18s ease-out;
 }
 
 /* 어둠 모드 시 창밖 배경 명도 보정 (뿌연 막 없이 밝은 낮 테마만 은은히 톤 다운, 밤·노을은 선명도 유지) */
 #window-view-layer {
-  transition: filter 0.42s ease;
+  transition: filter 0.18s ease;
 }
 
 body.room-lights-off #window-view-layer[data-view-tone="day"] {
@@ -4584,63 +4596,37 @@ body.room-lights-off #window-view-layer[data-view-tone="night"] {
   }
 }
 
-#ceiling-warm-cone-group {
-  transition: opacity 0.4s ease;
-  mix-blend-mode: screen;
-}
-
-body.room-lights-off.ceiling-light-off #ceiling-warm-cone-group {
+body.room-lights-off.ceiling-light-off #ceiling-warm-cone-back,
+body.room-lights-off.ceiling-light-off #ceiling-warm-cone-front {
   opacity: 0 !important;
 }
 
-#dynamic-shop-lamp-glows {
-  mix-blend-mode: screen;
-}
-
-/* 켜진 조명의 아주 미세한 숨쉬기 (5.2초 주기 ±4% 불투명도 변화) */
-body.room-lights-off .lamp-ambient-breathe {
-  animation: lampAmbientBreathe 5.2s ease-in-out infinite;
-}
-
-@keyframes lampAmbientBreathe {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.955;
-  }
-}
-
-/* 중앙 천장등 & 벽 스위치 전환 애니메이션 */
+/* 중앙 천장등 & 벽 스위치 즉각 전환 (filter 트랜지션 제거) */
 #ceiling-pendant-light *,
 #room-wall-switch * {
-  transition: stroke 0.38s ease, fill 0.38s ease, opacity 0.38s ease, filter 0.38s ease;
+  transition: stroke 0.18s ease, fill 0.18s ease, opacity 0.18s ease;
 }
 
 /* 낮 모드 + 중앙 천장등 OFF (깔끔한 소등 상태) */
 body:not(.room-lights-off).ceiling-light-off #ceiling-pendant-light .ceiling-shade-fill {
   fill: #FEF9F1;
-  filter: none;
 }
 
 body:not(.room-lights-off).ceiling-light-off #ceiling-pendant-light .ceiling-bulb-fill {
   fill: #EFE9DD;
-  filter: none;
 }
 
 body:not(.room-lights-off).ceiling-light-off #ceiling-pendant-light .ceiling-day-glow {
   opacity: 0;
 }
 
-/* 낮 모드 + 중앙 천장등 ON (따뜻한 전구색 점등 + 은은한 낮빛 후광) */
+/* 낮 모드 + 중앙 천장등 ON (따뜻한 전구색 점등 + SVG 후광) */
 body:not(.room-lights-off):not(.ceiling-light-off) #ceiling-pendant-light .ceiling-shade-fill {
   fill: #FFECB8;
-  filter: drop-shadow(0 0 3px rgba(255, 194, 96, 0.38));
 }
 
 body:not(.room-lights-off):not(.ceiling-light-off) #ceiling-pendant-light .ceiling-bulb-fill {
   fill: #FFE18C;
-  filter: drop-shadow(0 0 4px rgba(255, 182, 72, 0.56));
 }
 
 body:not(.room-lights-off):not(.ceiling-light-off) #ceiling-pendant-light .ceiling-day-glow {
@@ -4665,13 +4651,11 @@ body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-cap
 }
 
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-shade-fill {
-  fill: #F2CE8C;
-  filter: drop-shadow(0 0 4px rgba(255, 168, 76, 0.42));
+  fill: #F6D898;
 }
 
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-bulb-fill {
-  fill: #F5D59C;
-  filter: drop-shadow(0 0 4px rgba(255, 168, 76, 0.52));
+  fill: #FFE2A2;
 }
 
 /* 어둠 모드 + 중앙 천장등 OFF (딥 블랙 실루엣 · 상점 조명만 무드등 감성) */
@@ -4693,7 +4677,6 @@ body.room-lights-off.ceiling-light-off #ceiling-pendant-light .ceiling-shade-fil
 
 body.room-lights-off.ceiling-light-off #ceiling-pendant-light .ceiling-bulb-fill {
   fill: #231E1A;
-  filter: none;
 }
 
 /* 벽 스위치 딥 블랙 어둠 모드 음영 보정 + 은은한 앰버 야간 표시 점 */
@@ -4712,8 +4695,7 @@ body.room-lights-off #room-wall-switch .wall-switch-screw {
 }
 
 body.room-lights-off #room-wall-switch .wall-switch-night-dot {
-  fill: #E89B42;
-  filter: drop-shadow(0 0 4px rgba(232, 155, 66, 0.9));
+  fill: #F5A648;
 }
 
 body.room-lights-off.ceiling-light-off #room-wall-switch .wall-switch-plate {
@@ -4808,9 +4790,7 @@ body.room-lights-off .qa-review-btn svg path {
 }
 
 body.room-lights-off #screen-main .focus-serenity-quote {
-  background-color: rgba(34, 32, 29, 0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background-color: rgba(30, 28, 25, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #C8C3BA;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
@@ -4818,16 +4798,14 @@ body.room-lights-off #screen-main .focus-serenity-quote {
 }
 
 body.room-lights-off #screen-main .text-btn-giveup {
-  background-color: rgba(48, 45, 41, 0.85);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background-color: rgba(44, 41, 37, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #B8B3AA;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 
 body.room-lights-off #screen-main .text-btn-giveup:hover {
-  background-color: rgba(62, 58, 53, 0.92);
+  background-color: rgba(62, 58, 53, 0.96);
   color: #DCD8D0;
 }
 
@@ -4851,30 +4829,13 @@ body.room-lights-off #screen-main .pet-speech-bubble::after {
     background-color: #080706;
   }
   body.room-lights-off .app-shell {
-    background-color: #141210;
+    background-color: #22211F;
     border-color: rgba(255, 224, 182, 0.10);
     box-shadow: 0 0 48px rgba(0, 0, 0, 0.72);
   }
 }
 
-/* 어둠 모드 시 배경은 딥 블랙 유지하면서 동물 캐릭터만 은은하게 윤곽 시인성 보정 */
-body.room-lights-off #dog-character,
-body.room-lights-off #prop-window_cat,
-body.room-lights-off #prop-tuxedo_cat,
-body.room-lights-off #prop-welsh_corgi,
-body.room-lights-off #prop-white_rabbit,
-body.room-lights-off #prop-hamster_friend,
-body.room-lights-off #prop-little_turtle,
-body.room-lights-off #prop-hedgehog_friend,
-body.room-lights-off #prop-cockatiel_bird,
-body.room-lights-off #prop-lovebird_pair,
-body.room-lights-off #prop-lovebird_pair_mate,
-body.room-lights-off #prop-fennec_fox,
-body.room-lights-off #living-pets-occluder-group > .extra-instance-prop:not([data-item-id="cozy_tent_house"]) {
-  filter: drop-shadow(0 0 1.8px rgba(255, 240, 215, 0.36));
-}
-
-/* 딥 블랙 어둠 모드 시 상점 조명 내부 이중 코어 광점 제거 (단일 웜 앰버 확산으로 천장등과 통일) */
+/* 딥 블랙 어둠 모드 시 상점 조명 내부 이중 코어 광점 제거 (경량 웜 앰버 필·방사형 빛으로 통일, drop-shadow 제거) */
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) .lamp-dark-aura {
   opacity: 0 !important;
 }
@@ -4884,21 +4845,18 @@ body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="
 }
 
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) .lamp-shade-path {
-  fill: #F5D59C !important;
-  filter: drop-shadow(0 0 4px rgba(255, 168, 76, 0.56));
+  fill: #F6D898 !important;
 }
 
 body.room-lights-off #living-room-svg [data-is-lamp="true"]:not([data-lamp-lit="false"]) [data-part="light-bulbs-starlight_garland"] circle {
-  fill: #F2CE8C !important;
-  filter: drop-shadow(0 0 4px rgba(255, 168, 76, 0.62));
+  fill: #F6D898 !important;
 }
 
-/* 소등 시 창밖 배경 은은한 주변 빛 번짐 */
+/* 소등 시 창밖 배경 은은한 주변 빛 번짐 (순수 opacity · blend 미사용) */
 #window-dark-glow-layer {
   opacity: 0;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.18s ease;
   pointer-events: none;
-  mix-blend-mode: screen;
 }
 
 body.room-lights-off #window-dark-glow-layer {
