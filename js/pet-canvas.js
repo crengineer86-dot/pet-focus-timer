@@ -3212,8 +3212,8 @@
       ctx.clearRect(0, 0, cw, ch);
       ctx.setTransform(CACHE_SCALE, 0, 0, CACHE_SCALE, 0, 0);
 
-      // 따뜻한 짙은 차콜/브라운 어둠 배경을 최상단~최하단 전체에 채움
-      ctx.fillStyle = "rgba(18, 15, 13, 0.86)";
+      // 깊고 진한 짙은 밤색/차콜 어둠 배경 (회색기 제거 · 아늑한 고대비 밤 분위기)
+      ctx.fillStyle = "rgba(11, 9, 8, 0.92)";
       ctx.fillRect(0, 0, w, h);
 
       // 현재 켜진 상점 조명 목록 수집
@@ -3237,52 +3237,71 @@
         const tf = node.getAttribute("transform") || "";
         const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
         if (!m) return;
+        const baseY = parseFloat(m[2]);
         const sx = parseFloat(m[1]);
-        const sy = parseFloat(m[2]) + spec.ambientDy;
+        // 구름등은 빛 중심을 구름 하단~바로 아래 횃대 새들 사이로 하향 조정해 새들까지 포근하게 비춤
+        const extraDy = itemId === "cloud_wall_lamp" ? 20 : 0;
+        const sy = baseY + spec.ambientDy + extraDy;
+        const bodySy = baseY + (spec.bodyDy !== undefined ? spec.bodyDy : spec.ambientDy);
         if (Number.isNaN(sx) || Number.isNaN(sy)) return;
 
-        const expand = 0.76;
+        const expand = 0.78;
+        const ryBoost = itemId === "cloud_wall_lamp" ? 1.15 : 1.0;
         litLamps.push({
           itemId,
           cx: toSx(sx),
           cy: toSy(sy),
           rx: toSr(spec.maskRx * expand),
-          ry: toSr(spec.maskRy * expand),
-          directionalDown: Boolean(spec.directionalDown)
+          ry: toSr(spec.maskRy * expand * ryBoost),
+          bodyCy: toSy(bodySy),
+          bodyRx: toSr((spec.bodyRx || 20) * 0.88),
+          bodyRy: toSr((spec.bodyRy || 16) * 0.88),
+          directionalDown: Boolean(spec.directionalDown) || itemId === "cloud_wall_lamp"
         });
         if (itemId === "starlight_garland" || itemId === "aroma_candle") {
           flickerLamps.push({
             x: toSx(sx),
-            y: toSy(sy),
+            y: toSy(bodySy),
             r: Math.max(8, 14 * scale)
           });
         }
       });
       this.nightFlickerLamps = flickerLamps;
 
-      // 2) destination-out: 어둠만 깨끗하게 뚫어 조명 근처 소품·동물의 본래 선과 색감이 선명하게 드러나도록 처리 (하얀 링/후광 없음)
+      // 2) destination-out: 창문 선명도 복구 + 컴팩트 천장등 + 상점 조명(본체 100% 선명 개방, 하얀 링 없음)
       ctx.globalCompositeOperation = "destination-out";
 
-      // 2-A) 중앙 천장등: 좌우 폭은 컴팩트하게 유지하면서 캣타워 높이(y≈265)까지 부드럽게 내려오는 원뿔형 빛번짐
+      // 2-A) 창문 배경 선명도 복구: 창문 사각형 전체를 미세 페더링(3px)으로 온전하고 은은하게 복구
+      if (Boolean(this.currentWindowViewId)) {
+        ctx.save();
+        if ("filter" in ctx) {
+          ctx.filter = `blur(${Math.max(2, Math.round(toSr(3)))}px)`;
+        }
+        ctx.fillStyle = "rgba(0,0,0,0.88)";
+        ctx.fillRect(toSx(122), toSy(WINDOW_TOP_Y), toSr(136), toSr(136));
+        ctx.restore();
+      }
+
+      // 2-B) 중앙 천장등: 갓 바로 아래쪽만 아늑하게 비추도록 세로 길이 축소 (창문 아래로 길게 뻗지 않음)
       const drawSoftCeilingGlow = (stops) => {
         const cx = toSx(190);
         const bulbY = toSy(-24);
-        const coneR = toSr(265);
+        const coneR = toSr(178);
         ctx.save();
         if ("filter" in ctx) {
-          ctx.filter = `blur(${Math.max(6, Math.round(toSr(10)))}px)`;
+          ctx.filter = `blur(${Math.max(5, Math.round(toSr(8)))}px)`;
         }
         ctx.beginPath();
         ctx.moveTo(toSx(190), toSy(-38));
-        ctx.bezierCurveTo(toSx(204), toSy(-38), toSx(214), toSy(-24), toSx(236), toSy(18));
-        ctx.bezierCurveTo(toSx(264), toSy(74), toSx(294), toSy(156), toSx(286), toSy(222));
-        ctx.bezierCurveTo(toSx(278), toSy(258), toSx(238), toSy(272), toSx(190), toSy(272));
-        ctx.bezierCurveTo(toSx(142), toSy(272), toSx(102), toSy(258), toSx(94), toSy(222));
-        ctx.bezierCurveTo(toSx(86), toSy(156), toSx(116), toSy(74), toSx(144), toSy(18));
+        ctx.bezierCurveTo(toSx(204), toSy(-38), toSx(214), toSy(-24), toSx(234), toSy(12));
+        ctx.bezierCurveTo(toSx(258), toSy(56), toSx(274), toSy(110), toSx(264), toSy(152));
+        ctx.bezierCurveTo(toSx(254), toSy(174), toSx(226), toSy(180), toSx(190), toSy(180));
+        ctx.bezierCurveTo(toSx(154), toSy(180), toSx(126), toSy(174), toSx(116), toSy(152));
+        ctx.bezierCurveTo(toSx(106), toSy(110), toSx(122), toSy(56), toSx(146), toSy(12));
         ctx.bezierCurveTo(toSx(166), toSy(-24), toSx(176), toSy(-38), toSx(190), toSy(-38));
         ctx.closePath();
 
-        const g = ctx.createRadialGradient(cx, bulbY, toSr(4), cx, bulbY + toSr(34), coneR);
+        const g = ctx.createRadialGradient(cx, bulbY, toSr(4), cx, bulbY + toSr(24), coneR);
         stops.forEach(([pos, col]) => g.addColorStop(pos, col));
         ctx.fillStyle = g;
         ctx.fill();
@@ -3290,26 +3309,54 @@
       };
 
       if (this.ceilingLightOn) {
+        // 천장등 갓·전구 본체만 타이트하게 100% 개방 (외곽 하얀 링 없이 본체 발광 선명화)
+        ctx.save();
+        ctx.translate(toSx(190), toSy(-32));
+        ctx.scale(1, 0.72);
+        const sg = ctx.createRadialGradient(0, 0, toSr(6), 0, 0, toSr(17));
+        sg.addColorStop(0, "rgba(0,0,0,1)");
+        sg.addColorStop(0.78, "rgba(0,0,0,0.96)");
+        sg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(0, 0, toSr(17), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
         drawSoftCeilingGlow([
-          [0, "rgba(0,0,0,0.96)"],
-          [0.28, "rgba(0,0,0,0.78)"],
-          [0.56, "rgba(0,0,0,0.38)"],
-          [0.82, "rgba(0,0,0,0.10)"],
+          [0, "rgba(0,0,0,0.98)"],
+          [0.30, "rgba(0,0,0,0.78)"],
+          [0.62, "rgba(0,0,0,0.34)"],
+          [0.86, "rgba(0,0,0,0.08)"],
           [1, "rgba(0,0,0,0)"]
         ]);
       }
 
-      // 2-B) 상점 조명: 각 조명 주변에만 아늑한 스팟을 만드는 컴팩트한 다중 스톱 어둠 제거 (과도한 겹침·하얀 링 없음)
+      // 2-C) 상점 조명: 본체 내부 타이트 100% 개방 + 컴팩트 5단계 스팟 어둠 제거
       litLamps.forEach((l) => {
+        // 조명 본체(갓/구름/랜턴 유리)가 어둠에 칙칙하게 덮이지 않도록 본체 영역만 타이트하게 개방
+        ctx.save();
+        ctx.translate(l.cx, l.bodyCy);
+        ctx.scale(1, l.bodyRy / Math.max(1, l.bodyRx));
+        const bg = ctx.createRadialGradient(0, 0, l.bodyRx * 0.45, 0, 0, l.bodyRx);
+        bg.addColorStop(0, "rgba(0,0,0,1)");
+        bg.addColorStop(0.78, "rgba(0,0,0,0.95)");
+        bg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(0, 0, l.bodyRx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
         ctx.save();
         ctx.translate(l.cx, l.cy);
         ctx.scale(1, l.ry / Math.max(1, l.rx));
-        const fy = l.directionalDown ? -l.rx * 0.12 : 0;
+        const fy = l.directionalDown ? -l.rx * 0.14 : 0;
         const g = ctx.createRadialGradient(0, fy, 0, 0, 0, l.rx);
-        g.addColorStop(0, "rgba(0,0,0,0.96)");
-        g.addColorStop(0.28, "rgba(0,0,0,0.70)");
-        g.addColorStop(0.56, "rgba(0,0,0,0.26)");
-        g.addColorStop(0.80, "rgba(0,0,0,0.06)");
+        g.addColorStop(0, "rgba(0,0,0,0.98)");
+        g.addColorStop(0.28, "rgba(0,0,0,0.74)");
+        g.addColorStop(0.56, "rgba(0,0,0,0.30)");
+        g.addColorStop(0.80, "rgba(0,0,0,0.07)");
         g.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -3318,14 +3365,15 @@
         ctx.restore();
       });
 
-      // 3) source-over 복구 후 소품·동물이 뿌옇게 흐려지지 않는 극미세 웜 틴트(alpha <= 0.06)만 은은하게 추가
+      // 3) source-over 복구 후 따뜻한 호박색/크림 옐로우 전구색 틴트를 얹어 차가운 흰빛 제거 및 밤 온기 복구
       ctx.globalCompositeOperation = "source-over";
 
       if (this.ceilingLightOn) {
         drawSoftCeilingGlow([
-          [0, "rgba(255, 212, 130, 0.06)"],
-          [0.50, "rgba(255, 200, 115, 0.022)"],
-          [1, "rgba(255, 200, 115, 0)"]
+          [0, "rgba(255, 198, 108, 0.22)"],
+          [0.42, "rgba(255, 182, 88, 0.10)"],
+          [0.76, "rgba(245, 165, 72, 0.03)"],
+          [1, "rgba(245, 165, 72, 0)"]
         ]);
       }
 
@@ -3333,14 +3381,15 @@
         ctx.save();
         ctx.translate(l.cx, l.cy);
         ctx.scale(1, l.ry / Math.max(1, l.rx));
-        const fy = l.directionalDown ? -l.rx * 0.12 : 0;
-        const wg = ctx.createRadialGradient(0, fy, 0, 0, 0, l.rx * 0.92);
-        wg.addColorStop(0, "rgba(255, 212, 130, 0.06)");
-        wg.addColorStop(0.50, "rgba(255, 200, 115, 0.022)");
-        wg.addColorStop(1, "rgba(255, 200, 115, 0)");
+        const fy = l.directionalDown ? -l.rx * 0.14 : 0;
+        const wg = ctx.createRadialGradient(0, fy, 0, 0, 0, l.rx * 0.96);
+        wg.addColorStop(0, "rgba(255, 198, 108, 0.22)");
+        wg.addColorStop(0.42, "rgba(255, 182, 88, 0.10)");
+        wg.addColorStop(0.76, "rgba(245, 165, 72, 0.03)");
+        wg.addColorStop(1, "rgba(245, 165, 72, 0)");
         ctx.fillStyle = wg;
         ctx.beginPath();
-        ctx.arc(0, 0, l.rx * 0.92, 0, Math.PI * 2);
+        ctx.arc(0, 0, l.rx * 0.96, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       });
