@@ -2193,12 +2193,10 @@
                 <!-- 양쪽으로 살짝 기울어진 타원형 차콜 브라운 눈 패치 -->
                 <ellipse cx="-6.0" cy="-32.2" rx="3.7" ry="4.4" transform="rotate(16 -6.0 -32.2)" fill="#35302D" />
                 <ellipse cx="6.0" cy="-32.2" rx="3.7" ry="4.4" transform="rotate(-16 6.0 -32.2)" fill="#35302D" />
-                <!-- 기본 깔끔한 점눈 (패치 안 맑은 눈빛) -->
+                <!-- 기본 깔끔한 점눈 (패치 중앙에 대칭·고정 배치해 흔들림/지터 원천 방지) -->
                 <g data-part="fox-eye-open">
-                  <circle cx="-5.6" cy="-32.6" r="1.45" fill="#1F1E1D" />
-                  <circle cx="-5.2" cy="-33.2" r="0.72" fill="#FBF8F1" />
-                  <circle cx="5.6" cy="-32.6" r="1.45" fill="#1F1E1D" />
-                  <circle cx="6.0" cy="-33.2" r="0.72" fill="#FBF8F1" />
+                  <circle cx="-5.8" cy="-32.4" r="1.05" fill="#FBF8F1" />
+                  <circle cx="5.8" cy="-32.4" r="1.05" fill="#FBF8F1" />
                 </g>
                 <!-- 터치·오물오물 시 방긋 웃는 순한 실눈 (⌒ ⌒) -->
                 <g data-part="fox-eye-happy" style="display:none;">
@@ -2229,10 +2227,10 @@
                 <circle cx="15.2" cy="-14.6" r="3.4" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.55" />
               </g>
 
-              <!-- 어깨띠 뒤부터 꼬리 위쪽까지 볼록하고 둥글게 아치지는 만두형 크림 화이트 몸통 -->
-              <path d="M-13.8 -16.8 C-14.0 -22.2, -8.8 -25.4, -1.6 -24.8 C1.8 -28.8, 9.2 -28.6, 13.4 -22.8 C15.0 -20.0, 15.2 -17.2, 14.8 -14.8 C14.2 -7.2, 9.2 -4.8, 0.4 -4.8 C-7.8 -4.8, -13.2 -7.4, -14.0 -12.2 C-14.2 -13.8, -14.0 -15.4, -13.8 -16.8 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <!-- 둥근 등 아치 시작점에 자연스럽게 이어지는 어두운 어깨끈 띠 -->
-              <path d="M-13.6 -19.4 C-11.4 -23.6, -6.6 -25.4, -1.6 -24.8 C-0.6 -18.8, -0.8 -11.4, -2.0 -5.0 C-7.2 -5.2, -11.6 -7.4, -13.6 -11.4 C-14.4 -13.8, -14.2 -16.8, -13.6 -19.4 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+              <!-- 어깨띠 뒤부터 꼬리 위쪽까지 자연스럽게 둥글어지는 만두형 크림 화이트 몸통 -->
+              <path d="M-13.8 -16.8 C-14.0 -22.8, -8.4 -26.2, -1.6 -26.0 C3.2 -28.0, 10.2 -27.4, 13.8 -22.2 C15.0 -19.8, 15.2 -17.2, 14.8 -14.8 C14.2 -7.2, 9.2 -4.8, 0.4 -4.8 C-7.8 -4.8, -13.2 -7.4, -14.0 -12.2 C-14.2 -13.8, -14.0 -15.4, -13.8 -16.8 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <!-- 둥근 등 라인 시작점에 자연스럽게 이어지는 어두운 어깨끈 띠 -->
+              <path d="M-13.6 -19.6 C-11.2 -24.4, -6.4 -26.2, -1.6 -26.0 C-0.6 -19.6, -0.8 -11.6, -2.0 -5.0 C-7.2 -5.2, -11.6 -7.4, -13.6 -11.4 C-14.4 -13.8, -14.2 -17.0, -13.6 -19.6 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
 
               <!-- 앞쪽 근거리 다리 (BR, FR) — 동글한 몸통 아래 자연스럽게 붙는 짧고 통통한 차콜 브라운 다리 -->
               <g data-part="fox-leg-br">
@@ -2254,10 +2252,9 @@
                   </g>
                   <!-- 둥근 크림 화이트 원형 머리 -->
                   <circle cx="-15.6" cy="-26.2" r="12.6" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65" />
-                  <!-- 반측면 기울어진 눈 패치 + 맑은 점눈 -->
+                  <!-- 반측면 기울어진 눈 패치 + 흔들림 없는 고정 점눈 -->
                   <ellipse cx="-20.4" cy="-26.6" rx="3.4" ry="4.1" transform="rotate(14 -20.4 -26.6)" fill="#35302D" />
-                  <circle cx="-20.6" cy="-27.0" r="1.35" fill="#1F1E1D" />
-                  <circle cx="-20.2" cy="-27.5" r="0.68" fill="#FBF8F1" />
+                  <circle cx="-20.4" cy="-26.8" r="1.05" fill="#FBF8F1" />
                   <!-- 아주 연한 살구분홍 볼터치 -->
                   <ellipse cx="-16.8" cy="-22.6" rx="2.4" ry="1.3" fill="#F2B8A2" opacity="0.58" />
                   <!-- 작은 코 & 순한 미소 -->
@@ -9583,7 +9580,7 @@
                 : 0;
             earR.setAttribute("transform", singlePerk ? `rotate(${singlePerk.toFixed(1)} 11 -40)` : "");
           }
-          const showHappyEyes = a.state === "react" || isBlink || (isMunching && Math.sin(elapsedSec * 3.8 + seed) > 0.25);
+          const showHappyEyes = a.state === "react" || isBlink || isMunching;
           if (eyeOpen) eyeOpen.style.display = showHappyEyes ? "none" : "block";
           if (eyeHappy) eyeHappy.style.display = showHappyEyes ? "block" : "none";
         }
