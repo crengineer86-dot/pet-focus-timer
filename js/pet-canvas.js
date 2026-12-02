@@ -2353,7 +2353,7 @@
 
       case "stand_lamp": {
         const glowOpacity = isLampLit ? "1" : "0";
-        const shadeFill = isLampLit ? "#FFECB8" : "#FEF9F1";
+        const shadeFill = isLampLit ? "#FFF2B8" : "#FEF9F1";
         return `
           <circle class="lamp-dark-aura" cx="0" cy="-36" r="84" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
           <g data-part="lamp-glow-group" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
@@ -2537,7 +2537,7 @@
       /* ================= [신규 가구·조명 8종] ================= */
       case "cloud_wall_lamp": {
         const glowOpacity = isLampLit ? "1" : "0";
-        const bodyFill = isLampLit ? "#FFF3C8" : "#FEF9F1";
+        const bodyFill = isLampLit ? "#FFF6C8" : "#FEF9F1";
         return `
           <circle class="lamp-dark-aura" cx="0" cy="-2" r="68" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
           <g data-part="light-glow-cloud_wall_lamp" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
@@ -2554,7 +2554,7 @@
 
       case "crescent_mood_lamp": {
         const glowOpacity = isLampLit ? "1" : "0";
-        const bodyFill = isLampLit ? "#FFE79B" : "#FEF9F1";
+        const bodyFill = isLampLit ? "#FFE88E" : "#FEF9F1";
         return `
           <circle class="lamp-dark-aura" cx="0" cy="-17" r="62" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
           <g data-part="light-glow-crescent_mood_lamp" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
@@ -2569,7 +2569,7 @@
 
       case "mushroom_stand_lamp": {
         const glowOpacity = isLampLit ? "1" : "0";
-        const bodyFill = isLampLit ? "#FFECB8" : "#FEF9F1";
+        const bodyFill = isLampLit ? "#FFF2B8" : "#FEF9F1";
         return `
           <circle class="lamp-dark-aura" cx="0" cy="-16" r="62" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
           <g data-part="light-glow-mushroom_stand_lamp" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
@@ -2586,7 +2586,7 @@
       case "starlight_garland": {
         // 빈티지 캠핑 랜턴 (호롱등 — 기존 id starlight_garland 호환)
         const glowOpacity = isLampLit ? "1" : "0";
-        const glassFill = isLampLit ? "#FFF4D1" : "#FEF9F1";
+        const glassFill = isLampLit ? "#FFF6C6" : "#FEF9F1";
         const flameDisplay = isLampLit ? "block" : "none";
         return `
           <circle class="lamp-dark-aura" cx="0" cy="-16" r="64" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
@@ -3243,12 +3243,16 @@
         if (Number.isNaN(sx) || Number.isNaN(sy)) return;
 
         const expand = 1.08;
+        const bodySy = parseFloat(m[2]) + (spec.bodyDy !== undefined ? spec.bodyDy : spec.ambientDy);
         litLamps.push({
           itemId,
           cx: toSx(sx),
           cy: toSy(sy),
           rx: toSr(spec.maskRx * expand),
           ry: toSr(spec.maskRy * expand),
+          bodyCy: toSy(bodySy),
+          bodyRx: toSr((spec.bodyRx || 22) * 1.15),
+          bodyRy: toSr((spec.bodyRy || 18) * 1.15),
           directionalDown: Boolean(spec.directionalDown)
         });
         if (itemId === "starlight_garland" || itemId === "aroma_candle") {
@@ -3261,32 +3265,13 @@
       });
       this.nightFlickerLamps = flickerLamps;
 
-      // 2) destination-out: 중심(0%) 불투명(alpha 1) → 외곽(100%) 투명(alpha 0)으로 조명 주변만 부드럽게 어둠 제거
+      // 2) destination-out: 중심(0%) 불투명(alpha 1) → 외곽(100%) 투명(alpha 0)으로 켜진 조명 주변만 부드럽게 어둠 제거
       ctx.globalCompositeOperation = "destination-out";
 
-      // 2-A) 창문 영역: 벽면으로 번지는 큰 원형 빛 제거 — 창문 안쪽만 아주 은은한 밤창문 느낌으로 약하게 페더링
-      if (Boolean(this.currentWindowViewId)) {
-        const wx = toSx(190);
-        const wy = toSy(92);
-        const wr = toSr(70);
-        ctx.save();
-        ctx.translate(wx, wy);
-        const wg = ctx.createRadialGradient(0, 0, 0, 0, 0, wr);
-        wg.addColorStop(0, "rgba(0,0,0,0.26)");
-        wg.addColorStop(0.50, "rgba(0,0,0,0.16)");
-        wg.addColorStop(0.82, "rgba(0,0,0,0.04)");
-        wg.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = wg;
-        ctx.beginPath();
-        ctx.arc(0, 0, wr, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // 2-B) 중앙 천장등: clip() 직선 잘림 없이 전구 아래쪽 중심으로 사방 자연 감쇠하는 부드러운 원뿔/타원형 빛번짐
+      // 2-A) 중앙 천장등: 켜진 경우에만 갓·전구 본체를 100% 선명하게 개방하고 아래쪽으로 부드럽게 확산 (OFF 시 잔류 빛 0%)
       const drawSoftCeilingGlow = (stopsUpper, stopsLower) => {
         const cx = toSx(190);
-        // 상부 전구~중단 집중 광원 (갓 바로 아래 y=-32 부근에서 alpha 0으로 자연 감쇠)
+        // 상부 전구~중단 집중 광원
         const uCy = toSy(30);
         const uRx = toSr(92);
         const uRy = toSr(64);
@@ -3318,34 +3303,66 @@
       };
 
       if (this.ceilingLightOn) {
+        // 천장등 갓·전구 본체 자체는 어둠에 칙칙하게 덮이지 않도록 100% 깨끗하게 개방
+        const shadeX = toSx(190);
+        const shadeY = toSy(-32);
+        const shadeRx = toSr(24);
+        const shadeRy = toSr(18);
+        ctx.save();
+        ctx.translate(shadeX, shadeY);
+        ctx.scale(1, shadeRy / Math.max(1, shadeRx));
+        const sg = ctx.createRadialGradient(0, 0, shadeRx * 0.35, 0, 0, shadeRx);
+        sg.addColorStop(0, "rgba(0,0,0,1)");
+        sg.addColorStop(0.62, "rgba(0,0,0,0.92)");
+        sg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(0, 0, shadeRx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
         drawSoftCeilingGlow(
           [
-            [0, "rgba(0,0,0,0.88)"],
-            [0.32, "rgba(0,0,0,0.62)"],
-            [0.65, "rgba(0,0,0,0.22)"],
+            [0, "rgba(0,0,0,0.92)"],
+            [0.32, "rgba(0,0,0,0.66)"],
+            [0.65, "rgba(0,0,0,0.24)"],
             [1, "rgba(0,0,0,0)"]
           ],
           [
-            [0, "rgba(0,0,0,0.82)"],
-            [0.28, "rgba(0,0,0,0.62)"],
-            [0.58, "rgba(0,0,0,0.28)"],
-            [0.82, "rgba(0,0,0,0.07)"],
+            [0, "rgba(0,0,0,0.84)"],
+            [0.28, "rgba(0,0,0,0.64)"],
+            [0.58, "rgba(0,0,0,0.30)"],
+            [0.82, "rgba(0,0,0,0.08)"],
             [1, "rgba(0,0,0,0)"]
           ]
         );
       }
 
-      // 2-C) 상점 조명: 5단계 다중 컬러 스톱으로 경계 없이 은은하게 스며드는 빛 번짐
+      // 2-B) 상점 조명: 본체 100% 깨끗한 개방 + 5단계 다중 컬러 스톱 부드러운 빛 번짐
       litLamps.forEach((l) => {
+        // 켜진 조명 본체(갓/구름/랜턴 유리) 위 어둠을 100% 뚫어 ON 상태 발광이 또렷하게 보이게 함
+        ctx.save();
+        ctx.translate(l.cx, l.bodyCy);
+        ctx.scale(1, l.bodyRy / Math.max(1, l.bodyRx));
+        const bg = ctx.createRadialGradient(0, 0, l.bodyRx * 0.3, 0, 0, l.bodyRx);
+        bg.addColorStop(0, "rgba(0,0,0,1)");
+        bg.addColorStop(0.65, "rgba(0,0,0,0.92)");
+        bg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(0, 0, l.bodyRx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
         ctx.save();
         ctx.translate(l.cx, l.cy);
         ctx.scale(1, l.ry / Math.max(1, l.rx));
         const fy = l.directionalDown ? -l.rx * 0.14 : 0;
         const g = ctx.createRadialGradient(0, fy, 0, 0, 0, l.rx);
-        g.addColorStop(0, "rgba(0,0,0,0.94)");
-        g.addColorStop(0.26, "rgba(0,0,0,0.72)");
-        g.addColorStop(0.54, "rgba(0,0,0,0.34)");
-        g.addColorStop(0.78, "rgba(0,0,0,0.09)");
+        g.addColorStop(0, "rgba(0,0,0,0.96)");
+        g.addColorStop(0.26, "rgba(0,0,0,0.74)");
+        g.addColorStop(0.54, "rgba(0,0,0,0.36)");
+        g.addColorStop(0.78, "rgba(0,0,0,0.10)");
         g.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -3354,22 +3371,20 @@
         ctx.restore();
       });
 
-      // 3) 반드시 source-over로 복구 후 켜진 조명 중심부에만 아주 연한 따뜻한 노란빛(alpha <= 0.11) 추가
+      // 3) source-over 복구 후 모든 켜진 조명에 따뜻한 전구색(노란빛) 그라데이션 한 겹 추가
       ctx.globalCompositeOperation = "source-over";
 
       if (this.ceilingLightOn) {
         drawSoftCeilingGlow(
           [
-            [0, "rgba(255, 222, 152, 0.09)"],
-            [0.42, "rgba(255, 212, 138, 0.05)"],
-            [0.78, "rgba(248, 192, 114, 0.015)"],
-            [1, "rgba(248, 192, 114, 0)"]
+            [0, "rgba(255, 205, 120, 0.22)"],
+            [0.45, "rgba(255, 190, 100, 0.09)"],
+            [1, "rgba(255, 190, 100, 0)"]
           ],
           [
-            [0, "rgba(255, 220, 150, 0.085)"],
-            [0.35, "rgba(255, 210, 136, 0.055)"],
-            [0.68, "rgba(248, 192, 114, 0.02)"],
-            [1, "rgba(248, 192, 114, 0)"]
+            [0, "rgba(255, 205, 120, 0.24)"],
+            [0.45, "rgba(255, 190, 100, 0.10)"],
+            [1, "rgba(255, 190, 100, 0)"]
           ]
         );
       }
@@ -3379,14 +3394,13 @@
         ctx.translate(l.cx, l.cy);
         ctx.scale(1, l.ry / Math.max(1, l.rx));
         const fy = l.directionalDown ? -l.rx * 0.12 : 0;
-        const wg = ctx.createRadialGradient(0, fy, 0, 0, 0, l.rx * 0.9);
-        wg.addColorStop(0, "rgba(255, 220, 150, 0.11)");
-        wg.addColorStop(0.30, "rgba(255, 208, 134, 0.065)");
-        wg.addColorStop(0.65, "rgba(248, 190, 112, 0.02)");
-        wg.addColorStop(1, "rgba(248, 190, 112, 0)");
+        const wg = ctx.createRadialGradient(0, fy, 0, 0, 0, l.rx * 0.96);
+        wg.addColorStop(0, "rgba(255, 205, 120, 0.24)");
+        wg.addColorStop(0.45, "rgba(255, 190, 100, 0.10)");
+        wg.addColorStop(1, "rgba(255, 190, 100, 0)");
         ctx.fillStyle = wg;
         ctx.beginPath();
-        ctx.arc(0, 0, l.rx * 0.9, 0, Math.PI * 2);
+        ctx.arc(0, 0, l.rx * 0.96, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       });
@@ -5392,7 +5406,7 @@
         const glowGroup = targetRoot.querySelector('[data-part="lamp-glow-group"]');
         const shadePath = targetRoot.querySelector('[data-part="lamp-shade-path"]');
         if (glowGroup) glowGroup.style.opacity = lit ? "1" : "0";
-        if (shadePath) shadePath.setAttribute("fill", lit ? "#FFECB8" : "#FEF9F1");
+        if (shadePath) shadePath.setAttribute("fill", lit ? "#FFF2B8" : "#FEF9F1");
       } else {
         const glowEl = targetRoot.querySelector(`[data-part="light-glow-${itemId}"]`);
         if (glowEl) {
@@ -5401,17 +5415,17 @@
 
         if (itemId === "cloud_wall_lamp") {
           const body = targetRoot.querySelector('[data-part="light-body-cloud_wall_lamp"]');
-          if (body) body.setAttribute("fill", lit ? "#FFF3C8" : "#FEF9F1");
+          if (body) body.setAttribute("fill", lit ? "#FFF6C8" : "#FEF9F1");
         } else if (itemId === "crescent_mood_lamp") {
           const body = targetRoot.querySelector('[data-part="light-body-crescent_mood_lamp"]');
-          if (body) body.setAttribute("fill", lit ? "#FFE79B" : "#FEF9F1");
+          if (body) body.setAttribute("fill", lit ? "#FFE88E" : "#FEF9F1");
         } else if (itemId === "mushroom_stand_lamp") {
           const body = targetRoot.querySelector('[data-part="light-body-mushroom_stand_lamp"]');
-          if (body) body.setAttribute("fill", lit ? "#FFECB8" : "#FEF9F1");
+          if (body) body.setAttribute("fill", lit ? "#FFF2B8" : "#FEF9F1");
         } else if (itemId === "starlight_garland") {
           const glass = targetRoot.querySelector('[data-part="light-body-starlight_garland"]');
           const flame = targetRoot.querySelector('[data-part="lantern-flame-starlight_garland"]');
-          if (glass) glass.setAttribute("fill", lit ? "#FFF4D1" : "#FEF9F1");
+          if (glass) glass.setAttribute("fill", lit ? "#FFF6C6" : "#FEF9F1");
           if (flame) flame.style.display = lit ? "block" : "none";
         } else if (itemId === "aroma_candle") {
           const flame = targetRoot.querySelector('[data-part="candle-flame-aroma_candle"]');
