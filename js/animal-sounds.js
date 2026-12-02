@@ -25,8 +25,6 @@
     rabbit_temp: "rabbit",
     owl_temp: "owl",
     hamster_temp: "hamster",
-    white_cat_temp: "cat_white",
-    black_cat_temp: "cat_black",
     lovebird_temp: "lovebird_coral",
     lovebird_temp_mate: "lovebird_yellow"
   };

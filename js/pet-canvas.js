@@ -130,9 +130,7 @@
   // 3) 고양이 그룹: 바닥 + 사다리/창틀 선반 + 점프로 창문 중간 가로대·상단 프레임·캣타워
   const CLIMBER_PETS = new Set([
     "window_cat",
-    "tuxedo_cat",
-    "white_cat_temp",
-    "black_cat_temp"
+    "tuxedo_cat"
   ]);
   // 4) 비행/고지대 그룹: 왕관앵무, 밤샘 아기 부엉이(hedgehog_friend), 알콩달콩 미니 앵무새 1쌍 + 임시 부엉이·미니 앵무새
   const FLYER_PETS = new Set([
@@ -166,9 +164,7 @@
     "welsh_corgi",
     "fennec_fox",
     "rabbit_temp",
-    "hamster_temp",
-    "white_cat_temp",
-    "black_cat_temp"
+    "hamster_temp"
   ]);
   // 물그릇(ceramic_bowl)·티피 텐트(cozy_tent_house) 이용 가능 육지 동물 (새·금붕어 제외)
   const GROUND_INTERACT_PETS = new Set([
@@ -181,9 +177,7 @@
     "little_turtle",
     "fennec_fox",
     "rabbit_temp",
-    "hamster_temp",
-    "white_cat_temp",
-    "black_cat_temp"
+    "hamster_temp"
   ]);
   // 원목 소품 데스크(wooden_tea_table) 상판 자석 스냅 대상 소품 (탁상 조명·소형 소품류, 대형 바닥 가구·벽걸이·동물 제외)
   const DESK_TOP_SURFACE_OFFSET = 26;
@@ -257,8 +251,6 @@
     "rabbit_temp",
     "owl_temp",
     "hamster_temp",
-    "white_cat_temp",
-    "black_cat_temp",
     "lovebird_temp",
     "lovebird_temp_mate",
     "tuxedo_cat",
@@ -292,8 +284,6 @@
     rabbit_temp: 0,
     owl_temp: 2.2,
     hamster_temp: 1,
-    white_cat_temp: 0,
-    black_cat_temp: 0,
     lovebird_temp: 1.2,
     lovebird_temp_mate: 1.2,
     tuxedo_cat: 0,
@@ -338,8 +328,6 @@
     rabbit_temp:         { top: 40, bottom: 5,  left: 22, right: 22 },
     owl_temp:            { top: 32, bottom: 6,  left: 18, right: 18 },
     hamster_temp:        { top: 28, bottom: 5,  left: 16, right: 16 },
-    white_cat_temp:      { top: 36, bottom: 6,  left: 26, right: 26 },
-    black_cat_temp:      { top: 36, bottom: 6,  left: 26, right: 26 },
     lovebird_temp:       { top: 26, bottom: 6,  left: 14, right: 14 },
     lovebird_temp_mate:  { top: 26, bottom: 6,  left: 14, right: 14 },
     goldfish_bowl:       { top: 36, bottom: 4,  left: 23, right: 23 },
@@ -391,8 +379,6 @@
     rabbit_temp: -1,
     owl_temp: 1,
     hamster_temp: 1,
-    white_cat_temp: -1,
-    black_cat_temp: -1,
     lovebird_temp: 1,
     lovebird_temp_mate: -1,
     lovebird_pair: 1,
@@ -460,8 +446,6 @@
     "rabbit_temp",
     "owl_temp",
     "hamster_temp",
-    "white_cat_temp",
-    "black_cat_temp",
     "lovebird_temp",
     "lovebird_temp_mate"
   ];
@@ -1821,8 +1805,6 @@
     rabbit_temp: 0.91,
     owl_temp: 0.91,
     hamster_temp: 0.80,
-    white_cat_temp: 1.0,
-    black_cat_temp: 1.0,
     lovebird_temp: 0.78,
     lovebird_temp_mate: 0.78,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
@@ -2516,63 +2498,6 @@
           </g>
         `;
 
-      case "white_cat_temp":
-        // 하얀 고양이(임시) — 기존 하얀 고양이 색감(#FEF9F1) + 동그랗게 말아 자는 포근한 식빵/도넛 고양이
-        return `
-          <g data-part="wcat-visual">
-            <!-- 동그랗게 만 몸통 -->
-            <path d="M-10.5 -2.2 C-9.8 -14.2, -1.2 -21.2, 10.6 -20.2 C20.4 -19.2, 24.8 -11.4, 22.8 -3.6 C21.2 1.2, 12.2 2.0, 2.2 1.6 C-4.8 1.4, -9.8 0.2, -10.5 -2.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-            <!-- 살짝 접어 넣은 앞발 2개 -->
-            <path d="M-16.8 -4.8 C-17.6 -1.4, -14.2 0.8, -10.6 -0.2 C-11.2 1.2, -7.8 2.0, -4.8 0.4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- 허벅지 안쪽 곡선 + 몸 앞을 감싸는 둥근 꼬리 -->
-            <path d="M12.2 -12.8 C7.0 -13.6, 3.6 -9.4, 4.4 -3.6" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-            <path data-part="cat-tail-path" d="M21.8 -4.4 C21.4 0.8, 12.6 2.6, 2.4 2.0 C-2.4 1.6, -5.6 0.4, -4.6 -1.6 C-3.8 -3.2, -0.4 -2.8, 4.4 -2.4 C11.4 -1.8, 16.8 -3.4, 18.6 -6.8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- 살짝 고개 기울인 동그란 얼굴 & 뾰족 귀 2개 -->
-            <g data-part="wcat-head">
-              <path d="M-21.2 -15.4 L-23.4 -21.8 C-23.8 -23.0, -22.4 -23.6, -21.2 -23.0 L-16.4 -20.8 C-14.2 -21.6, -11.8 -21.8, -9.8 -21.4 L-6.8 -26.2 C-5.8 -27.4, -4.2 -26.8, -4.0 -25.4 L-3.2 -18.8 C-0.2 -15.4, 0.4 -10.2, -2.6 -6.6 C-6.2 -2.6, -13.8 -2.4, -18.4 -6.0 C-22.4 -9.2, -22.6 -13.2, -21.2 -15.4 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <path d="M-16.2 -10.8 Q-14.4 -9.2 -12.6 -11.0 M-8.6 -12.2 Q-6.8 -10.6 -5.0 -12.4" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-              <ellipse cx="-10.6" cy="-9.4" rx="1.2" ry="0.8" fill="#1F1E1D" />
-            </g>
-            <ellipse data-part="wcat-groom-paw" cx="-16" cy="-9" rx="3.4" ry="2.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.45" style="display:none;" />
-            <g data-part="wcat-tease-paw" style="display:none;">
-              <path d="M-19.5 -8.2 C-23.2 -9.0, -25.2 -11.8, -23.6 -13.8 C-22.2 -15.4, -19.2 -14.4, -17.8 -11.8 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-            </g>
-          </g>
-          <g data-part="cat-zzz" opacity="0.85">
-            <text x="6" y="-28" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
-            <text x="13" y="-36" fill="#D97736" font-size="11" font-family="sans-serif" font-weight="700">Z</text>
-          </g>
-        `;
-
-      case "black_cat_temp":
-        // 까만 고양이(임시) — 기존 까만 고양이 색감(#2E2C2A) + 동그랗게 말아 자는 포근한 도넛 고양이 (밝은 속선 포인트)
-        return `
-          <g data-part="tuxedo-visual">
-            <!-- 동그랗게 만 까만 몸통 -->
-            <path d="M-10.5 -2.2 C-9.8 -14.2, -1.2 -21.2, 10.6 -20.2 C20.4 -19.2, 24.8 -11.4, 22.8 -3.6 C21.2 1.2, 12.2 2.0, 2.2 1.6 C-4.8 1.4, -9.8 0.2, -10.5 -2.2 Z" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-            <!-- 살짝 접어 넣은 앞발 2개 -->
-            <path d="M-16.8 -4.8 C-17.6 -1.4, -14.2 0.8, -10.6 -0.2 C-11.2 1.2, -7.8 2.0, -4.8 0.4" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- 허벅지 안쪽 밝은 크림 곡선 + 몸 앞을 감싸는 둥근 꼬리 -->
-            <path d="M12.2 -12.8 C7.0 -13.6, 3.6 -9.4, 4.4 -3.6" fill="none" stroke="#FEF9F1" stroke-width="1.25" stroke-linecap="round" opacity="0.88" />
-            <path data-part="tuxedo-tail" d="M21.8 -4.4 C21.4 0.8, 12.6 2.6, 2.4 2.0 C-2.4 1.6, -5.6 0.4, -4.6 -1.6 C-3.8 -3.2, -0.4 -2.8, 4.4 -2.4 C11.4 -1.8, 16.8 -3.4, 18.6 -6.8" fill="#2E2C2A" stroke="#FEF9F1" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- 살짝 고개 기울인 동그란 얼굴 & 뾰족 귀 2개 -->
-            <g data-part="tuxedo-head">
-              <path d="M-21.2 -15.4 L-23.4 -21.8 C-23.8 -23.0, -22.4 -23.6, -21.2 -23.0 L-16.4 -20.8 C-14.2 -21.6, -11.8 -21.8, -9.8 -21.4 L-6.8 -26.2 C-5.8 -27.4, -4.2 -26.8, -4.0 -25.4 L-3.2 -18.8 C-0.2 -15.4, 0.4 -10.2, -2.6 -6.6 C-6.2 -2.6, -13.8 -2.4, -18.4 -6.0 C-22.4 -9.2, -22.6 -13.2, -21.2 -15.4 Z" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <path d="M-2.8 -17.2 C0.0 -13.8, -0.2 -8.6, -4.4 -5.4" fill="none" stroke="#FEF9F1" stroke-width="1.2" stroke-linecap="round" opacity="0.88" />
-              <path d="M-16.2 -10.8 Q-14.4 -9.2 -12.6 -11.0 M-8.6 -12.2 Q-6.8 -10.6 -5.0 -12.4" fill="none" stroke="#FEF9F1" stroke-width="1.45" stroke-linecap="round" />
-              <ellipse cx="-10.6" cy="-9.4" rx="1.2" ry="0.8" fill="#FEF9F1" />
-            </g>
-            <ellipse data-part="tuxedo-groom-paw" cx="-16" cy="-9" rx="3.4" ry="2.2" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.45" style="display:none;" />
-            <g data-part="tuxedo-tease-paw" style="display:none;">
-              <path d="M-19.5 -8.2 C-23.2 -9.0, -25.2 -11.8, -23.6 -13.8 C-22.2 -15.4, -19.2 -14.4, -17.8 -11.8 Z" fill="#2E2C2A" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-            </g>
-          </g>
-          <g data-part="tuxedo-zzz" style="display:none;">
-            <text x="6" y="-28" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
-            <text x="13" y="-36" fill="#D97736" font-size="11" font-family="sans-serif" font-weight="700">Z</text>
-          </g>
-        `;
-
       case "lovebird_temp":
       case "lovebird_temp_mate": {
         // 미니 앵무새(임시) 1쌍 (A: 복숭아 코랄 / B: 연노랑 — 나뭇가지 제외, 겹깃털 날개·볼터치·사랑새 실루엣)
@@ -3113,8 +3038,6 @@
         rabbit_temp: this.createAnimalState(86, 360, -1, 48),
         owl_temp: this.createAnimalState(156, WINDOW_TOP_Y - 2.2, 1, 34),
         hamster_temp: this.createAnimalState(162, 362, 1, 52),
-        white_cat_temp: this.createAnimalState(240, 362, -1, 34),
-        black_cat_temp: this.createAnimalState(312, 362, -1, 34),
         lovebird_temp: this.createAnimalState(212, WINDOW_MID_Y - 1.2, 1, 38),
         lovebird_temp_mate: this.createAnimalState(232, WINDOW_MID_Y - 1.2, -1, 38),
         goldfish_temp: {
@@ -6180,8 +6103,6 @@
         rabbit_temp: 46,
         owl_temp: 30,
         hamster_temp: 50,
-        white_cat_temp: 34,
-        black_cat_temp: 34,
         lovebird_temp: 38,
         lovebird_temp_mate: 38
       };
@@ -7025,16 +6946,6 @@
 
         case "hamster_temp": {
           this.showSmartSpeechBubble("찍찍! 볼이 빵빵한 햄스터(임시) 🐹", el);
-          break;
-        }
-
-        case "white_cat_temp": {
-          this.showSmartSpeechBubble("골골골~ 포근하게 말린 하얀 고양이(임시) 🐱", el);
-          break;
-        }
-
-        case "black_cat_temp": {
-          this.showSmartSpeechBubble("골골골~ 고요하게 잠든 까만 고양이(임시) 🐈‍⬛", el);
           break;
         }
 
@@ -8907,8 +8818,6 @@
         "rabbit_temp",
         "owl_temp",
         "hamster_temp",
-        "white_cat_temp",
-        "black_cat_temp",
         "lovebird_temp",
         "lovebird_temp_mate"
       ];
@@ -9305,7 +9214,7 @@
       const isBlink = Math.sin(elapsedSec * 1.9 + a.y + seed) > 0.95;
 
       // 1) 기존 창가 고양이 (window_cat)
-      if (id === "window_cat" || id === "white_cat_temp") {
+      if (id === "window_cat") {
         const visual = root.querySelector('[data-part="wcat-visual"]');
         const legs = root.querySelector('[data-part="wcat-walk-legs"]');
         const groomPaw = root.querySelector('[data-part="wcat-groom-paw"]');
@@ -9407,7 +9316,7 @@
       }
 
       // 2) 까만 고양이 (tuxedo_cat) — 하얀 낮잠 고양이와 동일한 발 숨김 + 바운스·까딱임·꼬리 살랑임
-      if (id === "tuxedo_cat" || id === "black_cat_temp") {
+      if (id === "tuxedo_cat") {
         const visual = root.querySelector('[data-part="tuxedo-visual"]');
         const shadow = root.querySelector(".pet-contact-shadow");
         const groomPaw = root.querySelector('[data-part="tuxedo-groom-paw"]');
@@ -11034,8 +10943,6 @@
     rabbit_temp:       { cx: 50, cy: 60, scale: 1.16 },
     owl_temp:          { cx: 50, cy: 58, scale: 1.32 },
     hamster_temp:      { cx: 50, cy: 58, scale: 1.42 },
-    white_cat_temp:    { cx: 50, cy: 52, scale: 1.04 },
-    black_cat_temp:    { cx: 50, cy: 52, scale: 1.04 },
     lovebird_temp:     { cx: 50, cy: 56, scale: 1.14 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
