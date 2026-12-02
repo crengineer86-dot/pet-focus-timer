@@ -495,8 +495,8 @@
     },
     {
       id: "fennec_fox",
-      name: "포근한 북극여우",
-      shortName: "북극여우",
+      name: "포근한 사막여우",
+      shortName: "사막여우",
       category: "pet",
       categoryLabel: "🐾 동물",
       zoneLabel: "반려동물",
@@ -506,9 +506,9 @@
       defaultPlaced: false,
       defaultPos: { x: 148, y: 342 },
       badge: "신규",
-      description: "하얗고 복슬한 꼬리의 북극여우",
-      reactionQuote: "쫑긋! 복슬복슬 하얀 꼬리를 흔드는 북극여우 🦊 (부스트 +6%)",
-      cardBg: "#F3F6FA",
+      description: "커다란 귀와 풍성한 꼬리의 사막여우",
+      reactionQuote: "쫑긋! 커다란 귀를 펄럭이며 꼬리를 흔드는 사막여우 🦊 (부스트 +6%)",
+      cardBg: "#FBF4E6",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(50, 60)">
