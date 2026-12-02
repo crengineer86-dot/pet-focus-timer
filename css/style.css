@@ -4493,10 +4493,12 @@ body.room-lights-off .night-lighting-canvas {
   opacity: 1;
 }
 
-/* 기존 SVG 어둠 마스크·글로우 레이어는 실시간 거실에서는 비활성화 (오프스크린 캔버스로 단일화) */
+/* 기존 SVG 어둠 마스크·글로우·후광 링 레이어는 밤 모드 실시간 거실에서 비활성화 (하얀 동그라미 후광 원천 제거) */
 #living-room-svg #room-darkness-overlay,
 #living-room-svg #room-warm-glow-back,
-#living-room-svg #room-warm-glow-front {
+#living-room-svg #room-warm-glow-front,
+body.room-lights-off #living-room-svg .lamp-light-effect,
+body.room-lights-off #living-room-svg .lamp-dark-aura {
   display: none !important;
 }
 
