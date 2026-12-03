@@ -10880,21 +10880,27 @@
     if (isDarkMode) {
       const lampMaskParts = [];
       const allLamps = [];
-      set.forEach((id) => {
-        if (!LAMP_ITEM_IDS.has(id)) return;
-        const primaryInstId =
-          appStorage && typeof appStorage.getPrimaryInstanceId === "function"
-            ? appStorage.getPrimaryInstanceId(id)
-            : null;
-        if (appStorage && !appStorage.getLampLit(id, primaryInstId)) return;
-        const p = appStorage ? appStorage.getItemPosition(id) : null;
-        if (p) allLamps.push({ itemId: id, x: p.x, y: p.y });
-      });
-      if (appStorage && typeof appStorage.getExtraPlacedInstances === "function") {
-        appStorage.getExtraPlacedInstances().forEach((inst) => {
-          if (!LAMP_ITEM_IDS.has(inst.itemId)) return;
+      if (appStorage && typeof appStorage.getPlacedInstances === "function") {
+        // 메인 거실과 100% 동일하게 현재 배치된 모든 조명 인스턴스(중복 배치된 2~3번째 랜턴 포함)를 순회
+        appStorage.getPlacedInstances().forEach((inst) => {
+          if (!inst || !set.has(inst.itemId) || !LAMP_ITEM_IDS.has(inst.itemId)) return;
           if (!appStorage.getLampLit(inst.itemId, inst.instanceId)) return;
-          allLamps.push({ itemId: inst.itemId, x: inst.x, y: inst.y });
+          const pos = clampPreviewItemPosition(inst.itemId, inst.x, inst.y);
+          allLamps.push({ itemId: inst.itemId, x: pos.x, y: pos.y });
+        });
+      } else {
+        set.forEach((id) => {
+          if (!LAMP_ITEM_IDS.has(id)) return;
+          const primaryInstId =
+            appStorage && typeof appStorage.getPrimaryInstanceId === "function"
+              ? appStorage.getPrimaryInstanceId(id)
+              : null;
+          if (appStorage && !appStorage.getLampLit(id, primaryInstId)) return;
+          const rawPos = appStorage ? appStorage.getItemPosition(id) : null;
+          if (rawPos) {
+            const pos = clampPreviewItemPosition(id, rawPos.x, rawPos.y);
+            allLamps.push({ itemId: id, x: pos.x, y: pos.y });
+          }
         });
       }
       const lampGlowBackParts = [];
