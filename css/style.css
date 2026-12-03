@@ -733,6 +733,7 @@ button {
   display: block;
   overflow: visible;
   touch-action: none;
+  shape-rendering: geometricPrecision;
 }
 
 .draggable-prop,

@@ -3195,18 +3195,21 @@
 
       const { w, h, scale, offsetX, offsetY } = metrics;
       const CACHE_SCALE = 0.5;
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+      const bw = Math.max(1, Math.round(w * dpr));
+      const bh = Math.max(1, Math.round(h * dpr));
       const cw = Math.max(1, Math.round(w * CACHE_SCALE));
       const ch = Math.max(1, Math.round(h * CACHE_SCALE));
 
-      if (this.nightCanvas.width !== w || this.nightCanvas.height !== h) {
-        this.nightCanvas.width = w;
-        this.nightCanvas.height = h;
+      if (this.nightCanvas.width !== bw || this.nightCanvas.height !== bh) {
+        this.nightCanvas.width = bw;
+        this.nightCanvas.height = bh;
       }
       if (this.nightCacheCanvas.width !== cw || this.nightCacheCanvas.height !== ch) {
         this.nightCacheCanvas.width = cw;
         this.nightCacheCanvas.height = ch;
       }
-      this.nightLastDims = { w, h };
+      this.nightLastDims = { w, h, dpr };
 
       const ctx = this.nightCacheCtx;
       const toSx = (sx) => offsetX + (sx - VIEWBOX_MIN_X) * scale;
@@ -3451,12 +3454,15 @@
       if (this.nightCacheDirty) {
         this.rebuildNightLightCache();
       }
-      const w = this.nightCanvas.width;
-      const h = this.nightCanvas.height;
+      const dims = this.nightLastDims || { w: this.nightCanvas.width, h: this.nightCanvas.height, dpr: 1 };
+      const w = dims.w;
+      const h = dims.h;
+      const dpr = dims.dpr || 1;
       if (w < 2 || h < 2) return;
 
       const ctx = this.nightCtx;
       ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, w, h);
       ctx.imageSmoothingEnabled = true;
