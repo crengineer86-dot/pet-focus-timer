@@ -1017,7 +1017,81 @@
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
 
-      if (type === "feeder") {
+      if (type === "fireplace_on") {
+        // 미니 벽난로 점화음: 포근한 장작 "타닥/화르륵" (짧은 밴드패스 노이즈 + 따뜻한 저중음 swell)
+        const sr = this.ctx.sampleRate;
+        const len = Math.floor(sr * 0.24);
+        const buf = this.ctx.createBuffer(1, len, sr);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) {
+          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sr * 0.095));
+        }
+        const nSrc = this.ctx.createBufferSource();
+        nSrc.buffer = buf;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(980, now);
+        bp.frequency.exponentialRampToValueAtTime(1650, now + 0.09);
+        bp.frequency.exponentialRampToValueAtTime(620, now + 0.22);
+        bp.Q.setValueAtTime(1.4, now);
+        const ng = this.ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, now);
+        ng.gain.linearRampToValueAtTime(0.075, now + 0.014);
+        ng.gain.exponentialRampToValueAtTime(0.0006, now + 0.23);
+        nSrc.connect(bp);
+        bp.connect(ng);
+        ng.connect(this.ctx.destination);
+        nSrc.start(now);
+        nSrc.stop(now + 0.24);
+
+        // 포근한 불꽃 점화 공명
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(195, now);
+        osc.frequency.exponentialRampToValueAtTime(310, now + 0.085);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.2);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.048, now + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0006, now + 0.21);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } else if (type === "fireplace_off") {
+        // 미니 벽난로 소등음: 불씨가 잔잔히 사그라드는 "스르르"
+        const sr = this.ctx.sampleRate;
+        const len = Math.floor(sr * 0.22);
+        const buf = this.ctx.createBuffer(1, len, sr);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) {
+          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sr * 0.085));
+        }
+        const nSrc = this.ctx.createBufferSource();
+        nSrc.buffer = buf;
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(720, now);
+        lp.frequency.exponentialRampToValueAtTime(220, now + 0.2);
+        const ng = this.ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, now);
+        ng.gain.linearRampToValueAtTime(0.042, now + 0.015);
+        ng.gain.exponentialRampToValueAtTime(0.0006, now + 0.21);
+        nSrc.connect(lp);
+        lp.connect(ng);
+        ng.connect(this.ctx.destination);
+        nSrc.start(now);
+        nSrc.stop(now + 0.22);
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(260, now);
+        osc.frequency.exponentialRampToValueAtTime(165, now + 0.17);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.032, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0006, now + 0.18);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      } else if (type === "feeder") {
         // 원목 2단 식기대 터치 효과음: 사료 토독-통(2연타 소프트 마림바) + 맑은 물결 퐁(부드러운 상향 sine)
         const kibbleNotes = [
           { t: now, f0: 460, f1: 580, dur: 0.065, g: 0.048 },

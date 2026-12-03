@@ -1082,31 +1082,32 @@
       `
     },
     {
-      id: "vintage_turntable",
-      name: "빈티지 턴테이블",
-      shortName: "빈티지 턴테이블",
+      id: "mini_fireplace",
+      name: "미니 벽난로",
+      shortName: "미니 벽난로",
       category: "furniture",
       categoryLabel: "💡 가구·조명",
       zoneLabel: "가구·조명",
-      price: 140,
+      price: 145,
       boostPercent: 5,
       defaultOwned: false,
       defaultPlaced: false,
-      defaultPos: { x: 252, y: 266 },
-      badge: "인기",
-      description: "잔잔한 음악의 LP 플레이어",
-      reactionQuote: "LP에서 포근한 아날로그 선율이 흘러요 🎵",
-      cardBg: "#F4ECE2",
+      defaultPos: { x: 256, y: 296 },
+      badge: "조명",
+      description: "따뜻한 불빛이 일렁이는 미니 벽난로",
+      reactionQuote: "타닥타닥~ 따뜻한 불빛이 일렁이는 미니 벽난로 🔥 (부스트 +5%)",
+      cardBg: "#F7EDE2",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 56)">
-            <rect x="-22" y="-7" width="44" height="7" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.8"/>
-            <polygon points="-22,-7 -16,-19 16,-19 22,-7" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
-            <ellipse cx="-2" cy="-13" rx="12" ry="4.6" fill="#2C2A29" stroke="#1F1E1D" stroke-width="1.5"/>
-            <ellipse cx="-2" cy="-13" rx="4.2" ry="1.7" fill="#E8845B"/>
-            <line x1="13" y1="-16" x2="5" y2="-11" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
-            <text x="-4" y="-24" fill="#D97736" font-size="11" font-weight="700">♪</text>
-            <text x="6" y="-29" fill="#1F1E1D" font-size="10" font-weight="700">♫</text>
+          <g transform="translate(50, 62) scale(1.08)">
+            <rect x="-25" y="-34" width="50" height="34" rx="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65"/>
+            <rect x="-28" y="-39" width="56" height="5.5" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65"/>
+            <rect x="-27.5" y="-3.2" width="55" height="3.2" rx="1.4" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.5"/>
+            <path d="M-12.5 -3.2 L-12.5 -16.5 A12.5 12.5 0 0 1 12.5 -16.5 L12.5 -3.2 Z" fill="#5C3B24" stroke="#1F1E1D" stroke-width="1.5"/>
+            <line x1="-8" y1="-5.2" x2="7.5" y2="-9.6" stroke="#A6744C" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="-7.5" y1="-9.6" x2="8" y2="-5.2" stroke="#8C5E3C" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M0 -24 C-4.8 -19, -5.5 -13, 0 -10.5 C5.5 -13, 4.8 -19, 0 -24 Z" fill="#FF8C32" stroke="#1F1E1D" stroke-width="1.15"/>
+            <path d="M0 -19.5 C-2.4 -16.5, -2.6 -13, 0 -11.4 C2.6 -13, 2.4 -16.5, 0 -19.5 Z" fill="#FFD56B"/>
           </g>
         </svg>
       `

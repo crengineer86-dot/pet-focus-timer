@@ -37,7 +37,8 @@
     "crescent_mood_lamp",
     "mushroom_stand_lamp",
     "starlight_garland",
-    "aroma_candle"
+    "aroma_candle",
+    "mini_fireplace"
   ]);
   const LAMP_ITEM_IDS = new Set([
     "stand_lamp",
@@ -45,7 +46,8 @@
     "crescent_mood_lamp",
     "mushroom_stand_lamp",
     "starlight_garland",
-    "aroma_candle"
+    "aroma_candle",
+    "mini_fireplace"
   ]);
 
   // 조명별 선명한 본체 + 아담하고 은은하게 주변을 비추는 확산 반경 (기존 대비 20% 축소, 밝기·웜 앰버 톤 유지)
@@ -111,6 +113,16 @@
       maskRy: 86,
       glowRx: 74,
       glowRy: 74
+    },
+    mini_fireplace: {
+      bodyDy: -14,
+      bodyRx: 28,
+      bodyRy: 22,
+      ambientDy: -12,
+      maskRx: 108,
+      maskRy: 98,
+      glowRx: 96,
+      glowRy: 86
     }
   };
 
@@ -175,7 +187,7 @@
     "crescent_mood_lamp",
     "starlight_garland",
     "aroma_candle",
-    "vintage_turntable",
+    "mini_fireplace",
     "goldfish_bowl",
     "mini_cactus_pot",
     "monstera_pot",
@@ -323,7 +335,7 @@
     starlight_garland:   { top: 36, bottom: 4,  left: 14, right: 14 },
     cozy_single_sofa:    { top: 48, bottom: 4,  left: 34, right: 34 },
     wooden_tea_table:    { top: 28, bottom: 5,  left: 48, right: 48 },
-    vintage_turntable:   { top: 30, bottom: 4,  left: 23, right: 23 },
+    mini_fireplace:      { top: 42, bottom: 3,  left: 29, right: 29 },
     rattan_basket:       { top: 26, bottom: 5,  left: 32, right: 32 },
     mini_cactus_pot:     { top: 40, bottom: 4,  left: 14, right: 14 },
     tulip_glass_vase:    { top: 28, bottom: 28, left: 20, right: 20 },
@@ -360,7 +372,8 @@
     "crescent_mood_lamp",
     "mushroom_stand_lamp",
     "starlight_garland",
-    "aroma_candle"
+    "aroma_candle",
+    "mini_fireplace"
   ];
 
   const ALL_PROP_IDS = [
@@ -381,7 +394,7 @@
     "croquis_frame",
     "cozy_dreamcatcher",
     "mini_bookshelf",
-    "vintage_turntable",
+    "mini_fireplace",
     "stand_lamp",
     "cloud_wall_lamp",
     "crescent_mood_lamp",
@@ -2650,20 +2663,44 @@
           <line data-part="desk-snap-highlight" x1="-45" y1="-26.5" x2="45" y2="-26.5" stroke="#D97736" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" opacity="0" style="pointer-events:none; transition:opacity 0.14s ease;" />
         `;
 
-      case "vintage_turntable":
+      case "mini_fireplace": {
+        // 콘솔형 미니 벽난로 (굴뚝 없음 · 밝은 크림 본체 #FEF9F1 + 따뜻한 원목 상판/받침 #E9DAC6 · 아치형 화구 + 교차 장작 + 일렁이는 불꽃)
+        const glowOpacity = isLampLit ? "1" : "0";
+        const flameDisplay = isLampLit ? "block" : "none";
+        const backFill = isLampLit ? "#5C3B24" : "#4A3A30";
         return `
-          <rect x="-22" y="-7" width="44" height="7" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" />
-          <polygon points="-22,-7 -16,-19 16,-19 22,-7" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-          <g transform="translate(-2, -13)">
-            <ellipse cx="0" cy="0" rx="12" ry="4.6" fill="#2C2A29" stroke="#1F1E1D" stroke-width="1.45" />
-            <ellipse data-part="turntable-disc-label" cx="0" cy="0" rx="4.2" ry="1.7" fill="#E8845B" />
+          <circle class="lamp-dark-aura" cx="0" cy="-14" r="56" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
+          <g data-part="light-glow-mini_fireplace" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
+            <ellipse cx="0" cy="-13" rx="34" ry="24" fill="url(#lampNaturalGlowGrad)" />
+            <ellipse cx="0" cy="-13" rx="16" ry="12" fill="url(#lampCoreGlowGrad)" />
           </g>
-          <line x1="13" y1="-16" x2="5" y2="-11" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-          <g data-part="turntable-notes" opacity="0">
-            <text x="-5" y="-23" fill="#D97736" font-size="10" font-weight="800" font-family="sans-serif">♪</text>
-            <text x="5" y="-27" fill="#1F1E1D" font-size="9.5" font-weight="800" font-family="sans-serif">♫</text>
+          <!-- 밝은 크림 콘솔 본체 (밤 모드 소등 시에도 형태 선명 유지) -->
+          <rect x="-25" y="-34" width="50" height="34" rx="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+          <!-- 좌·우 기둥 미니멀 몰딩 장식선 -->
+          <rect x="-21.5" y="-29" width="5.5" height="21" rx="1" fill="none" stroke="#D5C5AE" stroke-width="1.1" />
+          <rect x="16" y="-29" width="5.5" height="21" rx="1" fill="none" stroke="#D5C5AE" stroke-width="1.1" />
+          <!-- 따뜻한 원목 상판 선반 & 하단 받침 -->
+          <rect x="-28" y="-39" width="56" height="5.5" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+          <line x1="-20" y1="-36.2" x2="20" y2="-36.2" stroke="#C9B394" stroke-width="1.05" stroke-linecap="round" />
+          <rect x="-27.5" y="-3.2" width="55" height="3.2" rx="1.4" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+          <!-- 중앙 둥근 아치형 화구 -->
+          <path data-part="fireplace-back-mini_fireplace" d="M-12.5 -3.2 L-12.5 -16.5 A12.5 12.5 0 0 1 12.5 -16.5 L12.5 -3.2 Z" fill="${backFill}" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+          <!-- 화구 내부 은은한 웜 오렌지 잔광 (ON일 때만 표시) -->
+          <ellipse data-part="fireplace-hearth-glow" cx="0" cy="-12" rx="10.5" ry="9" fill="#FF9838" opacity="${isLampLit ? "0.28" : "0"}" style="pointer-events:none;" />
+          <!-- 교차된 작은 장작 2개 (ON/OFF 공통 표시) -->
+          <line x1="-8" y1="-5.2" x2="7.5" y2="-9.6" stroke="#1F1E1D" stroke-width="4.4" stroke-linecap="round" />
+          <line x1="-8" y1="-5.2" x2="7.5" y2="-9.6" stroke="#A6744C" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="-7.5" y1="-9.6" x2="8" y2="-5.2" stroke="#1F1E1D" stroke-width="4.4" stroke-linecap="round" />
+          <line x1="-7.5" y1="-9.6" x2="8" y2="-5.2" stroke="#8C5E3C" stroke-width="2.4" stroke-linecap="round" />
+          <!-- 일렁이는 주황·노랑 불꽃 (ON 상태에서만 표시 · 60fps 경량 Math.sin 모션) -->
+          <g data-part="fireplace-flame-mini_fireplace" style="display:${flameDisplay}; pointer-events:none;">
+            <path d="M-5.2 -9.5 C-7.2 -13.5, -5.8 -17.5, -3.2 -19.2 C-3.6 -16.2, -1.5 -15.5, -1.8 -11.5 Z" fill="#FF7B29" stroke="#1F1E1D" stroke-width="0.95" stroke-linejoin="round" />
+            <path d="M5.2 -9.5 C7.2 -13.2, 5.8 -17.0, 3.3 -18.6 C3.6 -15.8, 1.5 -15.2, 1.8 -11.5 Z" fill="#FF9436" stroke="#1F1E1D" stroke-width="0.95" stroke-linejoin="round" />
+            <path d="M0 -24.2 C-4.8 -19.2, -5.5 -13.0, 0 -9.8 C5.5 -13.0, 4.8 -19.2, 0 -24.2 Z" fill="#FF8C32" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
+            <path d="M0 -19.6 C-2.4 -16.4, -2.7 -12.6, 0 -10.6 C2.7 -12.6, 2.4 -16.4, 0 -19.6 Z" fill="#FFD86B" />
           </g>
         `;
+      }
 
       case "rattan_basket":
         // 포근한 펫 코트 (쿠션 얹은 도그 코트 — 기존 id rattan_basket 호환)
@@ -2863,7 +2900,6 @@
       this.duckSqueakTimer = 0;
       this.wheelSpinTimer = 0;
       this.wheelSpinAngle = 0;
-      this.turntablePlayTimer = 0;
       this.snowGlobeShakeTimer = 0;
       this.bubbleTimeout = null;
       this.lastFrameTime = performance.now();
@@ -3276,6 +3312,7 @@
         if (Number.isNaN(sx) || Number.isNaN(sy)) return;
 
         const isLanternOrCandle = itemId === "starlight_garland" || itemId === "aroma_candle";
+        const isFireplace = itemId === "mini_fireplace";
         litLamps.push({
           itemId,
           cx: toSx(sx),
@@ -3286,11 +3323,12 @@
           glowRy: toSr(spec.glowRy),
           directionalDown: Boolean(spec.directionalDown)
         });
-        if (isLanternOrCandle) {
+        if (isLanternOrCandle || isFireplace) {
           flickerLamps.push({
             x: toSx(sx),
             y: toSy(bodySy),
-            r: Math.max(8, 16 * scale)
+            r: Math.max(8, (isFireplace ? 26 : 16) * scale),
+            warmOrange: isFireplace
           });
         }
       });
@@ -3484,12 +3522,20 @@
         for (let i = 0; i < this.nightFlickerLamps.length; i += 1) {
           const fl = this.nightFlickerLamps[i];
           const pulse = Math.sin(elapsedSec * 7.2 + i * 2.3) * 0.5 + Math.sin(elapsedSec * 12.7 + i) * 0.5;
-          const alpha = 0.018 + pulse * 0.008;
-          const r = fl.r * (1 + pulse * 0.04);
+          const baseAlpha = fl.warmOrange ? 0.042 : 0.018;
+          const ampAlpha = fl.warmOrange ? 0.018 : 0.008;
+          const alpha = baseAlpha + pulse * ampAlpha;
+          const r = fl.r * (1 + pulse * (fl.warmOrange ? 0.07 : 0.04));
           const fg = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, r);
-          fg.addColorStop(0, `rgba(255, 212, 128, ${alpha.toFixed(3)})`);
-          fg.addColorStop(0.55, `rgba(245, 164, 66, ${(alpha * 0.42).toFixed(3)})`);
-          fg.addColorStop(1, "rgba(245, 164, 66, 0)");
+          if (fl.warmOrange) {
+            fg.addColorStop(0, `rgba(255, 164, 64, ${alpha.toFixed(3)})`);
+            fg.addColorStop(0.55, `rgba(245, 128, 38, ${(alpha * 0.45).toFixed(3)})`);
+            fg.addColorStop(1, "rgba(245, 128, 38, 0)");
+          } else {
+            fg.addColorStop(0, `rgba(255, 212, 128, ${alpha.toFixed(3)})`);
+            fg.addColorStop(0.55, `rgba(245, 164, 66, ${(alpha * 0.42).toFixed(3)})`);
+            fg.addColorStop(1, "rgba(245, 164, 66, 0)");
+          }
           ctx.fillStyle = fg;
           ctx.beginPath();
           ctx.arc(fl.x, fl.y, r, 0, Math.PI * 2);
@@ -5546,6 +5592,13 @@
         } else if (itemId === "aroma_candle") {
           const flame = targetRoot.querySelector('[data-part="candle-flame-aroma_candle"]');
           if (flame) flame.style.display = lit ? "block" : "none";
+        } else if (itemId === "mini_fireplace") {
+          const flame = targetRoot.querySelector('[data-part="fireplace-flame-mini_fireplace"]');
+          const back = targetRoot.querySelector('[data-part="fireplace-back-mini_fireplace"]');
+          const hearthGlow = targetRoot.querySelector('[data-part="fireplace-hearth-glow"]');
+          if (flame) flame.style.display = lit ? "block" : "none";
+          if (back) back.setAttribute("fill", lit ? "#5C3B24" : "#4A3A30");
+          if (hearthGlow) hearthGlow.setAttribute("opacity", lit ? "0.28" : "0");
         }
       }
 
@@ -6972,7 +7025,8 @@
         case "crescent_mood_lamp":
         case "mushroom_stand_lamp":
         case "starlight_garland":
-        case "aroma_candle": {
+        case "aroma_candle":
+        case "mini_fireplace": {
           const instanceId =
             el?.getAttribute("data-instance-id") ||
             (appStorage && typeof appStorage.getPrimaryInstanceId === "function"
@@ -6986,17 +7040,23 @@
           if (appStorage) {
             appStorage.setLampLit(nextLit, propId, instanceId);
           }
-          PetFocus.playFeedback?.(nextLit ? "light_on" : "light_off");
+          if (propId === "mini_fireplace") {
+            audioEngine.playPetReactionSound(nextLit ? "fireplace_on" : "fireplace_off");
+          } else {
+            PetFocus.playFeedback?.(nextLit ? "light_on" : "light_off");
+          }
           const onMessages = {
             stand_lamp: "스탠드 조명을 따뜻하게 켰어요 💡 (부스트 +4%)",
             cloud_wall_lamp: "몽글 구름 벽조명을 포근하게 켰어요 ☁️ (부스트 +4%)",
             crescent_mood_lamp: "초승달 무드등에 은은한 달빛이 켜졌어요 🌙 (부스트 +3%)",
             mushroom_stand_lamp: "동글한 버섯 단스탠드를 따뜻하게 켰어요 🍄 (부스트 +3%)",
             starlight_garland: "빈티지 캠핑 랜턴에 따뜻한 호롱 불빛이 켜졌어요 🏮 (부스트 +4%)",
-            aroma_candle: "아로마 캔들에 따뜻한 촛불을 켰어요 🕯️ (부스트 +2%)"
+            aroma_candle: "아로마 캔들에 따뜻한 촛불을 켰어요 🕯️ (부스트 +2%)",
+            mini_fireplace: "타닥타닥~ 미니 벽난로에 따뜻한 불을 피웠어요 🔥 (부스트 +5%)"
           };
           const offMessages = {
-            aroma_candle: "후— 아로마 캔들 촛불을 잠시 껐어요 🌙"
+            aroma_candle: "후— 아로마 캔들 촛불을 잠시 껐어요 🌙",
+            mini_fireplace: "스르르— 미니 벽난로 불씨를 잔잔히 껐어요 🌙"
           };
           this.showSmartSpeechBubble(
             nextLit
@@ -7266,13 +7326,6 @@
           } else {
             this.showSmartSpeechBubble("우드 쳇바퀴가 빙글빙글 돌아가요 🐹 (부스트 +3%)", el);
           }
-          break;
-        }
-
-        case "vintage_turntable": {
-          this.turntablePlayTimer = 3.2;
-          audioEngine.playPetReactionSound("meow");
-          this.showSmartSpeechBubble("LP 턴테이블에서 잔잔한 멜로디가 흘러나와요 🎵 (부스트 +5%)", el);
           break;
         }
 
@@ -10245,23 +10298,24 @@
         });
       }
 
-      if (this.turntablePlayTimer > 0) {
-        this.turntablePlayTimer = Math.max(0, this.turntablePlayTimer - dt);
-        const pulse = 1 + Math.sin(elapsedSec * 12) * 0.08;
-        const floatY = -((3.2 - this.turntablePlayTimer) * 4.2) % 12;
-        const swayX = Math.sin(elapsedSec * 6) * 2.5;
-        const alpha = Math.min(1, this.turntablePlayTimer * 1.2);
-        this.svg.querySelectorAll('[data-part="turntable-disc-label"]').forEach((discLabel) => {
-          discLabel.setAttribute("transform", `scale(${pulse.toFixed(2)}, 1)`);
-        });
-        this.svg.querySelectorAll('[data-part="turntable-notes"]').forEach((notes) => {
-          notes.setAttribute("opacity", alpha.toFixed(2));
-          notes.setAttribute("transform", `translate(${swayX.toFixed(1)}, ${floatY.toFixed(1)})`);
-        });
-      } else {
-        this.svg.querySelectorAll('[data-part="turntable-notes"]').forEach((notes) => {
-          if (notes.getAttribute("opacity") !== "0") {
-            notes.setAttribute("opacity", "0");
+      if (this.placedItems.has("mini_fireplace")) {
+        // 미니 벽난로 불꽃 일렁임 (0.5x 캐시 재렌더링 없이 경량 Math.sin 모션 + 화구 잔광 알파 미세 변화)
+        this.svg.querySelectorAll('[data-part="fireplace-flame-mini_fireplace"]').forEach((flame, idx) => {
+          if (flame.style.display !== "none") {
+            const phase = idx * 2.1;
+            const swayRot = Math.sin(elapsedSec * 9.5 + phase) * 3.8 + Math.sin(elapsedSec * 15.2 + phase) * 1.6;
+            const scaleX = 1 + Math.sin(elapsedSec * 12.4 + phase) * 0.06;
+            const scaleY = 1 + Math.sin(elapsedSec * 14.8 + phase + 0.8) * 0.09;
+            flame.setAttribute(
+              "transform",
+              `translate(0, -10.5) rotate(${swayRot.toFixed(1)}) scale(${scaleX.toFixed(2)}, ${scaleY.toFixed(2)}) translate(0, 10.5)`
+            );
+            const root = flame.closest('[data-item-id="mini_fireplace"]');
+            const hearthGlow = root ? root.querySelector('[data-part="fireplace-hearth-glow"]') : null;
+            if (hearthGlow) {
+              const gAlpha = 0.26 + Math.sin(elapsedSec * 8.4 + phase) * 0.07;
+              hearthGlow.setAttribute("opacity", gAlpha.toFixed(2));
+            }
           }
         });
       }
@@ -11241,7 +11295,8 @@
     wooden_bird_perch: { cx: 50, cy: 67, scale: 0.96 },
     ceramic_bowl:      { cx: 50, cy: 46, scale: 1.48 },
     stand_lamp:        { cx: 50, cy: 40, scale: 0.68 },
-    mushroom_stand_lamp: { cx: 50, cy: 56, scale: 1.48 }
+    mushroom_stand_lamp: { cx: 50, cy: 56, scale: 1.48 },
+    mini_fireplace:    { cx: 50, cy: 62, scale: 1.12 }
   };
 
   function renderItemThumbSVG(itemId) {
@@ -11275,6 +11330,11 @@
           <polygon points="-2.2,-35 2.2,-35 0,-30.8" fill="#F3CFC0" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
           <polygon points="5.2,-35.3 9.5,-36.2 7.6,-31.4" fill="#D2DFC2" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
         `;
+    } else if (itemId === "mini_fireplace") {
+      // 상점 썸네일에서는 따뜻한 불꽃이 켜진 미니 벽난로 모습 표시 (외곽 글로우만 제거해 카드 깔끔하게 유지)
+      rawMarkup = getRawItemLocalSVGMarkup("mini_fireplace", false, true)
+        .replace(/<circle class="lamp-dark-aura"[\s\S]*?\/>/, "")
+        .replace(/<g data-part="light-glow-mini_fireplace"[\s\S]*?<\/g>/, "");
     } else {
       rawMarkup = getRawItemLocalSVGMarkup(itemId, false, false);
     }

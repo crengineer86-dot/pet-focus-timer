@@ -216,7 +216,8 @@
           crescent_mood_lamp: false,
           mushroom_stand_lamp: false,
           starlight_garland: false,
-          aroma_candle: false
+          aroma_candle: false,
+          mini_fireplace: false
         },
         instanceLightStates: {}
       }
