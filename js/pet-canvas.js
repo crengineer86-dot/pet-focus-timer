@@ -3150,6 +3150,9 @@
         if (typeof ResizeObserver === "function") {
           this._nightResizeObserver = new ResizeObserver(onResize);
           this._nightResizeObserver.observe(screenMain);
+          if (this.svg) {
+            this._nightResizeObserver.observe(this.svg);
+          }
         }
       }
     }
@@ -3390,10 +3393,10 @@
       const fgLayer = this.svg ? this.svg.querySelector("#indoor-foreground-layer") : null;
       const feImg = this.svg ? this.svg.querySelector("#window-night-slice-fe") : null;
       if (Boolean(this.currentWindowViewId) && feImg) {
-        const winLeft = Math.ceil(toSx(122.5));
-        const winTop = Math.ceil(toSy(WINDOW_TOP_Y + 0.5));
-        const winRight = Math.floor(toSx(257.5));
-        const winBottom = Math.floor(toSy(WINDOW_SILL_Y - 0.5));
+        const winLeft = Math.round(toSx(122.4));
+        const winTop = Math.round(toSy(WINDOW_TOP_Y + 0.4));
+        const winRight = Math.round(toSx(257.6));
+        const winBottom = Math.round(toSy(WINDOW_SILL_Y - 0.4));
         const winW = Math.max(1, winRight - winLeft);
         const winH = Math.max(1, winBottom - winTop);
         this.nightWindowClearRect = { x: winLeft, y: winTop, w: winW, h: winH };
