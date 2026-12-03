@@ -539,6 +539,36 @@
         </svg>
       `
     },
+    {
+      id: "panda_temp",
+      name: "판다(임시)",
+      shortName: "판다(임시)",
+      category: "pet",
+      categoryLabel: "🐾 동물",
+      zoneLabel: "반려동물",
+      price: 0,
+      boostPercent: 6,
+      defaultOwned: true,
+      defaultPlaced: false,
+      defaultPos: { x: 215, y: 342 },
+      badge: "테스트",
+      description: "2등신 비율 비교 테스트용 아기 판다",
+      reactionQuote: "오물오물! 비율 비교 테스트 중인 판다(임시) 🐼",
+      cardBg: "#F4F6F2",
+      svgThumb: `
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(54, 62) scale(1.18)">
+            <circle cx="13.4" cy="-11.8" r="2.8" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.5"/>
+            <path d="M-11.6 -14.2 C-10.4 -17.6, -4.6 -18.8, 2.4 -18.6 C9.0 -18.4, 13.6 -15.6, 13.2 -10.8 C12.8 -6.6, 8.6 -4.8, 0.8 -4.8 C-6.8 -4.8, -11.8 -6.6, -12.0 -10.8 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.6"/>
+            <circle cx="-2.2" cy="-35.8" r="4.0" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5"/>
+            <ellipse cx="-10.5" cy="-25.2" rx="12.6" ry="11.4" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65"/>
+            <circle cx="-16.6" cy="-35.0" r="4.2" fill="#35302D" stroke="#1F1E1D" stroke-width="1.55"/>
+            <ellipse cx="-16.8" cy="-25.2" rx="3.2" ry="3.9" transform="rotate(16 -16.8 -25.2)" fill="#35302D"/>
+            <circle cx="-17.3" cy="-26.0" r="1.05" fill="#FFFDF8"/>
+          </g>
+        </svg>
+      `
+    },
 
     /* =========================================================================
        [2. 🧸 펫 용품 (pet_goods) — 총 10종 (기존 5종 + 신규 5종)]

@@ -135,7 +135,8 @@
     "welsh_corgi",
     "white_rabbit",
     "hamster_friend",
-    "fennec_fox"
+    "fennec_fox",
+    "panda_temp"
   ]);
   // 3) 고양이 그룹: 바닥 + 사다리/창틀 선반 + 점프로 창문 중간 가로대·상단 프레임·캣타워
   const CLIMBER_PETS = new Set([
@@ -167,7 +168,8 @@
     "white_rabbit",
     "hamster_friend",
     "welsh_corgi",
-    "fennec_fox"
+    "fennec_fox",
+    "panda_temp"
   ]);
   // 물그릇(ceramic_bowl)·티피 텐트(cozy_tent_house) 이용 가능 육지 동물 8종 (새·금붕어 제외)
   const GROUND_INTERACT_PETS = new Set([
@@ -178,7 +180,8 @@
     "hamster_friend",
     "welsh_corgi",
     "little_turtle",
-    "fennec_fox"
+    "fennec_fox",
+    "panda_temp"
   ]);
   // 원목 소품 데스크(wooden_tea_table) 상판 자석 스냅 대상 소품 (탁상 조명·소형 소품류, 대형 바닥 가구·벽걸이·동물 제외)
   const DESK_TOP_SURFACE_OFFSET = 26;
@@ -247,6 +250,7 @@
     "lovebird_pair",
     "lovebird_pair_mate",
     "fennec_fox",
+    "panda_temp",
     "tuxedo_cat",
     "goldfish_bowl",
     "monstera_pot",
@@ -273,6 +277,7 @@
     lovebird_pair: 1.2,
     lovebird_pair_mate: 1.2,
     fennec_fox: 0,
+    panda_temp: 0,
     tuxedo_cat: 0,
     welsh_corgi: 1.5,
     little_turtle: 0,
@@ -314,6 +319,7 @@
     lovebird_pair:       { top: 24, bottom: 5,  left: 14, right: 14 },
     lovebird_pair_mate:  { top: 24, bottom: 5,  left: 14, right: 14 },
     fennec_fox:          { top: 42, bottom: 5,  left: 26, right: 26 },
+    panda_temp:          { top: 40, bottom: 5,  left: 26, right: 26 },
     goldfish_bowl:       { top: 36, bottom: 4,  left: 23, right: 23 },
     monstera_pot:        { top: 68, bottom: 4,  left: 20, right: 20 },
     wall_clock:          { top: 21, bottom: 21, left: 21, right: 21 },
@@ -362,6 +368,7 @@
     white_rabbit: 1,
     hamster_friend: 1,
     fennec_fox: -1,
+    panda_temp: -1,
     lovebird_pair: 1,
     lovebird_pair_mate: -1,
     window_cat: -1,
@@ -425,7 +432,8 @@
     "cockatiel_bird",
     "lovebird_pair",
     "lovebird_pair_mate",
-    "fennec_fox"
+    "fennec_fox",
+    "panda_temp"
   ];
 
   const DOG_QUOTES_IDLE = [
@@ -1780,6 +1788,7 @@
     lovebird_pair: 0.70,
     lovebird_pair_mate: 0.70,
     fennec_fox: 1.00,
+    panda_temp: 1.00,
     // 빈티지 캠핑 랜턴: 소형 무드등 체급에 맞춰 거실 크기 22% 축소 (하단 중앙 기준 + 선 두께 역보정 + 터치 히트박스 유지)
     starlight_garland: 0.78
   };
@@ -2317,6 +2326,147 @@
           <g data-part="fox-zzz" style="display:none;">
             <text x="6" y="-26" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
             <text x="12" y="-34" fill="#D97736" font-size="11" font-family="sans-serif" font-weight="700">Z</text>
+          </g>
+        `;
+
+      case "panda_temp":
+        // 판다(임시): 2등신(SD) 비율 비교 테스트용 아기 판다 (낮은 등 시작점·짧고 둥근 발·곡선 어깨/엉덩이 털 무늬·앞쪽 시선 눈망울+하이라이트·뒤쪽 반대편 귀 입체감)
+        return `
+          <g data-part="fox-visual">
+            <!-- [A] 기본 대기/서기 포즈 (2등신 SD 측면 비율 · 상점 썸네일 및 거실 대기 시 바로 비율 비교 가능 · 가끔 대나무 잎 오물오물) -->
+            <g data-part="fox-pose-active">
+              <!-- 뒤쪽 원거리 둥근 발 (BL, FL) -->
+              <ellipse cx="7.4" cy="-3.2" rx="3.4" ry="3.6" fill="#4A433F" stroke="#1F1E1D" stroke-width="1.45" />
+              <ellipse cx="-8.8" cy="-3.2" rx="3.3" ry="3.5" fill="#4A433F" stroke="#1F1E1D" stroke-width="1.45" />
+
+              <!-- 동글한 엉덩이에 붙은 아주 작은 크림 화이트 꼬리 -->
+              <circle cx="13.8" cy="-11.8" r="2.8" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.5" />
+
+              <!-- 머리 하단 1/3(목 부위, y=-17.5)에서 낮고 아담하게 시작하는 2등신 SD 포동포동 몸통 -->
+              <path d="M-11.6 -14.2 C-10.2 -17.6, -4.6 -18.8, 2.4 -18.6 C9.0 -18.4, 13.6 -15.6, 13.2 -10.8 C12.8 -6.6, 8.6 -4.8, 0.8 -4.8 C-6.8 -4.8, -11.8 -6.6, -12.0 -10.8 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+
+              <!-- 어깨에서 앞다리로 부드럽게 이어지는 곡선 검은 털 (몸통 가운데 수직 분할선 없음) -->
+              <path d="M-11.4 -14.6 C-9.2 -17.6, -4.8 -18.4, -1.8 -16.8 C-0.4 -13.4, -1.8 -8.6, -4.6 -5.4 C-8.2 -5.2, -11.2 -7.2, -11.8 -10.8 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
+
+              <!-- 엉덩이 아래를 둥글게 감싸며 이어지는 곡선 뒷다리 무늬 (직각 계단 경계선 없음) -->
+              <path d="M3.8 -8.8 C6.2 -11.8, 10.6 -11.8, 12.6 -8.8 C13.2 -6.0, 12.2 -2.4, 10.6 -0.6 C9.6 0.6, 6.4 0.6, 5.4 -0.6 C4.0 -2.2, 3.2 -5.8, 3.8 -8.8 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+
+              <!-- 둥글둥글한 근거리 앞발 (+ 가끔 대나무 잎 들기 연동) -->
+              <g data-part="panda-munch-paw">
+                <g data-part="panda-bamboo" style="display:none;">
+                  <path d="M-9.8 -9.5 C-13.2 -12.8, -16.2 -15.8, -18.4 -19.2" fill="none" stroke="#6E8B5B" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M-15.4 -15.4 C-19.2 -15.8, -21.0 -18.6, -18.2 -20.0 C-15.8 -20.8, -14.2 -18.0, -15.4 -15.4 Z" fill="#B7D19A" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+                  <path d="M-13.4 -13.2 C-10.2 -14.8, -8.2 -12.8, -10.0 -10.8 C-11.6 -9.4, -13.6 -10.8, -13.4 -13.2 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <path d="M-4.0 -9.6 C-3.2 -6.2, -3.6 -2.4, -5.0 -0.6 C-5.8 0.6, -9.0 0.6, -9.8 -0.6 C-11.0 -2.4, -10.8 -6.4, -9.4 -9.6 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+
+              <!-- 2등신 SD 크고 둥근 측면 머리 + 뒤편 반대쪽 귀 입체감 + 앞쪽 기울어진 눈 패치·또렷한 눈망울(흰 하이라이트) -->
+              <g data-part="fox-head">
+                <g data-part="fox-ears">
+                  <!-- 뒤편 반대쪽 검은 귀 (머리 뒤로 살짝 겹쳐 보이는 입체감) -->
+                  <g data-part="fox-ear-r">
+                    <circle cx="-2.2" cy="-35.4" r="4.0" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
+                  </g>
+                  <!-- 앞쪽 근거리 검은 귀 -->
+                  <circle cx="-16.4" cy="-34.8" r="4.3" fill="#35302D" stroke="#1F1E1D" stroke-width="1.55" />
+                </g>
+                <!-- 크림 화이트 크고 통통한 둥근 머리 -->
+                <ellipse cx="-10.5" cy="-25.2" rx="12.6" ry="11.4" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65" />
+                <!-- 코 방향(얼굴 앞쪽)으로 옮긴 살짝 기울어진 타원형 검은 눈 반점 -->
+                <ellipse cx="-16.8" cy="-25.2" rx="3.2" ry="3.9" transform="rotate(16 -16.8 -25.2)" fill="#35302D" />
+                <!-- 또렷한 눈망울 + 작은 흰색 하이라이트 점 -->
+                <g data-part="fox-eye-open">
+                  <circle cx="-16.8" cy="-25.4" r="1.75" fill="#181513" />
+                  <circle cx="-17.4" cy="-26.1" r="0.95" fill="#FFFDF8" />
+                  <circle cx="-16.0" cy="-24.6" r="0.4" fill="#FFFDF8" opacity="0.85" />
+                </g>
+                <!-- 터치·오물오물 시 방긋 웃는 실눈 -->
+                <g data-part="fox-eye-happy" style="display:none;">
+                  <path d="M-18.6 -25.0 Q-16.8 -27.2 -15.0 -25.0" fill="none" stroke="#FBF8F1" stroke-width="1.35" stroke-linecap="round" />
+                </g>
+                <!-- 아주 연한 살구분홍 볼터치 -->
+                <ellipse cx="-13.4" cy="-21.6" rx="2.3" ry="1.25" fill="#F2B8A2" opacity="0.58" />
+                <!-- 작은 코 & 순한 입 -->
+                <ellipse cx="-22.2" cy="-23.0" rx="1.55" ry="1.05" fill="#35302D" />
+                <path d="M-21.0 -20.5 Q-19.2 -19.1 -17.4 -20.6" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- [B] 뒤뚱뒤뚱 네 발 보행(walking) 포즈: 동일한 2등신 SD 낮은 등 라인 + 짧고 둥근 발 + 곡선 털 무늬 -->
+            <g data-part="fox-pose-walk" style="display:none;">
+              <!-- 뒤쪽 원거리 둥근 발 (BL, FL) -->
+              <g data-part="fox-leg-bl">
+                <ellipse cx="7.4" cy="-3.4" rx="3.5" ry="3.8" fill="#4A433F" stroke="#1F1E1D" stroke-width="1.45" />
+              </g>
+              <g data-part="fox-leg-fl">
+                <ellipse cx="-8.8" cy="-3.4" rx="3.4" ry="3.7" fill="#4A433F" stroke="#1F1E1D" stroke-width="1.45" />
+              </g>
+
+              <!-- 동글한 엉덩이에 붙은 작은 크림 화이트 꼬리 -->
+              <g data-part="fox-walk-tail">
+                <circle cx="13.8" cy="-11.8" r="2.8" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.5" />
+              </g>
+
+              <!-- 머리 하단 1/3(목 부위)에서 낮게 시작하는 아담하고 통통한 2등신 SD 몸통 -->
+              <path d="M-11.6 -14.2 C-10.2 -17.6, -4.6 -18.8, 2.4 -18.6 C9.0 -18.4, 13.6 -15.6, 13.2 -10.8 C12.8 -6.6, 8.6 -4.8, 0.8 -4.8 C-6.8 -4.8, -11.8 -6.6, -12.0 -10.8 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+
+              <!-- 어깨에서 앞다리로 부드럽게 이어지는 곡선 검은 털 -->
+              <path d="M-11.4 -14.6 C-9.2 -17.6, -4.8 -18.4, -1.8 -16.8 C-0.4 -13.4, -1.8 -8.6, -4.6 -5.4 C-8.2 -5.2, -11.2 -7.2, -11.8 -10.8 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
+
+              <!-- 앞쪽 근거리 둥근 뒷다리(BR) — 엉덩이 아래를 둥글게 감싸는 곡선 무늬 -->
+              <g data-part="fox-leg-br">
+                <path d="M3.8 -8.8 C6.2 -11.8, 10.6 -11.8, 12.6 -8.8 C13.2 -6.0, 12.2 -2.4, 10.6 -0.6 C9.6 0.6, 6.4 0.6, 5.4 -0.6 C4.0 -2.2, 3.2 -5.8, 3.8 -8.8 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+              <!-- 앞쪽 근거리 둥근 앞다리(FR) — 어깨 곡선에서 자연스럽게 이어지는 짧은 둥근 발 -->
+              <g data-part="fox-leg-fr">
+                <path d="M-4.0 -9.6 C-3.2 -6.2, -3.6 -2.4, -5.0 -0.6 C-5.8 0.6, -9.0 0.6, -9.8 -0.6 C-11.0 -2.4, -10.8 -6.4, -9.4 -9.6 Z" fill="#35302D" stroke="none" />
+                <path d="M-4.0 -7.6 C-3.4 -4.8, -3.8 -2.0, -5.0 -0.6 C-5.8 0.6, -9.0 0.6, -9.8 -0.6 C-10.8 -2.0, -10.6 -5.0, -9.6 -7.6" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- 2등신 SD 크고 둥근 측면 머리 (뒤편 반대쪽 귀 + 앞쪽 눈 반점·하이라이트 눈망울) -->
+              <g data-part="fox-walk-head">
+                <g data-part="fox-walk-ears">
+                  <g data-part="fox-walk-ear-r">
+                    <circle cx="-2.2" cy="-35.4" r="4.0" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
+                  </g>
+                  <circle cx="-16.4" cy="-34.8" r="4.3" fill="#35302D" stroke="#1F1E1D" stroke-width="1.55" />
+                </g>
+                <ellipse cx="-10.5" cy="-25.2" rx="12.6" ry="11.4" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65" />
+                <ellipse cx="-16.8" cy="-25.2" rx="3.2" ry="3.9" transform="rotate(16 -16.8 -25.2)" fill="#35302D" />
+                <circle cx="-16.8" cy="-25.4" r="1.75" fill="#181513" />
+                <circle cx="-17.4" cy="-26.1" r="0.95" fill="#FFFDF8" />
+                <circle cx="-16.0" cy="-24.6" r="0.4" fill="#FFFDF8" opacity="0.85" />
+                <ellipse cx="-13.4" cy="-21.6" rx="2.3" ry="1.25" fill="#F2B8A2" opacity="0.58" />
+                <ellipse cx="-22.2" cy="-23.0" rx="1.55" ry="1.05" fill="#35302D" />
+                <path d="M-21.0 -20.5 Q-19.2 -19.1 -17.4 -20.6" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- [C] 털썩 엎드려 자기(sleeping sploot) 포즈: 2등신 SD 낮은 몸통 + 둥근 발 + 곡선 무늬 -->
+            <g data-part="fox-pose-sleep" style="display:none;">
+              <ellipse cx="17.5" cy="-2.6" rx="5.2" ry="3.0" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
+              <ellipse cx="-19.5" cy="-2.4" rx="4.8" ry="2.8" fill="#4A433F" stroke="#1F1E1D" stroke-width="1.45" />
+              <g data-part="fox-sleep-tail">
+                <circle cx="16.2" cy="-7.6" r="2.7" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.45" />
+                <path d="M-14.6 -1.6 C-15.0 -9.8, -6.4 -14.2, 3.8 -13.6 C12.4 -13.0, 17.6 -8.4, 16.0 -1.4 C15.2 0.4, -14.0 0.5, -14.6 -1.6 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M-13.8 -7.8 C-11.2 -12.4, -6.2 -14.0, -1.6 -13.2 C-0.8 -8.8, -1.6 -4.0, -3.4 -0.2 L-13.8 -0.2 C-14.6 -2.6, -14.6 -5.4, -13.8 -7.8 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
+              </g>
+              <ellipse cx="-14.2" cy="-2.2" rx="5.2" ry="3.0" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
+              <g transform="translate(-12.8, -11.4)">
+                <circle cx="5.4" cy="-8.8" r="3.8" fill="#35302D" stroke="#1F1E1D" stroke-width="1.45" />
+                <circle cx="-7.6" cy="-8.2" r="4.0" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
+                <ellipse cx="-1.6" cy="0.2" rx="11.6" ry="10.2" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65" />
+                <ellipse cx="-7.6" cy="-0.2" rx="3.0" ry="3.6" transform="rotate(15 -7.6 -0.2)" fill="#35302D" />
+                <path d="M-9.1 0.2 Q-7.6 1.8 -6.1 0.2" fill="none" stroke="#FBF8F1" stroke-width="1.3" stroke-linecap="round" />
+                <ellipse cx="-3.8" cy="3.2" rx="2.1" ry="1.1" fill="#F2B8A2" opacity="0.52" />
+                <ellipse cx="-12.4" cy="2.0" rx="1.45" ry="1.0" fill="#35302D" />
+              </g>
+            </g>
+          </g>
+          <g data-part="fox-zzz" style="display:none;">
+            <text x="6" y="-22" fill="#1F1E1D" font-size="9" font-family="sans-serif" font-weight="600">z</text>
+            <text x="12" y="-30" fill="#D97736" font-size="11" font-family="sans-serif" font-weight="700">Z</text>
           </g>
         `;
 
@@ -2955,6 +3105,7 @@
         lovebird_pair: this.createAnimalState(166, WINDOW_MID_Y - 1.2, 1, 38),
         lovebird_pair_mate: this.createAnimalState(184, WINDOW_MID_Y - 1.2, -1, 38),
         fennec_fox: this.createAnimalState(148, 342, 1, 36),
+        panda_temp: this.createAnimalState(215, 342, -1, 36),
         goldfish_bowl: {
           x: 312,
           y: WINDOW_SILL_Y,
@@ -4942,7 +5093,7 @@
       }
 
       if (isInside) {
-        const largePets = new Set(["window_cat", "tuxedo_cat", "living_room_dog", "fennec_fox"]);
+        const largePets = new Set(["window_cat", "tuxedo_cat", "living_room_dog", "fennec_fox", "panda_temp"]);
         const s = largePets.has(itemId) ? 0.82 : 0.90;
         if (itemId === "living_room_dog") {
           container.setAttribute("transform", `translate(0, 2.2) scale(${s})`);
@@ -5232,7 +5383,7 @@
 
     inviteNearestPetToTunnel(tunnel) {
       if (!tunnel || (this.tunnelOccupants && this.tunnelOccupants.get(tunnel.key))) return null;
-      const eligibleIds = new Set(["window_cat", "tuxedo_cat", "white_rabbit", "fennec_fox"]);
+      const eligibleIds = new Set(["window_cat", "tuxedo_cat", "white_rabbit", "fennec_fox", "panda_temp"]);
       let best = null;
       let bestDist = Infinity;
       eligibleIds.forEach((id) => {
@@ -6682,7 +6833,8 @@
         white_rabbit: 46,
         lovebird_pair: 38,
         lovebird_pair_mate: 38,
-        fennec_fox: 42
+        fennec_fox: 42,
+        panda_temp: 42
       };
 
       const SVG_NS = "http://www.w3.org/2000/svg";
@@ -7531,6 +7683,11 @@
 
         case "fennec_fox": {
           this.showSmartSpeechBubble("오물오물! 대나무 잎을 들고 방긋 웃는 아기 판다 🐼", el);
+          break;
+        }
+
+        case "panda_temp": {
+          this.showSmartSpeechBubble("오물오물! 비율 비교 테스트 중인 판다(임시) 🐼", el);
           break;
         }
 
@@ -8673,7 +8830,7 @@
         }
         // 노즈워크 당근 매트(carrot_nosework_mat): 토끼·사막여우·햄스터가 다가가 킁킁대며 당근 흔들기
         if (
-          (itemId === "white_rabbit" || itemId === "fennec_fox" || itemId === "hamster_friend") &&
+          (itemId === "white_rabbit" || itemId === "fennec_fox" || itemId === "panda_temp" || itemId === "hamster_friend") &&
           onFloor &&
           roll >= 0.30 &&
           roll < 0.42
@@ -8707,7 +8864,7 @@
         }
         // 깃털 오뚝이 장난감(feather_tumbler_toy): 고양이 2종·사막여우가 다가가 앞발로 툭 쳐서 흔들기
         if (
-          (itemId === "window_cat" || itemId === "tuxedo_cat" || itemId === "fennec_fox") &&
+          (itemId === "window_cat" || itemId === "tuxedo_cat" || itemId === "fennec_fox" || itemId === "panda_temp") &&
           onFloor &&
           roll >= 0.44 &&
           roll < 0.56
@@ -8741,7 +8898,7 @@
         }
         // 패브릭 펫 터널(fabric_pet_tunnel): 고양이 2종·토끼·사막여우가 빈 터널에 들어가 빼꼼 휴식
         if (
-          (itemId === "window_cat" || itemId === "tuxedo_cat" || itemId === "white_rabbit" || itemId === "fennec_fox") &&
+          (itemId === "window_cat" || itemId === "tuxedo_cat" || itemId === "white_rabbit" || itemId === "fennec_fox" || itemId === "panda_temp") &&
           onFloor &&
           roll >= 0.56 &&
           roll < 0.68
@@ -9584,7 +9741,8 @@
         "white_rabbit",
         "lovebird_pair",
         "lovebird_pair_mate",
-        "fennec_fox"
+        "fennec_fox",
+        "panda_temp"
       ];
 
       movingPetIds.forEach((id) => {
@@ -10373,6 +10531,129 @@
                 ? -Math.sin((perkPhase / 0.65) * Math.PI) * 6.5
                 : 0;
             earR.setAttribute("transform", singlePerk ? `rotate(${singlePerk.toFixed(1)} 11 -40)` : "");
+          }
+          const showHappyEyes = a.state === "react" || isBlink || isMunching;
+          if (eyeOpen) eyeOpen.style.display = showHappyEyes ? "none" : "block";
+          if (eyeHappy) eyeHappy.style.display = showHappyEyes ? "block" : "none";
+        }
+
+        if (zzz) {
+          zzz.style.display = showOwnZzz ? "block" : "none";
+          const floatY = Math.sin(elapsedSec * 2.1 + seed) * 2.4;
+          zzz.setAttribute("transform", `translate(0, ${floatY.toFixed(1)})`);
+        }
+        return;
+      }
+
+      // 2.7) 판다(임시) (id: panda_temp) — 기존 판다와 동일한 행동·보행·수면·대나무 오물오물 애니메이션 복제
+      if (id === "panda_temp") {
+        const visual = root.querySelector('[data-part="fox-visual"]');
+        const poseActive = root.querySelector('[data-part="fox-pose-active"]');
+        const poseWalk = root.querySelector('[data-part="fox-pose-walk"]');
+        const poseSleep = root.querySelector('[data-part="fox-pose-sleep"]');
+        const sleepBack = root.querySelector('[data-part="fox-sleep-tail"]');
+        const ears = root.querySelector('[data-part="fox-ears"]');
+        const earR = root.querySelector('[data-part="fox-ear-r"]');
+        const eyeOpen = root.querySelector('[data-part="fox-eye-open"]');
+        const eyeHappy = root.querySelector('[data-part="fox-eye-happy"]');
+        const bamboo = root.querySelector('[data-part="panda-bamboo"]');
+        const munchPaw = root.querySelector('[data-part="panda-munch-paw"]');
+        const walkHead = root.querySelector('[data-part="fox-walk-head"]');
+        const walkTail = root.querySelector('[data-part="fox-walk-tail"]');
+        const walkEars = root.querySelector('[data-part="fox-walk-ears"]');
+        const legFL = root.querySelector('[data-part="fox-leg-fl"]');
+        const legFR = root.querySelector('[data-part="fox-leg-fr"]');
+        const legBL = root.querySelector('[data-part="fox-leg-bl"]');
+        const legBR = root.querySelector('[data-part="fox-leg-br"]');
+        const zzz = root.querySelector('[data-part="fox-zzz"]');
+
+        const isSleeping = a.state === "rest";
+        const isWalking = !isSleeping && a.state === "walk";
+        if (poseActive) poseActive.style.display = !isSleeping && !isWalking ? "block" : "none";
+        if (poseWalk) poseWalk.style.display = isWalking ? "block" : "none";
+        if (poseSleep) poseSleep.style.display = isSleeping ? "block" : "none";
+
+        const pandaWalkPhase = a.walkPhase * 0.72;
+
+        if (visual) {
+          if (isWalking) {
+            const strideWave = Math.sin(pandaWalkPhase);
+            const strideBob = -Math.abs(strideWave) * 1.9;
+            const waddleTilt = strideWave * 3.2;
+            visual.setAttribute(
+              "transform",
+              `translate(0, ${strideBob.toFixed(2)}) rotate(${waddleTilt.toFixed(2)} 0 -10) scale(${scaleX}, 1)`
+            );
+          } else if (a.state === "react") {
+            const happyHop = -Math.abs(Math.sin(elapsedSec * 9.0 + seed)) * 3.8;
+            visual.setAttribute(
+              "transform",
+              `translate(0, ${happyHop.toFixed(2)}) scale(${scaleX}, 1)`
+            );
+          } else {
+            visual.setAttribute(
+              "transform",
+              `scale(${scaleX}, ${breathSy.toFixed(3)})`
+            );
+          }
+        }
+
+        if (isWalking) {
+          const strideWave = Math.sin(pandaWalkPhase);
+          const swing = strideWave * 15.5;
+          legFL?.setAttribute("transform", `rotate(${swing.toFixed(1)} -8.8 -6.5)`);
+          legBR?.setAttribute("transform", `rotate(${swing.toFixed(1)} 8.2 -7.5)`);
+          legFR?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} -6.8 -7.5)`);
+          legBL?.setAttribute("transform", `rotate(${(-swing).toFixed(1)} 7.4 -6.5)`);
+          if (walkTail) {
+            const tailWag = Math.sin(pandaWalkPhase - 0.5) * 6.5;
+            walkTail.setAttribute("transform", `rotate(${tailWag.toFixed(1)} 13.4 -11.8)`);
+          }
+          if (walkHead) {
+            const headBob = -Math.abs(strideWave) * 0.75;
+            const headRoll = strideWave * 1.8;
+            walkHead.setAttribute("transform", `translate(0, ${headBob.toFixed(2)}) rotate(${headRoll.toFixed(1)} -10.5 -24)`);
+          }
+          if (walkEars) {
+            const earBob = Math.sin(pandaWalkPhase - 0.3) * 2.2;
+            walkEars.setAttribute("transform", `rotate(${earBob.toFixed(1)} -10 -34)`);
+          }
+        } else if (isSleeping) {
+          if (sleepBack) {
+            const breathe = Math.sin(elapsedSec * 1.65 + seed);
+            const sy = 1 + breathe * 0.055;
+            const dy = -breathe * 0.35;
+            sleepBack.setAttribute("transform", `translate(0, ${dy.toFixed(2)}) scale(1, ${sy.toFixed(3)})`);
+          }
+        } else {
+          const munchCycle = (elapsedSec + seed * 3.4) % 12;
+          const isMunching = a.state === "play" || (a.state !== "react" && munchCycle < 4.8);
+          if (bamboo) bamboo.style.display = isMunching ? "inline" : "none";
+          if (munchPaw) {
+            if (isMunching) {
+              const chew = Math.sin(elapsedSec * 7.5 + seed);
+              const pawRot = 12 + chew * 6.0;
+              const pawY = -1.2 + chew * 0.8;
+              munchPaw.setAttribute("transform", `translate(0, ${pawY.toFixed(2)}) rotate(${pawRot.toFixed(1)} -7 -8)`);
+            } else {
+              munchPaw.setAttribute("transform", "");
+            }
+          }
+          if (ears) {
+            const perk =
+              a.state === "react"
+                ? Math.sin(elapsedSec * 13 + seed) * 5.2
+                : Math.sin(elapsedSec * 1.8 + seed) * 1.2;
+            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} -10 -34)`);
+          }
+          if (earR) {
+            const perkPhase = (elapsedSec + seed * 2.9) % 5.2;
+            const singlePerk = a.state === "react"
+              ? Math.sin(elapsedSec * 15) * 4.5
+              : perkPhase < 0.65
+                ? -Math.sin((perkPhase / 0.65) * Math.PI) * 6.5
+                : 0;
+            earR.setAttribute("transform", singlePerk ? `rotate(${singlePerk.toFixed(1)} -2.2 -35.4)` : "");
           }
           const showHappyEyes = a.state === "react" || isBlink || isMunching;
           if (eyeOpen) eyeOpen.style.display = showHappyEyes ? "none" : "block";
@@ -11955,6 +12236,7 @@
     goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
     lovebird_pair:     { cx: 50, cy: 56, scale: 1.03 },
     fennec_fox:        { cx: 50, cy: 67, scale: 1.18 },
+    panda_temp:        { cx: 54, cy: 62, scale: 1.18 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
     wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },
