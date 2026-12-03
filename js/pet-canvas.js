@@ -3297,7 +3297,32 @@
       }
       ctx.fill();
 
-      // 2-C) 중앙 천장등: 기존 ceilingMaskConeGrad (cx=190, cy=132, rx=184, ry=200 · focal fy=24%) + 갓·전구 실루엣 내부만 정밀 개방 (주변 하얀 원/후광 0건)
+      // 2-C) 중앙 천장등: 레퍼런스 기준 갓 아래에서 아래로 부드럽게 퍼지는 원뿔형 확산 + 갓·전구 실루엣 내부 정밀 개방
+      const drawCeilingLightCone = (stops) => {
+        const cx = toSx(190);
+        const bulbY = toSy(-20);
+        const coneR = toSr(435);
+        ctx.save();
+        if ("filter" in ctx) {
+          ctx.filter = `blur(${Math.max(7, Math.round(toSr(13)))}px)`;
+        }
+        ctx.beginPath();
+        ctx.moveTo(toSx(190), toSy(-32));
+        ctx.bezierCurveTo(toSx(202), toSy(-32), toSx(210), toSy(-18), toSx(244), toSy(24));
+        ctx.bezierCurveTo(toSx(280), toSy(88), toSx(320), toSy(210), toSx(318), toSy(310));
+        ctx.bezierCurveTo(toSx(316), toSy(386), toSx(264), toSy(426), toSx(190), toSy(426));
+        ctx.bezierCurveTo(toSx(116), toSy(426), toSx(64), toSy(386), toSx(62), toSy(310));
+        ctx.bezierCurveTo(toSx(60), toSy(210), toSx(100), toSy(88), toSx(136), toSy(24));
+        ctx.bezierCurveTo(toSx(170), toSy(-18), toSx(178), toSy(-32), toSx(190), toSy(-32));
+        ctx.closePath();
+
+        const g = ctx.createRadialGradient(cx, bulbY, toSr(6), cx, bulbY + toSr(42), coneR);
+        stops.forEach(([pos, col]) => g.addColorStop(pos, col));
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.restore();
+      };
+
       if (this.ceilingLightOn) {
         ctx.save();
         ctx.fillStyle = "rgba(0,0,0,1)";
@@ -3314,21 +3339,14 @@
         ctx.fill();
         ctx.restore();
 
-        ctx.save();
-        ctx.translate(toSx(190), toSy(132));
-        ctx.scale(toSr(184), toSr(200));
-        const cg = ctx.createRadialGradient(0, -0.52, 0, 0, -0.08, 0.96);
-        cg.addColorStop(0, "rgba(0,0,0,1)");
-        cg.addColorStop(0.26, "rgba(0,0,0,0.88)");
-        cg.addColorStop(0.52, "rgba(0,0,0,0.46)");
-        cg.addColorStop(0.76, "rgba(0,0,0,0.12)");
-        cg.addColorStop(0.92, "rgba(0,0,0,0.02)");
-        cg.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = cg;
-        ctx.beginPath();
-        ctx.arc(0, 0, 1, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        drawCeilingLightCone([
+          [0, "rgba(0,0,0,1)"],
+          [0.22, "rgba(0,0,0,0.86)"],
+          [0.48, "rgba(0,0,0,0.52)"],
+          [0.72, "rgba(0,0,0,0.22)"],
+          [0.90, "rgba(0,0,0,0.05)"],
+          [1, "rgba(0,0,0,0)"]
+        ]);
       }
 
       // 2-D) 상점 조명: 기존 shopLampMaskGrad / shopLampDownMaskGrad 6단계 지수 감쇠 1:1 재현
@@ -3355,20 +3373,13 @@
       ctx.globalCompositeOperation = "source-over";
 
       if (this.ceilingLightOn) {
-        ctx.save();
-        ctx.translate(toSx(190), toSy(132));
-        ctx.scale(toSr(184), toSr(200));
-        const cwg = ctx.createRadialGradient(0, -0.52, 0, 0, -0.08, 0.96);
-        cwg.addColorStop(0, "rgba(255, 212, 128, 0.29)");
-        cwg.addColorStop(0.30, "rgba(255, 192, 94, 0.18)");
-        cwg.addColorStop(0.58, "rgba(245, 164, 66, 0.07)");
-        cwg.addColorStop(0.82, "rgba(230, 144, 50, 0.018)");
-        cwg.addColorStop(1, "rgba(230, 144, 50, 0)");
-        ctx.fillStyle = cwg;
-        ctx.beginPath();
-        ctx.arc(0, 0, 1, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        drawCeilingLightCone([
+          [0, "rgba(255, 212, 128, 0.29)"],
+          [0.30, "rgba(255, 192, 94, 0.18)"],
+          [0.58, "rgba(245, 164, 66, 0.07)"],
+          [0.82, "rgba(230, 144, 50, 0.018)"],
+          [1, "rgba(230, 144, 50, 0)"]
+        ]);
       }
 
       litLamps.forEach((l) => {
