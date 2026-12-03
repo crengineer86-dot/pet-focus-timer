@@ -1017,7 +1017,39 @@
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
 
-      if (type === "meow") {
+      if (type === "feeder") {
+        // 원목 2단 식기대 터치 효과음: 사료 토독-통(2연타 소프트 마림바) + 맑은 물결 퐁(부드러운 상향 sine)
+        const kibbleNotes = [
+          { t: now, f0: 460, f1: 580, dur: 0.065, g: 0.048 },
+          { t: now + 0.052, f0: 590, f1: 710, dur: 0.072, g: 0.044 }
+        ];
+        kibbleNotes.forEach((n) => {
+          const o = this.ctx.createOscillator();
+          const ng = this.ctx.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(n.f0, n.t);
+          o.frequency.exponentialRampToValueAtTime(n.f1, n.t + n.dur * 0.6);
+          ng.gain.setValueAtTime(0.0001, n.t);
+          ng.gain.linearRampToValueAtTime(n.g, n.t + 0.008);
+          ng.gain.exponentialRampToValueAtTime(0.0006, n.t + n.dur);
+          o.connect(ng);
+          ng.connect(this.ctx.destination);
+          o.start(n.t);
+          o.stop(n.t + n.dur + 0.015);
+        });
+        // 잔잔한 물결 퐁!
+        const wt = now + 0.095;
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(420, wt);
+        osc.frequency.exponentialRampToValueAtTime(760, wt + 0.11);
+        gain.gain.setValueAtTime(0.0001, wt);
+        gain.gain.linearRampToValueAtTime(0.052, wt + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0006, wt + 0.16);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(wt);
+        osc.stop(wt + 0.18);
+      } else if (type === "meow") {
         osc.type = "sine";
         osc.frequency.setValueAtTime(520, now);
         osc.frequency.exponentialRampToValueAtTime(680, now + 0.12);

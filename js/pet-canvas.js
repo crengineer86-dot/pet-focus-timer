@@ -309,7 +309,7 @@
     // wall_wood_branch는 앵무새(top: 46)가 윗면(y=-4)에 올라앉을 때 볏이 화면 상단에 걸리지 않도록 top 여유를 52로 설정
     wall_wood_branch:    { top: 52, bottom: 24, left: 42, right: 40 },
     beige_cushion:       { top: 20, bottom: 20, left: 50, right: 50 },
-    ceramic_bowl:        { top: 10, bottom: 9,  left: 19, right: 19 },
+    ceramic_bowl:        { top: 12, bottom: 8,  left: 23, right: 23 },
     tennis_ball:         { top: 24, bottom: 13, left: 13, right: 13 },
     yarn_ball:           { top: 14, bottom: 14, left: 14, right: 23 },
     wooden_bird_perch:   { top: 56, bottom: 4,  left: 36, right: 36 },
@@ -2394,17 +2394,36 @@
         `;
 
       case "ceramic_bowl":
-        // 세로 높이를 약 35% 낮춘 납작·얕은 반려동물용 물그릇 (거북이·햄스터·토끼도 자연스럽게 입이 닿는 비율)
+        // 원목 2단 식기대 (기존 ceramic_bowl ID 저장 호환 · 미니 원목 캣타워/원목 횃대 통일 원목 톤 #E9DAC6/#DFCBB1 + 좌측 사료·우측 맑은 물)
         return `
-          <path d="M-16.5 -3.2 L16.5 -3.2 L13.2 4.8 C12.2 6.8, -12.2 6.8, -13.2 4.8 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-          <ellipse cx="0" cy="-3.2" rx="16.5" ry="4.0" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="1.55" />
-          <path data-part="bowl-water-wave" d="M-8.5 -3.2 Q-4.2 -4.5 0 -3.2 T8.5 -3.2" fill="none" stroke="#689EB3" stroke-width="1.2" stroke-linecap="round" />
-          <g data-part="bowl-drink-fx" style="display:none; pointer-events:none;">
-            <ellipse data-part="bowl-ripple" cx="0" cy="-3.2" rx="8.5" ry="2.1" fill="none" stroke="#689EB3" stroke-width="1.15" opacity="0.7" />
-            <circle data-part="bowl-drop-l" cx="-5" cy="-6.8" r="1.2" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.75" />
-            <circle data-part="bowl-drop-r" cx="5" cy="-7.4" r="1.05" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.75" />
+          <!-- 2단 원목 받침대 본체 (좌측 살짝 높은 사료단 + 우측 아담한 물그릇단) -->
+          <path d="M-21 -5.2 H0.5 V6.2 H-3.2 V0.2 H-17.2 V6.2 H-21 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+          <path d="M0.5 -2.6 H21 V6.2 H17.2 V2.2 H4.2 V6.2 H0.5 Z" fill="#DFCBB1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+          <line x1="-17.5" y1="-2.4" x2="-3.5" y2="-2.4" stroke="#1F1E1D" stroke-width="0.95" stroke-linecap="round" opacity="0.4" />
+          <line x1="4" y1="-0.1" x2="17.5" y2="-0.1" stroke="#1F1E1D" stroke-width="0.95" stroke-linecap="round" opacity="0.4" />
+          <!-- 좌측 사료 그릇 (크림 세라믹 + 소복한 동글 사료 알갱이) -->
+          <path d="M-18.8 -5.4 L-2.2 -5.4 L-3.8 -1.2 C-4.3 0.2, -16.7 0.2, -17.2 -1.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
+          <ellipse cx="-10.5" cy="-5.4" rx="8.3" ry="2.4" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.4" />
+          <g data-part="bowl-kibble-group">
+            <circle cx="-14.2" cy="-6.1" r="1.7" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.95" />
+            <circle cx="-10.6" cy="-7.2" r="1.85" fill="#B57840" stroke="#1F1E1D" stroke-width="0.95" />
+            <circle cx="-7.0" cy="-6.0" r="1.7" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.95" />
+            <circle cx="-12.4" cy="-5.3" r="1.6" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.9" />
+            <circle cx="-8.7" cy="-5.3" r="1.6" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.9" />
           </g>
-          <circle cx="0" cy="2.2" r="1.55" fill="#D97736" />
+          <g data-part="bowl-eat-fx" style="display:none; pointer-events:none;">
+            <circle data-part="bowl-crumb-l" cx="-13.2" cy="-9.4" r="1.05" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.7" />
+            <circle data-part="bowl-crumb-r" cx="-7.6" cy="-9.8" r="0.95" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.7" />
+          </g>
+          <!-- 우측 물 그릇 (크림 세라믹 + 맑은 물 + 잔잔한 물결) -->
+          <path d="M2.4 -2.8 L19.0 -2.8 L17.4 1.3 C16.9 2.6, 4.5 2.6, 4.0 1.3 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
+          <ellipse cx="10.7" cy="-2.8" rx="8.3" ry="2.4" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="1.4" />
+          <path data-part="bowl-water-wave" d="M6.2 -2.8 Q8.5 -3.7 10.7 -2.8 T15.2 -2.8" fill="none" stroke="#689EB3" stroke-width="1.1" stroke-linecap="round" />
+          <g data-part="bowl-drink-fx" style="display:none; pointer-events:none;">
+            <ellipse data-part="bowl-ripple" cx="10.7" cy="-2.8" rx="4.5" ry="1.3" fill="none" stroke="#689EB3" stroke-width="1.05" opacity="0.72" />
+            <circle data-part="bowl-drop-l" cx="7.8" cy="-5.8" r="1.05" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.7" />
+            <circle data-part="bowl-drop-r" cx="13.6" cy="-6.2" r="0.95" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.7" />
+          </g>
         `;
 
       case "tennis_ball":
@@ -2834,7 +2853,8 @@
       this.cotOccupantKey = null; // 포근한 펫 코트 1마리 전용 점유 상태
       this.ladderOccupantEntity = null; // 고정 원목 사다리 1마리 전용 점유 상태
       this.perchOccupants = new Map(); // 새 횃대/나뭇가지별 동적 자리 점유(최대 2마리)
-      this.bowlOccupants = new Map(); // 물그릇 인스턴스별 1마리 전용 점유
+      this.bowlOccupants = new Map(); // 원목 2단 식기대 인스턴스별 1마리 전용 점유
+      this.bowlTapTimers = new Map(); // 원목 2단 식기대 터치 시 사료 통통·물결 일렁임 타이머
       this.tentOccupants = new Map(); // 티피 텐트 인스턴스별 1마리 전용 점유
       this.fishbowlOccupants = new Map(); // 금붕어 어항 인스턴스별 고양이 1마리 전용 장난 점유
       this.initializedAnimalPositions = new Set();
@@ -4478,56 +4498,118 @@
       return picked.id;
     }
 
-    getBowlDrinkSpot(bowl, itemId, curX) {
-      const side = curX <= bowl.x ? -1 : 1;
+    getBowlDrinkSpot(bowl, itemId, curX, preferredMode = null) {
+      const side = preferredMode === "eat" ? -1 : preferredMode === "drink" ? 1 : curX <= bowl.x ? -1 : 1;
       const smallLowPets = new Set(["little_turtle", "hamster_friend"]);
       const smallMidPets = new Set(["welsh_corgi", "white_rabbit"]);
-      let dx = 21;
+      let dx = 25;
       let dy = 5;
       if (itemId === "living_room_dog") {
-        dx = 25;
+        dx = 29;
         dy = -8;
       } else if (smallLowPets.has(itemId)) {
-        dx = 17.5;
+        dx = 22;
         dy = 4.5;
       } else if (smallMidPets.has(itemId)) {
-        dx = 18.5;
+        dx = 23;
         dy = 4.5;
       }
       return this.clampPositionForItem(bowl.x + side * dx, bowl.y + dy, itemId);
     }
 
-    animateWaterBowlRipples(elapsedSec) {
+    animateWaterBowlRipples(elapsedSec, dt = 0.016) {
       const bowls = this.getActiveWaterBowls();
       bowls.forEach((b) => {
-        const fx = b.el.querySelector('[data-part="bowl-drink-fx"]');
-        if (!fx) return;
+        const drinkFx = b.el.querySelector('[data-part="bowl-drink-fx"]');
+        const eatFx = b.el.querySelector('[data-part="bowl-eat-fx"]');
+        const kibbleGroup = b.el.querySelector('[data-part="bowl-kibble-group"]');
+        const waterWave = b.el.querySelector('[data-part="bowl-water-wave"]');
+
         const occ = this.bowlOccupants.get(b.key);
-        const isDrinkingNow = Boolean(occ && occ.activeBowlKey === b.key && occ.state === "drink");
-        if (!isDrinkingNow) {
-          fx.style.display = "none";
-          return;
+        const isUsingBowl = Boolean(occ && occ.activeBowlKey === b.key && occ.state === "drink");
+        const isEatingNow = isUsingBowl && occ.bowlMode === "eat";
+        const isDrinkingNow = isUsingBowl && occ.bowlMode !== "eat";
+
+        let tapLeft = this.bowlTapTimers ? this.bowlTapTimers.get(b.el) || 0 : 0;
+        if (tapLeft > 0) {
+          tapLeft = Math.max(0, tapLeft - dt);
+          if (tapLeft <= 0) {
+            this.bowlTapTimers.delete(b.el);
+          } else {
+            this.bowlTapTimers.set(b.el, tapLeft);
+          }
         }
-        fx.style.display = "inline";
-        const cycle = (elapsedSec * 2.2) % 1;
-        const ripple = fx.querySelector('[data-part="bowl-ripple"]');
-        if (ripple) {
-          ripple.setAttribute("cy", "-3.2");
-          ripple.setAttribute("rx", (5.5 + cycle * 7.2).toFixed(1));
-          ripple.setAttribute("ry", (1.3 + cycle * 1.9).toFixed(1));
-          ripple.setAttribute("opacity", ((1 - cycle) * 0.72).toFixed(2));
+        const isTapped = tapLeft > 0;
+        const tapNorm = tapLeft / 0.72;
+
+        // 좌측 사료 그릇 애니메이션 (터치 통통 튀기 또는 동물 오물오물 먹기)
+        if (kibbleGroup) {
+          if (isTapped) {
+            const hopY = Math.abs(Math.sin(elapsedSec * 22)) * 2.8 * tapNorm;
+            kibbleGroup.setAttribute("transform", `translate(0, ${(-hopY).toFixed(2)})`);
+          } else if (isEatingNow) {
+            const munchY = Math.abs(Math.sin(elapsedSec * 11)) * 0.9;
+            kibbleGroup.setAttribute("transform", `translate(0, ${(-munchY).toFixed(2)})`);
+          } else if (kibbleGroup.hasAttribute("transform")) {
+            kibbleGroup.removeAttribute("transform");
+          }
         }
-        const dropL = fx.querySelector('[data-part="bowl-drop-l"]');
-        const dropR = fx.querySelector('[data-part="bowl-drop-r"]');
-        const hopL = Math.sin(elapsedSec * 9.5) * 2.2;
-        const hopR = Math.sin(elapsedSec * 9.5 + 1.8) * 2.2;
-        if (dropL) {
-          dropL.setAttribute("cy", (-6.4 - Math.max(0, hopL)).toFixed(1));
-          dropL.setAttribute("opacity", hopL > -0.2 ? "0.85" : "0.25");
+        if (eatFx) {
+          if (isEatingNow || isTapped) {
+            eatFx.style.display = "inline";
+            const crumbL = eatFx.querySelector('[data-part="bowl-crumb-l"]');
+            const crumbR = eatFx.querySelector('[data-part="bowl-crumb-r"]');
+            const hL = Math.sin(elapsedSec * 12) * 2.0 * (isTapped ? tapNorm : 1);
+            const hR = Math.sin(elapsedSec * 12 + 1.9) * 2.0 * (isTapped ? tapNorm : 1);
+            if (crumbL) {
+              crumbL.setAttribute("cy", (-8.8 - Math.max(0, hL)).toFixed(1));
+              crumbL.setAttribute("opacity", hL > -0.2 ? "0.9" : "0.25");
+            }
+            if (crumbR) {
+              crumbR.setAttribute("cy", (-9.2 - Math.max(0, hR)).toFixed(1));
+              crumbR.setAttribute("opacity", hR > -0.2 ? "0.9" : "0.25");
+            }
+          } else {
+            eatFx.style.display = "none";
+          }
         }
-        if (dropR) {
-          dropR.setAttribute("cy", (-7.0 - Math.max(0, hopR)).toFixed(1));
-          dropR.setAttribute("opacity", hopR > -0.2 ? "0.85" : "0.25");
+
+        // 우측 물 그릇 애니메이션 (동물 물 마시기 또는 터치 물결 일렁임)
+        if (waterWave) {
+          if (isDrinkingNow || isTapped) {
+            const sway = Math.sin(elapsedSec * 14) * (isTapped ? 0.9 * tapNorm : 0.65);
+            waterWave.setAttribute("transform", `translate(${sway.toFixed(2)}, 0)`);
+          } else if (waterWave.hasAttribute("transform")) {
+            waterWave.removeAttribute("transform");
+          }
+        }
+        if (drinkFx) {
+          if (!isDrinkingNow && !isTapped) {
+            drinkFx.style.display = "none";
+          } else {
+            drinkFx.style.display = "inline";
+            const cycle = (elapsedSec * 2.2) % 1;
+            const ripple = drinkFx.querySelector('[data-part="bowl-ripple"]');
+            if (ripple) {
+              ripple.setAttribute("cx", "10.7");
+              ripple.setAttribute("cy", "-2.8");
+              ripple.setAttribute("rx", (3.2 + cycle * 4.4).toFixed(1));
+              ripple.setAttribute("ry", (0.9 + cycle * 1.2).toFixed(1));
+              ripple.setAttribute("opacity", ((1 - cycle) * (isTapped ? 0.78 * tapNorm : 0.72)).toFixed(2));
+            }
+            const dropL = drinkFx.querySelector('[data-part="bowl-drop-l"]');
+            const dropR = drinkFx.querySelector('[data-part="bowl-drop-r"]');
+            const hopL = Math.sin(elapsedSec * 9.5) * 2.0;
+            const hopR = Math.sin(elapsedSec * 9.5 + 1.8) * 2.0;
+            if (dropL) {
+              dropL.setAttribute("cy", (-5.4 - Math.max(0, hopL)).toFixed(1));
+              dropL.setAttribute("opacity", isDrinkingNow ? (hopL > -0.2 ? "0.85" : "0.25") : (0.55 * tapNorm).toFixed(2));
+            }
+            if (dropR) {
+              dropR.setAttribute("cy", (-5.9 - Math.max(0, hopR)).toFixed(1));
+              dropR.setAttribute("opacity", isDrinkingNow ? (hopR > -0.2 ? "0.85" : "0.25") : (0.55 * tapNorm).toFixed(2));
+            }
+          }
         }
       });
     }
@@ -5099,8 +5181,10 @@
       if (!bowl || this.bowlOccupants.get(bowl.key)) return null;
       const picked = this.findNearestEligibleFloorPet(bowl.x, bowl.y);
       if (!picked || !this.claimBowl(bowl.key, picked.entity)) return null;
-      const spot = this.getBowlDrinkSpot(bowl, picked.id, picked.entity.x);
+      const mode = Math.random() < 0.5 ? "eat" : "drink";
+      const spot = this.getBowlDrinkSpot(bowl, picked.id, picked.entity.x, mode);
       const ent = picked.entity;
+      ent.bowlMode = mode;
       ent.pendingPath = [];
       ent.pathQueue = [];
       ent.targetX = spot.x;
@@ -5108,7 +5192,7 @@
       ent.moveDir = spot.x >= ent.x ? 1 : -1;
       ent.nextActionAfterWalk = "drink_water";
       ent.state = "walk";
-      return picked.id;
+      return { id: picked.id, mode };
     }
 
     inviteNearestPetToTent(tent) {
@@ -7078,15 +7162,41 @@
         }
 
         case "ceramic_bowl": {
-          audioEngine.playPetReactionSound("meow");
+          audioEngine.playPetReactionSound("feeder");
+          if (el) {
+            if (!this.bowlTapTimers) this.bowlTapTimers = new Map();
+            this.bowlTapTimers.set(el, 0.72);
+          }
           const bowlKey = this.getPropKey(el, "ceramic_bowl");
           const bowl = this.getActiveWaterBowls().find((b) => b.key === bowlKey);
-          if (bowl && this.bowlOccupants.get(bowlKey)) {
-            this.showSmartSpeechBubble("할짝할짝~ 시원하게 물을 마시고 있어요 💧", el);
-          } else if (bowl && this.inviteNearestPetToBowl(bowl)) {
-            this.showSmartSpeechBubble("할짝할짝~ 시원한 물을 마시러 왔어요 💧", el);
+          const occ = bowl ? this.bowlOccupants.get(bowlKey) : null;
+          if (bowl && occ) {
+            this.showSmartSpeechBubble(
+              occ.bowlMode === "eat"
+                ? "오물오물~ 고소한 사료를 맛있게 먹고 있어요 🥣"
+                : "할짝할짝~ 시원하게 물을 마시고 있어요 💧",
+              el
+            );
+          } else if (bowl) {
+            const invited = this.inviteNearestPetToBowl(bowl);
+            if (invited) {
+              this.showSmartSpeechBubble(
+                invited.mode === "eat"
+                  ? "오물오물~ 사료 먹으러 총총 왔어요 🥣"
+                  : "할짝할짝~ 시원한 물 마시러 왔어요 💧",
+                el
+              );
+            } else {
+              this.showSmartSpeechBubble(
+                item?.reactionQuote || "사료와 맑은 물이 나란히 담긴 원목 2단 식기대 🥣",
+                el
+              );
+            }
           } else {
-            this.showSmartSpeechBubble(item?.reactionQuote || "시원한 물이 담긴 도자기 물그릇 💧", el);
+            this.showSmartSpeechBubble(
+              item?.reactionQuote || "사료와 맑은 물이 나란히 담긴 원목 2단 식기대 🥣",
+              el
+            );
           }
           break;
         }
@@ -7895,7 +8005,9 @@
         if (freeBowls.length > 0) {
           const bowl = freeBowls[Math.floor(Math.random() * freeBowls.length)];
           if (this.claimBowl(bowl.key, d)) {
-            const spot = this.getBowlDrinkSpot(bowl, "living_room_dog", d.x);
+            const mode = Math.random() < 0.5 ? "eat" : "drink";
+            const spot = this.getBowlDrinkSpot(bowl, "living_room_dog", d.x, mode);
+            d.bowlMode = mode;
             d.pathQueue = [];
             d.targetX = spot.x;
             d.targetY = spot.y;
@@ -8071,7 +8183,9 @@
           if (freeBowls.length > 0) {
             const bowl = freeBowls[Math.floor(Math.random() * freeBowls.length)];
             if (this.claimBowl(bowl.key, a)) {
-              const spot = this.getBowlDrinkSpot(bowl, itemId, a.x);
+              const mode = Math.random() < 0.5 ? "eat" : "drink";
+              const spot = this.getBowlDrinkSpot(bowl, itemId, a.x, mode);
+              a.bowlMode = mode;
               a.pathQueue = [];
               a.pauseDuringWalk = 0;
               a.targetX = spot.x;
@@ -8952,7 +9066,7 @@
 
       // 티피 텐트 앞면 천막(입구 빼꼼 레이어)·수면 zZ 및 물그릇 수면 물결 이펙트 실시간 동기화
       this.syncTentFrontOverlays(elapsedSec);
-      this.animateWaterBowlRipples(elapsedSec);
+      this.animateWaterBowlRipples(elapsedSec, dt);
     }
 
     /**
@@ -11127,7 +11241,7 @@
     cozy_tent_house:   { cx: 50, cy: 67, scale: 0.96 },
     wall_wood_branch:  { cx: 53, cy: 36, scale: 0.96 },
     wooden_bird_perch: { cx: 50, cy: 67, scale: 0.96 },
-    ceramic_bowl:      { cx: 50, cy: 44, scale: 1.55 },
+    ceramic_bowl:      { cx: 50, cy: 46, scale: 1.48 },
     stand_lamp:        { cx: 50, cy: 40, scale: 0.68 },
     mushroom_stand_lamp: { cx: 50, cy: 56, scale: 1.48 }
   };

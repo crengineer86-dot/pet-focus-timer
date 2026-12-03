@@ -595,8 +595,8 @@
     },
     {
       id: "ceramic_bowl",
-      name: "세라믹 물그릇",
-      shortName: "세라믹 물그릇",
+      name: "원목 2단 식기대",
+      shortName: "원목 2단 식기대",
       category: "pet_goods",
       categoryLabel: "🧸 펫 용품",
       zoneLabel: "펫 용품",
@@ -606,18 +606,19 @@
       defaultPlaced: false,
       defaultPos: { x: 72, y: 304 },
       badge: "식기",
-      description: "시원한 물이 담긴 얕은 그릇",
-      reactionQuote: "맑고 시원한 물이 담긴 공방 세라믹 물그릇 💧 (부스트 +2%)",
+      description: "사료와 물이 나란히 담긴 원목 식기",
+      reactionQuote: "사료와 맑은 물이 나란히 담긴 원목 2단 식기대 🥣 (부스트 +2%)",
       cardBg: "#EFECE6",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M30 40 L70 40 L65 58 C64 61, 36 61, 35 58 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
-          <ellipse cx="50" cy="40" rx="20" ry="6" fill="#E3F0F5" stroke="#1F1E1D" stroke-width="2"/>
-          <path d="M40 40 Q45 38 50 40 T60 40" stroke="#75A8BD" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-          <circle cx="50" cy="51" r="2.2" fill="#D97736"/>
-          <circle cx="46.5" cy="48" r="1.1" fill="#D97736"/>
-          <circle cx="50" cy="47" r="1.1" fill="#D97736"/>
-          <circle cx="53.5" cy="48" r="1.1" fill="#D97736"/>
+          <path d="M18 44 H50 V58 H44 V50 H24 V58 H18 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M50 48 H82 V58 H76 V53 H56 V58 H50 Z" fill="#DFCBB1" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse cx="34" cy="43" rx="12" ry="4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="2"/>
+          <circle cx="30" cy="41.5" r="2.2" fill="#C88E56" stroke="#1F1E1D" stroke-width="1.2"/>
+          <circle cx="34" cy="40.5" r="2.3" fill="#B57840" stroke="#1F1E1D" stroke-width="1.2"/>
+          <circle cx="38" cy="41.5" r="2.2" fill="#D9A46C" stroke="#1F1E1D" stroke-width="1.2"/>
+          <ellipse cx="66" cy="47" rx="12" ry="4" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="2"/>
+          <path d="M60 47 Q63 45.5 66 47 T72 47" stroke="#689EB3" stroke-width="1.6" stroke-linecap="round" fill="none"/>
         </svg>
       `
     },
