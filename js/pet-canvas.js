@@ -2216,55 +2216,60 @@
         // 포동포동 아기 판다 (기존 id fennec_fox 저장 호환 · 2등신 SD 비율 · PET_ROOM_SCALE 1.13x 보정 · 낮은 등 시작점·짧고 둥근 발·곡선 흑백 털 무늬·하이라이트 눈망울·뒤쪽 귀 입체감)
         return `
           <g data-part="fox-visual">
-            <!-- [A] 기본 대기/서기 포즈 (2등신 SD 측면 비율 · 상점 썸네일·프리뷰와 100% 동기화 · 가끔 연두색 대나무 잎 오물오물) -->
+            <!-- [A] 귀엽게 앉아 있는 포즈 (sit / idle / play / react · 2등신 SD 비율·하이라이트 눈망울·곡선 털 무늬·둥근 앞뒤 발 · 가끔 연두색 대나무 잎 오물오물) -->
             <g data-part="fox-pose-active">
-              <!-- 뒤쪽 원거리 둥근 발 (BL, FL) -->
-              <ellipse cx="7.4" cy="-3.2" rx="3.4" ry="3.6" fill="#4A433F" stroke="#1F1E1D" stroke-width="1.45" />
-              <ellipse cx="-8.8" cy="-3.2" rx="3.3" ry="3.5" fill="#4A433F" stroke="#1F1E1D" stroke-width="1.45" />
+              <!-- 아주 작은 동그란 크림 화이트 꼬리 -->
+              <circle cx="12.6" cy="-6.2" r="2.8" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.5" />
 
-              <!-- 동글한 엉덩이에 붙은 아주 작은 크림 화이트 꼬리 -->
-              <circle cx="13.8" cy="-11.8" r="2.8" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.5" />
+              <!-- 바닥(y=0)에 엉덩이를 톡 대고 앉은 포동포동한 2등신 SD 몸통 -->
+              <path d="M-12.4 -8.2 C-13.2 -15.4, -8.4 -19.8, 0 -19.8 C8.4 -19.8, 13.2 -15.4, 12.4 -8.2 C11.6 -2.2, 7.6 0, 0 0 C-7.6 0, -11.6 -2.2, -12.4 -8.2 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- 어깨에서 앞다리로 부드럽게 이어지는 곡선 검은 털 띠 -->
+              <path d="M-11.8 -12.8 C-10.6 -17.4, -6.4 -19.8, 0 -19.8 C6.4 -19.8, 10.6 -17.4, 11.8 -12.8 C8.2 -10.8, 4.0 -10.2, 0 -10.2 C-4.0 -10.2, -8.2 -10.8, -11.8 -12.8 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
 
-              <!-- 머리 하단 1/3(목 부위, y=-17.5)에서 낮고 아담하게 시작하는 2등신 SD 포동포동 몸통 -->
-              <path d="M-11.6 -14.2 C-10.2 -17.6, -4.6 -18.8, 2.4 -18.6 C9.0 -18.4, 13.6 -15.6, 13.2 -10.8 C12.8 -6.6, 8.6 -4.8, 0.8 -4.8 C-6.8 -4.8, -11.8 -6.6, -12.0 -10.8 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- 앞쪽으로 살짝 벌리고 앉은 둥근 뒷발 2개 (바닥 기준선 y=0 정확 안착) -->
+              <ellipse cx="-8.4" cy="-3.4" rx="4.6" ry="3.5" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
+              <ellipse cx="-8.4" cy="-3.4" rx="1.8" ry="1.3" fill="#5A504B" opacity="0.55" />
+              <ellipse cx="8.4" cy="-3.4" rx="4.6" ry="3.5" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
+              <ellipse cx="8.4" cy="-3.4" rx="1.8" ry="1.3" fill="#5A504B" opacity="0.55" />
 
-              <!-- 어깨에서 앞다리로 부드럽게 이어지는 곡선 검은 털 (몸통 가운데 수직 분할선 없음) -->
-              <path d="M-11.4 -14.6 C-9.2 -17.6, -4.8 -18.4, -1.8 -16.8 C-0.4 -13.4, -1.8 -8.6, -4.6 -5.4 C-8.2 -5.2, -11.2 -7.2, -11.8 -10.8 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
-
-              <!-- 엉덩이 아래를 둥글게 감싸며 이어지는 곡선 뒷다리 무늬 (직각 계단 경계선 없음) -->
-              <path d="M3.8 -8.8 C6.2 -11.8, 10.6 -11.8, 12.6 -8.8 C13.2 -6.0, 12.2 -2.4, 10.6 -0.6 C9.6 0.6, 6.4 0.6, 5.4 -0.6 C4.0 -2.2, 3.2 -5.8, 3.8 -8.8 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
-
-              <!-- 둥글둥글한 근거리 앞발 (+ 가끔 대나무 잎 들기 연동) -->
+              <!-- 배 앞쪽으로 다소곳이 모은 둥근 앞발 2개 (오른쪽 앞발은 대나무 잎 들기 연동) -->
+              <path d="M-11.2 -13.4 C-13.2 -10.4, -12.2 -6.6, -8.8 -6.4 C-6.2 -6.2, -5.6 -9.0, -7.0 -11.6" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               <g data-part="panda-munch-paw">
                 <g data-part="panda-bamboo" style="display:none;">
-                  <path d="M-9.8 -9.5 C-13.2 -12.8, -16.2 -15.8, -18.4 -19.2" fill="none" stroke="#6E8B5B" stroke-width="1.5" stroke-linecap="round" />
-                  <path d="M-15.4 -15.4 C-19.2 -15.8, -21.0 -18.6, -18.2 -20.0 C-15.8 -20.8, -14.2 -18.0, -15.4 -15.4 Z" fill="#B7D19A" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
-                  <path d="M-13.4 -13.2 C-10.2 -14.8, -8.2 -12.8, -10.0 -10.8 C-11.6 -9.4, -13.6 -10.8, -13.4 -13.2 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+                  <path d="M7.4 -9.4 C5.4 -13.2, 3.8 -16.8, 2.4 -20.2" fill="none" stroke="#6E8B5B" stroke-width="1.45" stroke-linecap="round" />
+                  <path d="M4.6 -15.4 C1.2 -16.2, -0.4 -19.0, 2.2 -20.2 C4.4 -21.0, 5.8 -18.2, 4.6 -15.4 Z" fill="#B7D19A" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
+                  <path d="M5.6 -13.4 C8.8 -14.8, 10.8 -12.8, 9.0 -11.0 C7.4 -9.6, 5.4 -11.0, 5.6 -13.4 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
                 </g>
-                <path d="M-4.0 -9.6 C-3.2 -6.2, -3.6 -2.4, -5.0 -0.6 C-5.8 0.6, -9.0 0.6, -9.8 -0.6 C-11.0 -2.4, -10.8 -6.4, -9.4 -9.6 Z" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M11.2 -13.4 C13.2 -10.4, 12.2 -6.6, 8.8 -6.4 C6.2 -6.2, 5.6 -9.0, 7.0 -11.6" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </g>
 
-              <!-- 2등신 SD 크고 둥근 측면 머리 + 뒤편 반대쪽 귀 입체감 + 앞쪽 기울어진 눈 패치·또렷한 눈망울(흰 하이라이트) -->
+              <!-- 2등신 SD 크고 통통한 원형 머리 + 둥근 귀 + 기울어진 눈 패치·초롱초롱 하이라이트 눈망울 -->
               <g data-part="fox-head">
                 <g data-part="fox-ears">
+                  <circle cx="-9.8" cy="-36.2" r="4.2" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
                   <g data-part="fox-ear-r">
-                    <circle cx="-2.2" cy="-35.4" r="4.0" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
+                    <circle cx="9.8" cy="-36.2" r="4.2" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
                   </g>
-                  <circle cx="-16.4" cy="-34.8" r="4.3" fill="#35302D" stroke="#1F1E1D" stroke-width="1.55" />
                 </g>
-                <ellipse cx="-10.5" cy="-25.2" rx="12.6" ry="11.4" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65" />
-                <ellipse cx="-16.8" cy="-25.2" rx="3.2" ry="3.9" transform="rotate(16 -16.8 -25.2)" fill="#35302D" />
+                <ellipse cx="0" cy="-27.2" rx="13.2" ry="11.6" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65" />
+                <ellipse cx="-5.4" cy="-26.8" rx="3.2" ry="3.9" transform="rotate(16 -5.4 -26.8)" fill="#35302D" />
+                <ellipse cx="5.4" cy="-26.8" rx="3.2" ry="3.9" transform="rotate(-16 5.4 -26.8)" fill="#35302D" />
                 <g data-part="fox-eye-open">
-                  <circle cx="-16.8" cy="-25.4" r="1.75" fill="#181513" />
-                  <circle cx="-17.4" cy="-26.1" r="0.95" fill="#FFFDF8" />
-                  <circle cx="-16.0" cy="-24.6" r="0.4" fill="#FFFDF8" opacity="0.85" />
+                  <circle cx="-5.3" cy="-27.0" r="1.7" fill="#181513" />
+                  <circle cx="-5.9" cy="-27.7" r="0.92" fill="#FFFDF8" />
+                  <circle cx="-4.6" cy="-26.2" r="0.38" fill="#FFFDF8" opacity="0.85" />
+                  <circle cx="5.3" cy="-27.0" r="1.7" fill="#181513" />
+                  <circle cx="4.7" cy="-27.7" r="0.92" fill="#FFFDF8" />
+                  <circle cx="6.0" cy="-26.2" r="0.38" fill="#FFFDF8" opacity="0.85" />
                 </g>
                 <g data-part="fox-eye-happy" style="display:none;">
-                  <path d="M-18.6 -25.0 Q-16.8 -27.2 -15.0 -25.0" fill="none" stroke="#FBF8F1" stroke-width="1.35" stroke-linecap="round" />
+                  <path d="M-7.1 -26.6 Q-5.3 -28.8 -3.5 -26.6" fill="none" stroke="#FBF8F1" stroke-width="1.35" stroke-linecap="round" />
+                  <path d="M3.5 -26.6 Q5.3 -28.8 7.1 -26.6" fill="none" stroke="#FBF8F1" stroke-width="1.35" stroke-linecap="round" />
                 </g>
-                <ellipse cx="-13.4" cy="-21.6" rx="2.3" ry="1.25" fill="#F2B8A2" opacity="0.58" />
-                <ellipse cx="-22.2" cy="-23.0" rx="1.55" ry="1.05" fill="#35302D" />
-                <path d="M-21.0 -20.5 Q-19.2 -19.1 -17.4 -20.6" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+                <ellipse cx="-8.8" cy="-23.6" rx="2.2" ry="1.2" fill="#F2B8A2" opacity="0.58" />
+                <ellipse cx="8.8" cy="-23.6" rx="2.2" ry="1.2" fill="#F2B8A2" opacity="0.58" />
+                <ellipse cx="0" cy="-24.2" rx="1.55" ry="1.05" fill="#35302D" />
+                <path d="M-2.0 -22.2 Q-1.0 -21.0 0 -22.0 Q1.0 -21.0 2.0 -22.2" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
               </g>
             </g>
 
@@ -10575,9 +10580,9 @@
           if (munchPaw) {
             if (isMunching) {
               const chew = Math.sin(elapsedSec * 7.5 + seed);
-              const pawRot = 12 + chew * 6.0;
+              const pawRot = -14 + chew * 6.0;
               const pawY = -1.2 + chew * 0.8;
-              munchPaw.setAttribute("transform", `translate(0, ${pawY.toFixed(2)}) rotate(${pawRot.toFixed(1)} -7 -8)`);
+              munchPaw.setAttribute("transform", `translate(0, ${pawY.toFixed(2)}) rotate(${pawRot.toFixed(1)} 9 -11)`);
             } else {
               munchPaw.setAttribute("transform", "");
             }
@@ -10587,7 +10592,7 @@
               a.state === "react"
                 ? Math.sin(elapsedSec * 13 + seed) * 5.2
                 : Math.sin(elapsedSec * 1.8 + seed) * 1.2;
-            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} -10 -34)`);
+            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} 0 -34)`);
           }
           if (earR) {
             const perkPhase = (elapsedSec + seed * 2.9) % 5.2;
@@ -10596,7 +10601,7 @@
               : perkPhase < 0.65
                 ? -Math.sin((perkPhase / 0.65) * Math.PI) * 6.5
                 : 0;
-            earR.setAttribute("transform", singlePerk ? `rotate(${singlePerk.toFixed(1)} -2.2 -35.4)` : "");
+            earR.setAttribute("transform", singlePerk ? `rotate(${singlePerk.toFixed(1)} 9.8 -36.2)` : "");
           }
           const showHappyEyes = a.state === "react" || isBlink || isMunching;
           if (eyeOpen) eyeOpen.style.display = showHappyEyes ? "none" : "block";
@@ -12339,7 +12344,7 @@
     white_rabbit:     { cx: 51, cy: 61, scale: 1.22 },
     goldfish_bowl:    { cx: 50, cy: 58, scale: 1.25 },
     lovebird_pair:     { cx: 50, cy: 56, scale: 1.03 },
-    fennec_fox:        { cx: 54, cy: 62, scale: 1.24 },
+    fennec_fox:        { cx: 50, cy: 64, scale: 1.24 },
     // 최근 디자인이 개편된 주요 소품도 거실 SVG와 100% 동기화
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
     wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },

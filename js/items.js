@@ -511,14 +511,18 @@
       cardBg: "#F4F6F2",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(54, 62) scale(1.24)">
-            <circle cx="13.4" cy="-11.8" r="2.8" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.5"/>
-            <path d="M-11.6 -14.2 C-10.4 -17.6, -4.6 -18.8, 2.4 -18.6 C9.0 -18.4, 13.6 -15.6, 13.2 -10.8 C12.8 -6.6, 8.6 -4.8, 0.8 -4.8 C-6.8 -4.8, -11.8 -6.6, -12.0 -10.8 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.6"/>
-            <circle cx="-2.2" cy="-35.8" r="4.0" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5"/>
-            <ellipse cx="-10.5" cy="-25.2" rx="12.6" ry="11.4" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65"/>
-            <circle cx="-16.6" cy="-35.0" r="4.2" fill="#35302D" stroke="#1F1E1D" stroke-width="1.55"/>
-            <ellipse cx="-16.8" cy="-25.2" rx="3.2" ry="3.9" transform="rotate(16 -16.8 -25.2)" fill="#35302D"/>
-            <circle cx="-17.3" cy="-26.0" r="1.05" fill="#FFFDF8"/>
+          <g transform="translate(50, 64) scale(1.24)">
+            <path d="M-12.4 -8.2 C-13.2 -15.4, -8.4 -19.8, 0 -19.8 C8.4 -19.8, 13.2 -15.4, 12.4 -8.2 C11.6 -2.2, 7.6 0, 0 0 C-7.6 0, -11.6 -2.2, -12.4 -8.2 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.6"/>
+            <path d="M-11.8 -12.8 C-10.6 -17.4, -6.4 -19.8, 0 -19.8 C6.4 -19.8, 10.6 -17.4, 11.8 -12.8 C8.2 -10.8, 4.0 -10.2, 0 -10.2 C-4.0 -10.2, -8.2 -10.8, -11.8 -12.8 Z" fill="#35302D"/>
+            <ellipse cx="-8.4" cy="-3.4" rx="4.6" ry="3.5" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5"/>
+            <ellipse cx="8.4" cy="-3.4" rx="4.6" ry="3.5" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5"/>
+            <circle cx="-9.8" cy="-36.2" r="4.2" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5"/>
+            <circle cx="9.8" cy="-36.2" r="4.2" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5"/>
+            <ellipse cx="0" cy="-27.2" rx="13.2" ry="11.6" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.65"/>
+            <ellipse cx="-5.4" cy="-26.8" rx="3.2" ry="3.9" transform="rotate(16 -5.4 -26.8)" fill="#35302D"/>
+            <ellipse cx="5.4" cy="-26.8" rx="3.2" ry="3.9" transform="rotate(-16 5.4 -26.8)" fill="#35302D"/>
+            <circle cx="-5.9" cy="-27.7" r="0.92" fill="#FFFDF8"/>
+            <circle cx="4.7" cy="-27.7" r="0.92" fill="#FFFDF8"/>
           </g>
         </svg>
       `
