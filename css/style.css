@@ -4548,14 +4548,8 @@ body.room-lights-off #room-warm-glow-front {
   transition: filter 0.18s ease;
 }
 
-body.room-lights-off #window-view-layer[data-view-tone="day"] {
-  filter: brightness(0.82) contrast(1.03);
-}
-
-body.room-lights-off #window-view-layer[data-view-tone="twilight"] {
-  filter: brightness(0.92) contrast(1.02);
-}
-
+body.room-lights-off #window-view-layer[data-view-tone="day"],
+body.room-lights-off #window-view-layer[data-view-tone="twilight"],
 body.room-lights-off #window-view-layer[data-view-tone="night"] {
   filter: none;
 }

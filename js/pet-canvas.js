@@ -3267,24 +3267,10 @@
       // 2) destination-out: 기존 SVG 어둠 마스크(창문·벽 스위치·천장등·상점 조명) 1:1 재현
       ctx.globalCompositeOperation = "destination-out";
 
-      // 2-A) 창문 배경: 외곽 번짐(blur) 없이 깔끔한 창틀 사각형 + 기존 은은한 주변 타원(windowMaskGrad)
+      // 2-A) 창문 배경: 외곽 빛 번짐·블러 없이 창문 유리 사각형 내부만 깔끔하게 제외 (실내 조명 전부 OFF여도 선명 유지)
       if (Boolean(this.currentWindowViewId)) {
-        ctx.save();
-        ctx.translate(toSx(190), toSy(92));
-        ctx.scale(toSr(84), toSr(78));
-        const wg = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-        wg.addColorStop(0, "rgba(0,0,0,0.28)");
-        wg.addColorStop(0.40, "rgba(0,0,0,0.13)");
-        wg.addColorStop(0.74, "rgba(0,0,0,0.035)");
-        wg.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = wg;
-        ctx.beginPath();
-        ctx.arc(0, 0, 1, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
         ctx.fillStyle = "rgba(0,0,0,1)";
-        ctx.fillRect(toSx(122), toSy(WINDOW_TOP_Y), toSr(136), toSr(136));
+        ctx.fillRect(toSx(122.6), toSy(WINDOW_TOP_Y + 0.6), toSr(134.8), toSr(134.8));
       }
 
       // 2-B) 좌측 상단 벽 스위치 플레이트 영역 개방 (라운드 모서리 안쪽 1px 인셋으로 흰 모서리 노출 방지)
