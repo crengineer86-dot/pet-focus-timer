@@ -615,37 +615,54 @@
       }
     }
 
-    // 12) 포근한 사막여우: 가볍고 앙증맞은 아기 여우 "낑~ / 컁!"
+    // 12) 포동포동 아기 판다 (id: fennec_fox 저장 호환): 부드러운 sine 기반 중저음~중음대 포근한 "몽글/뿅"
     synthFennec(ctx, t0, p, d) {
-      const dur = 0.24 * d;
+      const dur = 0.21 * d;
       const bus = this.createMasterBus(ctx, t0, dur + 0.04);
-      const osc = ctx.createOscillator();
-      const bp = ctx.createBiquadFilter();
+
+      const oscMain = ctx.createOscillator();
+      const oscSub = ctx.createOscillator();
+      const lp = ctx.createBiquadFilter();
+      const subMix = ctx.createGain();
       const g = ctx.createGain();
 
-      osc.type = "triangle";
-      const base = 690 * p;
-      osc.frequency.setValueAtTime(base * 0.92, t0);
-      osc.frequency.exponentialRampToValueAtTime(base * 1.56, t0 + 0.08 * d);
-      osc.frequency.exponentialRampToValueAtTime(base * 1.08, t0 + dur);
+      oscMain.type = "sine";
+      oscSub.type = "sine";
 
-      bp.type = "bandpass";
-      bp.frequency.setValueAtTime(1180 * p, t0);
-      bp.frequency.exponentialRampToValueAtTime(1820 * p, t0 + 0.09 * d);
-      bp.frequency.exponentialRampToValueAtTime(1320 * p, t0 + dur);
-      bp.Q.setValueAtTime(3.0, t0);
+      // 220Hz~380Hz 대역에서 둥글게 감기는 짧은 피치 슬라이드 (몽글~뿅)
+      const fStart = 235 * p;
+      const fPeak = 355 * p;
+      const fEnd = 295 * p;
+      oscMain.frequency.setValueAtTime(fStart, t0);
+      oscMain.frequency.exponentialRampToValueAtTime(fPeak, t0 + 0.085 * d);
+      oscMain.frequency.exponentialRampToValueAtTime(fEnd, t0 + dur);
 
+      oscSub.frequency.setValueAtTime(fStart * 0.5, t0);
+      oscSub.frequency.exponentialRampToValueAtTime(fPeak * 0.5, t0 + 0.085 * d);
+      oscSub.frequency.exponentialRampToValueAtTime(fEnd * 0.5, t0 + dur);
+
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(1100, t0);
+      lp.Q.setValueAtTime(0.7, t0);
+
+      subMix.gain.setValueAtTime(0.18, t0);
+
+      // 날카롭지 않은 부드러운 어택·릴리즈 엔벨로프 (다른 동물 효과음과 균형 맞는 볼륨)
       g.gain.setValueAtTime(0.0001, t0);
-      g.gain.linearRampToValueAtTime(0.56, t0 + 0.018);
+      g.gain.linearRampToValueAtTime(0.56, t0 + 0.022);
+      g.gain.setValueAtTime(0.50, t0 + 0.085 * d);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
-      osc.connect(bp);
-      bp.connect(g);
+      oscMain.connect(lp);
+      oscSub.connect(subMix);
+      subMix.connect(lp);
+      lp.connect(g);
       g.connect(bus);
-      osc.start(t0);
-      osc.stop(t0 + dur + 0.02);
 
-      this.addNoiseBurst(ctx, bus, t0 + 0.01, dur * 0.65, 1950 * p, 2.8, 0.09);
+      oscMain.start(t0);
+      oscSub.start(t0);
+      oscMain.stop(t0 + dur + 0.02);
+      oscSub.stop(t0 + dur + 0.02);
     }
   }
 
