@@ -346,7 +346,7 @@
     aroma_candle:        { top: 30, bottom: 4,  left: 12, right: 12 },
     cozy_dreamcatcher:   { top: 24, bottom: 29, left: 14, right: 14 },
     mini_desk_calendar:  { top: 27, bottom: 4,  left: 16, right: 17 },
-    glass_terrarium:     { top: 34, bottom: 4,  left: 17, right: 17 },
+    glass_terrarium:     { top: 41, bottom: 4,  left: 19, right: 19 },
     tall_olive_tree:     { top: 88, bottom: 4,  left: 26, right: 26 }
   };
 
@@ -1811,20 +1811,17 @@
   function getRawItemLocalSVGMarkup(itemId, isInteractiveMain = false, isLampLit = true) {
     switch (itemId) {
       case "monstera_pot":
-        // 몬스테라 특유의 큼직하고 군데군데 갈라진(찢어진) 넓은 잎 라인아트
         return `
-          <path d="M-11 -21 L11 -21 L7.8 0 L-7.8 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-          <rect x="-13" y="-25" width="26" height="4.2" rx="1.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-          <path d="M0 -25 C-2 -34, -7 -41, -13 -46" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M0 -25 C0 -36, 1 -46, 0 -55" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M0 -25 C3 -35, 9 -41, 14 -46" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-          <!-- 좌측 갈라진 넓은 몬스테라 잎 -->
-          <path d="M-11 -39 C-21 -40, -23 -49, -16 -53 L-12 -49 L-15 -54 C-10 -57, -4 -52, -6 -45 L-10 -44 L-6 -42 C-7 -39, -9 -39, -11 -39 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-          <!-- 중앙 큰 갈라진 몬스테라 잎 -->
-          <path d="M0 -45 C-9 -46, -12 -55, -5 -60 L-1 -56 L-3 -61 C2 -63, 7 -60, 8 -55 L3 -53 L8 -52 C9 -47, 5 -45, 0 -45 Z" fill="#BBD3A4" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
-          <path d="M0 -46 L0 -57" fill="none" stroke="#1F1E1D" stroke-width="0.9" stroke-linecap="round" opacity="0.45" />
-          <!-- 우측 갈라진 넓은 몬스테라 잎 -->
-          <path d="M11 -39 C21 -40, 23 -49, 16 -53 L12 -49 L15 -54 C10 -57, 4 -52, 6 -45 L10 -44 L6 -42 C7 -39, 9 -39, 11 -39 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+          <path d="M-11 -23 L11 -23 L7.5 0 L-7.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+          <rect x="-13" y="-27" width="26" height="4.2" rx="1.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
+          <path d="M0 -27 C-1 -39, -6 -48, -12 -55" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M0 -27 C0 -41, 1 -51, 0 -62" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M0 -27 C2 -38, 7 -47, 13 -54" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M-12 -55 C-18 -58, -19 -50, -13 -48 C-8 -46, -7 -52, -12 -55 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" />
+          <path d="M-7 -42 C-13 -44, -14 -37, -8 -36 C-4 -35, -3 -40, -7 -42 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4" />
+          <path d="M0 -62 C-4 -68, 4 -68, 3 -61 C2 -56, -2 -57, 0 -62 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" />
+          <path d="M13 -54 C19 -57, 19 -49, 13 -47 C8 -46, 8 -52, 13 -54 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" />
+          <path d="M7 -40 C13 -42, 13 -35, 8 -34 C4 -33, 3 -38, 7 -40 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4" />
         `;
 
       case "window_cat":
@@ -2838,26 +2835,57 @@
       }
 
       case "glass_terrarium":
-        // 유리 돔 테라리움 (원목 받침 + 투명 유리 돔 + 초록 이끼 + 조약돌 + 미니 식물 + 터치 반짝임/흔들림)
+        // 유리 돔 테라리움 (원목 받침 + 꼭지 달린 넉넉한 투명 유리 돔 + 흙층/이끼 언덕 + 다육이·고사리·조약돌·미니 버섯 작은 숲)
         return `
-          <rect x="-15" y="-4.5" width="30" height="4.5" rx="1.8" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-          <path d="M-12.5 -4.5 L-12.5 -19 A12.5 12.5 0 0 1 12.5 -19 L12.5 -4.5 Z" fill="#F3FAFC" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-          <!-- 초록 이끼 언덕 & 조약돌 -->
-          <path d="M-10.8 -4.5 Q-4 -10.5 3 -7.8 Q8 -9.8 10.8 -4.5 Z" fill="#BBD3A4" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
-          <ellipse cx="6.2" cy="-5.8" rx="2.5" ry="1.4" fill="#D5C8B8" stroke="#1F1E1D" stroke-width="1.0" />
-          <ellipse cx="-6.8" cy="-5.7" rx="1.8" ry="1.1" fill="#E3D7C7" stroke="#1F1E1D" stroke-width="0.95" />
-          <!-- 아기자기한 미니 식물 (터치 시 살랑임) -->
+          <!-- 원목 받침대 -->
+          <rect x="-17" y="-4.8" width="34" height="4.8" rx="2" fill="#E6D3BC" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+          <!-- 꼭지 달린 넉넉한 둥근 유리 돔 -->
+          <circle cx="0" cy="-37.2" r="2.6" fill="#EDF7FA" stroke="#1F1E1D" stroke-width="1.5" />
+          <path d="M-14.5 -4.8 L-14.5 -20.5 A14.5 14.5 0 0 1 14.5 -20.5 L14.5 -4.8 Z" fill="#EEF8FB" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+          <!-- 바닥 갈색 흙층 -->
+          <path d="M-13.2 -4.8 L13.2 -4.8 L13.2 -7.7 Q0 -8.5 -13.2 -7.7 Z" fill="#A58265" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+          <!-- 도톰하고 봉긋한 연두·초록 이끼 언덕 -->
+          <path d="M-13.1 -7.4 Q-6.5 -14.6 1.2 -11.5 Q8.2 -14.8 13.1 -7.4 Z" fill="#9BB883" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
+          <path d="M-12.5 -7.2 Q-7.2 -12.2 -0.6 -10.0 Q5.8 -12.6 12.5 -7.2 Z" fill="#C6DCA9" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+          <!-- 내부 미니 숲 (다육이 로제트 + 고사리·새싹 여러 갈래 + 미니 버섯, 터치 시 살랑임) -->
           <g data-part="terrarium-plants">
-            <path d="M-2.5 -7.5 C-3.6 -13.5, -6.5 -17.5, -2.5 -21.5 C1.2 -17.5, 0.2 -12.5, -2.5 -7.5 Z" fill="#9EC18B" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
-            <path d="M2.2 -7.5 C4.2 -12.8, 7.6 -14.8, 5.8 -18.8 C2.0 -17.6, 1.0 -12.6, 2.2 -7.5 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
-            <circle cx="-2.5" cy="-14.2" r="1.2" fill="#F5C7B0" stroke="#1F1E1D" stroke-width="0.75" />
+            <!-- 중앙·우측 고사리·새싹 줄기 및 잎사귀 -->
+            <path d="M0.5 -10.5 C-0.6 -17.5, -2.4 -23.5, -0.8 -28.0" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+            <ellipse cx="-3.0" cy="-21.0" rx="3.0" ry="1.5" transform="rotate(-32 -3.0 -21.0)" fill="#96BC84" stroke="#1F1E1D" stroke-width="0.95" />
+            <ellipse cx="1.6" cy="-22.6" rx="3.0" ry="1.5" transform="rotate(28 1.6 -22.6)" fill="#B5D19D" stroke="#1F1E1D" stroke-width="0.95" />
+            <ellipse cx="-1.8" cy="-26.2" rx="2.6" ry="1.4" transform="rotate(-18 -1.8 -26.2)" fill="#CBE0B6" stroke="#1F1E1D" stroke-width="0.95" />
+            <path d="M3.2 -10.2 C5.2 -15.6, 8.2 -19.2, 7.6 -24.0" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
+            <ellipse cx="5.2" cy="-17.5" rx="2.7" ry="1.35" transform="rotate(-24 5.2 -17.5)" fill="#A8C994" stroke="#1F1E1D" stroke-width="0.9" />
+            <ellipse cx="8.6" cy="-20.2" rx="2.7" ry="1.35" transform="rotate(26 8.6 -20.2)" fill="#CBE0B6" stroke="#1F1E1D" stroke-width="0.9" />
+            <ellipse cx="7.4" cy="-24.2" rx="2.2" ry="1.3" transform="rotate(8 7.4 -24.2)" fill="#96BC84" stroke="#1F1E1D" stroke-width="0.9" />
+            <!-- 좌측 작은 다육이 로제트 -->
+            <g transform="translate(-6.2, -13.2)">
+              <ellipse cx="-3.2" cy="0.2" rx="2.7" ry="1.5" transform="rotate(-24 -3.2 0.2)" fill="#95B886" stroke="#1F1E1D" stroke-width="0.9" />
+              <ellipse cx="3.2" cy="0.2" rx="2.7" ry="1.5" transform="rotate(24 3.2 0.2)" fill="#95B886" stroke="#1F1E1D" stroke-width="0.9" />
+              <ellipse cx="-1.8" cy="-1.6" rx="2.4" ry="1.45" transform="rotate(-48 -1.8 -1.6)" fill="#B8D4A4" stroke="#1F1E1D" stroke-width="0.9" />
+              <ellipse cx="1.8" cy="-1.6" rx="2.4" ry="1.45" transform="rotate(48 1.8 -1.6)" fill="#B8D4A4" stroke="#1F1E1D" stroke-width="0.9" />
+              <ellipse cx="0" cy="-2.2" rx="1.65" ry="2.2" fill="#D2E4BF" stroke="#1F1E1D" stroke-width="0.9" />
+            </g>
+            <!-- 아주 작은 미니 버섯 포인트 (우측) -->
+            <rect x="7.8" y="-12.6" width="2.2" height="3.2" rx="0.9" fill="#FAF1E2" stroke="#1F1E1D" stroke-width="0.85" />
+            <path d="M5.8 -12.3 C6.0 -16.0, 11.8 -16.0, 12.0 -12.3 Z" fill="#E8927C" stroke="#1F1E1D" stroke-width="0.95" stroke-linejoin="round" />
+            <circle cx="8.4" cy="-13.9" r="0.65" fill="#FFFDF8" />
+            <circle cx="10.2" cy="-13.3" r="0.5" fill="#FFFDF8" />
+            <!-- 작은 꽃봉오리 포인트 (좌측 상단 새싹) -->
+            <path d="M-9.5 -10.8 C-10.2 -14.2, -10.8 -16.8, -9.2 -19.2" fill="none" stroke="#1F1E1D" stroke-width="1.0" stroke-linecap="round" />
+            <circle cx="-9.2" cy="-19.5" r="1.45" fill="#F5C0B0" stroke="#1F1E1D" stroke-width="0.8" />
           </g>
-          <!-- 유리 돔 하이라이트 반사선 -->
-          <path d="M-8.5 -21.5 A9.2 9.2 0 0 1 -3.2 -27.2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.85" />
+          <!-- 작은 조약돌 -->
+          <ellipse cx="2.5" cy="-8.2" rx="2.4" ry="1.35" fill="#DED1C0" stroke="#1F1E1D" stroke-width="0.95" />
+          <ellipse cx="-2.2" cy="-7.6" rx="1.7" ry="1.05" fill="#C9B9A6" stroke="#1F1E1D" stroke-width="0.85" />
+          <ellipse cx="-9.8" cy="-7.9" rx="1.5" ry="0.95" fill="#E5D9C9" stroke="#1F1E1D" stroke-width="0.85" />
+          <!-- 유리 돔 좌측 상단 선명한 흰색 반사광 하이라이트 -->
+          <path d="M-10.5 -22.2 A11.2 11.2 0 0 1 -4.0 -30.5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" opacity="0.95" />
+          <circle cx="-11.3" cy="-18.8" r="0.95" fill="#FFFFFF" opacity="0.9" />
           <!-- 터치 시 은은한 반짝임 -->
           <g data-part="terrarium-sparkle" opacity="0" style="pointer-events:none;">
-            <path d="M-6 -24 L-5.2 -21.8 L-3 -21 L-5.2 -20.2 L-6 -18 L-6.8 -20.2 L-9 -21 L-6.8 -21.8 Z" fill="#F4C065" />
-            <path d="M6.5 -22.5 L7.1 -20.9 L8.7 -20.3 L7.1 -19.7 L6.5 -18.1 L5.9 -19.7 L4.3 -20.3 L5.9 -20.9 Z" fill="#8BC4D6" />
+            <path d="M-7.5 -28 L-6.7 -25.8 L-4.5 -25 L-6.7 -24.2 L-7.5 -22 L-8.3 -24.2 L-10.5 -25 L-8.3 -25.8 Z" fill="#F4C065" />
+            <path d="M7.5 -27.5 L8.1 -25.9 L9.7 -25.3 L8.1 -24.7 L7.5 -23.1 L6.9 -24.7 L5.3 -25.3 L6.9 -25.9 Z" fill="#8BC4D6" />
           </g>
         `;
 
@@ -11885,10 +11913,10 @@
     stand_lamp:        { cx: 50, cy: 40, scale: 0.68 },
     mushroom_stand_lamp: { cx: 50, cy: 56, scale: 1.48 },
     mini_fireplace:    { cx: 50, cy: 62, scale: 1.12 },
-    monstera_pot:      { cx: 50, cy: 70, scale: 1.02 },
+    monstera_pot:      { cx: 50, cy: 71, scale: 0.96 },
     wall_clock:        { cx: 50, cy: 40, scale: 1.15 },
     mini_desk_calendar:{ cx: 50, cy: 58, scale: 1.25 },
-    glass_terrarium:   { cx: 50, cy: 60, scale: 1.28 },
+    glass_terrarium:   { cx: 50, cy: 65, scale: 1.18 },
     tall_olive_tree:   { cx: 50, cy: 73, scale: 0.76 }
   };
 

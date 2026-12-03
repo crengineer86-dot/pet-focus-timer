@@ -1205,15 +1205,17 @@
       cardBg: "#EBF1E2",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 68)">
-            <path d="M-11 -21 L11 -21 L8 0 L-8 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
-            <rect x="-13" y="-25" width="26" height="4.2" rx="1.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.8"/>
-            <path d="M0 -25 C-2 -34, -7 -41, -13 -46" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
-            <path d="M0 -25 C0 -36, 1 -46, 0 -55" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
-            <path d="M0 -25 C3 -35, 9 -41, 14 -46" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
-            <path d="M-12 -39 C-22 -40, -24 -49, -17 -53 L-13 -49 L-16 -54 C-11 -57, -5 -52, -7 -45 L-11 -44 L-7 -42 C-8 -39, -10 -39, -12 -39 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round"/>
-            <path d="M0 -45 C-9 -46, -12 -55, -5 -60 L-1 -56 L-3 -61 C2 -63, 7 -60, 8 -55 L3 -53 L8 -52 C9 -47, 5 -45, 0 -45 Z" fill="#BBD3A4" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round"/>
-            <path d="M12 -39 C22 -40, 24 -49, 17 -53 L13 -49 L16 -54 C11 -57, 5 -52, 7 -45 L11 -44 L7 -42 C8 -39, 10 -39, 12 -39 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round"/>
+          <g transform="translate(50, 71) scale(0.96)">
+            <path d="M-11 -23 L11 -23 L7.5 0 L-7.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round"/>
+            <rect x="-13" y="-27" width="26" height="4.2" rx="1.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6"/>
+            <path d="M0 -27 C-1 -39, -6 -48, -12 -55" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M0 -27 C0 -41, 1 -51, 0 -62" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M0 -27 C2 -38, 7 -47, 13 -54" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M-12 -55 C-18 -58, -19 -50, -13 -48 C-8 -46, -7 -52, -12 -55 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45"/>
+            <path d="M-7 -42 C-13 -44, -14 -37, -8 -36 C-4 -35, -3 -40, -7 -42 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4"/>
+            <path d="M0 -62 C-4 -68, 4 -68, 3 -61 C2 -56, -2 -57, 0 -62 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45"/>
+            <path d="M13 -54 C19 -57, 19 -49, 13 -47 C8 -46, 8 -52, 13 -54 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45"/>
+            <path d="M7 -40 C13 -42, 13 -35, 8 -34 C4 -33, 3 -38, 7 -40 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4"/>
           </g>
         </svg>
       `
@@ -1449,13 +1451,14 @@
       cardBg: "#ECF3F0",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 62)">
-            <rect x="-16" y="-5" width="32" height="5" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.75"/>
-            <path d="M-13 -5 L-13 -20 A13 13 0 0 1 13 -20 L13 -5 Z" fill="#F3FAFC" stroke="#1F1E1D" stroke-width="1.75"/>
-            <path d="M-11 -5 Q-4 -11 3 -8 Q8 -10 11 -5 Z" fill="#BBD3A4" stroke="#1F1E1D" stroke-width="1.35"/>
-            <ellipse cx="6" cy="-6.2" rx="2.6" ry="1.5" fill="#D5C8B8" stroke="#1F1E1D" stroke-width="1.1"/>
-            <path d="M-3 -8 C-4 -14, -7 -18, -3 -22 C1 -18, 0 -13, -3 -8 Z" fill="#9EC18B" stroke="#1F1E1D" stroke-width="1.25"/>
-            <path d="M2 -8 C4 -13, 8 -15, 6 -19 C2 -18, 1 -13, 2 -8 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.2"/>
+          <g transform="translate(50, 65) scale(1.18)">
+            <rect x="-17" y="-4.8" width="34" height="4.8" rx="2" fill="#E6D3BC" stroke="#1F1E1D" stroke-width="1.6"/>
+            <circle cx="0" cy="-37.2" r="2.6" fill="#EDF7FA" stroke="#1F1E1D" stroke-width="1.5"/>
+            <path d="M-14.5 -4.8 L-14.5 -20.5 A14.5 14.5 0 0 1 14.5 -20.5 L14.5 -4.8 Z" fill="#EEF8FB" stroke="#1F1E1D" stroke-width="1.6"/>
+            <path d="M-13.2 -4.8 L13.2 -4.8 L13.2 -7.7 Q0 -8.5 -13.2 -7.7 Z" fill="#A58265" stroke="#1F1E1D" stroke-width="1.05"/>
+            <path d="M-13.1 -7.4 Q-6.5 -14.6 1.2 -11.5 Q8.2 -14.8 13.1 -7.4 Z" fill="#9BB883" stroke="#1F1E1D" stroke-width="1.15"/>
+            <path d="M-12.5 -7.2 Q-7.2 -12.2 -0.6 -10.0 Q5.8 -12.6 12.5 -7.2 Z" fill="#C6DCA9" stroke="#1F1E1D" stroke-width="1.05"/>
+            <path d="M-10.5 -22.2 A11.2 11.2 0 0 1 -4.0 -30.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
           </g>
         </svg>
       `
