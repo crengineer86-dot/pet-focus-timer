@@ -3359,10 +3359,10 @@
         ctx.translate(toSx(190), toSy(132));
         ctx.scale(toSr(184), toSr(200));
         const cwg = ctx.createRadialGradient(0, -0.52, 0, 0, -0.08, 0.96);
-        cwg.addColorStop(0, "rgba(255, 212, 130, 0.28)");
-        cwg.addColorStop(0.28, "rgba(255, 192, 98, 0.17)");
-        cwg.addColorStop(0.56, "rgba(245, 166, 68, 0.065)");
-        cwg.addColorStop(0.80, "rgba(230, 144, 50, 0.016)");
+        cwg.addColorStop(0, "rgba(255, 212, 128, 0.29)");
+        cwg.addColorStop(0.30, "rgba(255, 192, 94, 0.18)");
+        cwg.addColorStop(0.58, "rgba(245, 164, 66, 0.07)");
+        cwg.addColorStop(0.82, "rgba(230, 144, 50, 0.018)");
         cwg.addColorStop(1, "rgba(230, 144, 50, 0)");
         ctx.fillStyle = cwg;
         ctx.beginPath();

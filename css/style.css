@@ -4676,11 +4676,11 @@ body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-cap
 }
 
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-shade-fill {
-  fill: #FFF1B8;
+  fill: #F6D898;
 }
 
 body.room-lights-off:not(.ceiling-light-off) #ceiling-pendant-light .ceiling-bulb-fill {
-  fill: #FFE484;
+  fill: #F2CA78;
 }
 
 /* 어둠 모드 + 중앙 천장등 OFF (딥 블랙 실루엣 · 상점 조명만 무드등 감성) */
