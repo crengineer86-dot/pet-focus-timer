@@ -428,25 +428,25 @@ button {
   transform: translateX(0.75rem);
 }
 
-/* 타이머 영역 (좌측 상단 배지 아래, 카운터 숫자 기준 중앙 정렬된 슬림 보상 배지) */
+/* 타이머 영역 (좌측 상단 배지 아래, 타이머 숫자와 하단 보상 배지 완벽 중앙 정렬 래퍼) */
 .timer-header-section {
   position: relative;
   z-index: 28;
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   align-self: flex-start;
   gap: 0.5625rem;
   padding: 0.125rem 1.375rem 0.125rem;
+  margin-left: -0.4375rem;
   flex-shrink: 0;
 }
 
 .timer-control-inline {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 0.0625rem;
-  margin-left: -0.4375rem;
   background: transparent;
 }
 
@@ -454,7 +454,9 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 2rem;
   min-width: 2rem;
+  height: 2.25rem;
   min-height: 2.25rem;
   background: transparent;
   border: none;
@@ -462,7 +464,7 @@ button {
   font-size: 1.3125rem;
   font-weight: 500;
   line-height: 1;
-  padding: 0.375rem 0.3125rem;
+  padding: 0;
   opacity: 0.75;
   flex-shrink: 0;
   transition: opacity 0.15s ease, transform 0.12s ease;
@@ -502,13 +504,11 @@ button {
   line-height: 1;
 }
 
-/* 카운터 숫자 바로 밑 중앙 정렬 + 우측 박스 없는 순수 부스터 표시(🔥 +N) 행 */
+/* 카운터 숫자 바로 밑 정중앙 정렬 + 우측 박스 없는 순수 부스터 표시(🔥 +N) 행 */
 .timer-reward-badges-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  margin-left: -0.4375rem;
   gap: 0.5rem;
   white-space: nowrap;
 }
@@ -651,18 +651,23 @@ button {
   letter-spacing: -0.02em;
   white-space: nowrap;
   line-height: 1;
+  margin: 0;
+  padding: 0;
   display: inline-flex;
   align-items: center;
 }
 
 .reward-amount-text {
-  font-family: var(--font-num);
-  font-size: 0.7188rem;
+  font-family: inherit;
+  font-size: 0.6875rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-orange);
   letter-spacing: -0.01em;
   white-space: nowrap;
   line-height: 1;
+  margin: 0;
+  padding: 0;
   display: inline-flex;
   align-items: center;
 }
@@ -671,8 +676,11 @@ button {
 .badge-chevron-mark {
   color: var(--ink-subtle);
   margin: 0;
+  padding: 0;
   line-height: 1;
   display: inline-flex;
+  align-items: center;
+}
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
