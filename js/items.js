@@ -511,53 +511,7 @@
       cardBg: "#F4F6F2",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 60)">
-            <!-- 풍성한 샌드 베이지 + 크림 꼬리 -->
-            <path d="M-12 -8 C-25 -10, -30 -24, -20 -28 C-12 -30, -10 -18, -10 -12 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
-            <path d="M-21 -27 C-25 -25, -26 -20, -22 -18 C-18 -17, -16 -22, -19 -26 Z" fill="#FFF8EC"/>
-            <!-- 네 다리 -->
-            <line x1="-10" y1="-4" x2="-11" y2="1" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round"/>
-            <line x1="-4" y1="-4" x2="-3" y2="1" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round"/>
-            <line x1="7" y1="-4" x2="6" y2="1" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round"/>
-            <line x1="12" y1="-4" x2="13" y2="1" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round"/>
-            <!-- 샌드 베이지 몸통 + 크림 가슴 -->
-            <path d="M-14 -6 C-15 -16, -4 -19, 8 -17 C15 -15, 17 -8, 15 -3 C13 0, -11 0, -14 -6 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
-            <path d="M6 -14 C12 -14, 15 -9, 13 -3 C9 -2, 6 -6, 6 -14 Z" fill="#FFF8EC"/>
-            <!-- 큰 삼각형 귀 + 사막여우 머리 -->
-            <g transform="translate(13, -18)">
-              <path d="M-4 -6 L-12 -24 L2 -10 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M-4 -8 L-9 -19 L0 -10 Z" fill="#FFF8EC"/>
-              <path d="M3 -8 L13 -24 L10 -5 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M4 -9 L10 -19 L8 -7 Z" fill="#FFF8EC"/>
-              <path d="M-7 -2 C-8 -9, -1 -12, 6 -10 C11 -8, 13 -3, 14 0 C11 3, 5 5, -1 4 C-6 3, -7 1, -7 -2 Z" fill="#E8CFA9" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round"/>
-              <path d="M4 -3 C9 -3, 12 -1, 13 0 C10 3, 5 4, 2 2 Z" fill="#FFF8EC"/>
-              <circle cx="5.2" cy="-3.8" r="1.45" fill="#1F1E1D"/>
-              <circle cx="13.2" cy="-0.4" r="1.35" fill="#1F1E1D"/>
-              <ellipse cx="4.5" cy="0.2" rx="2" ry="1.05" fill="#F2B8A2" opacity="0.8"/>
-            </g>
-          </g>
-        </svg>
-      `
-    },
-    {
-      id: "panda_temp",
-      name: "판다(임시)",
-      shortName: "판다(임시)",
-      category: "pet",
-      categoryLabel: "🐾 동물",
-      zoneLabel: "반려동물",
-      price: 0,
-      boostPercent: 6,
-      defaultOwned: true,
-      defaultPlaced: false,
-      defaultPos: { x: 215, y: 342 },
-      badge: "테스트",
-      description: "2등신 비율 비교 테스트용 아기 판다",
-      reactionQuote: "오물오물! 비율 비교 테스트 중인 판다(임시) 🐼",
-      cardBg: "#F4F6F2",
-      svgThumb: `
-        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(54, 62) scale(1.18)">
+          <g transform="translate(54, 62) scale(1.24)">
             <circle cx="13.4" cy="-11.8" r="2.8" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.5"/>
             <path d="M-11.6 -14.2 C-10.4 -17.6, -4.6 -18.8, 2.4 -18.6 C9.0 -18.4, 13.6 -15.6, 13.2 -10.8 C12.8 -6.6, 8.6 -4.8, 0.8 -4.8 C-6.8 -4.8, -11.8 -6.6, -12.0 -10.8 Z" fill="#FBF8F1" stroke="#1F1E1D" stroke-width="1.6"/>
             <circle cx="-2.2" cy="-35.8" r="4.0" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5"/>
