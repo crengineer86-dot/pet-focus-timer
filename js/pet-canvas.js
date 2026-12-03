@@ -127,14 +127,15 @@
       glowRy: 86
     },
     glass_terrarium: {
+      // 국소 보석함 무드등 비율: 유리 수조 내부는 환하게 밝히고 바깥 벽·바닥 빛 번짐은 랜턴의 약 42% 수준으로 은은하게 제한
       bodyDy: -38,
-      bodyRx: 38,
-      bodyRy: 26,
-      ambientDy: -34,
-      maskRx: 112,
-      maskRy: 100,
-      glowRx: 100,
-      glowRy: 88
+      bodyRx: 35,
+      bodyRy: 21,
+      ambientDy: -37,
+      maskRx: 50,
+      maskRy: 38,
+      glowRx: 46,
+      glowRy: 35
     }
   };
 
@@ -2896,10 +2897,10 @@
         const ledWashOpacity = isLampLit ? "0.78" : "0";
         const ledStripFill = isLampLit ? "#FFF7C9" : "#9E978E";
         return `
-          <!-- 밤 모드 소등 시 식물등 주변 은은한 글로우 (기존 조명 체계 통합) -->
-          <circle class="lamp-dark-aura" cx="0" cy="-36" r="66" fill="url(#lampDarkAuraGrad)" style="opacity:${glowOpacity}; pointer-events:none;" />
+          <!-- 밤 모드 소등 시 유리 테두리·스탠드 인접 영역에만 감도는 은은한 국소 잔광 -->
+          <circle class="lamp-dark-aura" cx="0" cy="-37" r="38" fill="url(#lampDarkAuraGrad)" style="opacity:${glowOpacity}; pointer-events:none;" />
           <g data-part="light-glow-glass_terrarium" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
-            <ellipse cx="0" cy="-34" rx="52" ry="38" fill="url(#lampNaturalGlowGrad)" opacity="0.45" />
+            <ellipse cx="0" cy="-36" rx="34" ry="23" fill="url(#lampNaturalGlowGrad)" opacity="0.22" />
           </g>
           <!-- 바닥 원목 스탠드 (사선 원목 다리 4개 + 가로 지지대 + 상판 프레임) -->
           <path d="M-29 -13 L-34 0 H-29.5 L-24.8 -13 Z" fill="#D5BE9F" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
@@ -2924,22 +2925,22 @@
             <!-- 2) 도톰하고 봉긋한 연두·초록 이끼 언덕 -->
             <path d="M-35 -24.4 Q-19 -33.2 -3 -28.6 Q15 -34.2 35 -24.6 L35 -21.2 L-35 -21.2 Z" fill="#92B57D" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
             <path d="M-35 -23.8 Q-21 -30.0 -5 -26.8 Q12 -31.2 35 -23.8 L35 -21.2 L-35 -21.2 Z" fill="#C1D9A5" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
-            <!-- 뒤쪽 작은 관엽 식물 & 고사리 잎 (좌·우) -->
+            <!-- 뒤쪽 작은 관엽 식물 & 고사리 잎 (좌·우 가장자리 위주 배치 + 부드러운 딥그린 줄기로 중앙 도마뱀·유목 시인성 확보) -->
             <g data-part="terrarium-plants">
               <!-- 좌측 고사리·관엽 -->
-              <path d="M-24 -27.5 C-26 -35.5, -28 -41.5, -25.5 -46.5" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
-              <ellipse cx="-28.2" cy="-38.8" rx="3.4" ry="1.5" transform="rotate(-26 -28.2 -38.8)" fill="#95BC82" stroke="#1F1E1D" stroke-width="0.9" />
-              <ellipse cx="-23.6" cy="-41.0" rx="3.2" ry="1.5" transform="rotate(24 -23.6 -41.0)" fill="#B8D49E" stroke="#1F1E1D" stroke-width="0.9" />
-              <ellipse cx="-26.2" cy="-45.2" rx="2.9" ry="1.45" transform="rotate(-12 -26.2 -45.2)" fill="#CFE2BC" stroke="#1F1E1D" stroke-width="0.9" />
-              <path d="M-19 -28.5 C-18 -34.5, -15 -38.5, -13 -42.0" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" />
-              <ellipse cx="-13.5" cy="-42.2" rx="3.5" ry="2.2" transform="rotate(-18 -13.5 -42.2)" fill="#A5C891" stroke="#1F1E1D" stroke-width="0.95" />
+              <path d="M-25.5 -27.5 C-27.5 -35.5, -29 -41.5, -26.5 -46.5" fill="none" stroke="#4F6744" stroke-width="0.9" stroke-linecap="round" />
+              <ellipse cx="-29.0" cy="-38.8" rx="3.3" ry="1.45" transform="rotate(-26 -29.0 -38.8)" fill="#95BC82" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="-24.6" cy="-41.0" rx="3.1" ry="1.45" transform="rotate(24 -24.6 -41.0)" fill="#B8D49E" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="-27.0" cy="-45.2" rx="2.8" ry="1.4" transform="rotate(-12 -27.0 -45.2)" fill="#CFE2BC" stroke="#3E5236" stroke-width="0.8" />
+              <path d="M-21.5 -28.0 C-21.0 -33.5, -19.0 -37.2, -17.5 -40.5" fill="none" stroke="#4F6744" stroke-width="0.85" stroke-linecap="round" />
+              <ellipse cx="-17.8" cy="-40.8" rx="3.3" ry="2.0" transform="rotate(-18 -17.8 -40.8)" fill="#A5C891" stroke="#3E5236" stroke-width="0.8" />
               <!-- 우측 관엽·고사리 -->
-              <path d="M23 -28.0 C25 -35.0, 27 -40.5, 25.5 -46.0" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
-              <ellipse cx="22.8" cy="-38.2" rx="3.4" ry="1.5" transform="rotate(-24 22.8 -38.2)" fill="#B8D49E" stroke="#1F1E1D" stroke-width="0.9" />
-              <ellipse cx="27.6" cy="-40.8" rx="3.2" ry="1.5" transform="rotate(26 27.6 -40.8)" fill="#95BC82" stroke="#1F1E1D" stroke-width="0.9" />
-              <ellipse cx="25.8" cy="-45.0" rx="2.8" ry="1.4" transform="rotate(10 25.8 -45.0)" fill="#CFE2BC" stroke="#1F1E1D" stroke-width="0.9" />
-              <path d="M16 -28.5 C15 -33.5, 13 -37.2, 11.2 -40.5" fill="none" stroke="#1F1E1D" stroke-width="1.0" stroke-linecap="round" />
-              <ellipse cx="11.2" cy="-40.8" rx="3.2" ry="1.9" transform="rotate(18 11.2 -40.8)" fill="#CFE2BC" stroke="#1F1E1D" stroke-width="0.9" />
+              <path d="M24.5 -28.0 C26.5 -35.0, 28 -40.5, 26.5 -46.0" fill="none" stroke="#4F6744" stroke-width="0.9" stroke-linecap="round" />
+              <ellipse cx="23.8" cy="-38.2" rx="3.3" ry="1.45" transform="rotate(-24 23.8 -38.2)" fill="#B8D49E" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="28.4" cy="-40.8" rx="3.1" ry="1.45" transform="rotate(26 28.4 -40.8)" fill="#95BC82" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="26.6" cy="-45.0" rx="2.7" ry="1.35" transform="rotate(10 26.6 -45.0)" fill="#CFE2BC" stroke="#3E5236" stroke-width="0.8" />
+              <path d="M20.2 -28.0 C19.6 -33.0, 18.2 -36.5, 16.8 -39.5" fill="none" stroke="#4F6744" stroke-width="0.85" stroke-linecap="round" />
+              <ellipse cx="16.8" cy="-39.8" rx="3.0" ry="1.8" transform="rotate(18 16.8 -39.8)" fill="#CFE2BC" stroke="#3E5236" stroke-width="0.8" />
             </g>
             <!-- 3) 수조 안을 비스듬히 가로지르는 유목(나뭇가지)과 작은 바위 -->
             <ellipse cx="-16.5" cy="-26.2" rx="6.2" ry="3.4" fill="#CFC4B4" stroke="#1F1E1D" stroke-width="1.15" />
@@ -2952,22 +2953,25 @@
             <circle cx="20.2" cy="-28.4" r="0.55" fill="#FFFDF8" />
             <rect x="24.2" y="-26.2" width="1.5" height="2.2" rx="0.7" fill="#FAF1E2" stroke="#1F1E1D" stroke-width="0.75" />
             <path d="M22.8 -26.0 C23.0 -28.4, 26.8 -28.4, 27.0 -26.0 Z" fill="#F0A58F" stroke="#1F1E1D" stroke-width="0.85" stroke-linejoin="round" />
-            <!-- ① 아기 도마뱀 (게코 스타일, 유목·이끼 경로를 따라 천천히 이동 + 눈 깜빡임 + 분홍 혀 낼름) -->
+            <!-- ① 아기 도마뱀 (레오파드 게코 스타일 살구·피치 오렌지 + 밝은 크림 배 + 테라코타 점무늬 3개 · 유목·이끼 경로 이동 + 눈 깜빡임 + 분홍 혀 낼름) -->
             <g data-part="terrarium-gecko" transform="translate(-4, -32.2) rotate(-18)">
-              <!-- 꼬리 -->
-              <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#A6CE82" stroke-width="2.4" stroke-linecap="round" />
+              <!-- 살구·피치 오렌지 꼬리 -->
+              <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#F4A968" stroke-width="2.4" stroke-linecap="round" />
               <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#1F1E1D" stroke-width="0.9" stroke-linecap="round" />
               <!-- 짧은 둥근 발 -->
               <line x1="-2.8" y1="1.2" x2="-3.6" y2="2.9" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
               <line x1="2.2" y1="1.2" x2="3.0" y2="2.9" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
-              <!-- 통통한 연두·크림 몸통 -->
-              <ellipse cx="0" cy="0" rx="5.2" ry="2.4" fill="#C4DF9B" stroke="#1F1E1D" stroke-width="1.05" />
-              <ellipse cx="0.2" cy="0.7" rx="3.4" ry="1.0" fill="#EDF6DA" opacity="0.8" />
+              <!-- 화사한 파스텔 살구·피치 오렌지 몸통 + 밝은 크림 배 + 연갈색/테라코타 점무늬 3개 -->
+              <ellipse cx="0" cy="0" rx="5.2" ry="2.4" fill="#F9B97E" stroke="#1F1E1D" stroke-width="1.05" />
+              <ellipse cx="0.2" cy="0.75" rx="3.5" ry="1.05" fill="#FFF5E2" opacity="0.9" />
+              <circle cx="-2.4" cy="-0.85" r="0.6" fill="#C97848" />
+              <circle cx="-0.2" cy="-1.15" r="0.65" fill="#C97848" />
+              <circle cx="1.9" cy="-0.8" r="0.55" fill="#C97848" />
               <!-- 둥글고 귀여운 게코 머리 -->
-              <ellipse cx="5.2" cy="-0.6" rx="3.3" ry="2.5" fill="#C4DF9B" stroke="#1F1E1D" stroke-width="1.05" />
+              <ellipse cx="5.2" cy="-0.6" rx="3.3" ry="2.5" fill="#F9B97E" stroke="#1F1E1D" stroke-width="1.05" />
               <circle data-part="gecko-eye" cx="6.2" cy="-1.2" r="1.05" fill="#1F1E1D" />
               <circle cx="6.5" cy="-1.5" r="0.35" fill="#FFFDF8" />
-              <ellipse cx="5.4" cy="0.3" rx="0.9" ry="0.5" fill="#F3A69E" opacity="0.65" />
+              <ellipse cx="5.4" cy="0.3" rx="0.9" ry="0.5" fill="#F28A82" opacity="0.7" />
               <!-- 가끔 낼름거리는 작은 분홍 혀 -->
               <path data-part="gecko-tongue" d="M8.4 -0.3 L10.6 -0.8 M10.6 -0.8 L11.4 -1.4 M10.6 -0.8 L11.4 -0.2" fill="none" stroke="#F08796" stroke-width="0.95" stroke-linecap="round" style="display:none;" />
             </g>
@@ -3647,12 +3651,21 @@
         ctx.translate(l.cx, l.cy);
         ctx.scale(Math.max(1, l.glowRx), Math.max(1, l.glowRy));
         const cyNorm = l.directionalDown ? -0.12 : 0;
+        const isTerrariumMood = l.itemId === "glass_terrarium";
         const wg = ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
-        wg.addColorStop(0, l.directionalDown ? "rgba(255, 212, 128, 0.30)" : "rgba(255, 212, 128, 0.29)");
-        wg.addColorStop(0.30, l.directionalDown ? "rgba(255, 192, 94, 0.19)" : "rgba(255, 192, 94, 0.18)");
-        wg.addColorStop(0.58, l.directionalDown ? "rgba(245, 164, 66, 0.075)" : "rgba(245, 164, 66, 0.07)");
-        wg.addColorStop(0.82, "rgba(230, 144, 50, 0.018)");
-        wg.addColorStop(1, "rgba(230, 144, 50, 0)");
+        if (isTerrariumMood) {
+          wg.addColorStop(0, "rgba(255, 240, 195, 0.17)");
+          wg.addColorStop(0.32, "rgba(235, 245, 205, 0.10)");
+          wg.addColorStop(0.62, "rgba(220, 232, 185, 0.035)");
+          wg.addColorStop(0.84, "rgba(210, 220, 170, 0.008)");
+          wg.addColorStop(1, "rgba(210, 220, 170, 0)");
+        } else {
+          wg.addColorStop(0, l.directionalDown ? "rgba(255, 212, 128, 0.30)" : "rgba(255, 212, 128, 0.29)");
+          wg.addColorStop(0.30, l.directionalDown ? "rgba(255, 192, 94, 0.19)" : "rgba(255, 192, 94, 0.18)");
+          wg.addColorStop(0.58, l.directionalDown ? "rgba(245, 164, 66, 0.075)" : "rgba(245, 164, 66, 0.07)");
+          wg.addColorStop(0.82, "rgba(230, 144, 50, 0.018)");
+          wg.addColorStop(1, "rgba(230, 144, 50, 0)");
+        }
         ctx.fillStyle = wg;
         ctx.beginPath();
         ctx.arc(0, 0, 1, 0, Math.PI * 2);
