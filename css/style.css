@@ -4597,7 +4597,8 @@ body.room-lights-off #window-view-layer[data-view-tone="night"] {
 #living-room-svg .lamp-dark-aura,
 #living-room-svg .lamp-light-effect,
 #living-room-svg .ceiling-day-glow,
-#living-room-svg .tent-front-overlay {
+#living-room-svg .tent-front-overlay,
+#living-room-svg .tunnel-front-overlay {
   pointer-events: none !important;
 }
 

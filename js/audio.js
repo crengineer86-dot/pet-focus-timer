@@ -1157,6 +1157,70 @@
         gain.connect(this.ctx.destination);
         osc.start(now);
         osc.stop(now + 0.24);
+      } else if (type === "fabric_rustle") {
+        // 포근한 패브릭 뽀시락 효과음 (노즈워크 당근 매트·패브릭 펫 터널 공통, 무음 모드 준수)
+        const sr = this.ctx.sampleRate;
+        const len = Math.floor(sr * 0.22);
+        const buf = this.ctx.createBuffer(1, len, sr);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) {
+          const env = Math.sin((i / len) * Math.PI) * Math.exp(-i / (sr * 0.14));
+          ch[i] = (Math.random() * 2 - 1) * env;
+        }
+        const nSrc = this.ctx.createBufferSource();
+        nSrc.buffer = buf;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(1150, now);
+        bp.frequency.exponentialRampToValueAtTime(1850, now + 0.08);
+        bp.frequency.exponentialRampToValueAtTime(920, now + 0.20);
+        bp.Q.setValueAtTime(1.6, now);
+        const ng = this.ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, now);
+        ng.gain.linearRampToValueAtTime(0.062, now + 0.02);
+        ng.gain.exponentialRampToValueAtTime(0.0006, now + 0.21);
+        nSrc.connect(bp);
+        bp.connect(ng);
+        ng.connect(this.ctx.destination);
+        nSrc.start(now);
+        nSrc.stop(now + 0.22);
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(310, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.075);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.036, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.13);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } else if (type === "feather_swish") {
+        // 깃털 오뚝이 장난감 효과음: 경쾌한 미니 방울 팅 + 살랑 스윕 (무음 모드 준수)
+        const bell = this.ctx.createOscillator();
+        const bg = this.ctx.createGain();
+        bell.type = "sine";
+        bell.frequency.setValueAtTime(1320, now + 0.02);
+        bell.frequency.exponentialRampToValueAtTime(1560, now + 0.09);
+        bg.gain.setValueAtTime(0.0001, now + 0.02);
+        bg.gain.linearRampToValueAtTime(0.036, now + 0.032);
+        bg.gain.exponentialRampToValueAtTime(0.0005, now + 0.20);
+        bell.connect(bg);
+        bg.connect(this.ctx.destination);
+        bell.start(now + 0.02);
+        bell.stop(now + 0.22);
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(480, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.085);
+        osc.frequency.exponentialRampToValueAtTime(560, now + 0.18);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.044, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.19);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.21);
       } else if (type === "feeder") {
         // 원목 2단 식기대 터치 효과음: 사료 토독-통(2연타 소프트 마림바) + 맑은 물결 퐁(부드러운 상향 sine)
         const kibbleNotes = [

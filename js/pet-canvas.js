@@ -193,7 +193,6 @@
     "monstera_pot",
     "mini_desk_calendar",
     "glass_terrarium",
-    "yellow_duck_toy",
     "ceramic_bowl",
     "yarn_ball",
     "tennis_ball"
@@ -256,7 +255,6 @@
     "tennis_ball",
     "yarn_ball",
     "wooden_bird_perch",
-    "yellow_duck_toy",
     "hamster_wheel",
     "crescent_mood_lamp",
     "mushroom_stand_lamp",
@@ -287,7 +285,9 @@
     tennis_ball: 10.5,
     yarn_ball: 11,
     wooden_bird_perch: 0,
-    yellow_duck_toy: 0,
+    carrot_nosework_mat: 0,
+    feather_tumbler_toy: 0,
+    fabric_pet_tunnel: 0,
     hamster_wheel: 0,
     crescent_mood_lamp: 0,
     mushroom_stand_lamp: 0,
@@ -328,7 +328,9 @@
     wooden_bird_perch:   { top: 56, bottom: 4,  left: 36, right: 36 },
     mini_cat_tower:      { top: 100, bottom: 4, left: 38, right: 38 },
     cozy_tent_house:     { top: 64, bottom: 4,  left: 33, right: 33 },
-    yellow_duck_toy:     { top: 34, bottom: 4,  left: 16, right: 16 },
+    carrot_nosework_mat: { top: 22, bottom: 6,  left: 30, right: 30 },
+    feather_tumbler_toy: { top: 54, bottom: 4,  left: 16, right: 16 },
+    fabric_pet_tunnel:   { top: 30, bottom: 4,  left: 34, right: 34 },
     hamster_wheel:       { top: 52, bottom: 4,  left: 24, right: 24 },
     cloud_wall_lamp:     { top: 18, bottom: 14, left: 24, right: 24 },
     crescent_mood_lamp:  { top: 32, bottom: 4,  left: 15, right: 15 },
@@ -408,7 +410,9 @@
     "hamster_wheel",
     "tennis_ball",
     "yarn_ball",
-    "yellow_duck_toy",
+    "carrot_nosework_mat",
+    "feather_tumbler_toy",
+    "fabric_pet_tunnel",
     // 동물 레이어 (항상 소품/가구 앞쪽에 렌더링)
     "goldfish_bowl",
     "little_turtle",
@@ -2529,28 +2533,54 @@
           <ellipse cx="0" cy="-2" rx="13.5" ry="3.2" fill="#F6D5C1" stroke="#1F1E1D" stroke-width="1.3" />
         `;
 
-      case "yellow_duck_toy":
-        // 미니 곰돌이 애착 인형 (기존 id yellow_duck_toy 호환)
+      case "carrot_nosework_mat":
+        // 노즈워크 당근 매트 (폭신한 베이지·갈색 텃밭 쿠션 + 초록 잎 달린 주황 당근 4개 · 터치 시 탄성 통통 튀기)
         return `
-          <g data-part="duck-toy-body">
-            <circle cx="-8.5" cy="-28.5" r="3.8" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.6" />
-            <circle cx="-8.5" cy="-28.5" r="1.6" fill="#F2E2CE" />
-            <circle cx="8.5" cy="-28.5" r="3.8" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.6" />
-            <circle cx="8.5" cy="-28.5" r="1.6" fill="#F2E2CE" />
-            <ellipse cx="-8.5" cy="-3.2" rx="4.2" ry="3.1" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.55" />
-            <ellipse cx="8.5" cy="-3.2" rx="4.2" ry="3.1" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.55" />
-            <path d="M-9 -14 C-11 -6, -8 0, 0 0 C8 0, 11 -6, 9 -14 Z" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-            <ellipse cx="0" cy="-6.5" rx="4.5" ry="4.1" fill="#F4E7D7" />
-            <path d="M-9.5 -12.5 C-13.5 -10.5, -13.5 -6, -9.5 -6.5" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-            <path d="M9.5 -12.5 C13.5 -10.5, 13.5 -6, 9.5 -6.5" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-            <circle cx="0" cy="-22" r="9.3" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.65" />
-            <ellipse cx="0" cy="-19" rx="4.1" ry="3" fill="#F7EDE0" />
-            <circle cx="-3.6" cy="-23.2" r="1.25" fill="#1F1E1D" />
-            <circle cx="3.6" cy="-23.2" r="1.25" fill="#1F1E1D" />
-            <ellipse cx="0" cy="-20.2" rx="1.5" ry="1.05" fill="#1F1E1D" />
-            <path d="M-1.8 -18 Q0 -16.6 1.8 -18" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
-            <ellipse cx="-5.6" cy="-20.4" rx="1.6" ry="0.9" fill="#F2B8A2" opacity="0.8" />
-            <ellipse cx="5.6" cy="-20.4" rx="1.6" ry="0.9" fill="#F2B8A2" opacity="0.8" />
+          <rect x="-27" y="-8.5" width="54" height="12.5" rx="4.5" fill="#E8D8C3" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+          <rect x="-23.5" y="-6.5" width="47" height="7.5" rx="2.8" fill="#D5BC9B" stroke="#1F1E1D" stroke-width="1.25" />
+          <line x1="-18" y1="-2.5" x2="18" y2="-2.5" stroke="#B79A76" stroke-width="1.05" stroke-dasharray="3.5 2.5" stroke-linecap="round" />
+          <g data-part="carrot-1">
+            <path d="M-16.5 -6.2 L-13.8 -14.8 L-11.0 -6.2 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M-13.8 -14.8 C-16.5 -17.8, -14.2 -19.8, -13.8 -16.8 C-13.2 -19.8, -10.8 -17.8, -13.8 -14.8 Z" fill="#A8C68F" stroke="#1F1E1D" stroke-width="1.0" />
+          </g>
+          <g data-part="carrot-2">
+            <path d="M-7.2 -5.5 L-4.5 -15.4 L-1.8 -5.5 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M-4.5 -15.4 C-7.2 -18.5, -5.0 -20.4, -4.5 -17.4 C-4.0 -20.4, -1.6 -18.5, -4.5 -15.4 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.0" />
+          </g>
+          <g data-part="carrot-3">
+            <path d="M2.2 -6.2 L4.9 -14.8 L7.6 -6.2 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M4.9 -14.8 C2.2 -17.8, 4.4 -19.8, 4.9 -16.8 C5.5 -19.8, 7.8 -17.8, 4.9 -14.8 Z" fill="#A8C68F" stroke="#1F1E1D" stroke-width="1.0" />
+          </g>
+          <g data-part="carrot-4">
+            <path d="M11.4 -5.5 L14.1 -14.2 L16.8 -5.5 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M14.1 -14.2 C11.4 -17.2, 13.6 -19.2, 14.1 -16.2 C14.6 -19.2, 17.0 -17.2, 14.1 -14.2 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.0" />
+          </g>
+        `;
+
+      case "feather_tumbler_toy":
+        // 깃털 오뚝이 장난감 (둥근 원목 오뚝이 받침 + 가느다란 막대 + 파스텔 깃털 & 방울 · 터치 시 Math.sin 감쇠 진동)
+        return `
+          <g data-part="feather-wand">
+            <path d="M0 -8.5 C-1.2 -20, 2.2 -30, 0 -38.5" fill="none" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+            <circle cx="0" cy="-36.5" r="2.2" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.15" />
+            <path d="M0 -38.5 C-7.5 -42, -8.5 -49, -2.5 -51.5 C-0.5 -48, 0.5 -43.5, 0 -38.5 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M0 -38.5 C7.5 -42, 8.5 -49, 2.5 -51.5 C0.5 -48, -0.5 -43.5, 0 -38.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M0 -38.5 C-4.2 -44, -4.5 -51.5, 0 -53.5 C4.5 -51.5, 4.2 -44, 0 -38.5 Z" fill="#F5C7B0" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
+            <line x1="0" y1="-39.5" x2="0" y2="-50.5" stroke="#1F1E1D" stroke-width="0.85" stroke-linecap="round" opacity="0.55" />
+          </g>
+          <path d="M-11 -2.2 C-11 -10.5, 11 -10.5, 11 -2.2 C11 1.6, -11 1.6, -11 -2.2 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+          <path d="M-8.5 -2.2 Q0 -0.2 8.5 -2.2" fill="none" stroke="#C9B394" stroke-width="1.15" stroke-linecap="round" />
+          <circle cx="0" cy="-6.2" r="1.4" fill="#D97736" />
+        `;
+
+      case "fabric_pet_tunnel":
+        // 패브릭 펫 터널 뒷면·내부 레이어 (앞면 패브릭 원통 오버레이는 밤 모드 1단계 #living-pets-occluder-group 내부에 배치)
+        return `
+          <g data-part="tunnel-back-body">
+            <ellipse cx="22" cy="-12.5" rx="7.5" ry="11.5" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.55" />
+            <rect x="-24" y="-24" width="46" height="23" fill="#52463C" />
+            <ellipse cx="-24" cy="-12.5" rx="8.2" ry="11.5" fill="#463B32" stroke="#1F1E1D" stroke-width="1.6" />
+            <path d="M-21 -3.2 Q0 -4.8 19 -3.2" fill="none" stroke="#786859" stroke-width="1.1" stroke-linecap="round" opacity="0.6" />
           </g>
         `;
 
@@ -2925,7 +2955,10 @@
       this.toyRollStates = new Map();
       this.ballBounce = 0;
       this.tennisBounceMap = new Map();
-      this.duckSqueakTimer = 0;
+      this.carrotMatTapMap = new Map();
+      this.featherSwayMap = new Map();
+      this.tunnelTapMap = new Map();
+      this.tunnelOccupants = new Map();
       this.wheelSpinTimer = 0;
       this.wheelSpinAngle = 0;
       this.terrariumTapMap = new Map();
@@ -3014,12 +3047,14 @@
           id === "ceramic_bowl" ||
           id === "aroma_candle" ||
           id === "mini_cactus_pot" ||
-          id === "yellow_duck_toy"
+          id === "feather_tumbler_toy"
         ) {
           return 15;
         }
         if (
           id === "cozy_tent_house" ||
+          id === "fabric_pet_tunnel" ||
+          id === "carrot_nosework_mat" ||
           id === "beige_cushion" ||
           id === "cozy_armchair" ||
           id === "mini_cat_tower" ||
@@ -3060,12 +3095,17 @@
           !FLOOR_YSORT_LAMP_IDS.has(id) &&
           !FLOOR_MAT_IDS.has(id) &&
           !ALL_LIVING_PETS.has(id) &&
-          id !== "cozy_tent_house"
+          id !== "cozy_tent_house" &&
+          id !== "fabric_pet_tunnel"
       )
         .map(buildPropGroupHtml)
         .join("");
       const livingPetsHtml = ALL_PROP_IDS.filter(
-        (id) => ALL_LIVING_PETS.has(id) || id === "cozy_tent_house" || FLOOR_YSORT_LAMP_IDS.has(id)
+        (id) =>
+          ALL_LIVING_PETS.has(id) ||
+          id === "cozy_tent_house" ||
+          id === "fabric_pet_tunnel" ||
+          FLOOR_YSORT_LAMP_IDS.has(id)
       )
         .map(buildPropGroupHtml)
         .join("");
@@ -5054,15 +5094,132 @@
       }
     }
 
+    getActivePetTunnels() {
+      const list = [];
+      if (!this.svg) return list;
+      this.svg.querySelectorAll('[data-item-id="fabric_pet_tunnel"]').forEach((node) => {
+        if (node.style.display === "none" || !node.isConnected) return;
+        const tf = node.getAttribute("transform") || "";
+        const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+        if (!m) return;
+        const x = parseFloat(m[1]);
+        const y = parseFloat(m[2]);
+        if (Number.isNaN(x) || Number.isNaN(y)) return;
+        list.push({ key: this.getPropKey(node, "fabric_pet_tunnel"), x, y, el: node });
+      });
+      return list;
+    }
+
+    claimTunnel(tunnelKey, entity) {
+      if (!tunnelKey || !entity) return false;
+      if (!this.tunnelOccupants) this.tunnelOccupants = new Map();
+      const cur = this.tunnelOccupants.get(tunnelKey);
+      if (cur && cur !== entity) return false;
+      if (entity.activeTunnelKey && entity.activeTunnelKey !== tunnelKey) {
+        this.releaseTunnel(entity);
+      }
+      this.tunnelOccupants.set(tunnelKey, entity);
+      entity.activeTunnelKey = tunnelKey;
+      return true;
+    }
+
+    releaseTunnel(entity) {
+      if (!entity || !entity.activeTunnelKey) return;
+      if (this.tunnelOccupants && this.tunnelOccupants.get(entity.activeTunnelKey) === entity) {
+        this.tunnelOccupants.delete(entity.activeTunnelKey);
+      }
+      entity.activeTunnelKey = null;
+      entity.tunnelInside = false;
+    }
+
+    evictTunnelOccupant(tunnelKey) {
+      if (!tunnelKey || !this.tunnelOccupants) return;
+      const occ = this.tunnelOccupants.get(tunnelKey);
+      if (!occ) return;
+      this.tunnelOccupants.delete(tunnelKey);
+      occ.activeTunnelKey = null;
+      occ.tunnelInside = false;
+      if (occ.nextActionAfterWalk === "rest_in_tunnel") occ.nextActionAfterWalk = null;
+      if (occ.state === "rest" || occ.state === "walk") {
+        occ.state = "idle";
+        occ.stateTimer = 1.6 + Math.random() * 1.4;
+      }
+    }
+
+    inviteNearestPetToTunnel(tunnel) {
+      if (!tunnel || (this.tunnelOccupants && this.tunnelOccupants.get(tunnel.key))) return null;
+      const eligibleIds = new Set(["window_cat", "tuxedo_cat", "white_rabbit", "fennec_fox"]);
+      let best = null;
+      let bestDist = Infinity;
+      eligibleIds.forEach((id) => {
+        if (!this.placedItems.has(id)) return;
+        const a = this.animals[id];
+        if (!a || a.activeTentKey || a.activeTunnelKey || a.activeBowlKey) return;
+        if (a.y < WINDOW_SILL_Y + 12) return;
+        const d = Math.hypot(a.x - tunnel.x, a.y - tunnel.y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = { id, entity: a };
+        }
+      });
+      if (!best || !this.claimTunnel(tunnel.key, best.entity)) return null;
+      const ent = best.entity;
+      ent.pathQueue = [];
+      ent.targetX = tunnel.x - 16;
+      ent.targetY = tunnel.y - 2;
+      ent.moveDir = ent.targetX >= ent.x ? 1 : -1;
+      ent.nextActionAfterWalk = "rest_in_tunnel";
+      ent.state = "walk";
+      return best.id;
+    }
+
     syncTentFrontOverlays(elapsedSec = 0) {
       const depthLayer = this.svg?.querySelector("#living-pets-occluder-group");
       const defsGroup = this.svg?.querySelector("#tent-doorway-clip-defs");
       if (!depthLayer) return;
       const tents = this.getActiveTeepeeTents();
+      const tunnels = this.getActivePetTunnels();
+
+      // 패브릭 펫 터널 앞면 패브릭 원통 오버레이 (반드시 밤 모드 1단계 #living-pets-occluder-group 내부에서만 처리)
+      const activeTunnelKeys = new Set(tunnels.map((tn) => tn.key));
+      depthLayer.querySelectorAll(":scope > .tunnel-front-overlay").forEach((child) => {
+        if (!activeTunnelKeys.has(child.getAttribute("data-tunnel-key"))) {
+          child.remove();
+        }
+      });
+      // 제거/숨김된 터널 점유 동물 안전 복귀 (끼임 원천 차단)
+      if (this.tunnelOccupants) {
+        Array.from(this.tunnelOccupants.keys()).forEach((tKey) => {
+          if (!activeTunnelKeys.has(tKey)) {
+            this.evictTunnelOccupant(tKey);
+          }
+        });
+      }
+      const SVG_NS_TUNNEL = "http://www.w3.org/2000/svg";
+      tunnels.forEach((tn) => {
+        let tg = depthLayer.querySelector(`:scope > .tunnel-front-overlay[data-tunnel-key="${tn.key}"]`);
+        if (!tg) {
+          tg = document.createElementNS(SVG_NS_TUNNEL, "g");
+          tg.setAttribute("class", "tunnel-front-overlay");
+          tg.setAttribute("data-tunnel-key", tn.key);
+          tg.setAttribute("style", "pointer-events:none;");
+          tg.innerHTML = `
+            <g>
+              <path d="M-24 -24 H22 A7.5 11.5 0 0 1 22 -1 H-24 A8.2 11.5 0 0 0 -24 -24 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+              <path d="M-9 -24 A6 11.5 0 0 1 -9 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
+              <path d="M7 -24 A6 11.5 0 0 1 7 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
+              <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+            </g>
+          `;
+          depthLayer.appendChild(tg);
+        }
+        tg.setAttribute("transform", `translate(${tn.x.toFixed(1)}, ${tn.y.toFixed(1)})`);
+      });
+
       if (tents.length === 0) {
         depthLayer.querySelectorAll(":scope > .tent-front-overlay").forEach((el) => el.remove());
         if (defsGroup && defsGroup.innerHTML) defsGroup.innerHTML = "";
-        this.syncTentAndPetDepthOrder(tents);
+        this.syncTentAndPetDepthOrder(tents, tunnels);
         return;
       }
 
@@ -5122,20 +5279,23 @@
         }
       });
 
-      this.syncTentAndPetDepthOrder(tents);
+      this.syncTentAndPetDepthOrder(tents, tunnels);
     }
 
-    syncTentAndPetDepthOrder(activeTents = null) {
+    syncTentAndPetDepthOrder(activeTents = null, activeTunnels = null) {
       // 드래그 진행 중 DOM 순서 재배치(insertBefore)가 setPointerCapture를 끊지 않도록 드래그 중에는 일시 보류
       if (this.dragState) return;
       const depthLayer = this.svg?.querySelector("#living-pets-occluder-group");
       if (!depthLayer) return;
       const tents = activeTents || this.getActiveTeepeeTents();
+      const tunnels = activeTunnels || this.getActivePetTunnels();
 
       const tentsByKey = new Map();
       tents.forEach((t) => tentsByKey.set(t.key, t));
+      const tunnelsByKey = new Map();
+      tunnels.forEach((tn) => tunnelsByKey.set(tn.key, tn));
 
-      // 현재 각 텐트 내부·출입구 레이어(entering / inside / exiting / rest)에 속한 점유 동물 DOM 매핑
+      // 현재 각 텐트·터널 내부에 속한 점유 동물 DOM 매핑
       const insideTentByDomEl = new Map();
       this.tentOccupants.forEach((occ, tentKey) => {
         const tent = tentsByKey.get(tentKey);
@@ -5149,6 +5309,16 @@
           insideTentByDomEl.set(domEl, tent);
         }
       });
+      if (this.tunnelOccupants) {
+        this.tunnelOccupants.forEach((occ, tunnelKey) => {
+          const tunnel = tunnelsByKey.get(tunnelKey);
+          if (!tunnel || !occ || occ.activeTunnelKey !== tunnelKey || !occ.tunnelInside) return;
+          const domEl = this.getEntityDomRoot(occ);
+          if (domEl) {
+            insideTentByDomEl.set(domEl, tunnel);
+          }
+        });
+      }
 
       const currentChildren = Array.from(depthLayer.children);
       if (currentChildren.length <= 1) return;
@@ -5160,17 +5330,26 @@
       };
 
       const entries = currentChildren.map((node, origIdx) => {
-        // 1) 티피 텐트 앞면 천막 오버레이 -> (tentBottomY, sub=2)
+        // 1) 티피 텐트 / 패브릭 터널 앞면 오버레이 -> (bottomY, sub=2)
         if (node.classList.contains("tent-front-overlay")) {
           const t = tentsByKey.get(node.getAttribute("data-tent-key"));
           return { node, sortY: t ? t.y : -9999, sub: 2, origIdx };
         }
-        // 2) 티피 텐트 뒷면/내부 본체 -> (tentBottomY, sub=0)
+        if (node.classList.contains("tunnel-front-overlay")) {
+          const tn = tunnelsByKey.get(node.getAttribute("data-tunnel-key"));
+          return { node, sortY: tn ? tn.y : -9999, sub: 2, origIdx };
+        }
+        // 2) 티피 텐트 / 패브릭 터널 뒷면 본체 -> (bottomY, sub=0)
         const itemId = node.getAttribute("data-item-id");
         if (itemId === "cozy_tent_house") {
           const key = this.getPropKey(node, "cozy_tent_house");
           const t = tentsByKey.get(key);
           return { node, sortY: t ? t.y : -9999, sub: 0, origIdx };
+        }
+        if (itemId === "fabric_pet_tunnel") {
+          const key = this.getPropKey(node, "fabric_pet_tunnel");
+          const tn = tunnelsByKey.get(key);
+          return { node, sortY: tn ? tn.y : -9999, sub: 0, origIdx };
         }
         // 3) 현재 이 텐트 안에 들어가 있는 점유 동물 -> (tentBottomY, sub=1)로 텐트 뒷면·앞면 사이에 격리
         const occupiedTent = insideTentByDomEl.get(node);
@@ -5905,6 +6084,10 @@
                 this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), snapped.x, snapped.y, false);
                 this.syncTentFrontOverlays(performance.now() / 1000);
               }
+              if (id === "fabric_pet_tunnel") {
+                this.evictTunnelOccupant(this.getPropKey(el, "fabric_pet_tunnel"));
+                this.syncTentFrontOverlays(performance.now() / 1000);
+              }
               if (LAMP_ITEM_IDS.has(id)) {
                 this.syncRoomLightingOverlay();
               }
@@ -5970,6 +6153,7 @@
                 }
               } else if (this.animals[state.itemId]) {
                 const a = this.animals[state.itemId];
+                if (a.activeTunnelKey) this.releaseTunnel(a);
                 a.nextActionAfterWalk = null;
                 a.nextActionAfterJump = null;
                 a.userHoldTimer = 2.0;
@@ -6014,6 +6198,11 @@
               if (state.itemId === "cozy_tent_house") {
                 this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), state.currentX, state.currentY, true);
                 this.syncTentFrontOverlays(performance.now() / 1000);
+              }
+              if (state.itemId === "fabric_pet_tunnel") {
+                this.evictTunnelOccupant(this.getPropKey(el, "fabric_pet_tunnel"));
+                this.syncTentFrontOverlays(performance.now() / 1000);
+                this.syncTentAndPetDepthOrder();
               }
               if (LAMP_ITEM_IDS.has(state.itemId)) {
                 this.syncRoomLightingOverlay();
@@ -6329,7 +6518,7 @@
       const getTargetLayer = (itemId) => {
         if (SHOP_LAMP_BACK_IDS.has(itemId)) return lampBackLayer;
         if (FLOOR_MAT_IDS.has(itemId)) return floorLayer;
-        if (ALL_LIVING_PETS.has(itemId) || itemId === "cozy_tent_house" || FLOOR_YSORT_LAMP_IDS.has(itemId)) return petLayer;
+        if (ALL_LIVING_PETS.has(itemId) || itemId === "cozy_tent_house" || itemId === "fabric_pet_tunnel" || FLOOR_YSORT_LAMP_IDS.has(itemId)) return petLayer;
         return furnitureLayer;
       };
 
@@ -6486,9 +6675,11 @@
           inst.itemId === "ceramic_bowl" ||
           inst.itemId === "aroma_candle" ||
           inst.itemId === "mini_cactus_pot" ||
-          inst.itemId === "yellow_duck_toy"
+          inst.itemId === "feather_tumbler_toy"
             ? 15
             : inst.itemId === "cozy_tent_house" ||
+                inst.itemId === "fabric_pet_tunnel" ||
+                inst.itemId === "carrot_nosework_mat" ||
                 inst.itemId === "beige_cushion" ||
                 inst.itemId === "cozy_armchair" ||
                 inst.itemId === "mini_cat_tower" ||
@@ -6713,6 +6904,10 @@
             this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), snapped.x, snapped.y, false);
             this.syncTentFrontOverlays(performance.now() / 1000);
           }
+          if (this.dragState.itemId === "fabric_pet_tunnel") {
+            this.evictTunnelOccupant(this.getPropKey(el, "fabric_pet_tunnel"));
+            this.syncTentFrontOverlays(performance.now() / 1000);
+          }
           if (LAMP_ITEM_IDS.has(this.dragState.itemId)) {
             this.syncRoomLightingOverlay();
           }
@@ -6778,6 +6973,11 @@
             if (state.itemId === "cozy_tent_house") {
               this.moveTentOccupantWithTent(this.getPropKey(el, "cozy_tent_house"), state.currentX, state.currentY, true);
               this.syncTentFrontOverlays(performance.now() / 1000);
+            }
+            if (state.itemId === "fabric_pet_tunnel") {
+              this.evictTunnelOccupant(this.getPropKey(el, "fabric_pet_tunnel"));
+              this.syncTentFrontOverlays(performance.now() / 1000);
+              this.syncTentAndPetDepthOrder();
             }
             if (LAMP_ITEM_IDS.has(state.itemId)) {
               this.syncRoomLightingOverlay();
@@ -7323,11 +7523,42 @@
           break;
         }
 
-        case "yellow_duck_toy": {
-          this.duckSqueakTimer = 0.9;
-          audioEngine.playPetReactionSound("meow");
-          this.showSmartSpeechBubble("폭신폭신~ 포근한 미니 곰돌이 애착 인형 🧸", el);
-          break;
+        case "carrot_nosework_mat": {
+          if (el) {
+            if (!this.carrotMatTapMap) this.carrotMatTapMap = new Map();
+            this.carrotMatTapMap.set(el, 0.95);
+          }
+          audioEngine.playPetReactionSound("fabric_rustle");
+          this.showSmartSpeechBubble("킁킁~ 폭신한 당근 매트가 통통 들썩여요 🥕 (부스트 +3%)", el);
+          return;
+        }
+
+        case "feather_tumbler_toy": {
+          if (el) {
+            if (!this.featherSwayMap) this.featherSwayMap = new Map();
+            this.featherSwayMap.set(el, 2.2);
+          }
+          audioEngine.playPetReactionSound("feather_swish");
+          this.showSmartSpeechBubble("톡! 깃털 오뚝이가 살랑살랑 흔들려요 🪶 (부스트 +3%)", el);
+          return;
+        }
+
+        case "fabric_pet_tunnel": {
+          if (el) {
+            if (!this.tunnelTapMap) this.tunnelTapMap = new Map();
+            this.tunnelTapMap.set(el, 0.78);
+          }
+          audioEngine.playPetReactionSound("fabric_rustle");
+          const tunnelKey = this.getPropKey(el, "fabric_pet_tunnel");
+          const tunnel = this.getActivePetTunnels().find((t) => t.key === tunnelKey);
+          if (tunnel && this.tunnelOccupants && this.tunnelOccupants.get(tunnelKey)) {
+            this.showSmartSpeechBubble("패브릭 터널 안에서 빼꼼 얼굴을 내밀고 쉬고 있어요 🐾", el);
+          } else if (tunnel && this.inviteNearestPetToTunnel(tunnel)) {
+            this.showSmartSpeechBubble("포근한 패브릭 터널 안으로 쏙 들어가 쉬러 왔어요 🐾", el);
+          } else {
+            this.showSmartSpeechBubble("쏙 들어가 빼꼼 내미는 포근한 패브릭 터널 🐾 (부스트 +4%)", el);
+          }
+          return;
         }
 
         case "hamster_wheel": {
@@ -8128,6 +8359,35 @@
         }
       }
 
+      // 노즈워크 당근 매트(carrot_nosework_mat): 바닥에 배치돼 있으면 다가가 코를 킁킁대며 당근 흔들기
+      if (!dogOnSillInit && roll >= 0.30 && roll < 0.40) {
+        const mats = [];
+        this.svg.querySelectorAll('[data-item-id="carrot_nosework_mat"]').forEach((node) => {
+          if (node.style.display === "none" || !node.isConnected) return;
+          const tf = node.getAttribute("transform") || "";
+          const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+          if (!m) return;
+          const x = parseFloat(m[1]);
+          const y = parseFloat(m[2]);
+          if (!Number.isNaN(x) && !Number.isNaN(y) && y >= FLOOR_MIN_Y - 24) {
+            mats.push({ x, y, el: node });
+          }
+        });
+        if (mats.length > 0) {
+          const mat = mats[Math.floor(Math.random() * mats.length)];
+          const side = d.x < mat.x ? -18 : 18;
+          const spot = this.clampPositionForItem(mat.x + side, mat.y + 4, "living_room_dog");
+          d.pathQueue = [];
+          d.targetMatEl = mat.el;
+          d.targetX = spot.x;
+          d.targetY = spot.y;
+          d.moveDir = mat.x >= spot.x ? 1 : -1;
+          d.nextActionAfterWalk = "sniff_mat";
+          d.state = "walk";
+          return;
+        }
+      }
+
       // 포근한 펫 코트(rattan_basket)가 비어 있고 강아지가 바닥에 있으면 일정 확률로 1마리 전용 점유 후 올라가 휴식
       if (isMainDog && !dogOnSillInit && !this.cotOccupantKey && this.getActivePetCotPosition() && roll < 0.24) {
         if (this.claimPetCot("living_room_dog")) {
@@ -8250,6 +8510,9 @@
       if (a.activeFishbowlKey) {
         this.releaseFishbowl(a);
       }
+      if (a.activeTunnelKey) {
+        this.releaseTunnel(a);
+      }
       if (a.activeTentKey) {
         const leftTent = this.getActiveTeepeeTents().find((t) => t.key === a.activeTentKey);
         if (leftTent) {
@@ -8319,6 +8582,98 @@
               a.targetY = spot.y;
               a.moveDir = spot.x >= a.x ? 1 : -1;
               a.nextActionAfterWalk = "tease_fish";
+              a.state = "walk";
+              return;
+            }
+          }
+        }
+        // 노즈워크 당근 매트(carrot_nosework_mat): 토끼·사막여우·햄스터가 다가가 킁킁대며 당근 흔들기
+        if (
+          (itemId === "white_rabbit" || itemId === "fennec_fox" || itemId === "hamster_friend") &&
+          onFloor &&
+          roll >= 0.30 &&
+          roll < 0.42
+        ) {
+          const mats = [];
+          this.svg.querySelectorAll('[data-item-id="carrot_nosework_mat"]').forEach((node) => {
+            if (node.style.display === "none" || !node.isConnected) return;
+            const tf = node.getAttribute("transform") || "";
+            const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+            if (!m) return;
+            const x = parseFloat(m[1]);
+            const y = parseFloat(m[2]);
+            if (!Number.isNaN(x) && !Number.isNaN(y) && y >= FLOOR_MIN_Y - 24) {
+              mats.push({ x, y, el: node });
+            }
+          });
+          if (mats.length > 0) {
+            const mat = mats[Math.floor(Math.random() * mats.length)];
+            const side = a.x < mat.x ? -16 : 16;
+            const spot = this.clampPositionForItem(mat.x + side, mat.y + 4, itemId);
+            a.pathQueue = [];
+            a.pauseDuringWalk = 0;
+            a.targetMatEl = mat.el;
+            a.targetX = spot.x;
+            a.targetY = spot.y;
+            a.moveDir = mat.x >= spot.x ? 1 : -1;
+            a.nextActionAfterWalk = "sniff_mat";
+            a.state = "walk";
+            return;
+          }
+        }
+        // 깃털 오뚝이 장난감(feather_tumbler_toy): 고양이 2종·사막여우가 다가가 앞발로 툭 쳐서 흔들기
+        if (
+          (itemId === "window_cat" || itemId === "tuxedo_cat" || itemId === "fennec_fox") &&
+          onFloor &&
+          roll >= 0.44 &&
+          roll < 0.56
+        ) {
+          const toys = [];
+          this.svg.querySelectorAll('[data-item-id="feather_tumbler_toy"]').forEach((node) => {
+            if (node.style.display === "none" || !node.isConnected) return;
+            const tf = node.getAttribute("transform") || "";
+            const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+            if (!m) return;
+            const x = parseFloat(m[1]);
+            const y = parseFloat(m[2]);
+            if (!Number.isNaN(x) && !Number.isNaN(y) && y >= FLOOR_MIN_Y - 24) {
+              toys.push({ x, y, el: node });
+            }
+          });
+          if (toys.length > 0) {
+            const toy = toys[Math.floor(Math.random() * toys.length)];
+            const side = a.x < toy.x ? -18 : 18;
+            const spot = this.clampPositionForItem(toy.x + side, toy.y + 2, itemId);
+            a.pathQueue = [];
+            a.pauseDuringWalk = 0;
+            a.targetFeatherEl = toy.el;
+            a.targetX = spot.x;
+            a.targetY = spot.y;
+            a.moveDir = toy.x >= spot.x ? 1 : -1;
+            a.nextActionAfterWalk = "bat_feather";
+            a.state = "walk";
+            return;
+          }
+        }
+        // 패브릭 펫 터널(fabric_pet_tunnel): 고양이 2종·토끼·사막여우가 빈 터널에 들어가 빼꼼 휴식
+        if (
+          (itemId === "window_cat" || itemId === "tuxedo_cat" || itemId === "white_rabbit" || itemId === "fennec_fox") &&
+          onFloor &&
+          roll >= 0.56 &&
+          roll < 0.68
+        ) {
+          const freeTunnels = this.getActivePetTunnels().filter(
+            (tn) => tn.y >= FLOOR_MIN_Y - 16 && (!this.tunnelOccupants || !this.tunnelOccupants.get(tn.key))
+          );
+          if (freeTunnels.length > 0) {
+            const tn = freeTunnels[Math.floor(Math.random() * freeTunnels.length)];
+            if (this.claimTunnel(tn.key, a)) {
+              a.pathQueue = [];
+              a.pauseDuringWalk = 0;
+              a.targetX = tn.x - 16;
+              a.targetY = tn.y - 2;
+              a.moveDir = a.targetX >= a.x ? 1 : -1;
+              a.nextActionAfterWalk = "rest_in_tunnel";
               a.state = "walk";
               return;
             }
@@ -9278,6 +9633,49 @@
                   this.releaseTent(a);
                   a.state = "idle";
                   a.stateTimer = 2.0 + Math.random() * 1.5;
+                }
+              } else if (a.nextActionAfterWalk === "rest_in_tunnel") {
+                a.nextActionAfterWalk = null;
+                const tn = a.activeTunnelKey
+                  ? this.getActivePetTunnels().find((t) => t.key === a.activeTunnelKey)
+                  : null;
+                if (tn && this.tunnelOccupants && this.tunnelOccupants.get(a.activeTunnelKey) === a) {
+                  a.x = tn.x - 16;
+                  a.y = tn.y - 2;
+                  a.tunnelInside = true;
+                  a.moveDir = -1;
+                  a.state = "rest";
+                  a.stateTimer = 8.0 + Math.random() * 6.0; // 패브릭 펫 터널 안에서 포근히 빼꼼 휴식
+                } else {
+                  this.releaseTunnel(a);
+                  a.state = "idle";
+                  a.stateTimer = 2.0 + Math.random() * 1.5;
+                }
+              } else if (a.nextActionAfterWalk === "sniff_mat") {
+                a.nextActionAfterWalk = null;
+                const matEl = a.targetMatEl;
+                a.targetMatEl = null;
+                if (matEl && matEl.isConnected && matEl.style.display !== "none") {
+                  if (!this.carrotMatTapMap) this.carrotMatTapMap = new Map();
+                  this.carrotMatTapMap.set(matEl, 0.95);
+                  a.state = "play";
+                  a.stateTimer = 3.2 + Math.random() * 1.8;
+                } else {
+                  a.state = "idle";
+                  a.stateTimer = 2.0;
+                }
+              } else if (a.nextActionAfterWalk === "bat_feather") {
+                a.nextActionAfterWalk = null;
+                const featherEl = a.targetFeatherEl;
+                a.targetFeatherEl = null;
+                if (featherEl && featherEl.isConnected && featherEl.style.display !== "none") {
+                  if (!this.featherSwayMap) this.featherSwayMap = new Map();
+                  this.featherSwayMap.set(featherEl, 2.2);
+                  a.state = "play";
+                  a.stateTimer = 2.4 + Math.random() * 1.4;
+                } else {
+                  a.state = "idle";
+                  a.stateTimer = 2.0;
                 }
               } else if (a.nextActionAfterWalk === "exit_tent_done") {
                 a.nextActionAfterWalk = null;
@@ -10319,18 +10717,72 @@
         });
       }
 
-      // 1-B. 인터랙티브 소품 애니메이션 (오리 삑삑이, 햄스터 쳇바퀴, 빈티지 턴테이블, 아로마 캔들, 반짝 스노우볼 — 모든 중복 인스턴스 공통)
-      if (this.duckSqueakTimer > 0) {
-        this.duckSqueakTimer = Math.max(0, this.duckSqueakTimer - dt * 1.9);
-        const p = this.duckSqueakTimer;
-        const jumpY = -Math.abs(Math.sin(elapsedSec * 18)) * 7 * p;
-        const sx = 1 + Math.sin(elapsedSec * 24) * 0.14 * p;
-        const sy = 1 - Math.sin(elapsedSec * 24) * 0.14 * p;
-        this.svg.querySelectorAll('[data-part="duck-toy-body"]').forEach((duckBody) => {
-          duckBody.setAttribute(
-            "transform",
-            `translate(0, ${jumpY.toFixed(1)}) scale(${sx.toFixed(2)}, ${sy.toFixed(2)})`
-          );
+      // 노즈워크 당근 매트 인스턴스별 독립 당근 통통 튀기 (Math.sin, 0.5x 캐시 미갱신)
+      if (this.carrotMatTapMap && this.carrotMatTapMap.size > 0) {
+        this.carrotMatTapMap.forEach((timer, targetEl) => {
+          if (!targetEl || !targetEl.isConnected) {
+            this.carrotMatTapMap.delete(targetEl);
+            return;
+          }
+          const next = Math.max(0, timer - dt);
+          const norm = next / 0.95;
+          for (let c = 1; c <= 4; c += 1) {
+            const carrot = targetEl.querySelector(`[data-part="carrot-${c}"]`);
+            if (carrot) {
+              const hopY = next > 0 ? Math.abs(Math.sin(elapsedSec * 16 + c * 1.15)) * 4.8 * norm : 0;
+              carrot.setAttribute("transform", next > 0 ? `translate(0, ${(-hopY).toFixed(1)})` : "");
+            }
+          }
+          if (next <= 0) {
+            this.carrotMatTapMap.delete(targetEl);
+          } else {
+            this.carrotMatTapMap.set(targetEl, next);
+          }
+        });
+      }
+
+      // 깃털 오뚝이 장난감 인스턴스별 독립 감쇠 진동 (Math.sin, 0.5x 캐시 미갱신)
+      if (this.featherSwayMap && this.featherSwayMap.size > 0) {
+        this.featherSwayMap.forEach((timer, targetEl) => {
+          if (!targetEl || !targetEl.isConnected) {
+            this.featherSwayMap.delete(targetEl);
+            return;
+          }
+          const next = Math.max(0, timer - dt);
+          const norm = next / 2.2;
+          const wand = targetEl.querySelector('[data-part="feather-wand"]');
+          if (wand) {
+            const rot = next > 0 ? Math.sin(elapsedSec * 12.5) * 22 * norm * norm : 0;
+            wand.setAttribute("transform", next > 0 ? `translate(0, -8.5) rotate(${rot.toFixed(1)}) translate(0, 8.5)` : "");
+          }
+          if (next <= 0) {
+            this.featherSwayMap.delete(targetEl);
+          } else {
+            this.featherSwayMap.set(targetEl, next);
+          }
+        });
+      }
+
+      // 패브릭 펫 터널 인스턴스별 독립 천 들썩임 (Math.sin, 0.5x 캐시 미갱신)
+      if (this.tunnelTapMap && this.tunnelTapMap.size > 0) {
+        this.tunnelTapMap.forEach((timer, targetEl) => {
+          if (!targetEl || !targetEl.isConnected) {
+            this.tunnelTapMap.delete(targetEl);
+            return;
+          }
+          const next = Math.max(0, timer - dt);
+          const norm = next / 0.78;
+          const puff = next > 0 ? Math.sin(elapsedSec * 18) * 0.055 * norm : 0;
+          const tKey = this.getPropKey(targetEl, "fabric_pet_tunnel");
+          const frontOverlay = this.svg?.querySelector(`.tunnel-front-overlay[data-tunnel-key="${tKey}"] > g`);
+          if (frontOverlay) {
+            frontOverlay.setAttribute("transform", next > 0 ? `scale(${(1 + puff).toFixed(3)}, ${(1 - puff).toFixed(3)})` : "");
+          }
+          if (next <= 0) {
+            this.tunnelTapMap.delete(targetEl);
+          } else {
+            this.tunnelTapMap.set(targetEl, next);
+          }
         });
       }
 
@@ -10618,6 +11070,21 @@
                 d.state = "rest";
                 d.stateTimer = 5.5 + Math.random() * 3.5; // 베이지 방석 위에서 포근하게 낮잠
                 this.setDogLegs(0, dogGroup);
+              } else if (d.nextActionAfterWalk === "sniff_mat") {
+                d.nextActionAfterWalk = null;
+                const matEl = d.targetMatEl;
+                d.targetMatEl = null;
+                if (matEl && matEl.isConnected && matEl.style.display !== "none") {
+                  if (!this.carrotMatTapMap) this.carrotMatTapMap = new Map();
+                  this.carrotMatTapMap.set(matEl, 0.95);
+                  d.state = "play";
+                  d.playSubMode = "patter";
+                  d.stateTimer = 3.2 + Math.random() * 1.8;
+                } else {
+                  d.state = "idle";
+                  d.stateTimer = 2.0;
+                  this.setDogLegs(0, dogGroup);
+                }
               } else if (d.nextActionAfterWalk === "play") {
                 d.nextActionAfterWalk = null;
                 d.state = "play";
@@ -11023,27 +11490,42 @@
       <polygon points="5.2,-35.3 9.5,-36.2 7.6,-31.4" fill="#D2DFC2" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
     `;
 
-    const pushItemToPreviewLayer = (id, pos, markup, flipAttr = "") => {
-      const chunk = `<g transform="translate(${pos.x}, ${pos.y})${flipAttr}">${markup}</g>`;
-      if (SHOP_LAMP_BACK_IDS.has(id)) {
-        shopLampsBackChunks.push(chunk);
-      } else if (FLOOR_MAT_IDS.has(id)) {
-        floorMatChunks.push(chunk);
-      } else if (id === "cozy_tent_house") {
-        depthSortedEntries.push({ chunk, sortY: pos.y, sub: 0, origIdx: depthOrderSeq++ });
-        depthSortedEntries.push({
-          chunk: `<g transform="translate(${pos.x}, ${pos.y})">${TENT_FRONT_CURTAIN_MARKUP}</g>`,
-          sortY: pos.y,
-          sub: 2,
-          origIdx: depthOrderSeq++
-        });
-      } else if (ALL_LIVING_PETS.has(id) || FLOOR_YSORT_LAMP_IDS.has(id)) {
-        const bottomY = pos.y + (ITEM_BOTTOM_OFFSET[id] || 0);
-        depthSortedEntries.push({ chunk, sortY: bottomY, sub: 3, origIdx: depthOrderSeq++ });
-      } else {
-        furnitureChunks.push(chunk);
-      }
-    };
+      const TUNNEL_FRONT_MARKUP = `
+        <path d="M-24 -24 H22 A7.5 11.5 0 0 1 22 -1 H-24 A8.2 11.5 0 0 0 -24 -24 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+        <path d="M-9 -24 A6 11.5 0 0 1 -9 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
+        <path d="M7 -24 A6 11.5 0 0 1 7 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
+        <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+      `;
+
+      const pushItemToPreviewLayer = (id, pos, markup, flipAttr = "") => {
+        const chunk = `<g transform="translate(${pos.x}, ${pos.y})${flipAttr}">${markup}</g>`;
+        if (SHOP_LAMP_BACK_IDS.has(id)) {
+          shopLampsBackChunks.push(chunk);
+        } else if (FLOOR_MAT_IDS.has(id)) {
+          floorMatChunks.push(chunk);
+        } else if (id === "cozy_tent_house") {
+          depthSortedEntries.push({ chunk, sortY: pos.y, sub: 0, origIdx: depthOrderSeq++ });
+          depthSortedEntries.push({
+            chunk: `<g transform="translate(${pos.x}, ${pos.y})">${TENT_FRONT_CURTAIN_MARKUP}</g>`,
+            sortY: pos.y,
+            sub: 2,
+            origIdx: depthOrderSeq++
+          });
+        } else if (id === "fabric_pet_tunnel") {
+          depthSortedEntries.push({ chunk, sortY: pos.y, sub: 0, origIdx: depthOrderSeq++ });
+          depthSortedEntries.push({
+            chunk: `<g transform="translate(${pos.x}, ${pos.y})">${TUNNEL_FRONT_MARKUP}</g>`,
+            sortY: pos.y,
+            sub: 2,
+            origIdx: depthOrderSeq++
+          });
+        } else if (ALL_LIVING_PETS.has(id) || FLOOR_YSORT_LAMP_IDS.has(id)) {
+          const bottomY = pos.y + (ITEM_BOTTOM_OFFSET[id] || 0);
+          depthSortedEntries.push({ chunk, sortY: bottomY, sub: 3, origIdx: depthOrderSeq++ });
+        } else {
+          furnitureChunks.push(chunk);
+        }
+      };
 
     ALL_PROP_IDS.forEach((id) => {
       if (!set.has(id)) return;
@@ -11393,7 +11875,9 @@
     rattan_basket:     { cx: 50, cy: 54, scale: 1.12 },
     wooden_tea_table:  { cx: 50, cy: 56, scale: 0.86 },
     tulip_glass_vase:  { cx: 50, cy: 42, scale: 1.08 },
-    yellow_duck_toy:   { cx: 50, cy: 59, scale: 1.36 },
+    carrot_nosework_mat: { cx: 50, cy: 54, scale: 1.24 },
+    feather_tumbler_toy: { cx: 50, cy: 66, scale: 1.05 },
+    fabric_pet_tunnel: { cx: 50, cy: 56, scale: 1.06 },
     cozy_tent_house:   { cx: 50, cy: 67, scale: 0.96 },
     wall_wood_branch:  { cx: 53, cy: 36, scale: 0.96 },
     wooden_bird_perch: { cx: 50, cy: 67, scale: 0.96 },
@@ -11438,6 +11922,15 @@
           <polygon points="-9.5,-36.2 -5.2,-35.3 -7.6,-31.4" fill="#E8D5B8" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
           <polygon points="-2.2,-35 2.2,-35 0,-30.8" fill="#F3CFC0" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
           <polygon points="5.2,-35.3 9.5,-36.2 7.6,-31.4" fill="#D2DFC2" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+        `;
+    } else if (itemId === "fabric_pet_tunnel") {
+      rawMarkup =
+        getRawItemLocalSVGMarkup("fabric_pet_tunnel", false, false) +
+        `
+          <path d="M-24 -24 H22 A7.5 11.5 0 0 1 22 -1 H-24 A8.2 11.5 0 0 0 -24 -24 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+          <path d="M-9 -24 A6 11.5 0 0 1 -9 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
+          <path d="M7 -24 A6 11.5 0 0 1 7 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
+          <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
         `;
     } else if (itemId === "mini_fireplace") {
       // 상점 썸네일에서는 따뜻한 불꽃이 켜진 미니 벽난로 모습 표시 (외곽 글로우만 제거해 카드 깔끔하게 유지)

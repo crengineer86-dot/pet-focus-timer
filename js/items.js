@@ -773,42 +773,81 @@
       `
     },
     {
-      id: "yellow_duck_toy",
-      name: "미니 곰돌이 애착 인형",
-      shortName: "미니 곰돌이",
+      id: "carrot_nosework_mat",
+      name: "노즈워크 당근 매트",
+      shortName: "당근 매트",
       category: "pet_goods",
       categoryLabel: "🧸 펫 용품",
       zoneLabel: "펫 용품",
-      price: 45,
-      boostPercent: 2,
+      price: 75,
+      boostPercent: 3,
       defaultOwned: false,
       defaultPlaced: false,
-      defaultPos: { x: 162, y: 160 },
-      badge: "애착인형",
-      description: "품에 쏙 안기는 곰돌이 인형",
-      reactionQuote: "폭신폭신~ 포근한 미니 곰돌이 애착 인형 🧸 (부스트 +2%)",
-      cardBg: "#F6EFE5",
+      defaultPos: { x: 145, y: 318 },
+      badge: "놀이",
+      description: "코로 킁킁 당근을 찾는 포근 매트",
+      reactionQuote: "킁킁~ 폭신한 텃밭 매트에서 당근을 찾아요 🥕 (부스트 +3%)",
+      cardBg: "#F7EFE4",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 60)">
-            <circle cx="-8.5" cy="-28.5" r="3.8" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.65"/>
-            <circle cx="-8.5" cy="-28.5" r="1.7" fill="#F2E2CE"/>
-            <circle cx="8.5" cy="-28.5" r="3.8" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.65"/>
-            <circle cx="8.5" cy="-28.5" r="1.7" fill="#F2E2CE"/>
-            <ellipse cx="-8.5" cy="-3.2" rx="4.2" ry="3.2" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.6"/>
-            <ellipse cx="8.5" cy="-3.2" rx="4.2" ry="3.2" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.6"/>
-            <path d="M-9 -14 C-11 -6, -8 0, 0 0 C8 0, 11 -6, 9 -14 Z" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.7" stroke-linejoin="round"/>
-            <ellipse cx="0" cy="-6.5" rx="4.6" ry="4.2" fill="#F4E7D7"/>
-            <path d="M-9.5 -12.5 C-13.5 -10.5, -13.5 -6, -9.5 -6.5" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round"/>
-            <path d="M9.5 -12.5 C13.5 -10.5, 13.5 -6, 9.5 -6.5" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round"/>
-            <circle cx="0" cy="-22" r="9.4" fill="#DFC3A3" stroke="#1F1E1D" stroke-width="1.7"/>
-            <ellipse cx="0" cy="-19" rx="4.2" ry="3.1" fill="#F7EDE0"/>
-            <circle cx="-3.6" cy="-23.2" r="1.25" fill="#1F1E1D"/>
-            <circle cx="3.6" cy="-23.2" r="1.25" fill="#1F1E1D"/>
-            <ellipse cx="0" cy="-20.2" rx="1.5" ry="1.05" fill="#1F1E1D"/>
-            <path d="M-1.8 -18 Q0 -16.6 1.8 -18" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round"/>
-            <ellipse cx="-5.6" cy="-20.4" rx="1.6" ry="0.9" fill="#F2B8A2" opacity="0.8"/>
-            <ellipse cx="5.6" cy="-20.4" rx="1.6" ry="0.9" fill="#F2B8A2" opacity="0.8"/>
+          <g transform="translate(50, 56)">
+            <rect x="-28" y="-8" width="56" height="14" rx="5" fill="#E8D8C3" stroke="#1F1E1D" stroke-width="1.8"/>
+            <rect x="-24" y="-6" width="48" height="8" rx="3" fill="#D5BC9B" stroke="#1F1E1D" stroke-width="1.3"/>
+            <path d="M-15 -6 L-12 -15 L-9 -6 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.3"/>
+            <path d="M-5 -5 L-2 -15 L1 -5 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.3"/>
+            <path d="M6 -6 L9 -15 L12 -6 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.3"/>
+            <path d="M15 -5 L18 -14 L21 -5 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.3"/>
+          </g>
+        </svg>
+      `
+    },
+    {
+      id: "feather_tumbler_toy",
+      name: "깃털 오뚝이 장난감",
+      shortName: "깃털 오뚝이",
+      category: "pet_goods",
+      categoryLabel: "🧸 펫 용품",
+      zoneLabel: "펫 용품",
+      price: 85,
+      boostPercent: 3,
+      defaultOwned: false,
+      defaultPlaced: false,
+      defaultPos: { x: 224, y: 326 },
+      badge: "놀이",
+      description: "톡 치면 살랑이는 원목 깃털 장난감",
+      reactionQuote: "톡! 깃털 오뚝이가 살랑살랑 흔들려요 🪶 (부스트 +3%)",
+      cardBg: "#F5EFE6",
+      svgThumb: `
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(50, 62)">
+            <path d="M-12 -2 C-12 -11, 12 -11, 12 -2 C12 2, -12 2, -12 -2 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.8"/>
+            <path d="M0 -9 C-1 -20, 2 -30, 0 -39" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M0 -39 C-7 -44, -6 -52, 0 -54 C6 -52, 7 -44, 0 -39 Z" fill="#F5C7B0" stroke="#1F1E1D" stroke-width="1.5"/>
+          </g>
+        </svg>
+      `
+    },
+    {
+      id: "fabric_pet_tunnel",
+      name: "패브릭 펫 터널",
+      shortName: "패브릭 터널",
+      category: "pet_goods",
+      categoryLabel: "🧸 펫 용품",
+      zoneLabel: "펫 용품",
+      price: 115,
+      boostPercent: 4,
+      defaultOwned: false,
+      defaultPlaced: false,
+      defaultPos: { x: 185, y: 360 },
+      badge: "숨숨집",
+      description: "쏙 들어가 빼꼼 내미는 포근 터널",
+      reactionQuote: "쏙 들어가 빼꼼 얼굴을 내미는 포근한 패브릭 터널 🐾 (부스트 +4%)",
+      cardBg: "#F4EDE2",
+      svgThumb: `
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(50, 56)">
+            <path d="M-24 -24 H22 A10 12 0 0 1 22 0 H-24 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.8"/>
+            <ellipse cx="-24" cy="-12" rx="8.5" ry="12" fill="#52463C" stroke="#1F1E1D" stroke-width="1.8"/>
           </g>
         </svg>
       `
