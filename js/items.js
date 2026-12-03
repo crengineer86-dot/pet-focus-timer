@@ -611,14 +611,13 @@
       cardBg: "#EFECE6",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18 44 H50 V58 H44 V50 H24 V58 H18 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M50 48 H82 V58 H76 V53 H56 V58 H50 Z" fill="#DFCBB1" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
-          <ellipse cx="34" cy="43" rx="12" ry="4" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="2"/>
-          <circle cx="30" cy="41.5" r="2.2" fill="#C88E56" stroke="#1F1E1D" stroke-width="1.2"/>
-          <circle cx="34" cy="40.5" r="2.3" fill="#B57840" stroke="#1F1E1D" stroke-width="1.2"/>
-          <circle cx="38" cy="41.5" r="2.2" fill="#D9A46C" stroke="#1F1E1D" stroke-width="1.2"/>
-          <ellipse cx="66" cy="47" rx="12" ry="4" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="2"/>
-          <path d="M60 47 Q63 45.5 66 47 T72 47" stroke="#689EB3" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <path d="M18 44 H82 V58 H76 V50 H24 V58 H18 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse cx="34" cy="43.5" rx="12" ry="3.8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="2"/>
+          <circle cx="30" cy="42" r="2.2" fill="#C88E56" stroke="#1F1E1D" stroke-width="1.2"/>
+          <circle cx="34" cy="41" r="2.3" fill="#B57840" stroke="#1F1E1D" stroke-width="1.2"/>
+          <circle cx="38" cy="42" r="2.2" fill="#D9A46C" stroke="#1F1E1D" stroke-width="1.2"/>
+          <ellipse cx="66" cy="43.5" rx="12" ry="3.8" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="2"/>
+          <path d="M60 43.5 Q63 42 66 43.5 T72 43.5" stroke="#689EB3" stroke-width="1.6" stroke-linecap="round" fill="none"/>
         </svg>
       `
     },

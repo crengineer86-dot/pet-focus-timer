@@ -2394,35 +2394,33 @@
         `;
 
       case "ceramic_bowl":
-        // 원목 2단 식기대 (기존 ceramic_bowl ID 저장 호환 · 미니 원목 캣타워/원목 횃대 통일 원목 톤 #E9DAC6/#DFCBB1 + 좌측 사료·우측 맑은 물)
+        // 원목 2단 식기대 (기존 ceramic_bowl ID 저장 호환 · 일체형 평탄 원목 상판 + 양쪽 끝 다리 2개 'ㄷ'자 벤치 구조 · 좌측 사료·우측 맑은 물 동일 수평선)
         return `
-          <!-- 2단 원목 받침대 본체 (좌측 살짝 높은 사료단 + 우측 아담한 물그릇단) -->
-          <path d="M-21 -5.2 H0.5 V6.2 H-3.2 V0.2 H-17.2 V6.2 H-21 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-          <path d="M0.5 -2.6 H21 V6.2 H17.2 V2.2 H4.2 V6.2 H0.5 Z" fill="#DFCBB1" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-          <line x1="-17.5" y1="-2.4" x2="-3.5" y2="-2.4" stroke="#1F1E1D" stroke-width="0.95" stroke-linecap="round" opacity="0.4" />
-          <line x1="4" y1="-0.1" x2="17.5" y2="-0.1" stroke="#1F1E1D" stroke-width="0.95" stroke-linecap="round" opacity="0.4" />
-          <!-- 좌측 사료 그릇 (크림 세라믹 + 소복한 동글 사료 알갱이) -->
-          <path d="M-18.8 -5.4 L-2.2 -5.4 L-3.8 -1.2 C-4.3 0.2, -16.7 0.2, -17.2 -1.2 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
-          <ellipse cx="-10.5" cy="-5.4" rx="8.3" ry="2.4" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.4" />
+          <!-- 일체형 원목 상판 + 양쪽 맨 끝 다리 2개 ('ㄷ'자 벤치 구조, 가운데 하단 개방) -->
+          <path d="M-21 -4.6 H21 V6.2 H17.2 V0.6 H-17.2 V6.2 H-21 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+          <line x1="-15.5" y1="-1.9" x2="15.5" y2="-1.9" stroke="#1F1E1D" stroke-width="0.95" stroke-linecap="round" opacity="0.35" />
+          <!-- 좌측 사료 그릇 (상판에 나란히 끼워진 크림 세라믹 + 소복한 동글 사료 알갱이) -->
+          <path d="M-18.0 -4.8 L-2.4 -4.8 L-3.8 -1.0 C-4.3 0.2, -16.1 0.2, -16.6 -1.0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
+          <ellipse cx="-10.2" cy="-4.8" rx="7.8" ry="2.25" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.35" />
           <g data-part="bowl-kibble-group">
-            <circle cx="-14.2" cy="-6.1" r="1.7" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.95" />
-            <circle cx="-10.6" cy="-7.2" r="1.85" fill="#B57840" stroke="#1F1E1D" stroke-width="0.95" />
-            <circle cx="-7.0" cy="-6.0" r="1.7" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.95" />
-            <circle cx="-12.4" cy="-5.3" r="1.6" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.9" />
-            <circle cx="-8.7" cy="-5.3" r="1.6" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.9" />
+            <circle cx="-13.8" cy="-5.5" r="1.65" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.9" />
+            <circle cx="-10.2" cy="-6.5" r="1.8" fill="#B57840" stroke="#1F1E1D" stroke-width="0.9" />
+            <circle cx="-6.7" cy="-5.4" r="1.65" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.9" />
+            <circle cx="-12.0" cy="-4.7" r="1.55" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.85" />
+            <circle cx="-8.4" cy="-4.7" r="1.55" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.85" />
           </g>
           <g data-part="bowl-eat-fx" style="display:none; pointer-events:none;">
-            <circle data-part="bowl-crumb-l" cx="-13.2" cy="-9.4" r="1.05" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.7" />
-            <circle data-part="bowl-crumb-r" cx="-7.6" cy="-9.8" r="0.95" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.7" />
+            <circle data-part="bowl-crumb-l" cx="-12.8" cy="-8.6" r="1.0" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.7" />
+            <circle data-part="bowl-crumb-r" cx="-7.4" cy="-9.0" r="0.95" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.7" />
           </g>
-          <!-- 우측 물 그릇 (크림 세라믹 + 맑은 물 + 잔잔한 물결) -->
-          <path d="M2.4 -2.8 L19.0 -2.8 L17.4 1.3 C16.9 2.6, 4.5 2.6, 4.0 1.3 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
-          <ellipse cx="10.7" cy="-2.8" rx="8.3" ry="2.4" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="1.4" />
-          <path data-part="bowl-water-wave" d="M6.2 -2.8 Q8.5 -3.7 10.7 -2.8 T15.2 -2.8" fill="none" stroke="#689EB3" stroke-width="1.1" stroke-linecap="round" />
+          <!-- 우측 물 그릇 (좌측과 정확히 같은 수평선 y=-4.8 · 크림 세라믹 + 맑은 물 + 잔잔한 물결) -->
+          <path d="M2.4 -4.8 L18.0 -4.8 L16.6 -1.0 C16.1 0.2, 4.3 0.2, 3.8 -1.0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
+          <ellipse cx="10.2" cy="-4.8" rx="7.8" ry="2.25" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="1.35" />
+          <path data-part="bowl-water-wave" d="M5.9 -4.8 Q8.1 -5.6 10.2 -4.8 T14.5 -4.8" fill="none" stroke="#689EB3" stroke-width="1.1" stroke-linecap="round" />
           <g data-part="bowl-drink-fx" style="display:none; pointer-events:none;">
-            <ellipse data-part="bowl-ripple" cx="10.7" cy="-2.8" rx="4.5" ry="1.3" fill="none" stroke="#689EB3" stroke-width="1.05" opacity="0.72" />
-            <circle data-part="bowl-drop-l" cx="7.8" cy="-5.8" r="1.05" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.7" />
-            <circle data-part="bowl-drop-r" cx="13.6" cy="-6.2" r="0.95" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.7" />
+            <ellipse data-part="bowl-ripple" cx="10.2" cy="-4.8" rx="4.2" ry="1.2" fill="none" stroke="#689EB3" stroke-width="1.05" opacity="0.72" />
+            <circle data-part="bowl-drop-l" cx="7.4" cy="-7.6" r="1.0" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.7" />
+            <circle data-part="bowl-drop-r" cx="13.0" cy="-8.0" r="0.95" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.7" />
           </g>
         `;
 
@@ -4562,11 +4560,11 @@
             const hL = Math.sin(elapsedSec * 12) * 2.0 * (isTapped ? tapNorm : 1);
             const hR = Math.sin(elapsedSec * 12 + 1.9) * 2.0 * (isTapped ? tapNorm : 1);
             if (crumbL) {
-              crumbL.setAttribute("cy", (-8.8 - Math.max(0, hL)).toFixed(1));
+              crumbL.setAttribute("cy", (-8.1 - Math.max(0, hL)).toFixed(1));
               crumbL.setAttribute("opacity", hL > -0.2 ? "0.9" : "0.25");
             }
             if (crumbR) {
-              crumbR.setAttribute("cy", (-9.2 - Math.max(0, hR)).toFixed(1));
+              crumbR.setAttribute("cy", (-8.5 - Math.max(0, hR)).toFixed(1));
               crumbR.setAttribute("opacity", hR > -0.2 ? "0.9" : "0.25");
             }
           } else {
@@ -4591,10 +4589,10 @@
             const cycle = (elapsedSec * 2.2) % 1;
             const ripple = drinkFx.querySelector('[data-part="bowl-ripple"]');
             if (ripple) {
-              ripple.setAttribute("cx", "10.7");
-              ripple.setAttribute("cy", "-2.8");
-              ripple.setAttribute("rx", (3.2 + cycle * 4.4).toFixed(1));
-              ripple.setAttribute("ry", (0.9 + cycle * 1.2).toFixed(1));
+              ripple.setAttribute("cx", "10.2");
+              ripple.setAttribute("cy", "-4.8");
+              ripple.setAttribute("rx", (3.0 + cycle * 4.2).toFixed(1));
+              ripple.setAttribute("ry", (0.85 + cycle * 1.15).toFixed(1));
               ripple.setAttribute("opacity", ((1 - cycle) * (isTapped ? 0.78 * tapNorm : 0.72)).toFixed(2));
             }
             const dropL = drinkFx.querySelector('[data-part="bowl-drop-l"]');
@@ -4602,11 +4600,11 @@
             const hopL = Math.sin(elapsedSec * 9.5) * 2.0;
             const hopR = Math.sin(elapsedSec * 9.5 + 1.8) * 2.0;
             if (dropL) {
-              dropL.setAttribute("cy", (-5.4 - Math.max(0, hopL)).toFixed(1));
+              dropL.setAttribute("cy", (-7.2 - Math.max(0, hopL)).toFixed(1));
               dropL.setAttribute("opacity", isDrinkingNow ? (hopL > -0.2 ? "0.85" : "0.25") : (0.55 * tapNorm).toFixed(2));
             }
             if (dropR) {
-              dropR.setAttribute("cy", (-5.9 - Math.max(0, hopR)).toFixed(1));
+              dropR.setAttribute("cy", (-7.6 - Math.max(0, hopR)).toFixed(1));
               dropR.setAttribute("opacity", isDrinkingNow ? (hopR > -0.2 ? "0.85" : "0.25") : (0.55 * tapNorm).toFixed(2));
             }
           }
