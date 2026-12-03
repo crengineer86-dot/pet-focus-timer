@@ -11053,20 +11053,23 @@
     `;
   }
 
-  function renderShopMiniPreviewSVG(placedItemIds = []) {
+  function renderShopMiniPreviewSVG(placedItemIds = [], opts = null) {
     // 상단 중앙 천장등·벽 스위치(-72)부터 하단 배치 가구(최대 y≈518)까지 잘림 없이 안정적으로 담기도록 viewBox 확보
+    // 그림일기 폴라로이드 프리뷰와 동일한 방식으로 현재 메인 거실의 낮/밤·소등·천장등·상점 조명 상태를 그대로 동기화
     const previewMinY = -72;
     const previewH = 590;
+    const isDarkMode =
+      opts && typeof opts.isDarkMode === "boolean"
+        ? opts.isDarkMode
+        : Boolean(document.body?.classList?.contains("room-lights-off"));
+    const ceilingLightOn =
+      opts && typeof opts.ceilingLightOn === "boolean"
+        ? opts.ceilingLightOn
+        : !Boolean(document.body?.classList?.contains("ceiling-light-off"));
     return `
       <svg viewBox="${VIEWBOX_MIN_X} ${previewMinY} ${VIEWBOX_W} ${previewH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-room-svg" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <clipPath id="shopMiniRoomClip">
-            <rect x="0" y="${previewMinY}" width="${VIEWBOX_W}" height="${previewH}" />
-          </clipPath>
-        </defs>
-        <g clip-path="url(#shopMiniRoomClip)">
-          ${buildSharedLivingRoomMarkup(placedItemIds, "shopPreview_", { isDarkMode: false, ceilingLightOn: true })}
-        </g>
+        <rect x="-260" y="${previewMinY}" width="900" height="${previewH}" fill="#FEF9F1" />
+        ${buildSharedLivingRoomMarkup(placedItemIds, "shopPreview_", { isDarkMode, ceilingLightOn })}
       </svg>
     `;
   }

@@ -1129,6 +1129,11 @@ button {
   justify-content: center;
 }
 
+body.room-lights-off .mini-preview-canvas {
+  background-color: #22211F;
+  border-color: rgba(255, 224, 182, 0.14);
+}
+
 .mini-room-svg {
   width: 100%;
   height: 100%;
