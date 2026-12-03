@@ -2841,6 +2841,7 @@
       this.extraAnimalStates = new Map();
       this.toyRollStates = new Map();
       this.ballBounce = 0;
+      this.tennisBounceMap = new Map();
       this.duckSqueakTimer = 0;
       this.wheelSpinTimer = 0;
       this.wheelSpinAngle = 0;
@@ -6868,16 +6869,25 @@
           break;
         }
 
-        case "tennis_ball":
-        case "yarn_ball": {
-          if (propId === "tennis_ball") this.ballBounce = 1.0;
-          this.kickToyElement(el, propId);
+        case "tennis_ball": {
+          if (el) {
+            if (!this.tennisBounceMap) this.tennisBounceMap = new Map();
+            this.tennisBounceMap.set(el, 1.0);
+          }
+          this.kickToyElement(el, "tennis_ball");
           audioEngine.playPetReactionSound("meow");
           this.showSmartSpeechBubble(
-            item?.reactionQuote ||
-              (propId === "yarn_ball"
-                ? "데굴데굴~ 실타래 굴리기 놀이! 🧶"
-                : "통통! 공놀이 제일 좋아해요 🎾"),
+            item?.reactionQuote || "통통! 공놀이 제일 좋아해요 🎾",
+            el
+          );
+          break;
+        }
+
+        case "yarn_ball": {
+          this.kickToyElement(el, "yarn_ball");
+          audioEngine.playPetReactionSound("meow");
+          this.showSmartSpeechBubble(
+            item?.reactionQuote || "데굴데굴~ 실타래 굴리기 놀이! 🧶",
             el
           );
           break;
@@ -10087,12 +10097,24 @@
     update(dt, elapsedSec) {
       if (!this.svg) return;
 
-      // 1. 테니스공 통통 튀기 애니메이션 (모든 인스턴스 대응)
-      if (this.ballBounce > 0) {
-        this.ballBounce = Math.max(0, this.ballBounce - dt * 1.8);
-        const bounceY = Math.abs(Math.sin(elapsedSec * 14)) * 16 * this.ballBounce;
-        this.svg.querySelectorAll('[data-part="ball-body"]').forEach((ballBody) => {
-          ballBody.setAttribute("transform", `translate(0, ${-bounceY.toFixed(1)})`);
+      // 1. 테니스공 통통 튀기 애니메이션 (터치한 테니스공 인스턴스에만 독립 적용 · 털실 뭉치와 완전 분리)
+      if (this.tennisBounceMap && this.tennisBounceMap.size > 0) {
+        this.tennisBounceMap.forEach((bounce, targetEl) => {
+          if (!targetEl || !targetEl.isConnected || targetEl.getAttribute("data-item-id") !== "tennis_ball") {
+            this.tennisBounceMap.delete(targetEl);
+            return;
+          }
+          const nextBounce = Math.max(0, bounce - dt * 1.8);
+          const ballBody = targetEl.querySelector('[data-part="ball-body"]');
+          if (ballBody) {
+            const bounceY = nextBounce > 0 ? Math.abs(Math.sin(elapsedSec * 14)) * 16 * nextBounce : 0;
+            ballBody.setAttribute("transform", `translate(0, ${-bounceY.toFixed(1)})`);
+          }
+          if (nextBounce <= 0) {
+            this.tennisBounceMap.delete(targetEl);
+          } else {
+            this.tennisBounceMap.set(targetEl, nextBounce);
+          }
         });
       }
 
