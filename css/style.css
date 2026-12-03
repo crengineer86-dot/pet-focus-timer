@@ -4509,9 +4509,9 @@ body.room-lights-off .night-lighting-canvas {
   opacity: 1;
 }
 
-/* 창문 위 전경(동물·가구)에만 0.5x 조명 슬라이스를 source-atop 합성 → 창문 경계 잘림 0건 + 창밖 배경 원색 유지 */
-body.room-lights-off #living-room-svg #indoor-foreground-layer[data-has-window-slice="true"] {
-  filter: url(#window-foreground-night-filter);
+/* 3단계 통합 source-atop 합성: 창문 유리만 투명하게 비운 실내 전체 레이어에 0.5x 어둠·조명 캐시를 단일 적용 */
+body.room-lights-off #living-room-svg #indoor-room-layer {
+  filter: url(#indoor-night-atop-filter);
 }
 
 /* 기존 SVG 어둠 마스크·글로우·후광 링 레이어는 밤 모드 실시간 거실에서 비활성화 (하얀 동그라미 후광 원천 제거) */
