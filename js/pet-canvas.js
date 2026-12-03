@@ -2990,6 +2990,10 @@
           <clipPath id="main_windowGlassClip">
             <rect x="122" y="${WINDOW_TOP_Y}" width="136" height="136" />
           </clipPath>
+          <filter id="window-foreground-night-filter" filterUnits="userSpaceOnUse" x="-40" y="-80" width="460" height="650" color-interpolation-filters="sRGB">
+            <feImage id="window-night-slice-fe" x="122" y="${WINDOW_TOP_Y}" width="136" height="136" preserveAspectRatio="none" result="winLight" />
+            <feComposite in="winLight" in2="SourceGraphic" operator="atop" />
+          </filter>
           <g id="tent-doorway-clip-defs"></g>
           <!-- 단일 경량 어둠 마스크 (viewBox 맞춤 최소 영역 · <use href>/feColorMatrix/feGaussianBlur 완전 제거) -->
           <mask id="room-darkness-mask" maskUnits="userSpaceOnUse" x="-40" y="-80" width="460" height="650">
@@ -3264,14 +3268,8 @@
       });
       this.nightFlickerLamps = flickerLamps;
 
-      // 2) destination-out: 기존 SVG 어둠 마스크(창문·벽 스위치·천장등·상점 조명) 1:1 재현
+      // 2) destination-out: 벽 스위치·천장등·상점 조명 어둠 제거 (창문 유리 사각형은 0.5x 캐시에 구멍을 뚫지 않고 1x 블릿 단계 + 전경 source-atop으로 분리 합성)
       ctx.globalCompositeOperation = "destination-out";
-
-      // 2-A) 창문 배경: 외곽 빛 번짐·블러 없이 창문 유리 사각형 내부만 깔끔하게 제외 (실내 조명 전부 OFF여도 선명 유지)
-      if (Boolean(this.currentWindowViewId)) {
-        ctx.fillStyle = "rgba(0,0,0,1)";
-        ctx.fillRect(toSx(122.6), toSy(WINDOW_TOP_Y + 0.6), toSr(134.8), toSr(134.8));
-      }
 
       // 2-B) 좌측 상단 벽 스위치 플레이트 영역 개방 (라운드 모서리 안쪽 1px 인셋으로 흰 모서리 노출 방지)
       ctx.fillStyle = "rgba(0,0,0,1)";
@@ -3387,6 +3385,59 @@
       });
 
       ctx.restore();
+
+      // 4) 창밖 배경 분리 합성: 0.5x 캐시에서 창문 유리 영역만 추출해 전경(동물·가구)에 source-atop 적용 → 창문 경계 잘림 0건 + 창밖 배경 원색 유지
+      const fgLayer = this.svg ? this.svg.querySelector("#indoor-foreground-layer") : null;
+      const feImg = this.svg ? this.svg.querySelector("#window-night-slice-fe") : null;
+      if (Boolean(this.currentWindowViewId) && feImg) {
+        const winLeft = Math.ceil(toSx(122.5));
+        const winTop = Math.ceil(toSy(WINDOW_TOP_Y + 0.5));
+        const winRight = Math.floor(toSx(257.5));
+        const winBottom = Math.floor(toSy(WINDOW_SILL_Y - 0.5));
+        const winW = Math.max(1, winRight - winLeft);
+        const winH = Math.max(1, winBottom - winTop);
+        this.nightWindowClearRect = { x: winLeft, y: winTop, w: winW, h: winH };
+
+        if (!this.nightWindowSliceCanvas) {
+          this.nightWindowSliceCanvas = document.createElement("canvas");
+          this.nightWindowSliceCtx = this.nightWindowSliceCanvas.getContext("2d");
+        }
+        const sw = Math.max(1, Math.round(winW * CACHE_SCALE));
+        const sh = Math.max(1, Math.round(winH * CACHE_SCALE));
+        if (this.nightWindowSliceCanvas.width !== sw || this.nightWindowSliceCanvas.height !== sh) {
+          this.nightWindowSliceCanvas.width = sw;
+          this.nightWindowSliceCanvas.height = sh;
+        }
+        const sCtx = this.nightWindowSliceCtx;
+        sCtx.clearRect(0, 0, sw, sh);
+        sCtx.drawImage(
+          this.nightCacheCanvas,
+          winLeft * CACHE_SCALE,
+          winTop * CACHE_SCALE,
+          winW * CACHE_SCALE,
+          winH * CACHE_SCALE,
+          0,
+          0,
+          sw,
+          sh
+        );
+        const dataUrl = this.nightWindowSliceCanvas.toDataURL("image/png");
+        const svgX = (winLeft - offsetX) / scale + VIEWBOX_MIN_X;
+        const svgY = (winTop - offsetY) / scale + VIEWBOX_MIN_Y;
+        const svgW = winW / scale;
+        const svgH = winH / scale;
+        feImg.setAttribute("x", svgX.toFixed(3));
+        feImg.setAttribute("y", svgY.toFixed(3));
+        feImg.setAttribute("width", svgW.toFixed(3));
+        feImg.setAttribute("height", svgH.toFixed(3));
+        feImg.setAttribute("href", dataUrl);
+        feImg.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", dataUrl);
+        if (fgLayer) fgLayer.setAttribute("data-has-window-slice", "true");
+      } else {
+        this.nightWindowClearRect = null;
+        if (fgLayer) fgLayer.removeAttribute("data-has-window-slice");
+      }
+
       this.nightCacheDirty = false;
     }
 
@@ -3425,6 +3476,12 @@
           ctx.arc(fl.x, fl.y, r, 0, Math.PI * 2);
           ctx.fill();
         }
+      }
+
+      // 창문 유리 사각형 내부만 1x 픽셀 정밀도로 비워 창밖 배경은 원색 그대로 투과 (창문 위 전경 동물·가구는 source-atop으로 균일 명암 유지)
+      if (this.nightWindowClearRect) {
+        const wr = this.nightWindowClearRect;
+        ctx.clearRect(wr.x, wr.y, wr.w, wr.h);
       }
       ctx.restore();
     }
