@@ -595,8 +595,8 @@
     },
     {
       id: "ceramic_bowl",
-      name: "원목 2단 식기대",
-      shortName: "원목 2단 식기대",
+      name: "원목 2구 식기대",
+      shortName: "원목 2구 식기대",
       category: "pet_goods",
       categoryLabel: "🧸 펫 용품",
       zoneLabel: "펫 용품",
@@ -607,17 +607,21 @@
       defaultPos: { x: 72, y: 304 },
       badge: "식기",
       description: "사료와 물이 나란히 담긴 원목 식기",
-      reactionQuote: "사료와 맑은 물이 나란히 담긴 원목 2단 식기대 🥣 (부스트 +2%)",
+      reactionQuote: "사료와 맑은 물이 나란히 담긴 원목 2구 식기대 🥣 (부스트 +2%)",
       cardBg: "#EFECE6",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18 44 H82 V58 H76 V50 H24 V58 H18 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
-          <ellipse cx="34" cy="43.5" rx="12" ry="3.8" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="2"/>
-          <circle cx="30" cy="42" r="2.2" fill="#C88E56" stroke="#1F1E1D" stroke-width="1.2"/>
-          <circle cx="34" cy="41" r="2.3" fill="#B57840" stroke="#1F1E1D" stroke-width="1.2"/>
-          <circle cx="38" cy="42" r="2.2" fill="#D9A46C" stroke="#1F1E1D" stroke-width="1.2"/>
-          <ellipse cx="66" cy="43.5" rx="12" ry="3.8" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="2"/>
-          <path d="M60 43.5 Q63 42 66 43.5 T72 43.5" stroke="#689EB3" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <g transform="translate(50, 46) scale(1.42)">
+            <path d="M-22 -4.6 H22 V6.8 H18.2 V0.8 H-18.2 V6.8 H-22 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round"/>
+            <path d="M-19.3 -5.0 L-1.5 -5.0 L-3.1 0.5 C-3.9 2.1, -16.9 2.1, -17.7 0.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round"/>
+            <ellipse cx="-10.4" cy="-5.0" rx="8.9" ry="2.6" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.35"/>
+            <circle cx="-14.4" cy="-5.7" r="1.75" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.9"/>
+            <circle cx="-10.4" cy="-6.8" r="1.9" fill="#B57840" stroke="#1F1E1D" stroke-width="0.9"/>
+            <circle cx="-6.4" cy="-5.6" r="1.75" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.9"/>
+            <path d="M1.5 -5.0 L19.3 -5.0 L17.7 0.5 C16.9 2.1, 3.9 2.1, 3.1 0.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round"/>
+            <ellipse cx="10.4" cy="-5.0" rx="8.9" ry="2.6" fill="#DFF0F8" stroke="#1F1E1D" stroke-width="1.35"/>
+            <path d="M5.4 -5.0 Q7.9 -5.9 10.4 -5.0 T15.4 -5.0" stroke="#5A9DB8" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+          </g>
         </svg>
       `
     },

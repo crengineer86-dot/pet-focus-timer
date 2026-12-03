@@ -2417,33 +2417,28 @@
         `;
 
       case "ceramic_bowl":
-        // 원목 2단 식기대 (기존 ceramic_bowl ID 저장 호환 · 일체형 평탄 원목 상판 + 양쪽 끝 다리 2개 'ㄷ'자 벤치 구조 · 좌측 사료·우측 맑은 물 동일 수평선)
+        // 원목 2구 식기대 (기존 ceramic_bowl ID 저장 호환 · 일체형 평탄 원목 상판 + 양쪽 끝 다리 2개 'ㄷ'자 벤치 구조 · 좌측 사료·우측 맑은 물 넉넉하고 오목한 2구 그릇)
         return `
           <!-- 일체형 원목 상판 + 양쪽 맨 끝 다리 2개 ('ㄷ'자 벤치 구조, 가운데 하단 개방) -->
-          <path d="M-21 -4.6 H21 V6.2 H17.2 V0.6 H-17.2 V6.2 H-21 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
-          <line x1="-15.5" y1="-1.9" x2="15.5" y2="-1.9" stroke="#1F1E1D" stroke-width="0.95" stroke-linecap="round" opacity="0.35" />
-          <!-- 좌측 사료 그릇 (상판에 나란히 끼워진 크림 세라믹 + 소복한 동글 사료 알갱이) -->
-          <path d="M-18.0 -4.8 L-2.4 -4.8 L-3.8 -1.0 C-4.3 0.2, -16.1 0.2, -16.6 -1.0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
-          <ellipse cx="-10.2" cy="-4.8" rx="7.8" ry="2.25" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.35" />
+          <path d="M-22 -4.6 H22 V6.8 H18.2 V0.8 H-18.2 V6.8 H-22 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+          <line x1="-16.5" y1="-1.8" x2="16.5" y2="-1.8" stroke="#1F1E1D" stroke-width="0.95" stroke-linecap="round" opacity="0.32" />
+          <!-- 좌측 사료 그릇 (가로 폭 확장 + 오목한 깊이감 · 소복한 사료 알갱이) -->
+          <path d="M-19.3 -5.0 L-1.5 -5.0 L-3.1 0.5 C-3.9 2.1, -16.9 2.1, -17.7 0.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
+          <ellipse cx="-10.4" cy="-5.0" rx="8.9" ry="2.6" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.35" />
           <g data-part="bowl-kibble-group">
-            <circle cx="-13.8" cy="-5.5" r="1.65" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.9" />
-            <circle cx="-10.2" cy="-6.5" r="1.8" fill="#B57840" stroke="#1F1E1D" stroke-width="0.9" />
-            <circle cx="-6.7" cy="-5.4" r="1.65" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.9" />
-            <circle cx="-12.0" cy="-4.7" r="1.55" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.85" />
-            <circle cx="-8.4" cy="-4.7" r="1.55" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.85" />
+            <circle cx="-14.6" cy="-5.8" r="1.75" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.9" />
+            <circle cx="-10.4" cy="-7.0" r="1.95" fill="#B57840" stroke="#1F1E1D" stroke-width="0.9" />
+            <circle cx="-6.2" cy="-5.7" r="1.75" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.9" />
+            <circle cx="-12.5" cy="-4.9" r="1.65" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.85" />
+            <circle cx="-8.3" cy="-4.9" r="1.65" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.85" />
+            <circle cx="-10.4" cy="-5.3" r="1.55" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.85" />
           </g>
-          <g data-part="bowl-eat-fx" style="display:none; pointer-events:none;">
-            <circle data-part="bowl-crumb-l" cx="-12.8" cy="-8.6" r="1.0" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.7" />
-            <circle data-part="bowl-crumb-r" cx="-7.4" cy="-9.0" r="0.95" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.7" />
-          </g>
-          <!-- 우측 물 그릇 (좌측과 정확히 같은 수평선 y=-4.8 · 크림 세라믹 + 맑은 물 + 잔잔한 물결) -->
-          <path d="M2.4 -4.8 L18.0 -4.8 L16.6 -1.0 C16.1 0.2, 4.3 0.2, 3.8 -1.0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
-          <ellipse cx="10.2" cy="-4.8" rx="7.8" ry="2.25" fill="#E5F1F6" stroke="#1F1E1D" stroke-width="1.35" />
-          <path data-part="bowl-water-wave" d="M5.9 -4.8 Q8.1 -5.6 10.2 -4.8 T14.5 -4.8" fill="none" stroke="#689EB3" stroke-width="1.1" stroke-linecap="round" />
+          <!-- 우측 물 그릇 (좌측과 정확히 같은 수평선 y=-5.0 · 오목한 크림 세라믹 + 맑은 하늘색 물 + 잔잔한 물결) -->
+          <path d="M1.5 -5.0 L19.3 -5.0 L17.7 0.5 C16.9 2.1, 3.9 2.1, 3.1 0.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
+          <ellipse cx="10.4" cy="-5.0" rx="8.9" ry="2.6" fill="#DFF0F8" stroke="#1F1E1D" stroke-width="1.35" />
+          <path data-part="bowl-water-wave" d="M5.4 -5.0 Q7.9 -5.9 10.4 -5.0 T15.4 -5.0" fill="none" stroke="#5A9DB8" stroke-width="1.15" stroke-linecap="round" />
           <g data-part="bowl-drink-fx" style="display:none; pointer-events:none;">
-            <ellipse data-part="bowl-ripple" cx="10.2" cy="-4.8" rx="4.2" ry="1.2" fill="none" stroke="#689EB3" stroke-width="1.05" opacity="0.72" />
-            <circle data-part="bowl-drop-l" cx="7.4" cy="-7.6" r="1.0" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.7" />
-            <circle data-part="bowl-drop-r" cx="13.0" cy="-8.0" r="0.95" fill="#9BC8D9" stroke="#1F1E1D" stroke-width="0.7" />
+            <ellipse data-part="bowl-ripple" cx="10.4" cy="-5.0" rx="4.6" ry="1.35" fill="none" stroke="#5A9DB8" stroke-width="1.1" opacity="0.75" />
           </g>
         `;
 
@@ -3255,7 +3250,8 @@
           <rect id="room-darkness-veil" x="-40" y="-80" width="460" height="650" fill="rgba(10, 9, 8, 0.90)" mask="url(#room-darkness-mask)" />
         </g>
 
-        <!-- ================= [레이어 5: 중앙 기본 천장등 + 벽 스위치 + 동물 터치 하트/음표 이펙트] ================= -->
+        <!-- ================= [레이어 5: 중앙 기본 천장등 + 벽 스위치 + 동물보다 앞 식기 파티클/터치 이펙트 (밤 모드 1단계 실내 레이어 내부)] ================= -->
+        <g id="bowl-particle-fx-layer" style="pointer-events:none;"></g>
         <g id="pet-reaction-fx-layer" style="pointer-events:none;"></g>
         ${getCeilingPendantLightMarkup()}
         ${getWallSwitchMarkup()}
@@ -4642,19 +4638,20 @@
     }
 
     getBowlDrinkSpot(bowl, itemId, curX, preferredMode = null) {
+      // 사료 그릇(eat)은 왼쪽 바깥쪽(-1), 물그릇(drink)은 오른쪽 바깥쪽(+1)에서 코끝만 그릇 가장자리에 닿도록 여유 거리 확보
       const side = preferredMode === "eat" ? -1 : preferredMode === "drink" ? 1 : curX <= bowl.x ? -1 : 1;
       const smallLowPets = new Set(["little_turtle", "hamster_friend"]);
       const smallMidPets = new Set(["welsh_corgi", "white_rabbit"]);
-      let dx = 25;
-      let dy = 5;
+      let dx = 34;
+      let dy = 4.5;
       if (itemId === "living_room_dog") {
-        dx = 29;
-        dy = -8;
+        dx = 38;
+        dy = -7;
       } else if (smallLowPets.has(itemId)) {
-        dx = 22;
+        dx = 28;
         dy = 4.5;
       } else if (smallMidPets.has(itemId)) {
-        dx = 23;
+        dx = 32;
         dy = 4.5;
       }
       return this.clampPositionForItem(bowl.x + side * dx, bowl.y + dy, itemId);
@@ -4662,9 +4659,11 @@
 
     animateWaterBowlRipples(elapsedSec, dt = 0.016) {
       const bowls = this.getActiveWaterBowls();
+      const fxLayer = this.svg ? this.svg.querySelector("#bowl-particle-fx-layer") : null;
+      const activeFxKeys = new Set();
+
       bowls.forEach((b) => {
         const drinkFx = b.el.querySelector('[data-part="bowl-drink-fx"]');
-        const eatFx = b.el.querySelector('[data-part="bowl-eat-fx"]');
         const kibbleGroup = b.el.querySelector('[data-part="bowl-kibble-group"]');
         const waterWave = b.el.querySelector('[data-part="bowl-water-wave"]');
 
@@ -4691,36 +4690,17 @@
             const hopY = Math.abs(Math.sin(elapsedSec * 22)) * 2.8 * tapNorm;
             kibbleGroup.setAttribute("transform", `translate(0, ${(-hopY).toFixed(2)})`);
           } else if (isEatingNow) {
-            const munchY = Math.abs(Math.sin(elapsedSec * 11)) * 0.9;
+            const munchY = Math.abs(Math.sin(elapsedSec * 11)) * 1.1;
             kibbleGroup.setAttribute("transform", `translate(0, ${(-munchY).toFixed(2)})`);
           } else if (kibbleGroup.hasAttribute("transform")) {
             kibbleGroup.removeAttribute("transform");
-          }
-        }
-        if (eatFx) {
-          if (isEatingNow || isTapped) {
-            eatFx.style.display = "inline";
-            const crumbL = eatFx.querySelector('[data-part="bowl-crumb-l"]');
-            const crumbR = eatFx.querySelector('[data-part="bowl-crumb-r"]');
-            const hL = Math.sin(elapsedSec * 12) * 2.0 * (isTapped ? tapNorm : 1);
-            const hR = Math.sin(elapsedSec * 12 + 1.9) * 2.0 * (isTapped ? tapNorm : 1);
-            if (crumbL) {
-              crumbL.setAttribute("cy", (-8.1 - Math.max(0, hL)).toFixed(1));
-              crumbL.setAttribute("opacity", hL > -0.2 ? "0.9" : "0.25");
-            }
-            if (crumbR) {
-              crumbR.setAttribute("cy", (-8.5 - Math.max(0, hR)).toFixed(1));
-              crumbR.setAttribute("opacity", hR > -0.2 ? "0.9" : "0.25");
-            }
-          } else {
-            eatFx.style.display = "none";
           }
         }
 
         // 우측 물 그릇 애니메이션 (동물 물 마시기 또는 터치 물결 일렁임)
         if (waterWave) {
           if (isDrinkingNow || isTapped) {
-            const sway = Math.sin(elapsedSec * 14) * (isTapped ? 0.9 * tapNorm : 0.65);
+            const sway = Math.sin(elapsedSec * 14) * (isTapped ? 0.95 * tapNorm : 0.7);
             waterWave.setAttribute("transform", `translate(${sway.toFixed(2)}, 0)`);
           } else if (waterWave.hasAttribute("transform")) {
             waterWave.removeAttribute("transform");
@@ -4734,27 +4714,103 @@
             const cycle = (elapsedSec * 2.2) % 1;
             const ripple = drinkFx.querySelector('[data-part="bowl-ripple"]');
             if (ripple) {
-              ripple.setAttribute("cx", "10.2");
-              ripple.setAttribute("cy", "-4.8");
-              ripple.setAttribute("rx", (3.0 + cycle * 4.2).toFixed(1));
-              ripple.setAttribute("ry", (0.85 + cycle * 1.15).toFixed(1));
-              ripple.setAttribute("opacity", ((1 - cycle) * (isTapped ? 0.78 * tapNorm : 0.72)).toFixed(2));
+              ripple.setAttribute("cx", "10.4");
+              ripple.setAttribute("cy", "-5.0");
+              ripple.setAttribute("rx", (3.2 + cycle * 4.8).toFixed(1));
+              ripple.setAttribute("ry", (0.95 + cycle * 1.3).toFixed(1));
+              ripple.setAttribute("opacity", ((1 - cycle) * (isTapped ? 0.82 * tapNorm : 0.78)).toFixed(2));
             }
-            const dropL = drinkFx.querySelector('[data-part="bowl-drop-l"]');
-            const dropR = drinkFx.querySelector('[data-part="bowl-drop-r"]');
-            const hopL = Math.sin(elapsedSec * 9.5) * 2.0;
-            const hopR = Math.sin(elapsedSec * 9.5 + 1.8) * 2.0;
-            if (dropL) {
-              dropL.setAttribute("cy", (-7.2 - Math.max(0, hopL)).toFixed(1));
-              dropL.setAttribute("opacity", isDrinkingNow ? (hopL > -0.2 ? "0.85" : "0.25") : (0.55 * tapNorm).toFixed(2));
+          }
+        }
+
+        // 동물보다 앞 레이어(#bowl-particle-fx-layer, 밤 모드 1단계 실내 레이어 내부)에 선명한 포물선 사료·물방울 파티클 렌더링
+        if (fxLayer && (isEatingNow || isDrinkingNow || isTapped)) {
+          activeFxKeys.add(b.key);
+          let fxGroup = fxLayer.querySelector(`[data-bowl-fx-key="${b.key}"]`);
+          if (!fxGroup) {
+            fxGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            fxGroup.setAttribute("data-bowl-fx-key", b.key);
+            fxGroup.setAttribute("pointer-events", "none");
+            fxGroup.innerHTML = `
+              <g data-part="fx-water-group" style="display:none;">
+                <circle data-part="fx-drop-0" r="1.9" fill="#7BD3F5" stroke="#1F1E1D" stroke-width="0.85" />
+                <circle data-part="fx-drop-1" r="1.6" fill="#A5E4FC" stroke="#1F1E1D" stroke-width="0.8" />
+                <circle data-part="fx-drop-2" r="1.4" fill="#58B9E3" stroke="#1F1E1D" stroke-width="0.75" />
+              </g>
+              <g data-part="fx-kibble-group" style="display:none;">
+                <circle data-part="fx-crumb-0" r="1.7" fill="#C88E56" stroke="#1F1E1D" stroke-width="0.85" />
+                <circle data-part="fx-crumb-1" r="1.5" fill="#D9A46C" stroke="#1F1E1D" stroke-width="0.8" />
+                <circle data-part="fx-crumb-2" r="1.3" fill="#A96D38" stroke="#1F1E1D" stroke-width="0.75" />
+              </g>
+            `;
+            fxLayer.appendChild(fxGroup);
+          }
+
+          const waterGroup = fxGroup.querySelector('[data-part="fx-water-group"]');
+          const kibbleFxGroup = fxGroup.querySelector('[data-part="fx-kibble-group"]');
+          const basePhase = isUsingBowl ? ((occ.drinkPhase || 0) / (Math.PI * 2)) * 1.45 : elapsedSec * 1.9;
+
+          if (waterGroup) {
+            if (isDrinkingNow || isTapped) {
+              waterGroup.style.display = "inline";
+              const ox = b.x + 10.4;
+              const oy = b.y - 6.0;
+              const specs = [
+                { off: 0.0, vx: -7.5, peak: 16.5 },
+                { off: 0.33, vx: 1.5, peak: 19.0 },
+                { off: 0.66, vx: 8.5, peak: 14.5 }
+              ];
+              specs.forEach((sp, idx) => {
+                const el = waterGroup.querySelector(`[data-part="fx-drop-${idx}"]`);
+                if (!el) return;
+                const t = isTapped ? Math.min(1, 1 - tapNorm + idx * 0.14) % 1 : (basePhase + sp.off) % 1;
+                const x = ox + sp.vx * t;
+                const y = oy - 4 * sp.peak * t * (1 - t);
+                const alpha = (t < 0.65 ? 0.96 : Math.max(0, (1 - t) / 0.35 * 0.96)) * (isTapped ? Math.min(1, tapNorm * 1.4) : 1);
+                el.setAttribute("cx", x.toFixed(1));
+                el.setAttribute("cy", y.toFixed(1));
+                el.setAttribute("opacity", alpha.toFixed(2));
+              });
+            } else {
+              waterGroup.style.display = "none";
             }
-            if (dropR) {
-              dropR.setAttribute("cy", (-7.6 - Math.max(0, hopR)).toFixed(1));
-              dropR.setAttribute("opacity", isDrinkingNow ? (hopR > -0.2 ? "0.85" : "0.25") : (0.55 * tapNorm).toFixed(2));
+          }
+
+          if (kibbleFxGroup) {
+            if (isEatingNow || isTapped) {
+              kibbleFxGroup.style.display = "inline";
+              const ox = b.x - 10.4;
+              const oy = b.y - 6.4;
+              const specs = [
+                { off: 0.0, vx: -8.0, peak: 13.5 },
+                { off: 0.35, vx: 0.8, peak: 15.5 },
+                { off: 0.68, vx: 7.2, peak: 12.0 }
+              ];
+              specs.forEach((sp, idx) => {
+                const el = kibbleFxGroup.querySelector(`[data-part="fx-crumb-${idx}"]`);
+                if (!el) return;
+                const t = isTapped ? Math.min(1, 1 - tapNorm + idx * 0.14) % 1 : (basePhase + sp.off) % 1;
+                const x = ox + sp.vx * t;
+                const y = oy - 4 * sp.peak * t * (1 - t);
+                const alpha = (t < 0.65 ? 0.96 : Math.max(0, (1 - t) / 0.35 * 0.96)) * (isTapped ? Math.min(1, tapNorm * 1.4) : 1);
+                el.setAttribute("cx", x.toFixed(1));
+                el.setAttribute("cy", y.toFixed(1));
+                el.setAttribute("opacity", alpha.toFixed(2));
+              });
+            } else {
+              kibbleFxGroup.style.display = "none";
             }
           }
         }
       });
+
+      if (fxLayer) {
+        fxLayer.querySelectorAll("[data-bowl-fx-key]").forEach((node) => {
+          if (!activeFxKeys.has(node.getAttribute("data-bowl-fx-key"))) {
+            node.remove();
+          }
+        });
+      }
     }
 
     syncAnimalDrinkPose(rootEl, itemId, isDrinking, drinkPhase = 0, moveDir = 1) {
@@ -7505,13 +7561,13 @@
               );
             } else {
               this.showSmartSpeechBubble(
-                item?.reactionQuote || "사료와 맑은 물이 나란히 담긴 원목 2단 식기대 🥣",
+                item?.reactionQuote || "사료와 맑은 물이 나란히 담긴 원목 2구 식기대 🥣",
                 el
               );
             }
           } else {
             this.showSmartSpeechBubble(
-              item?.reactionQuote || "사료와 맑은 물이 나란히 담긴 원목 2단 식기대 🥣",
+              item?.reactionQuote || "사료와 맑은 물이 나란히 담긴 원목 2구 식기대 🥣",
               el
             );
           }
@@ -11909,7 +11965,7 @@
     cozy_tent_house:   { cx: 50, cy: 67, scale: 0.96 },
     wall_wood_branch:  { cx: 53, cy: 36, scale: 0.96 },
     wooden_bird_perch: { cx: 50, cy: 67, scale: 0.96 },
-    ceramic_bowl:      { cx: 50, cy: 46, scale: 1.48 },
+    ceramic_bowl:      { cx: 50, cy: 46, scale: 1.42 },
     stand_lamp:        { cx: 50, cy: 40, scale: 0.68 },
     mushroom_stand_lamp: { cx: 50, cy: 56, scale: 1.48 },
     mini_fireplace:    { cx: 50, cy: 62, scale: 1.12 },
