@@ -3297,14 +3297,20 @@
       }
       ctx.fill();
 
-      // 2-C) 중앙 천장등: 기존 ceilingMaskConeGrad (cx=190, cy=132, rx=184, ry=200 · focal fy=24%) + 갓·전구 본체 선명 개방
+      // 2-C) 중앙 천장등: 기존 ceilingMaskConeGrad (cx=190, cy=132, rx=184, ry=200 · focal fy=24%) + 갓·전구 실루엣 내부만 정밀 개방 (주변 하얀 원/후광 0건)
       if (this.ceilingLightOn) {
         ctx.save();
-        ctx.translate(toSx(190), toSy(-32.5));
-        ctx.scale(toSr(15.5), toSr(10.5));
         ctx.fillStyle = "rgba(0,0,0,1)";
+        // 돔 갓 내부 실루엣 (외곽선 안쪽 0.6px 인셋으로 벽면 흰 띠 노출 차단)
         ctx.beginPath();
-        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.moveTo(toSx(176.1), toSy(-27.4));
+        ctx.bezierCurveTo(toSx(176.1), toSy(-36.0), toSx(182.5), toSy(-39.4), toSx(190), toSy(-39.4));
+        ctx.bezierCurveTo(toSx(197.5), toSy(-39.4), toSx(203.9), toSy(-36.0), toSx(203.9), toSy(-27.4));
+        ctx.closePath();
+        ctx.fill();
+        // 전구 알 내부
+        ctx.beginPath();
+        ctx.arc(toSx(190), toSy(-25.8), toSr(3.1), 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
