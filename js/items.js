@@ -1166,17 +1166,16 @@
       cardBg: "#EBF1E2",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <line x1="20" y1="68" x2="80" y2="68" stroke="#1F1E1D" stroke-width="2" stroke-linecap="round"/>
-          <path d="M40 48 L60 48 L56.5 68 L43.5 68 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.9" stroke-linejoin="round"/>
-          <rect x="38" y="44" width="24" height="4.2" rx="1.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.9"/>
-          <path d="M50 44 C49 33, 44 25, 37 19" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M50 44 C50 31, 51 22, 50 13" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M50 44 C52 34, 57 26, 63 20" stroke="#1F1E1D" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M37 19 C31 16, 30 24, 36 26 C41 28, 42 22, 37 19 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.7"/>
-          <path d="M43 31 C37 29, 36 36, 42 37 C46 38, 47 33, 43 31 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.65"/>
-          <path d="M50 13 C45 8, 55 8, 53 15 C52 20, 48 19, 50 13 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.7"/>
-          <path d="M63 20 C69 17, 69 25, 63 27 C58 28, 58 22, 63 20 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.7"/>
-          <path d="M57 32 C63 30, 63 37, 58 38 C54 39, 53 34, 57 32 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.65"/>
+          <g transform="translate(50, 68)">
+            <path d="M-11 -21 L11 -21 L8 0 L-8 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="-13" y="-25" width="26" height="4.2" rx="1.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.8"/>
+            <path d="M0 -25 C-2 -34, -7 -41, -13 -46" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
+            <path d="M0 -25 C0 -36, 1 -46, 0 -55" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
+            <path d="M0 -25 C3 -35, 9 -41, 14 -46" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round"/>
+            <path d="M-12 -39 C-22 -40, -24 -49, -17 -53 L-13 -49 L-16 -54 C-11 -57, -5 -52, -7 -45 L-11 -44 L-7 -42 C-8 -39, -10 -39, -12 -39 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round"/>
+            <path d="M0 -45 C-9 -46, -12 -55, -5 -60 L-1 -56 L-3 -61 C2 -63, 7 -60, 8 -55 L3 -53 L8 -52 C9 -47, 5 -45, 0 -45 Z" fill="#BBD3A4" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round"/>
+            <path d="M12 -39 C22 -40, 24 -49, 17 -53 L13 -49 L16 -54 C11 -57, 5 -52, 7 -45 L11 -44 L7 -42 C8 -39, 10 -39, 12 -39 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round"/>
+          </g>
         </svg>
       `
     },
@@ -1188,13 +1187,13 @@
       categoryLabel: "🪴 식물·데코",
       zoneLabel: "식물·데코",
       price: 85,
-      boostPercent: 2,
+      boostPercent: 3,
       defaultOwned: false,
       defaultPlaced: false,
       defaultPos: { x: 304, y: 92 },
       badge: "인테리어",
       description: "고요히 시간을 담은 벽시계",
-      reactionQuote: "고요한 시간을 담아내는 빈티지 아날로그 벽시계 🕰️ (부스트 +2%)",
+      reactionQuote: "고요한 시간을 담아내는 빈티지 아날로그 벽시계 🕰️ (부스트 +3%)",
       cardBg: "#F5F0E6",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1271,42 +1270,6 @@
             <ellipse cx="-1" cy="21" rx="4" ry="2.3" transform="rotate(18 -1 21)" fill="#D3E8BC" stroke="#1F1E1D" stroke-width="1.25"/>
             <ellipse cx="14" cy="5" rx="4.4" ry="2.5" transform="rotate(26 14 5)" fill="#D3E8BC" stroke="#1F1E1D" stroke-width="1.25"/>
             <ellipse cx="11" cy="16" rx="4" ry="2.3" transform="rotate(-20 11 16)" fill="#C3DCA9" stroke="#1F1E1D" stroke-width="1.25"/>
-          </g>
-        </svg>
-      `
-    },
-    {
-      id: "hanging_plant",
-      name: "하늘하늘 행잉 플랜트",
-      shortName: "행잉 플랜트",
-      category: "decor",
-      categoryLabel: "🪴 식물·데코",
-      zoneLabel: "식물·데코",
-      price: 90,
-      boostPercent: 3,
-      defaultOwned: false,
-      defaultPlaced: false,
-      defaultPos: { x: 82, y: 60 },
-      badge: "식물",
-      description: "줄기가 살랑이는 걸이 화분",
-      reactionQuote: "바람을 타고 초록 줄기가 하늘하늘 살랑여요 🌿 (부스트 +3%)",
-      cardBg: "#ECF2E4",
-      svgThumb: `
-        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 44)">
-            <circle cx="0" cy="-26" r="2.2" fill="none" stroke="#1F1E1D" stroke-width="1.6"/>
-            <line x1="0" y1="-24" x2="-10" y2="-8" stroke="#1F1E1D" stroke-width="1.35"/>
-            <line x1="0" y1="-24" x2="10" y2="-8" stroke="#1F1E1D" stroke-width="1.35"/>
-            <path d="M-11 -8 L11 -8 L8 2 L-8 2 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M-7 0 Q-12 10 -8 20" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M0 2 Q2 12 -1 22" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M7 0 Q12 9 9 18" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="-9" cy="8" r="2.6" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.35"/>
-            <circle cx="-8" cy="18" r="2.6" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.35"/>
-            <circle cx="1" cy="11" r="2.6" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.35"/>
-            <circle cx="-1" cy="21" r="2.6" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.35"/>
-            <circle cx="10" cy="8" r="2.6" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.35"/>
-            <circle cx="9" cy="17" r="2.6" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.35"/>
           </g>
         </svg>
       `
@@ -1430,9 +1393,9 @@
       `
     },
     {
-      id: "sparkle_snow_globe",
-      name: "반짝 스노우볼",
-      shortName: "반짝 스노우볼",
+      id: "glass_terrarium",
+      name: "유리 돔 테라리움",
+      shortName: "유리 테라리움",
       category: "decor",
       categoryLabel: "🪴 식물·데코",
       zoneLabel: "식물·데코",
@@ -1440,22 +1403,49 @@
       boostPercent: 3,
       defaultOwned: false,
       defaultPlaced: false,
-      defaultPos: { x: 332, y: 160 },
-      badge: "신규",
-      description: "흔들면 눈 내리는 스노우볼",
-      reactionQuote: "스노우볼에 하얀 눈송이가 흩날려요 ❄️",
-      cardBg: "#ECF3F6",
+      defaultPos: { x: 326, y: 160 },
+      badge: "식물",
+      description: "작은 숲을 담은 미니 유리 테라리움",
+      reactionQuote: "유리 돔 안쪽의 작은 숲이 맑게 반짝여요 🌿 (부스트 +3%)",
+      cardBg: "#ECF3F0",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 60)">
-            <path d="M-13 0 L13 0 L10 -6 L-10 -6 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
-            <circle cx="0" cy="-18" r="14" fill="#F3FAFD" stroke="#1F1E1D" stroke-width="1.85"/>
-            <polygon points="0,-25 -5,-15 5,-15" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round"/>
-            <line x1="0" y1="-15" x2="0" y2="-11" stroke="#1F1E1D" stroke-width="1.5"/>
-            <path d="M-11 -11 Q0 -13 11 -11" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.3"/>
-            <circle cx="-6" cy="-23" r="1.3" fill="#D97736"/>
-            <circle cx="6" cy="-21" r="1.3" fill="#D97736"/>
-            <circle cx="-2" cy="-28" r="1.2" fill="#1F1E1D"/>
+          <g transform="translate(50, 62)">
+            <rect x="-16" y="-5" width="32" height="5" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.75"/>
+            <path d="M-13 -5 L-13 -20 A13 13 0 0 1 13 -20 L13 -5 Z" fill="#F3FAFC" stroke="#1F1E1D" stroke-width="1.75"/>
+            <path d="M-11 -5 Q-4 -11 3 -8 Q8 -10 11 -5 Z" fill="#BBD3A4" stroke="#1F1E1D" stroke-width="1.35"/>
+            <ellipse cx="6" cy="-6.2" rx="2.6" ry="1.5" fill="#D5C8B8" stroke="#1F1E1D" stroke-width="1.1"/>
+            <path d="M-3 -8 C-4 -14, -7 -18, -3 -22 C1 -18, 0 -13, -3 -8 Z" fill="#9EC18B" stroke="#1F1E1D" stroke-width="1.25"/>
+            <path d="M2 -8 C4 -13, 8 -15, 6 -19 C2 -18, 1 -13, 2 -8 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.2"/>
+          </g>
+        </svg>
+      `
+    },
+    {
+      id: "tall_olive_tree",
+      name: "키 큰 올리브 나무",
+      shortName: "올리브 나무",
+      category: "decor",
+      categoryLabel: "🪴 식물·데코",
+      zoneLabel: "식물·데코",
+      price: 115,
+      boostPercent: 4,
+      defaultOwned: false,
+      defaultPlaced: false,
+      defaultPos: { x: 330, y: 298 },
+      badge: "인기",
+      description: "거실에 여유를 더하는 키 큰 화분",
+      reactionQuote: "산들바람에 올리브 잎이 사르르 살랑여요 🫒 (부스트 +4%)",
+      cardBg: "#EEF2E6",
+      svgThumb: `
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(50, 72) scale(0.76)">
+            <path d="M-13 -24 L13 -24 L9.5 0 L-9.5 0 Z" fill="#E6B89C" stroke="#1F1E1D" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="-15" y="-28" width="30" height="4.5" rx="1.4" fill="#F2CEB8" stroke="#1F1E1D" stroke-width="2"/>
+            <path d="M0 -28 C-1 -44, 2 -58, 0 -74" stroke="#1F1E1D" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="-11" cy="-68" rx="9" ry="4.6" transform="rotate(-24 -11 -68)" fill="#A9BE94" stroke="#1F1E1D" stroke-width="1.6"/>
+            <ellipse cx="11" cy="-70" rx="9" ry="4.6" transform="rotate(24 11 -70)" fill="#B8CCA4" stroke="#1F1E1D" stroke-width="1.6"/>
+            <ellipse cx="0" cy="-80" rx="8.5" ry="4.8" fill="#9BB385" stroke="#1F1E1D" stroke-width="1.6"/>
           </g>
         </svg>
       `

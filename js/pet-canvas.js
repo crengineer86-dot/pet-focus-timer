@@ -192,7 +192,7 @@
     "mini_cactus_pot",
     "monstera_pot",
     "mini_desk_calendar",
-    "sparkle_snow_globe",
+    "glass_terrarium",
     "yellow_duck_toy",
     "ceramic_bowl",
     "yarn_ball",
@@ -264,7 +264,7 @@
     "tulip_glass_vase",
     "aroma_candle",
     "mini_desk_calendar",
-    "sparkle_snow_globe"
+    "glass_terrarium"
   ]);
 
   const ITEM_BOTTOM_OFFSET = {
@@ -297,7 +297,8 @@
     tulip_glass_vase: 0,
     aroma_candle: 0,
     mini_desk_calendar: 0,
-    sparkle_snow_globe: 0
+    glass_terrarium: 0,
+    tall_olive_tree: 0
   };
 
   const ITEM_LOCAL_BBOX = {
@@ -339,12 +340,12 @@
     rattan_basket:       { top: 26, bottom: 5,  left: 32, right: 32 },
     mini_cactus_pot:     { top: 40, bottom: 4,  left: 14, right: 14 },
     tulip_glass_vase:    { top: 28, bottom: 28, left: 20, right: 20 },
-    hanging_plant:       { top: 28, bottom: 24, left: 15, right: 15 },
     croquis_frame:       { top: 22, bottom: 16, left: 20, right: 20 },
     aroma_candle:        { top: 30, bottom: 4,  left: 12, right: 12 },
     cozy_dreamcatcher:   { top: 24, bottom: 29, left: 14, right: 14 },
     mini_desk_calendar:  { top: 27, bottom: 4,  left: 16, right: 17 },
-    sparkle_snow_globe:  { top: 34, bottom: 4,  left: 16, right: 16 }
+    glass_terrarium:     { top: 34, bottom: 4,  left: 17, right: 17 },
+    tall_olive_tree:     { top: 88, bottom: 4,  left: 26, right: 26 }
   };
 
   /**
@@ -387,9 +388,9 @@
     "wooden_bird_perch",
     "wall_wood_branch",
     "monstera_pot",
+    "tall_olive_tree",
     "mini_cactus_pot",
     "tulip_glass_vase",
-    "hanging_plant",
     "wall_clock",
     "croquis_frame",
     "cozy_dreamcatcher",
@@ -402,7 +403,7 @@
     "starlight_garland",
     "aroma_candle",
     "mini_desk_calendar",
-    "sparkle_snow_globe",
+    "glass_terrarium",
     "ceramic_bowl",
     "hamster_wheel",
     "tennis_ball",
@@ -1806,17 +1807,20 @@
   function getRawItemLocalSVGMarkup(itemId, isInteractiveMain = false, isLampLit = true) {
     switch (itemId) {
       case "monstera_pot":
+        // 몬스테라 특유의 큼직하고 군데군데 갈라진(찢어진) 넓은 잎 라인아트
         return `
-          <path d="M-11 -23 L11 -23 L7.5 0 L-7.5 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-          <rect x="-13" y="-27" width="26" height="4.2" rx="1.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
-          <path d="M0 -27 C-1 -39, -6 -48, -12 -55" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M0 -27 C0 -41, 1 -51, 0 -62" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M0 -27 C2 -38, 7 -47, 13 -54" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M-12 -55 C-18 -58, -19 -50, -13 -48 C-8 -46, -7 -52, -12 -55 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" />
-          <path d="M-7 -42 C-13 -44, -14 -37, -8 -36 C-4 -35, -3 -40, -7 -42 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4" />
-          <path d="M0 -62 C-4 -68, 4 -68, 3 -61 C2 -56, -2 -57, 0 -62 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" />
-          <path d="M13 -54 C19 -57, 19 -49, 13 -47 C8 -46, 8 -52, 13 -54 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" />
-          <path d="M7 -40 C13 -42, 13 -35, 8 -34 C4 -33, 3 -38, 7 -40 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4" />
+          <path d="M-11 -21 L11 -21 L7.8 0 L-7.8 0 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+          <rect x="-13" y="-25" width="26" height="4.2" rx="1.2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
+          <path d="M0 -25 C-2 -34, -7 -41, -13 -46" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M0 -25 C0 -36, 1 -46, 0 -55" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M0 -25 C3 -35, 9 -41, 14 -46" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+          <!-- 좌측 갈라진 넓은 몬스테라 잎 -->
+          <path d="M-11 -39 C-21 -40, -23 -49, -16 -53 L-12 -49 L-15 -54 C-10 -57, -4 -52, -6 -45 L-10 -44 L-6 -42 C-7 -39, -9 -39, -11 -39 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+          <!-- 중앙 큰 갈라진 몬스테라 잎 -->
+          <path d="M0 -45 C-9 -46, -12 -55, -5 -60 L-1 -56 L-3 -61 C2 -63, 7 -60, 8 -55 L3 -53 L8 -52 C9 -47, 5 -45, 0 -45 Z" fill="#BBD3A4" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
+          <path d="M0 -46 L0 -57" fill="none" stroke="#1F1E1D" stroke-width="0.9" stroke-linecap="round" opacity="0.45" />
+          <!-- 우측 갈라진 넓은 몬스테라 잎 -->
+          <path d="M11 -39 C21 -40, 23 -49, 16 -53 L12 -49 L15 -54 C10 -57, 4 -52, 6 -45 L10 -44 L6 -42 C7 -39, 9 -39, 11 -39 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.45" stroke-linejoin="round" />
         `;
 
       case "window_cat":
@@ -2341,7 +2345,10 @@
           </g>
         `;
 
-      case "wall_clock":
+      case "wall_clock": {
+        const now = new Date();
+        const hourDeg = (((now.getHours() % 12) + now.getMinutes() / 60) * 30).toFixed(1);
+        const minDeg = ((now.getMinutes() + now.getSeconds() / 60) * 6).toFixed(1);
         return `
           <circle cx="0" cy="0" r="18" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.6" />
           <circle cx="0" cy="0" r="14.5" fill="none" stroke="#E6DEC8" stroke-width="1.1" />
@@ -2349,9 +2356,11 @@
           <line x1="0" y1="11.5" x2="0" y2="14" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
           <line x1="-14" y1="0" x2="-11.5" y2="0" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
           <line x1="11.5" y1="0" x2="14" y2="0" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
-          <polyline points="0,-9 0,0 6,3.5" fill="none" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <line data-part="clock-hour-hand" x1="0" y1="0" x2="0" y2="-7.2" stroke="#1F1E1D" stroke-width="1.85" stroke-linecap="round" transform="rotate(${hourDeg})" />
+          <line data-part="clock-minute-hand" x1="0" y1="0" x2="0" y2="-10.8" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" transform="rotate(${minDeg})" />
           <circle cx="0" cy="0" r="1.6" fill="#D97736" />
         `;
+      }
 
       case "mini_bookshelf":
         return `
@@ -2747,23 +2756,6 @@
           <ellipse cx="11" cy="16" rx="3.9" ry="2.2" transform="rotate(-20 11 16)" fill="#C3DCA9" stroke="#1F1E1D" stroke-width="1.2" />
         `;
 
-      case "hanging_plant":
-        return `
-          <circle cx="0" cy="-26" r="2.2" fill="none" stroke="#1F1E1D" stroke-width="1.5" />
-          <line x1="0" y1="-24" x2="-10" y2="-8" stroke="#1F1E1D" stroke-width="1.3" />
-          <line x1="0" y1="-24" x2="10" y2="-8" stroke="#1F1E1D" stroke-width="1.3" />
-          <path d="M-11 -8 L11 -8 L8 2 L-8 2 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-          <path d="M-7 0 Q-12 10 -8 20" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-          <path d="M0 2 Q2 12 -1 22" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-          <path d="M7 0 Q12 9 9 18" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-          <circle cx="-9" cy="8" r="2.5" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
-          <circle cx="-8" cy="18" r="2.5" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
-          <circle cx="1" cy="11" r="2.5" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
-          <circle cx="-1" cy="21" r="2.5" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
-          <circle cx="10" cy="8" r="2.5" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
-          <circle cx="9" cy="17" r="2.5" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.3" />
-        `;
-
       case "croquis_frame":
         return `
           <path d="M-7 -15 L0 -21 L7 -15" fill="none" stroke="#1F1E1D" stroke-width="1.3" />
@@ -2802,7 +2794,8 @@
           <path d="M6 6 L6 13 C3 17, 3 22, 6 25 C9 22, 9 17, 6 13 Z" fill="#DFECC6" stroke="#1F1E1D" stroke-width="1.35" />
         `;
 
-      case "mini_desk_calendar":
+      case "mini_desk_calendar": {
+        const todayNum = new Date().getDate();
         return `
           <polygon points="-13,0 13,0 16,-4 -10,-4" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
           <rect x="-13" y="-23" width="26" height="23" rx="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" />
@@ -2810,23 +2803,58 @@
           <line x1="-7" y1="-25.5" x2="-7" y2="-20.5" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
           <line x1="0" y1="-25.5" x2="0" y2="-20.5" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
           <line x1="7" y1="-25.5" x2="7" y2="-20.5" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
-          <text x="0" y="-5" text-anchor="middle" fill="#D97736" font-size="10.5" font-weight="800" font-family="sans-serif">24</text>
+          <text data-part="calendar-day-text" x="0" y="-5" text-anchor="middle" fill="#D97736" font-size="10.5" font-weight="800" font-family="sans-serif">${todayNum}</text>
+        `;
+      }
+
+      case "glass_terrarium":
+        // 유리 돔 테라리움 (원목 받침 + 투명 유리 돔 + 초록 이끼 + 조약돌 + 미니 식물 + 터치 반짝임/흔들림)
+        return `
+          <rect x="-15" y="-4.5" width="30" height="4.5" rx="1.8" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M-12.5 -4.5 L-12.5 -19 A12.5 12.5 0 0 1 12.5 -19 L12.5 -4.5 Z" fill="#F3FAFC" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+          <!-- 초록 이끼 언덕 & 조약돌 -->
+          <path d="M-10.8 -4.5 Q-4 -10.5 3 -7.8 Q8 -9.8 10.8 -4.5 Z" fill="#BBD3A4" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+          <ellipse cx="6.2" cy="-5.8" rx="2.5" ry="1.4" fill="#D5C8B8" stroke="#1F1E1D" stroke-width="1.0" />
+          <ellipse cx="-6.8" cy="-5.7" rx="1.8" ry="1.1" fill="#E3D7C7" stroke="#1F1E1D" stroke-width="0.95" />
+          <!-- 아기자기한 미니 식물 (터치 시 살랑임) -->
+          <g data-part="terrarium-plants">
+            <path d="M-2.5 -7.5 C-3.6 -13.5, -6.5 -17.5, -2.5 -21.5 C1.2 -17.5, 0.2 -12.5, -2.5 -7.5 Z" fill="#9EC18B" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M2.2 -7.5 C4.2 -12.8, 7.6 -14.8, 5.8 -18.8 C2.0 -17.6, 1.0 -12.6, 2.2 -7.5 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
+            <circle cx="-2.5" cy="-14.2" r="1.2" fill="#F5C7B0" stroke="#1F1E1D" stroke-width="0.75" />
+          </g>
+          <!-- 유리 돔 하이라이트 반사선 -->
+          <path d="M-8.5 -21.5 A9.2 9.2 0 0 1 -3.2 -27.2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.85" />
+          <!-- 터치 시 은은한 반짝임 -->
+          <g data-part="terrarium-sparkle" opacity="0" style="pointer-events:none;">
+            <path d="M-6 -24 L-5.2 -21.8 L-3 -21 L-5.2 -20.2 L-6 -18 L-6.8 -20.2 L-9 -21 L-6.8 -21.8 Z" fill="#F4C065" />
+            <path d="M6.5 -22.5 L7.1 -20.9 L8.7 -20.3 L7.1 -19.7 L6.5 -18.1 L5.9 -19.7 L4.3 -20.3 L5.9 -20.9 Z" fill="#8BC4D6" />
+          </g>
         `;
 
-      case "sparkle_snow_globe":
+      case "tall_olive_tree":
+        // 키 큰 올리브 나무 (따뜻한 크림/테라코타 화분 + 가는 원목 줄기 + 풍성한 올리브 그린 수관 · 창문을 과하게 가리지 않는 슬림 비율)
         return `
-          <g data-part="snow-globe-wrap">
-            <path d="M-13 0 L13 0 L10 -6 L-10 -6 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-            <circle cx="0" cy="-18" r="14" fill="#F3FAFD" stroke="#1F1E1D" stroke-width="1.65" />
-            <polygon points="0,-25 -5,-15 5,-15" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.4" stroke-linejoin="round" />
-            <line x1="0" y1="-15" x2="0" y2="-11" stroke="#1F1E1D" stroke-width="1.4" />
-            <path d="M-11 -11 Q0 -13 11 -11" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.25" />
-            <g data-part="snow-globe-flakes">
-              <circle cx="-6" cy="-23" r="1.25" fill="#D97736" />
-              <circle cx="6" cy="-21" r="1.25" fill="#D97736" />
-              <circle cx="-2" cy="-28" r="1.15" fill="#1F1E1D" />
-              <circle cx="4" cy="-26" r="1.1" fill="#689EB3" />
-            </g>
+          <!-- 따뜻한 테라코타/크림 화분 -->
+          <path d="M-12.5 -23 L12.5 -23 L9.2 0 L-9.2 0 Z" fill="#E6B89C" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+          <rect x="-14.2" y="-27" width="28.4" height="4.4" rx="1.4" fill="#F2CEB8" stroke="#1F1E1D" stroke-width="1.65" />
+          <ellipse cx="0" cy="-27" rx="10.5" ry="1.8" fill="#8E7561" />
+          <!-- 가늘고 자연스러운 나무 줄기 -->
+          <path d="M0 -27 C-1.5 -41, 2.2 -54, 0 -66" fill="none" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round" />
+          <path d="M0.4 -48 C-5 -53, -8.5 -57, -11 -61" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+          <path d="M0.6 -52 C6 -56, 9 -60, 11.5 -64" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+          <!-- 위쪽 풍성한 올리브 그린 잎사귀 수관 (터치 시 Math.sin 산들바람 감쇠 진동) -->
+          <g data-part="olive-canopy">
+            <ellipse cx="-12.5" cy="-60" rx="7.8" ry="3.8" transform="rotate(-24 -12.5 -60)" fill="#A9BE94" stroke="#1F1E1D" stroke-width="1.35" />
+            <ellipse cx="12.5" cy="-62" rx="7.8" ry="3.8" transform="rotate(22 12.5 -62)" fill="#B8CCA4" stroke="#1F1E1D" stroke-width="1.35" />
+            <ellipse cx="-14" cy="-70" rx="7.2" ry="3.6" transform="rotate(-12 -14 -70)" fill="#B8CCA4" stroke="#1F1E1D" stroke-width="1.35" />
+            <ellipse cx="13.5" cy="-71" rx="7.2" ry="3.6" transform="rotate(14 13.5 -71)" fill="#A9BE94" stroke="#1F1E1D" stroke-width="1.35" />
+            <ellipse cx="-6.5" cy="-76" rx="7.6" ry="3.9" transform="rotate(-28 -6.5 -76)" fill="#9BB385" stroke="#1F1E1D" stroke-width="1.35" />
+            <ellipse cx="6.8" cy="-77" rx="7.6" ry="3.9" transform="rotate(26 6.8 -77)" fill="#A9BE94" stroke="#1F1E1D" stroke-width="1.35" />
+            <ellipse cx="0" cy="-67" rx="8.2" ry="4.2" fill="#C4D6B2" stroke="#1F1E1D" stroke-width="1.35" />
+            <ellipse cx="0" cy="-82" rx="7.2" ry="3.9" fill="#9BB385" stroke="#1F1E1D" stroke-width="1.35" />
+            <!-- 작은 올리브 열매 포인트 2개 -->
+            <circle cx="-5.5" cy="-66" r="1.45" fill="#7D9169" stroke="#1F1E1D" stroke-width="0.85" />
+            <circle cx="6.2" cy="-69" r="1.45" fill="#7D9169" stroke="#1F1E1D" stroke-width="0.85" />
           </g>
         `;
 
@@ -2900,7 +2928,10 @@
       this.duckSqueakTimer = 0;
       this.wheelSpinTimer = 0;
       this.wheelSpinAngle = 0;
-      this.snowGlobeShakeTimer = 0;
+      this.terrariumTapMap = new Map();
+      this.oliveSwayMap = new Map();
+      this._lastClockSyncSec = -1;
+      this._lastCalendarDay = new Date().getDate();
       this.bubbleTimeout = null;
       this.lastFrameTime = performance.now();
       this.rafId = null;
@@ -7329,11 +7360,24 @@
           break;
         }
 
-        case "sparkle_snow_globe": {
-          this.snowGlobeShakeTimer = 2.4;
-          audioEngine.playPetReactionSound("meow");
-          this.showSmartSpeechBubble("스노우볼 속에서 하얀 눈송이가 반짝이며 흩날려요 ❄️ (부스트 +3%)", el);
-          break;
+        case "glass_terrarium": {
+          if (el) {
+            if (!this.terrariumTapMap) this.terrariumTapMap = new Map();
+            this.terrariumTapMap.set(el, 1.35);
+          }
+          audioEngine.playPetReactionSound("terrarium_chime");
+          this.showSmartSpeechBubble("유리 돔 안쪽의 작은 숲이 맑게 반짝여요 🌿 (부스트 +3%)", el);
+          return;
+        }
+
+        case "tall_olive_tree": {
+          if (el) {
+            if (!this.oliveSwayMap) this.oliveSwayMap = new Map();
+            this.oliveSwayMap.set(el, 1.65);
+          }
+          audioEngine.playPetReactionSound("olive_rustle");
+          this.showSmartSpeechBubble("산들바람에 올리브 잎이 사르르 살랑여요 🫒 (부스트 +4%)", el);
+          return;
         }
 
         default: {
@@ -10334,17 +10378,77 @@
         });
       }
 
-      if (this.snowGlobeShakeTimer > 0) {
-        this.snowGlobeShakeTimer = Math.max(0, this.snowGlobeShakeTimer - dt);
-        const shakeX = this.snowGlobeShakeTimer > 1.8 ? Math.sin(elapsedSec * 36) * 2.2 : 0;
-        const swirlX = Math.sin(elapsedSec * 10) * 2.4;
-        const swirlY = Math.cos(elapsedSec * 8) * 2.4;
-        this.svg.querySelectorAll('[data-part="snow-globe-wrap"]').forEach((wrap) => {
-          wrap.setAttribute("transform", `translate(${shakeX.toFixed(1)}, 0)`);
+      // 유리 돔 테라리움 인스턴스별 독립 반짝임·식물 흔들림 (0.5x 캐시 재계산 없음)
+      if (this.terrariumTapMap && this.terrariumTapMap.size > 0) {
+        this.terrariumTapMap.forEach((timer, targetEl) => {
+          if (!targetEl || !targetEl.isConnected) {
+            this.terrariumTapMap.delete(targetEl);
+            return;
+          }
+          const next = Math.max(0, timer - dt);
+          const norm = next / 1.35;
+          const sparkle = targetEl.querySelector('[data-part="terrarium-sparkle"]');
+          const plants = targetEl.querySelector('[data-part="terrarium-plants"]');
+          if (sparkle) {
+            const alpha = next > 0 ? Math.abs(Math.sin(elapsedSec * 9.5)) * norm : 0;
+            sparkle.setAttribute("opacity", alpha.toFixed(2));
+          }
+          if (plants) {
+            const rot = next > 0 ? Math.sin(elapsedSec * 14) * 5.2 * norm : 0;
+            plants.setAttribute("transform", next > 0 ? `translate(0, -7.5) rotate(${rot.toFixed(1)}) translate(0, 7.5)` : "");
+          }
+          if (next <= 0) {
+            this.terrariumTapMap.delete(targetEl);
+          } else {
+            this.terrariumTapMap.set(targetEl, next);
+          }
         });
-        this.svg.querySelectorAll('[data-part="snow-globe-flakes"]').forEach((flakes) => {
-          flakes.setAttribute("transform", `translate(${swirlX.toFixed(1)}, ${swirlY.toFixed(1)})`);
+      }
+
+      // 키 큰 올리브 나무 인스턴스별 독립 산들바람 감쇠 진동 (Math.sin, 0.5x 캐시 재계산 없음)
+      if (this.oliveSwayMap && this.oliveSwayMap.size > 0) {
+        this.oliveSwayMap.forEach((timer, targetEl) => {
+          if (!targetEl || !targetEl.isConnected) {
+            this.oliveSwayMap.delete(targetEl);
+            return;
+          }
+          const next = Math.max(0, timer - dt);
+          const norm = next / 1.65;
+          const canopy = targetEl.querySelector('[data-part="olive-canopy"]');
+          if (canopy) {
+            const swayRot = next > 0 ? Math.sin(elapsedSec * 10.5) * 6.5 * norm * norm : 0;
+            canopy.setAttribute("transform", next > 0 ? `translate(0, -64) rotate(${swayRot.toFixed(2)}) translate(0, 64)` : "");
+          }
+          if (next <= 0) {
+            this.oliveSwayMap.delete(targetEl);
+          } else {
+            this.oliveSwayMap.set(targetEl, next);
+          }
         });
+      }
+
+      // 빈티지 아날로그 벽시계 & 감성 미니 달력 로컬 시간/날짜 1초 주기 경량 동기화 (0.5x 캐시 미갱신)
+      const secTick = Math.floor(elapsedSec);
+      if (secTick !== this._lastClockSyncSec) {
+        this._lastClockSyncSec = secTick;
+        const now = new Date();
+        if (this.placedItems.has("wall_clock")) {
+          const hourDeg = (((now.getHours() % 12) + now.getMinutes() / 60) * 30).toFixed(1);
+          const minDeg = ((now.getMinutes() + now.getSeconds() / 60) * 6).toFixed(1);
+          this.svg.querySelectorAll('[data-part="clock-hour-hand"]').forEach((h) => {
+            h.setAttribute("transform", `rotate(${hourDeg})`);
+          });
+          this.svg.querySelectorAll('[data-part="clock-minute-hand"]').forEach((m) => {
+            m.setAttribute("transform", `rotate(${minDeg})`);
+          });
+        }
+        const curDay = now.getDate();
+        if (curDay !== this._lastCalendarDay) {
+          this._lastCalendarDay = curDay;
+          this.svg.querySelectorAll('[data-part="calendar-day-text"]').forEach((t) => {
+            t.textContent = String(curDay);
+          });
+        }
       }
 
       // 2. 동물 9종(1번 원본) 상태 머신 및 고유 모션 업데이트
@@ -11296,7 +11400,12 @@
     ceramic_bowl:      { cx: 50, cy: 46, scale: 1.48 },
     stand_lamp:        { cx: 50, cy: 40, scale: 0.68 },
     mushroom_stand_lamp: { cx: 50, cy: 56, scale: 1.48 },
-    mini_fireplace:    { cx: 50, cy: 62, scale: 1.12 }
+    mini_fireplace:    { cx: 50, cy: 62, scale: 1.12 },
+    monstera_pot:      { cx: 50, cy: 70, scale: 1.02 },
+    wall_clock:        { cx: 50, cy: 40, scale: 1.15 },
+    mini_desk_calendar:{ cx: 50, cy: 58, scale: 1.25 },
+    glass_terrarium:   { cx: 50, cy: 60, scale: 1.28 },
+    tall_olive_tree:   { cx: 50, cy: 73, scale: 0.76 }
   };
 
   function renderItemThumbSVG(itemId) {

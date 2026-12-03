@@ -1091,6 +1091,72 @@
         gain.connect(this.ctx.destination);
         osc.start(now);
         osc.stop(now + 0.19);
+      } else if (type === "terrarium_chime") {
+        // 유리 돔 테라리움 터치음: 맑고 포근한 유리 돔 공명 "팅~링" (부드러운 배음 sine 2음)
+        const chimeNotes = [
+          { t: now, freq: 1046.5, dur: 0.24, g: 0.042 },
+          { t: now + 0.055, freq: 1318.5, dur: 0.28, g: 0.032 }
+        ];
+        chimeNotes.forEach((n) => {
+          const o = this.ctx.createOscillator();
+          const ng = this.ctx.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(n.freq, n.t);
+          ng.gain.setValueAtTime(0.0001, n.t);
+          ng.gain.linearRampToValueAtTime(n.g, n.t + 0.009);
+          ng.gain.exponentialRampToValueAtTime(0.0005, n.t + n.dur);
+          o.connect(ng);
+          ng.connect(this.ctx.destination);
+          o.start(n.t);
+          o.stop(n.t + n.dur + 0.02);
+        });
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(2093, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.012, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0004, now + 0.18);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === "olive_rustle") {
+        // 키 큰 올리브 나무 터치음: 산들바람에 나뭇잎이 사르르 스치는 소리 (부드러운 밴드패스 노이즈 스윕)
+        const sr = this.ctx.sampleRate;
+        const len = Math.floor(sr * 0.32);
+        const buf = this.ctx.createBuffer(1, len, sr);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) {
+          const env = Math.sin((i / len) * Math.PI);
+          ch[i] = (Math.random() * 2 - 1) * env;
+        }
+        const nSrc = this.ctx.createBufferSource();
+        nSrc.buffer = buf;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(1450, now);
+        bp.frequency.exponentialRampToValueAtTime(2350, now + 0.14);
+        bp.frequency.exponentialRampToValueAtTime(1280, now + 0.30);
+        bp.Q.setValueAtTime(2.0, now);
+        const ng = this.ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, now);
+        ng.gain.linearRampToValueAtTime(0.055, now + 0.06);
+        ng.gain.exponentialRampToValueAtTime(0.0006, now + 0.31);
+        nSrc.connect(bp);
+        bp.connect(ng);
+        ng.connect(this.ctx.destination);
+        nSrc.start(now);
+        nSrc.stop(now + 0.32);
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(392, now);
+        osc.frequency.exponentialRampToValueAtTime(440, now + 0.16);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.015, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0004, now + 0.22);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
       } else if (type === "feeder") {
         // 원목 2단 식기대 터치 효과음: 사료 토독-통(2연타 소프트 마림바) + 맑은 물결 퐁(부드러운 상향 sine)
         const kibbleNotes = [
