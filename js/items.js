@@ -1423,8 +1423,8 @@
     },
     {
       id: "glass_terrarium",
-      name: "유리 돔 테라리움",
-      shortName: "유리 테라리움",
+      name: "작은 숲 테라리움",
+      shortName: "작은 숲 테라리움",
       category: "decor",
       categoryLabel: "🪴 식물·데코",
       zoneLabel: "식물·데코",
@@ -1432,21 +1432,18 @@
       boostPercent: 3,
       defaultOwned: false,
       defaultPlaced: false,
-      defaultPos: { x: 326, y: 160 },
+      defaultPos: { x: 102, y: 318 },
       badge: "식물",
-      description: "작은 숲을 담은 미니 유리 테라리움",
-      reactionQuote: "유리 돔 안쪽의 작은 숲이 맑게 반짝여요 🌿 (부스트 +3%)",
+      description: "작은 도마뱀과 나비가 쉬어가는 원목 스탠드 테라리움",
+      reactionQuote: "식물등 아래 작은 도마뱀과 나비가 쉬어가는 작은 숲 테라리움 🌿 (부스트 +3%)",
       cardBg: "#ECF3F0",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 65) scale(1.18)">
-            <rect x="-17" y="-4.8" width="34" height="4.8" rx="2" fill="#E6D3BC" stroke="#1F1E1D" stroke-width="1.6"/>
-            <circle cx="0" cy="-37.2" r="2.6" fill="#EDF7FA" stroke="#1F1E1D" stroke-width="1.5"/>
-            <path d="M-14.5 -4.8 L-14.5 -20.5 A14.5 14.5 0 0 1 14.5 -20.5 L14.5 -4.8 Z" fill="#EEF8FB" stroke="#1F1E1D" stroke-width="1.6"/>
-            <path d="M-13.2 -4.8 L13.2 -4.8 L13.2 -7.7 Q0 -8.5 -13.2 -7.7 Z" fill="#A58265" stroke="#1F1E1D" stroke-width="1.05"/>
-            <path d="M-13.1 -7.4 Q-6.5 -14.6 1.2 -11.5 Q8.2 -14.8 13.1 -7.4 Z" fill="#9BB883" stroke="#1F1E1D" stroke-width="1.15"/>
-            <path d="M-12.5 -7.2 Q-7.2 -12.2 -0.6 -10.0 Q5.8 -12.6 12.5 -7.2 Z" fill="#C6DCA9" stroke="#1F1E1D" stroke-width="1.05"/>
-            <path d="M-10.5 -22.2 A11.2 11.2 0 0 1 -4.0 -30.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+          <g transform="translate(50, 67) scale(0.86)">
+            <path d="M-30 -14 L-34 0 H-28.5 L-25 -14 Z" fill="#D8C2A6" stroke="#1F1E1D" stroke-width="1.6"/>
+            <path d="M30 -14 L34 0 H28.5 L25 -14 Z" fill="#D8C2A6" stroke="#1F1E1D" stroke-width="1.6"/>
+            <rect x="-38" y="-17.5" width="76" height="5" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.6"/>
+            <rect x="-35" y="-58" width="70" height="40.5" rx="3.2" fill="#F1F9F5" stroke="#1F1E1D" stroke-width="1.75"/>
           </g>
         </svg>
       `

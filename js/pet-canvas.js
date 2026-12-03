@@ -38,7 +38,8 @@
     "mushroom_stand_lamp",
     "starlight_garland",
     "aroma_candle",
-    "mini_fireplace"
+    "mini_fireplace",
+    "glass_terrarium"
   ]);
   const LAMP_ITEM_IDS = new Set([
     "stand_lamp",
@@ -47,7 +48,8 @@
     "mushroom_stand_lamp",
     "starlight_garland",
     "aroma_candle",
-    "mini_fireplace"
+    "mini_fireplace",
+    "glass_terrarium"
   ]);
 
   // 조명별 선명한 본체 + 아담하고 은은하게 주변을 비추는 확산 반경 (기존 대비 20% 축소, 밝기·웜 앰버 톤 유지)
@@ -123,6 +125,16 @@
       maskRy: 98,
       glowRx: 96,
       glowRy: 86
+    },
+    glass_terrarium: {
+      bodyDy: -38,
+      bodyRx: 38,
+      bodyRy: 26,
+      ambientDy: -34,
+      maskRx: 112,
+      maskRy: 100,
+      glowRx: 100,
+      glowRy: 88
     }
   };
 
@@ -192,7 +204,6 @@
     "mini_cactus_pot",
     "monstera_pot",
     "mini_desk_calendar",
-    "glass_terrarium",
     "ceramic_bowl",
     "yarn_ball",
     "tennis_ball"
@@ -261,8 +272,7 @@
     "mini_cactus_pot",
     "tulip_glass_vase",
     "aroma_candle",
-    "mini_desk_calendar",
-    "glass_terrarium"
+    "mini_desk_calendar"
   ]);
 
   const ITEM_BOTTOM_OFFSET = {
@@ -346,7 +356,7 @@
     aroma_candle:        { top: 30, bottom: 4,  left: 12, right: 12 },
     cozy_dreamcatcher:   { top: 24, bottom: 29, left: 14, right: 14 },
     mini_desk_calendar:  { top: 27, bottom: 4,  left: 16, right: 17 },
-    glass_terrarium:     { top: 41, bottom: 4,  left: 19, right: 19 },
+    glass_terrarium:     { top: 60, bottom: 4,  left: 39, right: 39 },
     tall_olive_tree:     { top: 88, bottom: 4,  left: 26, right: 26 }
   };
 
@@ -376,7 +386,8 @@
     "mushroom_stand_lamp",
     "starlight_garland",
     "aroma_candle",
-    "mini_fireplace"
+    "mini_fireplace",
+    "glass_terrarium"
   ];
 
   const ALL_PROP_IDS = [
@@ -398,6 +409,7 @@
     "cozy_dreamcatcher",
     "mini_bookshelf",
     "mini_fireplace",
+    "glass_terrarium",
     "stand_lamp",
     "cloud_wall_lamp",
     "crescent_mood_lamp",
@@ -405,7 +417,6 @@
     "starlight_garland",
     "aroma_candle",
     "mini_desk_calendar",
-    "glass_terrarium",
     "ceramic_bowl",
     "hamster_wheel",
     "tennis_ball",
@@ -1473,6 +1484,14 @@
 
   function getSharedLightingDefs(prefix = "") {
     return `
+      <clipPath id="terrarium-tank-clip">
+        <rect x="-33.6" y="-56.6" width="67.2" height="38.2" rx="2.0" />
+      </clipPath>
+      <linearGradient id="terrariumLedConeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF8D8" stop-opacity="0.72"/>
+        <stop offset="48%" stop-color="#EBF7DC" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#DCEFD2" stop-opacity="0.04"/>
+      </linearGradient>
       <!-- 내부 소품 발광도 6스톱 지수 감쇠 적용으로 원형 경계선 제거 -->
       <radialGradient id="${prefix}lampNaturalGlowGrad" cx="50%" cy="48%" r="48%">
         <stop offset="0%" stop-color="#FFE6A8" stop-opacity="0.72"/>
@@ -2865,60 +2884,113 @@
         `;
       }
 
-      case "glass_terrarium":
-        // 유리 돔 테라리움 (원목 받침 + 꼭지 달린 넉넉한 투명 유리 돔 + 흙층/이끼 언덕 + 다육이·고사리·조약돌·미니 버섯 작은 숲)
+      case "glass_terrarium": {
+        // 작은 숲 테라리움 (바닥 배치형 원목 스탠드 대형 사각 비바리움 · 클리핑 수조 + 지층/이끼/유목/식물 + 도마뱀/무당벌레/노랑나비 + 천장 LED 식물등)
+        const glowOpacity = isLampLit ? "1" : "0";
+        const backBg = isLampLit ? "#F1F9F5" : "#E4EDE8";
+        const ledWashOpacity = isLampLit ? "0.78" : "0";
+        const ledStripFill = isLampLit ? "#FFF7C9" : "#9E978E";
         return `
-          <!-- 원목 받침대 -->
-          <rect x="-17" y="-4.8" width="34" height="4.8" rx="2" fill="#E6D3BC" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-          <!-- 꼭지 달린 넉넉한 둥근 유리 돔 -->
-          <circle cx="0" cy="-37.2" r="2.6" fill="#EDF7FA" stroke="#1F1E1D" stroke-width="1.5" />
-          <path d="M-14.5 -4.8 L-14.5 -20.5 A14.5 14.5 0 0 1 14.5 -20.5 L14.5 -4.8 Z" fill="#EEF8FB" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-          <!-- 바닥 갈색 흙층 -->
-          <path d="M-13.2 -4.8 L13.2 -4.8 L13.2 -7.7 Q0 -8.5 -13.2 -7.7 Z" fill="#A58265" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
-          <!-- 도톰하고 봉긋한 연두·초록 이끼 언덕 -->
-          <path d="M-13.1 -7.4 Q-6.5 -14.6 1.2 -11.5 Q8.2 -14.8 13.1 -7.4 Z" fill="#9BB883" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
-          <path d="M-12.5 -7.2 Q-7.2 -12.2 -0.6 -10.0 Q5.8 -12.6 12.5 -7.2 Z" fill="#C6DCA9" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
-          <!-- 내부 미니 숲 (다육이 로제트 + 고사리·새싹 여러 갈래 + 미니 버섯, 터치 시 살랑임) -->
-          <g data-part="terrarium-plants">
-            <!-- 중앙·우측 고사리·새싹 줄기 및 잎사귀 -->
-            <path d="M0.5 -10.5 C-0.6 -17.5, -2.4 -23.5, -0.8 -28.0" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
-            <ellipse cx="-3.0" cy="-21.0" rx="3.0" ry="1.5" transform="rotate(-32 -3.0 -21.0)" fill="#96BC84" stroke="#1F1E1D" stroke-width="0.95" />
-            <ellipse cx="1.6" cy="-22.6" rx="3.0" ry="1.5" transform="rotate(28 1.6 -22.6)" fill="#B5D19D" stroke="#1F1E1D" stroke-width="0.95" />
-            <ellipse cx="-1.8" cy="-26.2" rx="2.6" ry="1.4" transform="rotate(-18 -1.8 -26.2)" fill="#CBE0B6" stroke="#1F1E1D" stroke-width="0.95" />
-            <path d="M3.2 -10.2 C5.2 -15.6, 8.2 -19.2, 7.6 -24.0" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
-            <ellipse cx="5.2" cy="-17.5" rx="2.7" ry="1.35" transform="rotate(-24 5.2 -17.5)" fill="#A8C994" stroke="#1F1E1D" stroke-width="0.9" />
-            <ellipse cx="8.6" cy="-20.2" rx="2.7" ry="1.35" transform="rotate(26 8.6 -20.2)" fill="#CBE0B6" stroke="#1F1E1D" stroke-width="0.9" />
-            <ellipse cx="7.4" cy="-24.2" rx="2.2" ry="1.3" transform="rotate(8 7.4 -24.2)" fill="#96BC84" stroke="#1F1E1D" stroke-width="0.9" />
-            <!-- 좌측 작은 다육이 로제트 -->
-            <g transform="translate(-6.2, -13.2)">
-              <ellipse cx="-3.2" cy="0.2" rx="2.7" ry="1.5" transform="rotate(-24 -3.2 0.2)" fill="#95B886" stroke="#1F1E1D" stroke-width="0.9" />
-              <ellipse cx="3.2" cy="0.2" rx="2.7" ry="1.5" transform="rotate(24 3.2 0.2)" fill="#95B886" stroke="#1F1E1D" stroke-width="0.9" />
-              <ellipse cx="-1.8" cy="-1.6" rx="2.4" ry="1.45" transform="rotate(-48 -1.8 -1.6)" fill="#B8D4A4" stroke="#1F1E1D" stroke-width="0.9" />
-              <ellipse cx="1.8" cy="-1.6" rx="2.4" ry="1.45" transform="rotate(48 1.8 -1.6)" fill="#B8D4A4" stroke="#1F1E1D" stroke-width="0.9" />
-              <ellipse cx="0" cy="-2.2" rx="1.65" ry="2.2" fill="#D2E4BF" stroke="#1F1E1D" stroke-width="0.9" />
+          <!-- 밤 모드 소등 시 식물등 주변 은은한 글로우 (기존 조명 체계 통합) -->
+          <circle class="lamp-dark-aura" cx="0" cy="-36" r="66" fill="url(#lampDarkAuraGrad)" style="opacity:${glowOpacity}; pointer-events:none;" />
+          <g data-part="light-glow-glass_terrarium" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
+            <ellipse cx="0" cy="-34" rx="52" ry="38" fill="url(#lampNaturalGlowGrad)" opacity="0.45" />
+          </g>
+          <!-- 바닥 원목 스탠드 (사선 원목 다리 4개 + 가로 지지대 + 상판 프레임) -->
+          <path d="M-29 -13 L-34 0 H-29.5 L-24.8 -13 Z" fill="#D5BE9F" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M29 -13 L34 0 H29.5 L24.8 -13 Z" fill="#D5BE9F" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M-19 -13 L-21.5 -2.2 H-18 L-15.6 -13 Z" fill="#C4AC8D" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
+          <path d="M19 -13 L21.5 -2.2 H18 L15.6 -13 Z" fill="#C4AC8D" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
+          <line x1="-29.2" y1="-5.2" x2="29.2" y2="-5.2" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+          <rect x="-38" y="-17.8" width="76" height="5.0" rx="2.0" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+          <!-- 유리 수조 내부 (모든 지층·식물·생물·빛 효과를 유리 영역에 clip 처리해 경계 이탈 원천 차단) -->
+          <g clip-path="url(#terrarium-tank-clip)">
+            <!-- 수조 배경 & 천장 식물등 LED 워시 -->
+            <rect data-part="terrarium-back-bg" x="-35" y="-58" width="70" height="40.5" fill="${backBg}" />
+            <path data-part="terrarium-led-wash" d="M-24 -53 L24 -53 L34 -18 L-34 -18 Z" fill="url(#terrariumLedConeGrad)" opacity="${ledWashOpacity}" />
+            <!-- 1) 바닥 자갈 & 갈색 흙 지층 -->
+            <rect x="-35" y="-21.4" width="70" height="3.8" fill="#CFC3B2" />
+            <circle cx="-26" cy="-19.6" r="1.2" fill="#B5A692" />
+            <circle cx="-14" cy="-19.3" r="1.1" fill="#DED4C6" />
+            <circle cx="-2" cy="-19.7" r="1.3" fill="#B5A692" />
+            <circle cx="11" cy="-19.4" r="1.1" fill="#DED4C6" />
+            <circle cx="23" cy="-19.6" r="1.2" fill="#B5A692" />
+            <path d="M-35 -21.2 L35 -21.2 L35 -25.4 Q0 -26.8 -35 -25.0 Z" fill="#9E7C5E" stroke="#1F1E1D" stroke-width="1.0" />
+            <!-- 2) 도톰하고 봉긋한 연두·초록 이끼 언덕 -->
+            <path d="M-35 -24.4 Q-19 -33.2 -3 -28.6 Q15 -34.2 35 -24.6 L35 -21.2 L-35 -21.2 Z" fill="#92B57D" stroke="#1F1E1D" stroke-width="1.15" stroke-linejoin="round" />
+            <path d="M-35 -23.8 Q-21 -30.0 -5 -26.8 Q12 -31.2 35 -23.8 L35 -21.2 L-35 -21.2 Z" fill="#C1D9A5" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
+            <!-- 뒤쪽 작은 관엽 식물 & 고사리 잎 (좌·우) -->
+            <g data-part="terrarium-plants">
+              <!-- 좌측 고사리·관엽 -->
+              <path d="M-24 -27.5 C-26 -35.5, -28 -41.5, -25.5 -46.5" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
+              <ellipse cx="-28.2" cy="-38.8" rx="3.4" ry="1.5" transform="rotate(-26 -28.2 -38.8)" fill="#95BC82" stroke="#1F1E1D" stroke-width="0.9" />
+              <ellipse cx="-23.6" cy="-41.0" rx="3.2" ry="1.5" transform="rotate(24 -23.6 -41.0)" fill="#B8D49E" stroke="#1F1E1D" stroke-width="0.9" />
+              <ellipse cx="-26.2" cy="-45.2" rx="2.9" ry="1.45" transform="rotate(-12 -26.2 -45.2)" fill="#CFE2BC" stroke="#1F1E1D" stroke-width="0.9" />
+              <path d="M-19 -28.5 C-18 -34.5, -15 -38.5, -13 -42.0" fill="none" stroke="#1F1E1D" stroke-width="1.05" stroke-linecap="round" />
+              <ellipse cx="-13.5" cy="-42.2" rx="3.5" ry="2.2" transform="rotate(-18 -13.5 -42.2)" fill="#A5C891" stroke="#1F1E1D" stroke-width="0.95" />
+              <!-- 우측 관엽·고사리 -->
+              <path d="M23 -28.0 C25 -35.0, 27 -40.5, 25.5 -46.0" fill="none" stroke="#1F1E1D" stroke-width="1.1" stroke-linecap="round" />
+              <ellipse cx="22.8" cy="-38.2" rx="3.4" ry="1.5" transform="rotate(-24 22.8 -38.2)" fill="#B8D49E" stroke="#1F1E1D" stroke-width="0.9" />
+              <ellipse cx="27.6" cy="-40.8" rx="3.2" ry="1.5" transform="rotate(26 27.6 -40.8)" fill="#95BC82" stroke="#1F1E1D" stroke-width="0.9" />
+              <ellipse cx="25.8" cy="-45.0" rx="2.8" ry="1.4" transform="rotate(10 25.8 -45.0)" fill="#CFE2BC" stroke="#1F1E1D" stroke-width="0.9" />
+              <path d="M16 -28.5 C15 -33.5, 13 -37.2, 11.2 -40.5" fill="none" stroke="#1F1E1D" stroke-width="1.0" stroke-linecap="round" />
+              <ellipse cx="11.2" cy="-40.8" rx="3.2" ry="1.9" transform="rotate(18 11.2 -40.8)" fill="#CFE2BC" stroke="#1F1E1D" stroke-width="0.9" />
             </g>
-            <!-- 아주 작은 미니 버섯 포인트 (우측) -->
-            <rect x="7.8" y="-12.6" width="2.2" height="3.2" rx="0.9" fill="#FAF1E2" stroke="#1F1E1D" stroke-width="0.85" />
-            <path d="M5.8 -12.3 C6.0 -16.0, 11.8 -16.0, 12.0 -12.3 Z" fill="#E8927C" stroke="#1F1E1D" stroke-width="0.95" stroke-linejoin="round" />
-            <circle cx="8.4" cy="-13.9" r="0.65" fill="#FFFDF8" />
-            <circle cx="10.2" cy="-13.3" r="0.5" fill="#FFFDF8" />
-            <!-- 작은 꽃봉오리 포인트 (좌측 상단 새싹) -->
-            <path d="M-9.5 -10.8 C-10.2 -14.2, -10.8 -16.8, -9.2 -19.2" fill="none" stroke="#1F1E1D" stroke-width="1.0" stroke-linecap="round" />
-            <circle cx="-9.2" cy="-19.5" r="1.45" fill="#F5C0B0" stroke="#1F1E1D" stroke-width="0.8" />
+            <!-- 3) 수조 안을 비스듬히 가로지르는 유목(나뭇가지)과 작은 바위 -->
+            <ellipse cx="-16.5" cy="-26.2" rx="6.2" ry="3.4" fill="#CFC4B4" stroke="#1F1E1D" stroke-width="1.15" />
+            <ellipse cx="14.5" cy="-25.5" rx="4.8" ry="2.6" fill="#DDD2C3" stroke="#1F1E1D" stroke-width="1.05" />
+            <path d="M-25 -24.5 C-14 -27.5, 2 -33.5, 18.5 -40.5 C20.2 -41.2, 21.2 -39.4, 19.6 -38.4 C4 -31.2, -11 -25.2, -23.5 -22.2 Z" fill="#B89572" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M1 -33.0 C4.5 -36.5, 7.2 -39.5, 9.8 -42.2" fill="none" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" />
+            <!-- 아주 작은 미니 버섯 2개 -->
+            <rect x="19.6" y="-27.2" width="1.9" height="2.8" rx="0.8" fill="#FAF1E2" stroke="#1F1E1D" stroke-width="0.8" />
+            <path d="M17.8 -27.0 C18.0 -30.2, 23.0 -30.2, 23.2 -27.0 Z" fill="#E8927C" stroke="#1F1E1D" stroke-width="0.9" stroke-linejoin="round" />
+            <circle cx="20.2" cy="-28.4" r="0.55" fill="#FFFDF8" />
+            <rect x="24.2" y="-26.2" width="1.5" height="2.2" rx="0.7" fill="#FAF1E2" stroke="#1F1E1D" stroke-width="0.75" />
+            <path d="M22.8 -26.0 C23.0 -28.4, 26.8 -28.4, 27.0 -26.0 Z" fill="#F0A58F" stroke="#1F1E1D" stroke-width="0.85" stroke-linejoin="round" />
+            <!-- ① 아기 도마뱀 (게코 스타일, 유목·이끼 경로를 따라 천천히 이동 + 눈 깜빡임 + 분홍 혀 낼름) -->
+            <g data-part="terrarium-gecko" transform="translate(-4, -32.2) rotate(-18)">
+              <!-- 꼬리 -->
+              <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#A6CE82" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#1F1E1D" stroke-width="0.9" stroke-linecap="round" />
+              <!-- 짧은 둥근 발 -->
+              <line x1="-2.8" y1="1.2" x2="-3.6" y2="2.9" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+              <line x1="2.2" y1="1.2" x2="3.0" y2="2.9" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+              <!-- 통통한 연두·크림 몸통 -->
+              <ellipse cx="0" cy="0" rx="5.2" ry="2.4" fill="#C4DF9B" stroke="#1F1E1D" stroke-width="1.05" />
+              <ellipse cx="0.2" cy="0.7" rx="3.4" ry="1.0" fill="#EDF6DA" opacity="0.8" />
+              <!-- 둥글고 귀여운 게코 머리 -->
+              <ellipse cx="5.2" cy="-0.6" rx="3.3" ry="2.5" fill="#C4DF9B" stroke="#1F1E1D" stroke-width="1.05" />
+              <circle data-part="gecko-eye" cx="6.2" cy="-1.2" r="1.05" fill="#1F1E1D" />
+              <circle cx="6.5" cy="-1.5" r="0.35" fill="#FFFDF8" />
+              <ellipse cx="5.4" cy="0.3" rx="0.9" ry="0.5" fill="#F3A69E" opacity="0.65" />
+              <!-- 가끔 낼름거리는 작은 분홍 혀 -->
+              <path data-part="gecko-tongue" d="M8.4 -0.3 L10.6 -0.8 M10.6 -0.8 L11.4 -1.4 M10.6 -0.8 L11.4 -0.2" fill="none" stroke="#F08796" stroke-width="0.95" stroke-linecap="round" style="display:none;" />
+            </g>
+            <!-- ② 작은 무당벌레 (이끼 언덕 가장자리를 느긋하게 종종걸음) -->
+            <g data-part="terrarium-ladybug" transform="translate(-14, -27.5)">
+              <ellipse cx="0" cy="-1.2" rx="2.3" ry="1.65" fill="#E36B5B" stroke="#1F1E1D" stroke-width="0.9" />
+              <circle cx="2.0" cy="-1.1" r="0.95" fill="#2A2624" />
+              <circle cx="-0.7" cy="-1.5" r="0.45" fill="#2A2624" />
+              <circle cx="0.6" cy="-1.8" r="0.42" fill="#2A2624" />
+              <circle cx="-0.1" cy="-0.6" r="0.38" fill="#2A2624" />
+            </g>
+            <!-- ③ 작은 노랑나비 (상단 공기 중 팔랑팔랑 비행 + 가끔 유목/잎 끝에 앉아 날개 접기) -->
+            <g data-part="terrarium-butterfly" transform="translate(8, -45.5)">
+              <ellipse data-part="butterfly-wing-l" cx="-2.4" cy="-1.2" rx="2.6" ry="1.8" transform="rotate(-22 -2.4 -1.2)" fill="#FCE07E" stroke="#1F1E1D" stroke-width="0.85" />
+              <ellipse data-part="butterfly-wing-r" cx="2.4" cy="-1.2" rx="2.6" ry="1.8" transform="rotate(22 2.4 -1.2)" fill="#FFF0B0" stroke="#1F1E1D" stroke-width="0.85" />
+              <line x1="0" y1="-2.2" x2="0" y2="1.4" stroke="#3B332C" stroke-width="1.05" stroke-linecap="round" />
+            </g>
+            <!-- 천장 슬림 식물등 (LED 바) -->
+            <rect x="-24" y="-56.6" width="48" height="2.8" rx="1.2" fill="#463E38" stroke="#1F1E1D" stroke-width="1.0" />
+            <rect data-part="terrarium-led-strip" x="-21" y="-54.0" width="42" height="1.6" rx="0.7" fill="${ledStripFill}" />
           </g>
-          <!-- 작은 조약돌 -->
-          <ellipse cx="2.5" cy="-8.2" rx="2.4" ry="1.35" fill="#DED1C0" stroke="#1F1E1D" stroke-width="0.95" />
-          <ellipse cx="-2.2" cy="-7.6" rx="1.7" ry="1.05" fill="#C9B9A6" stroke="#1F1E1D" stroke-width="0.85" />
-          <ellipse cx="-9.8" cy="-7.9" rx="1.5" ry="0.95" fill="#E5D9C9" stroke="#1F1E1D" stroke-width="0.85" />
-          <!-- 유리 돔 좌측 상단 선명한 흰색 반사광 하이라이트 -->
-          <path d="M-10.5 -22.2 A11.2 11.2 0 0 1 -4.0 -30.5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" opacity="0.95" />
-          <circle cx="-11.3" cy="-18.8" r="0.95" fill="#FFFFFF" opacity="0.9" />
-          <!-- 터치 시 은은한 반짝임 -->
-          <g data-part="terrarium-sparkle" opacity="0" style="pointer-events:none;">
-            <path d="M-7.5 -28 L-6.7 -25.8 L-4.5 -25 L-6.7 -24.2 L-7.5 -22 L-8.3 -24.2 L-10.5 -25 L-8.3 -25.8 Z" fill="#F4C065" />
-            <path d="M7.5 -27.5 L8.1 -25.9 L9.7 -25.3 L8.1 -24.7 L7.5 -23.1 L6.9 -24.7 L5.3 -25.3 L6.9 -25.9 Z" fill="#8BC4D6" />
-          </g>
+          <!-- 맨 앞 유리 수조 테두리 & 은은한 사선 흰색 유리 반사광 -->
+          <rect x="-35" y="-58" width="70" height="40.5" rx="3.2" fill="none" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
+          <line x1="-29" y1="-53" x2="-20" y2="-44" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.65" />
+          <line x1="-25" y1="-53" x2="-21.5" y2="-49.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+          <line x1="21" y1="-28" x2="29" y2="-20" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" opacity="0.45" />
         `;
+      }
 
       case "tall_olive_tree":
         // 키 큰 올리브 나무 (따뜻한 크림/테라코타 화분 + 가는 원목 줄기 + 풍성한 올리브 그린 수관 · 창문을 과하게 가리지 않는 슬림 비율)
@@ -3292,6 +3364,8 @@
         ${getCeilingPendantLightMarkup()}
         ${getWallSwitchMarkup()}
         </g>
+        <!-- 밤 모드 소등 시 테라리움 내부 반딧불이 전용 경량 빛점 오버레이 (0.5x 어둠 캐시 미갱신) -->
+        <g id="terrarium-firefly-overlay" style="pointer-events:none;"></g>
       `;
 
       this.roomLightsOn = true;
@@ -5939,6 +6013,13 @@
           if (flame) flame.style.display = lit ? "block" : "none";
           if (back) back.setAttribute("fill", lit ? "#5C3B24" : "#4A3A30");
           if (hearthGlow) hearthGlow.setAttribute("opacity", lit ? "0.28" : "0");
+        } else if (itemId === "glass_terrarium") {
+          const backBg = targetRoot.querySelector('[data-part="terrarium-back-bg"]');
+          const ledWash = targetRoot.querySelector('[data-part="terrarium-led-wash"]');
+          const ledStrip = targetRoot.querySelector('[data-part="terrarium-led-strip"]');
+          if (backBg) backBg.setAttribute("fill", lit ? "#F1F9F5" : "#E4EDE8");
+          if (ledWash) ledWash.setAttribute("opacity", lit ? "0.78" : "0");
+          if (ledStrip) ledStrip.setAttribute("fill", lit ? "#FFF7C9" : "#9E978E");
         }
       }
 
@@ -7387,7 +7468,8 @@
         case "mushroom_stand_lamp":
         case "starlight_garland":
         case "aroma_candle":
-        case "mini_fireplace": {
+        case "mini_fireplace":
+        case "glass_terrarium": {
           const instanceId =
             el?.getAttribute("data-instance-id") ||
             (appStorage && typeof appStorage.getPrimaryInstanceId === "function"
@@ -7403,6 +7485,13 @@
           }
           if (propId === "mini_fireplace") {
             audioEngine.playPetReactionSound(nextLit ? "fireplace_on" : "fireplace_off");
+          } else if (propId === "glass_terrarium") {
+            PetFocus.playFeedback?.(nextLit ? "light_on" : "light_off");
+            audioEngine.playPetReactionSound("terrarium_chime");
+            if (el) {
+              if (!this.terrariumTapMap) this.terrariumTapMap = new Map();
+              this.terrariumTapMap.set(el, 1.35);
+            }
           } else {
             PetFocus.playFeedback?.(nextLit ? "light_on" : "light_off");
           }
@@ -7413,11 +7502,13 @@
             mushroom_stand_lamp: "동글한 버섯 단스탠드를 따뜻하게 켰어요 🍄 (부스트 +3%)",
             starlight_garland: "빈티지 캠핑 랜턴에 따뜻한 호롱 불빛이 켜졌어요 🏮 (부스트 +4%)",
             aroma_candle: "아로마 캔들에 따뜻한 촛불을 켰어요 🕯️ (부스트 +2%)",
-            mini_fireplace: "타닥타닥~ 미니 벽난로에 따뜻한 불을 피웠어요 🔥 (부스트 +5%)"
+            mini_fireplace: "타닥타닥~ 미니 벽난로에 따뜻한 불을 피웠어요 🔥 (부스트 +5%)",
+            glass_terrarium: "찰칵! 테라리움 식물등이 켜져 작은 숲이 환해졌어요 🌿 (부스트 +3%)"
           };
           const offMessages = {
             aroma_candle: "후— 아로마 캔들 촛불을 잠시 껐어요 🌙",
-            mini_fireplace: "스르르— 미니 벽난로 불씨를 잔잔히 껐어요 🌙"
+            mini_fireplace: "스르르— 미니 벽난로 불씨를 잔잔히 껐어요 🌙",
+            glass_terrarium: "식물등을 껐어요— 어둠 속에서 반딧불이가 반짝여요 ✨"
           };
           this.showSmartSpeechBubble(
             nextLit
@@ -7719,16 +7810,6 @@
             this.showSmartSpeechBubble("우드 쳇바퀴가 빙글빙글 돌아가요 🐹 (부스트 +3%)", el);
           }
           break;
-        }
-
-        case "glass_terrarium": {
-          if (el) {
-            if (!this.terrariumTapMap) this.terrariumTapMap = new Map();
-            this.terrariumTapMap.set(el, 1.35);
-          }
-          audioEngine.playPetReactionSound("terrarium_chime");
-          this.showSmartSpeechBubble("유리 돔 안쪽의 작은 숲이 맑게 반짝여요 🌿 (부스트 +3%)", el);
-          return;
         }
 
         case "tall_olive_tree": {
@@ -8518,6 +8599,34 @@
         }
       }
 
+      // 작은 숲 테라리움(glass_terrarium): 강아지가 앞 바닥으로 다가가 유리 안 도마뱀과 나비를 신기하게 구경
+      if (!dogOnSillInit && roll >= 0.44 && roll < 0.54) {
+        const tanks = [];
+        this.svg.querySelectorAll('[data-item-id="glass_terrarium"]').forEach((node) => {
+          if (node.style.display === "none" || !node.isConnected) return;
+          const tf = node.getAttribute("transform") || "";
+          const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+          if (!m) return;
+          const x = parseFloat(m[1]);
+          const y = parseFloat(m[2]);
+          if (!Number.isNaN(x) && !Number.isNaN(y) && y >= FLOOR_MIN_Y - 24) {
+            tanks.push({ x, y, el: node });
+          }
+        });
+        if (tanks.length > 0) {
+          const tank = tanks[Math.floor(Math.random() * tanks.length)];
+          const side = d.x < tank.x ? -24 : 24;
+          const spot = this.clampPositionForItem(tank.x + side, tank.y + 12, "living_room_dog");
+          d.pathQueue = [];
+          d.targetX = spot.x;
+          d.targetY = spot.y;
+          d.moveDir = tank.x >= spot.x ? 1 : -1;
+          d.nextActionAfterWalk = "watch_terrarium";
+          d.state = "walk";
+          return;
+        }
+      }
+
       // 포근한 펫 코트(rattan_basket)가 비어 있고 강아지가 바닥에 있으면 일정 확률로 1마리 전용 점유 후 올라가 휴식
       if (isMainDog && !dogOnSillInit && !this.cotOccupantKey && this.getActivePetCotPosition() && roll < 0.24) {
         if (this.claimPetCot("living_room_dog")) {
@@ -8807,6 +8916,39 @@
               a.state = "walk";
               return;
             }
+          }
+        }
+        // 작은 숲 테라리움(glass_terrarium): 고양이·토끼·판다가 앞 바닥으로 다가가 유리 안 도마뱀과 나비를 신기하게 구경
+        if (
+          (itemId === "window_cat" || itemId === "tuxedo_cat" || itemId === "white_rabbit" || itemId === "fennec_fox") &&
+          onFloor &&
+          roll >= 0.78 &&
+          roll < 0.88
+        ) {
+          const tanks = [];
+          this.svg.querySelectorAll('[data-item-id="glass_terrarium"]').forEach((node) => {
+            if (node.style.display === "none" || !node.isConnected) return;
+            const tf = node.getAttribute("transform") || "";
+            const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+            if (!m) return;
+            const x = parseFloat(m[1]);
+            const y = parseFloat(m[2]);
+            if (!Number.isNaN(x) && !Number.isNaN(y) && y >= FLOOR_MIN_Y - 24) {
+              tanks.push({ x, y, el: node });
+            }
+          });
+          if (tanks.length > 0) {
+            const tank = tanks[Math.floor(Math.random() * tanks.length)];
+            const side = a.x < tank.x ? -24 : 24;
+            const spot = this.clampPositionForItem(tank.x + side, tank.y + 10, itemId);
+            a.pathQueue = [];
+            a.pauseDuringWalk = 0;
+            a.targetX = spot.x;
+            a.targetY = spot.y;
+            a.moveDir = tank.x >= spot.x ? 1 : -1;
+            a.nextActionAfterWalk = "watch_terrarium";
+            a.state = "walk";
+            return;
           }
         }
       }
@@ -9821,6 +9963,10 @@
                   a.state = "idle";
                   a.stateTimer = 2.0;
                 }
+              } else if (a.nextActionAfterWalk === "watch_terrarium") {
+                a.nextActionAfterWalk = null;
+                a.state = "idle";
+                a.stateTimer = 4.2 + Math.random() * 2.4; // 유리 수조 앞 바닥에 앉아 도마뱀과 나비를 신기하게 구경
               } else if (a.nextActionAfterWalk === "exit_tent_done") {
                 a.nextActionAfterWalk = null;
                 a.finalActionAfterPath = null;
@@ -11002,29 +11148,158 @@
         });
       }
 
-      // 유리 돔 테라리움 인스턴스별 독립 반짝임·식물 흔들림 (0.5x 캐시 재계산 없음)
-      if (this.terrariumTapMap && this.terrariumTapMap.size > 0) {
-        this.terrariumTapMap.forEach((timer, targetEl) => {
-          if (!targetEl || !targetEl.isConnected) {
-            this.terrariumTapMap.delete(targetEl);
-            return;
+      // 작은 숲 테라리움: 살아 움직이는 내부 생물 3종(아기 도마뱀·무당벌레·노랑나비) + 밤 모드 반딧불이 3마리 (경량 Math.sin 보간 · 0.5x 캐시 미갱신)
+      const fireflyLayer = this.svg ? this.svg.querySelector("#terrarium-firefly-overlay") : null;
+      const activeFireflyKeys = new Set();
+      if (this.svg && this.placedItems.has("glass_terrarium")) {
+        const terrariums = this.svg.querySelectorAll('[data-item-id="glass_terrarium"]');
+        terrariums.forEach((targetEl, idx) => {
+          if (!targetEl || !targetEl.isConnected || targetEl.style.display === "none") return;
+          const phase = idx * 2.1;
+          const instId = targetEl.getAttribute("data-instance-id") || (appStorage?.getPrimaryInstanceId?.("glass_terrarium") ?? null);
+          const isLit = appStorage ? appStorage.getLampLit("glass_terrarium", instId) : targetEl.dataset.lampLit !== "false";
+
+          let tapLeft = this.terrariumTapMap ? this.terrariumTapMap.get(targetEl) || 0 : 0;
+          if (tapLeft > 0) {
+            tapLeft = Math.max(0, tapLeft - dt);
+            if (tapLeft <= 0) this.terrariumTapMap.delete(targetEl);
+            else this.terrariumTapMap.set(targetEl, tapLeft);
           }
-          const next = Math.max(0, timer - dt);
-          const norm = next / 1.35;
-          const sparkle = targetEl.querySelector('[data-part="terrarium-sparkle"]');
+          const tapNorm = tapLeft / 1.35;
+
+          // ① 아기 도마뱀 (게코): 유목·이끼 경로를 따라 천천히 기어다니다가 멈춰 눈 깜빡임 + 분홍 혀 낼름
+          const gecko = targetEl.querySelector('[data-part="terrarium-gecko"]');
+          if (gecko) {
+            const cycle = (elapsedSec * 0.065 + phase * 0.3) % 1;
+            let prog = 0;
+            let dir = 1;
+            let paused = false;
+            if (cycle < 0.34) {
+              prog = cycle / 0.34;
+              dir = 1;
+            } else if (cycle < 0.52) {
+              prog = 1;
+              dir = 1;
+              paused = true;
+            } else if (cycle < 0.84) {
+              prog = 1 - (cycle - 0.52) / 0.32;
+              dir = -1;
+            } else {
+              prog = 0;
+              dir = -1;
+              paused = true;
+            }
+            const gx = -16 + prog * 28;
+            const gy = -26.8 - prog * 10.6 + (paused ? 0 : Math.sin(elapsedSec * 10 + phase) * 0.4);
+            const slopeDeg = -20 + (tapNorm > 0 ? Math.sin(elapsedSec * 18) * 7 * tapNorm : 0);
+            gecko.setAttribute(
+              "transform",
+              `translate(${gx.toFixed(1)}, ${gy.toFixed(1)}) rotate(${slopeDeg.toFixed(1)}) scale(${dir}, 1)`
+            );
+            const eye = gecko.querySelector('[data-part="gecko-eye"]');
+            const tongue = gecko.querySelector('[data-part="gecko-tongue"]');
+            const blinkPulse = (elapsedSec + phase) % 4.6;
+            if (eye) {
+              eye.setAttribute("ry", blinkPulse < 0.14 ? "0.2" : "1.05");
+              eye.setAttribute("r", blinkPulse < 0.14 ? "0.25" : "1.05");
+            }
+            if (tongue) {
+              const flick = (paused && (elapsedSec * 1.4 + phase) % 2.4 < 0.42) || tapNorm > 0.35;
+              tongue.style.display = flick ? "inline" : "none";
+            }
+          }
+
+          // ② 작은 무당벌레: 이끼 언덕 가장자리를 느긋하게 종종걸음
+          const ladybug = targetEl.querySelector('[data-part="terrarium-ladybug"]');
+          if (ladybug) {
+            const rawSin = Math.sin(elapsedSec * 0.38 + phase);
+            const cosDir = Math.cos(elapsedSec * 0.38 + phase) >= 0 ? 1 : -1;
+            const lx = -2 + rawSin * 21;
+            const ly = -27.2 - Math.abs(Math.cos(elapsedSec * 0.76 + phase)) * 2.2;
+            ladybug.setAttribute("transform", `translate(${lx.toFixed(1)}, ${ly.toFixed(1)}) scale(${cosDir}, 1)`);
+          }
+
+          // ③ 작은 노랑나비: 낮 모드 또는 식물등 ON 시 상단 공기 중 팔랑팔랑 비행 + 가끔 유목 끝 휴식
+          const butterfly = targetEl.querySelector('[data-part="terrarium-butterfly"]');
+          if (butterfly) {
+            const canFly = this.roomLightsOn || isLit;
+            const bCycle = (elapsedSec * 0.11 + phase * 0.4) % 1;
+            const isPerching = !canFly || bCycle > 0.72;
+            let bx = 10.5;
+            let by = -42.6;
+            let flapScale = 1;
+            if (isPerching) {
+              bx = 10.2;
+              by = -42.8 + (tapNorm > 0 ? -Math.sin(elapsedSec * 14) * 2.2 * tapNorm : 0);
+              flapScale = 0.35 + 0.65 * Math.abs(Math.sin(elapsedSec * 1.6 + phase));
+            } else {
+              const ft = elapsedSec * 1.35 + phase;
+              bx = Math.sin(ft) * 18.5;
+              by = -45.5 + Math.sin(ft * 2.0) * 4.4 - (tapNorm > 0 ? 2.0 * tapNorm : 0);
+              flapScale = 0.25 + 0.75 * Math.abs(Math.sin(elapsedSec * 15 + phase));
+            }
+            const bDir = isPerching ? 1 : Math.cos(elapsedSec * 1.35 + phase) >= 0 ? 1 : -1;
+            butterfly.setAttribute("transform", `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) scale(${bDir}, 1)`);
+            const wl = butterfly.querySelector('[data-part="butterfly-wing-l"]');
+            const wr = butterfly.querySelector('[data-part="butterfly-wing-r"]');
+            if (wl) wl.setAttribute("transform", `scale(${flapScale.toFixed(2)}, 1) rotate(-22 -2.4 -1.2)`);
+            if (wr) wr.setAttribute("transform", `scale(${flapScale.toFixed(2)}, 1) rotate(22 2.4 -1.2)`);
+          }
+
+          // 식물 살랑임 (터치 시)
           const plants = targetEl.querySelector('[data-part="terrarium-plants"]');
-          if (sparkle) {
-            const alpha = next > 0 ? Math.abs(Math.sin(elapsedSec * 9.5)) * norm : 0;
-            sparkle.setAttribute("opacity", alpha.toFixed(2));
-          }
           if (plants) {
-            const rot = next > 0 ? Math.sin(elapsedSec * 14) * 5.2 * norm : 0;
-            plants.setAttribute("transform", next > 0 ? `translate(0, -7.5) rotate(${rot.toFixed(1)}) translate(0, 7.5)` : "");
+            if (tapNorm > 0) {
+              const rot = Math.sin(elapsedSec * 12) * 3.2 * tapNorm;
+              plants.setAttribute("transform", `translate(0, -28) rotate(${rot.toFixed(1)}) translate(0, 28)`);
+            } else if (plants.hasAttribute("transform")) {
+              plants.removeAttribute("transform");
+            }
           }
-          if (next <= 0) {
-            this.terrariumTapMap.delete(targetEl);
-          } else {
-            this.terrariumTapMap.set(targetEl, next);
+
+          // ④ 밤 모드 반딧불이 3마리 (어둠 위로 은은하게 명멸·부유, 0.5x 캐시 미갱신)
+          if (fireflyLayer && !this.roomLightsOn) {
+            const tf = targetEl.getAttribute("transform") || "";
+            const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+            if (m) {
+              const tx = parseFloat(m[1]);
+              const ty = parseFloat(m[2]);
+              const fKey = this.getPropKey(targetEl, "glass_terrarium");
+              activeFireflyKeys.add(fKey);
+              let fg = fireflyLayer.querySelector(`[data-firefly-key="${fKey}"]`);
+              if (!fg) {
+                fg = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                fg.setAttribute("data-firefly-key", fKey);
+                fg.innerHTML = `
+                  <g data-part="ff-0"><circle r="4.2" fill="#E6FA8A" opacity="0.32" /><circle r="1.45" fill="#FFFFC4" /></g>
+                  <g data-part="ff-1"><circle r="3.8" fill="#DDF77E" opacity="0.28" /><circle r="1.3" fill="#FFF8B8" /></g>
+                  <g data-part="ff-2"><circle r="3.5" fill="#E6FA8A" opacity="0.26" /><circle r="1.2" fill="#FFFFC4" /></g>
+                `;
+                fireflyLayer.appendChild(fg);
+              }
+              const brightnessBoost = isLit ? 0.52 : 1.0;
+              const specs = [
+                { ox: -14, oy: -42, rx: 11, ry: 6, sp: 0.9, blink: 2.1, off: 0.0 },
+                { ox: 4, oy: -38, rx: 13, ry: 7, sp: 0.72, blink: 1.7, off: 2.1 },
+                { ox: 16, oy: -45, rx: 9, ry: 5, sp: 1.05, blink: 2.5, off: 4.3 }
+              ];
+              specs.forEach((sp, fi) => {
+                const dot = fg.querySelector(`[data-part="ff-${fi}"]`);
+                if (!dot) return;
+                const fx = tx + sp.ox + Math.sin(elapsedSec * sp.sp + sp.off + phase) * sp.rx;
+                const fy = ty + sp.oy + Math.cos(elapsedSec * sp.sp * 1.2 + sp.off + phase) * sp.ry - (tapNorm > 0 ? 2.5 * tapNorm : 0);
+                const pulse = 0.22 + 0.78 * (0.5 + 0.5 * Math.sin(elapsedSec * sp.blink + sp.off + phase));
+                dot.setAttribute("transform", `translate(${fx.toFixed(1)}, ${fy.toFixed(1)})`);
+                dot.setAttribute("opacity", (pulse * brightnessBoost).toFixed(2));
+              });
+            }
+          }
+        });
+      }
+      if (fireflyLayer) {
+        fireflyLayer.querySelectorAll("[data-firefly-key]").forEach((node) => {
+          if (!activeFireflyKeys.has(node.getAttribute("data-firefly-key"))) {
+            node.remove();
           }
         });
       }
@@ -11262,6 +11537,11 @@
                   d.stateTimer = 2.0;
                   this.setDogLegs(0, dogGroup);
                 }
+              } else if (d.nextActionAfterWalk === "watch_terrarium") {
+                d.nextActionAfterWalk = null;
+                d.state = "idle";
+                d.stateTimer = 4.2 + Math.random() * 2.4; // 유리 수조 앞 바닥에서 꼬리 살랑이며 도마뱀과 나비 구경
+                this.setDogLegs(0, dogGroup);
               } else if (d.nextActionAfterWalk === "play") {
                 d.nextActionAfterWalk = null;
                 d.state = "play";
@@ -12077,7 +12357,7 @@
     monstera_pot:      { cx: 50, cy: 71, scale: 0.96 },
     wall_clock:        { cx: 50, cy: 40, scale: 1.15 },
     mini_desk_calendar:{ cx: 50, cy: 58, scale: 1.25 },
-    glass_terrarium:   { cx: 50, cy: 65, scale: 1.18 },
+    glass_terrarium:   { cx: 50, cy: 67, scale: 0.86 },
     tall_olive_tree:   { cx: 50, cy: 73, scale: 0.76 }
   };
 
@@ -12121,6 +12401,20 @@
       rawMarkup = getRawItemLocalSVGMarkup("mini_fireplace", false, true)
         .replace(/<circle class="lamp-dark-aura"[\s\S]*?\/>/, "")
         .replace(/<g data-part="light-glow-mini_fireplace"[\s\S]*?<\/g>/, "");
+    } else if (itemId === "glass_terrarium") {
+      // 상점 썸네일에서도 식물등이 켜진 '작은 숲 테라리움'을 유리 영역 클리핑과 함께 동일하게 표시
+      rawMarkup =
+        `<defs>
+          <clipPath id="terrarium-tank-clip"><rect x="-33.6" y="-56.6" width="67.2" height="38.2" rx="2.0" /></clipPath>
+          <linearGradient id="terrariumLedConeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFF8D8" stop-opacity="0.72"/>
+            <stop offset="48%" stop-color="#EBF7DC" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#DCEFD2" stop-opacity="0.04"/>
+          </linearGradient>
+        </defs>` +
+        getRawItemLocalSVGMarkup("glass_terrarium", false, true)
+          .replace(/<circle class="lamp-dark-aura"[\s\S]*?\/>/, "")
+          .replace(/<g data-part="light-glow-glass_terrarium"[\s\S]*?<\/g>/, "");
     } else {
       rawMarkup = getRawItemLocalSVGMarkup(itemId, false, false);
     }

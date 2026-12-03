@@ -217,7 +217,8 @@
           mushroom_stand_lamp: false,
           starlight_garland: false,
           aroma_candle: false,
-          mini_fireplace: false
+          mini_fireplace: false,
+          glass_terrarium: true
         },
         instanceLightStates: {}
       }
@@ -388,6 +389,9 @@
 
         const getFallbackPos = (itemId) => {
           if (cleanedPositions[itemId]) {
+            if (itemId === "glass_terrarium" && cleanedPositions[itemId].y < 220) {
+              cleanedPositions[itemId] = { x: 102, y: 318 };
+            }
             return { x: cleanedPositions[itemId].x, y: cleanedPositions[itemId].y };
           }
           const catItem = ITEMS_CATALOG.find((i) => i.id === itemId);
@@ -417,8 +421,12 @@
             }
             usedInstanceIds.add(instId);
 
-            const px = typeof entry.x === "number" && Number.isFinite(entry.x) ? entry.x : fallback.x;
-            const py = typeof entry.y === "number" && Number.isFinite(entry.y) ? entry.y : fallback.y;
+            const rawPx = typeof entry.x === "number" && Number.isFinite(entry.x) ? entry.x : fallback.x;
+            const rawPy = typeof entry.y === "number" && Number.isFinite(entry.y) ? entry.y : fallback.y;
+            // [자동 마이그레이션] 유리 돔 테라리움(선반) → 바닥 배치형 '작은 숲 테라리움' 업그레이드 시 구 선반 좌표(y<220)를 바닥 기본 위치로 보정
+            const isLegacyShelfTerrarium = id === "glass_terrarium" && rawPy < 220;
+            const px = isLegacyShelfTerrarium ? 102 : rawPx;
+            const py = isLegacyShelfTerrarium ? 318 : rawPy;
             placedInstances.push({
               instanceId: instId,
               itemId: id,
