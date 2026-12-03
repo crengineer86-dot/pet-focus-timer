@@ -1817,6 +1817,33 @@
     );
   }
 
+  function getTunnelFrontSVGMarkup() {
+    // 패브릭 펫 터널 앞면 원통 (3등분 와이어 마디 오목 주름 + 베이지/세이지 올리브 투톤 배색 + 윗면 빼꼼 구멍 + 왼쪽 바이어스 테두리 + 입구 폼폼 방울)
+    return `
+      <!-- 좌측 1번 마디 (따뜻한 베이지 크림 · 마디 경계로 갈수록 살짝 오목하게 들어가는 천 실루엣) -->
+      <path d="M-24 -24 Q-16 -25.2 -8 -23.1 A5.6 10.6 0 0 1 -8 -1.9 Q-16 0.2 -24 -1 A8.2 11.5 0 0 0 -24 -24 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+      <!-- 중앙 2번 마디 (차분한 세이지 올리브 그린 투톤 배색) -->
+      <path d="M-8 -23.1 Q0 -25.0 8 -23.1 A5.6 10.6 0 0 1 8 -1.9 Q0 0.0 -8 -1.9 A5.6 10.6 0 0 0 -8 -23.1 Z" fill="#C7D6B6" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+      <!-- 우측 3번 마디 (따뜻한 베이지 크림) -->
+      <path d="M8 -23.1 Q15.5 -25.0 22 -24 A7.5 11.5 0 0 1 22 -1 Q15.5 0.0 8 -1.9 A5.6 10.6 0 0 0 8 -23.1 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
+      <!-- 마디 경계 은은한 천 주름·재봉선 -->
+      <path d="M-10.2 -21.2 A4.8 9.2 0 0 1 -10.2 -3.8" fill="none" stroke="#D4C2AA" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+      <path d="M5.8 -21.2 A4.8 9.2 0 0 1 5.8 -3.8" fill="none" stroke="#9EB28B" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+      <!-- 중앙 마디 윗면 작은 빼꼼 구멍 (어두운 내부 그림자 + 바이어스 테두리 마감) -->
+      <ellipse cx="0.2" cy="-21.4" rx="5.5" ry="2.25" fill="#463B32" stroke="#9D8368" stroke-width="1.65" />
+      <ellipse cx="0.2" cy="-21.4" rx="5.5" ry="2.25" fill="none" stroke="#1F1E1D" stroke-width="1.05" />
+      <!-- 왼쪽 입구 도톰한 원목/브라운 바이어스 테두리 마감 -->
+      <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#9D8368" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+      <!-- 왼쪽 입구 안쪽 상단에 매달린 작고 동그란 폼폼(털실 방울) -->
+      <g data-part="tunnel-pompom">
+        <line x1="-22.4" y1="-23.2" x2="-21.2" y2="-17.0" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+        <circle cx="-21.0" cy="-15.4" r="2.65" fill="#F5D0B5" stroke="#1F1E1D" stroke-width="1.2" />
+        <circle cx="-21.8" cy="-16.2" r="0.7" fill="#FFFDF8" opacity="0.75" />
+      </g>
+    `;
+  }
+
   function getRawItemLocalSVGMarkup(itemId, isInteractiveMain = false, isLampLit = true) {
     switch (itemId) {
       case "monstera_pot":
@@ -2676,53 +2703,88 @@
         `;
 
       case "carrot_nosework_mat":
-        // 노즈워크 당근 매트 (폭신한 베이지·갈색 텃밭 쿠션 + 초록 잎 달린 주황 당근 4개 · 터치 시 탄성 통통 튀기)
+        // 노즈워크 당근 매트 (폭신한 베이지·갈색 텃밭 쿠션 + 4개 주머니 구멍 속 둥근 당근 반쯤 꽂힌 입체 구조 + 풍성한 3갈래 잎)
         return `
-          <rect x="-27" y="-8.5" width="54" height="12.5" rx="4.5" fill="#E8D8C3" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
-          <rect x="-23.5" y="-6.5" width="47" height="7.5" rx="2.8" fill="#D5BC9B" stroke="#1F1E1D" stroke-width="1.25" />
-          <line x1="-18" y1="-2.5" x2="18" y2="-2.5" stroke="#B79A76" stroke-width="1.05" stroke-dasharray="3.5 2.5" stroke-linecap="round" />
+          <!-- 폭신한 외곽 베이지 매트 + 안쪽 흙색 패브릭 면 -->
+          <rect x="-27.5" y="-9.0" width="55" height="13.2" rx="5.0" fill="#E8D8C3" stroke="#1F1E1D" stroke-width="1.6" stroke-linejoin="round" />
+          <rect x="-24.0" y="-7.0" width="48" height="8.6" rx="3.2" fill="#CFAF8B" stroke="#1F1E1D" stroke-width="1.25" />
+          <!-- 4개 당근 주머니 구멍(슬릿) -->
+          <ellipse cx="-15.5" cy="-2.8" rx="4.2" ry="1.65" fill="#6F553F" stroke="#1F1E1D" stroke-width="1.05" />
+          <ellipse cx="-5.2" cy="-2.4" rx="4.2" ry="1.65" fill="#6F553F" stroke="#1F1E1D" stroke-width="1.05" />
+          <ellipse cx="5.2" cy="-2.8" rx="4.2" ry="1.65" fill="#6F553F" stroke="#1F1E1D" stroke-width="1.05" />
+          <ellipse cx="15.5" cy="-2.4" rx="4.2" ry="1.65" fill="#6F553F" stroke="#1F1E1D" stroke-width="1.05" />
+          <!-- 구멍 속으로 둥글고 통통하게 반쯤 꽂힌 당근 4개 (자연스러운 기울기·높이 변화 + 3갈래 풍성한 초록 잎) -->
           <g data-part="carrot-1">
-            <path d="M-16.5 -6.2 L-13.8 -14.8 L-11.0 -6.2 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
-            <path d="M-13.8 -14.8 C-16.5 -17.8, -14.2 -19.8, -13.8 -16.8 C-13.2 -19.8, -10.8 -17.8, -13.8 -14.8 Z" fill="#A8C68F" stroke="#1F1E1D" stroke-width="1.0" />
+            <g transform="translate(-15.5, -2.8) rotate(-7)">
+              <path d="M-3.1 0.2 C-3.3 -3.2, -3.5 -8.2, 0 -8.5 C3.5 -8.2, 3.3 -3.2, 3.1 0.2 C1.8 0.9, -1.8 0.9, -3.1 0.2 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+              <line x1="-1.8" y1="-4.6" x2="0.8" y2="-4.6" stroke="#C96829" stroke-width="0.85" stroke-linecap="round" />
+              <line x1="-0.8" y1="-2.3" x2="1.6" y2="-2.3" stroke="#C96829" stroke-width="0.85" stroke-linecap="round" />
+              <path d="M0 -8.2 C-3.8 -10.0, -5.6 -13.6, -2.6 -14.2 C-1.2 -14.4, -0.4 -11.4, 0 -8.8 C-0.8 -12.6, -1.4 -16.0, 0 -16.2 C1.4 -16.0, 0.8 -12.6, 0 -8.8 C0.4 -11.4, 1.2 -14.4, 2.6 -14.2 C5.6 -13.6, 3.8 -10.0, 0 -8.2 Z" fill="#9EC286" stroke="#1F1E1D" stroke-width="1.0" stroke-linejoin="round" />
+            </g>
           </g>
           <g data-part="carrot-2">
-            <path d="M-7.2 -5.5 L-4.5 -15.4 L-1.8 -5.5 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
-            <path d="M-4.5 -15.4 C-7.2 -18.5, -5.0 -20.4, -4.5 -17.4 C-4.0 -20.4, -1.6 -18.5, -4.5 -15.4 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.0" />
+            <g transform="translate(-5.2, -3.6) rotate(4)">
+              <path d="M-3.3 0.6 C-3.6 -3.2, -3.7 -9.2, 0 -9.6 C3.7 -9.2, 3.6 -3.2, 3.3 0.6 C1.9 1.3, -1.9 1.3, -3.3 0.6 Z" fill="#F59A55" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+              <line x1="-1.6" y1="-5.4" x2="1.2" y2="-5.4" stroke="#C96829" stroke-width="0.85" stroke-linecap="round" />
+              <line x1="-1.0" y1="-2.8" x2="1.5" y2="-2.8" stroke="#C96829" stroke-width="0.85" stroke-linecap="round" />
+              <path d="M0 -9.2 C-4.0 -11.0, -5.8 -14.8, -2.7 -15.4 C-1.3 -15.6, -0.4 -12.4, 0 -9.8 C-0.9 -13.8, -1.5 -17.4, 0 -17.6 C1.5 -17.4, 0.9 -13.8, 0 -9.8 C0.4 -12.4, 1.3 -15.6, 2.7 -15.4 C5.8 -14.8, 4.0 -11.0, 0 -9.2 Z" fill="#BBD6A1" stroke="#1F1E1D" stroke-width="1.0" stroke-linejoin="round" />
+            </g>
           </g>
           <g data-part="carrot-3">
-            <path d="M2.2 -6.2 L4.9 -14.8 L7.6 -6.2 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
-            <path d="M4.9 -14.8 C2.2 -17.8, 4.4 -19.8, 4.9 -16.8 C5.5 -19.8, 7.8 -17.8, 4.9 -14.8 Z" fill="#A8C68F" stroke="#1F1E1D" stroke-width="1.0" />
+            <g transform="translate(5.2, -2.8) rotate(-2)">
+              <path d="M-3.1 0.2 C-3.3 -3.2, -3.5 -8.0, 0 -8.4 C3.5 -8.0, 3.3 -3.2, 3.1 0.2 C1.8 0.9, -1.8 0.9, -3.1 0.2 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+              <line x1="-1.5" y1="-4.5" x2="1.1" y2="-4.5" stroke="#C96829" stroke-width="0.85" stroke-linecap="round" />
+              <path d="M0 -8.0 C-3.8 -9.8, -5.5 -13.4, -2.6 -14.0 C-1.2 -14.2, -0.4 -11.2, 0 -8.6 C-0.8 -12.4, -1.4 -15.8, 0 -16.0 C1.4 -15.8, 0.8 -12.4, 0 -8.6 C0.4 -11.2, 1.2 -14.2, 2.6 -14.0 C5.5 -13.4, 3.8 -9.8, 0 -8.0 Z" fill="#9EC286" stroke="#1F1E1D" stroke-width="1.0" stroke-linejoin="round" />
+            </g>
           </g>
           <g data-part="carrot-4">
-            <path d="M11.4 -5.5 L14.1 -14.2 L16.8 -5.5 Z" fill="#F28D49" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
-            <path d="M14.1 -14.2 C11.4 -17.2, 13.6 -19.2, 14.1 -16.2 C14.6 -19.2, 17.0 -17.2, 14.1 -14.2 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.0" />
+            <g transform="translate(15.5, -3.4) rotate(9)">
+              <path d="M-3.2 0.5 C-3.5 -3.0, -3.6 -8.8, 0 -9.2 C3.6 -8.8, 3.5 -3.0, 3.2 0.5 C1.8 1.2, -1.8 1.2, -3.2 0.5 Z" fill="#F59A55" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+              <line x1="-1.6" y1="-5.2" x2="1.0" y2="-5.2" stroke="#C96829" stroke-width="0.85" stroke-linecap="round" />
+              <line x1="-0.8" y1="-2.7" x2="1.4" y2="-2.7" stroke="#C96829" stroke-width="0.85" stroke-linecap="round" />
+              <path d="M0 -8.8 C-3.9 -10.6, -5.6 -14.2, -2.6 -14.8 C-1.2 -15.0, -0.4 -12.0, 0 -9.4 C-0.8 -13.2, -1.4 -16.8, 0 -17.0 C1.4 -16.8, 0.8 -13.2, 0 -9.4 C0.4 -12.0, 1.2 -15.0, 2.6 -14.8 C5.6 -14.2, 3.9 -10.6, 0 -8.8 Z" fill="#BBD6A1" stroke="#1F1E1D" stroke-width="1.0" stroke-linejoin="round" />
+            </g>
           </g>
+          <!-- 구멍 앞쪽 턱선 (당근이 주머니 안쪽에 쏙 꽂혀 있는 입체감 마감) -->
+          <path d="M-19.6 -2.6 Q-15.5 -0.8 -11.4 -2.6" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+          <path d="M-9.3 -2.2 Q-5.2 -0.4 -1.1 -2.2" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+          <path d="M1.1 -2.6 Q5.2 -0.8 9.3 -2.6" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
+          <path d="M11.4 -2.2 Q15.5 -0.4 19.6 -2.2" fill="none" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
         `;
 
       case "feather_tumbler_toy":
-        // 깃털 오뚝이 장난감 (둥근 원목 오뚝이 받침 + 가느다란 막대 + 파스텔 깃털 & 방울 · 터치 시 Math.sin 감쇠 진동)
+        // 깃털 오뚝이 장난감 (묵직한 반구형 원목 오뚝이 본체 + 가느다란 막대 + 방울 위로 부채꼴로 활짝 펼쳐진 3가닥 파스텔 깃털)
         return `
           <g data-part="feather-wand">
-            <path d="M0 -8.5 C-1.2 -20, 2.2 -30, 0 -38.5" fill="none" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
-            <circle cx="0" cy="-36.5" r="2.2" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.15" />
-            <path d="M0 -38.5 C-7.5 -42, -8.5 -49, -2.5 -51.5 C-0.5 -48, 0.5 -43.5, 0 -38.5 Z" fill="#CFE0BC" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
-            <path d="M0 -38.5 C7.5 -42, 8.5 -49, 2.5 -51.5 C0.5 -48, -0.5 -43.5, 0 -38.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
-            <path d="M0 -38.5 C-4.2 -44, -4.5 -51.5, 0 -53.5 C4.5 -51.5, 4.2 -44, 0 -38.5 Z" fill="#F5C7B0" stroke="#1F1E1D" stroke-width="1.35" stroke-linejoin="round" />
-            <line x1="0" y1="-39.5" x2="0" y2="-50.5" stroke="#1F1E1D" stroke-width="0.85" stroke-linecap="round" opacity="0.55" />
+            <path d="M0 -11.5 C-1.1 -21.5, 1.8 -30.5, 0 -38.5" fill="none" stroke="#1F1E1D" stroke-width="1.55" stroke-linecap="round" />
+            <!-- 좌측 파스텔 그린 깃털 (부채꼴로 활짝 펼침) -->
+            <path d="M-0.4 -38.5 C-5.2 -41.0, -10.6 -44.2, -12.6 -49.5 C-10.2 -52.2, -5.6 -49.6, -2.6 -44.4 C-1.4 -42.2, -0.6 -40.2, -0.4 -38.5 Z" fill="#C6DCAD" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M-1.2 -39.8 Q-6.2 -44.2 -10.6 -48.6" fill="none" stroke="#1F1E1D" stroke-width="0.8" stroke-linecap="round" opacity="0.5" />
+            <!-- 우측 크림 깃털 (부채꼴로 활짝 펼침) -->
+            <path d="M0.4 -38.5 C5.2 -41.0, 10.6 -44.2, 12.6 -49.5 C10.2 -52.2, 5.6 -49.6, 2.6 -44.4 C1.4 -42.2, 0.6 -40.2, 0.4 -38.5 Z" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M1.2 -39.8 Q6.2 -44.2 10.6 -48.6" fill="none" stroke="#1F1E1D" stroke-width="0.8" stroke-linecap="round" opacity="0.5" />
+            <!-- 중앙 파스텔 피치 깃털 (부드럽게 둥근 끝) -->
+            <path d="M0 -38.5 C-3.8 -42.8, -4.4 -50.6, 0 -54.8 C4.4 -50.6, 3.8 -42.8, 0 -38.5 Z" fill="#F5C7B0" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+            <line x1="0" y1="-39.8" x2="0" y2="-51.6" stroke="#1F1E1D" stroke-width="0.85" stroke-linecap="round" opacity="0.5" />
+            <!-- 연결 구슬(방울) -->
+            <circle cx="0" cy="-37.5" r="2.35" fill="#F4C065" stroke="#1F1E1D" stroke-width="1.15" />
+            <line x1="-1.3" y1="-37.5" x2="1.3" y2="-37.5" stroke="#1F1E1D" stroke-width="0.75" opacity="0.55" />
           </g>
-          <path d="M-11 -2.2 C-11 -10.5, 11 -10.5, 11 -2.2 C11 1.6, -11 1.6, -11 -2.2 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-          <path d="M-8.5 -2.2 Q0 -0.2 8.5 -2.2" fill="none" stroke="#C9B394" stroke-width="1.15" stroke-linecap="round" />
-          <circle cx="0" cy="-6.2" r="1.4" fill="#D97736" />
+          <!-- 묵직하고 도톰한 반구형 원목 오뚝이 본체 -->
+          <path d="M-13.5 -2.6 C-13.5 -14.8, 13.5 -14.8, 13.5 -2.6 C13.5 2.4, -13.5 2.4, -13.5 -2.6 Z" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
+          <path d="M-11.8 -1.8 Q0 1.4 11.8 -1.8 C11.0 1.2, -11.0 1.2, -11.8 -1.8 Z" fill="#D5BC9B" opacity="0.75" />
+          <path d="M-9.5 -4.2 Q0 -1.6 9.5 -4.2" fill="none" stroke="#BFA583" stroke-width="1.15" stroke-linecap="round" />
+          <circle cx="0" cy="-10.8" r="1.75" fill="#D97736" stroke="#1F1E1D" stroke-width="1.0" />
         `;
 
       case "fabric_pet_tunnel":
-        // 패브릭 펫 터널 뒷면·내부 레이어 (앞면 패브릭 원통 오버레이는 밤 모드 1단계 #living-pets-occluder-group 내부에 배치)
+        // 패브릭 펫 터널 뒷면·내부 레이어 (앞면 투톤 패브릭 원통·빼꼼 구멍·바이어스 테두리·폼폼 방울은 밤 모드 1단계 #living-pets-occluder-group 내부 오버레이에서 합성)
         return `
           <g data-part="tunnel-back-body">
             <ellipse cx="22" cy="-12.5" rx="7.5" ry="11.5" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.55" />
-            <rect x="-24" y="-24" width="46" height="23" fill="#52463C" />
-            <ellipse cx="-24" cy="-12.5" rx="8.2" ry="11.5" fill="#463B32" stroke="#1F1E1D" stroke-width="1.6" />
-            <path d="M-21 -3.2 Q0 -4.8 19 -3.2" fill="none" stroke="#786859" stroke-width="1.1" stroke-linecap="round" opacity="0.6" />
+            <rect x="-24" y="-24" width="46" height="23" fill="#4E4238" />
+            <ellipse cx="-24" cy="-12.5" rx="8.2" ry="11.5" fill="#3F342C" stroke="#1F1E1D" stroke-width="1.6" />
+            <path d="M-21 -3.2 Q0 -4.8 19 -3.2" fill="none" stroke="#786859" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
           </g>
         `;
 
@@ -5440,10 +5502,7 @@
           tg.setAttribute("style", "pointer-events:none;");
           tg.innerHTML = `
             <g>
-              <path d="M-24 -24 H22 A7.5 11.5 0 0 1 22 -1 H-24 A8.2 11.5 0 0 0 -24 -24 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-              <path d="M-9 -24 A6 11.5 0 0 1 -9 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
-              <path d="M7 -24 A6 11.5 0 0 1 7 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
-              <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
+              ${getTunnelFrontSVGMarkup()}
             </g>
           `;
           depthLayer.appendChild(tg);
@@ -8600,8 +8659,8 @@
         }
       }
 
-      // 노즈워크 당근 매트(carrot_nosework_mat): 바닥에 배치돼 있으면 다가가 코를 킁킁대며 당근 흔들기
-      if (!dogOnSillInit && roll >= 0.30 && roll < 0.40) {
+      // 노즈워크 당근 매트(carrot_nosework_mat): 바닥에 배치돼 있으면 높은 빈도로 다가가 코를 킁킁대며 당근 흔들기
+      if (!dogOnSillInit && roll >= 0.26 && roll < 0.44) {
         const mats = [];
         this.svg.querySelectorAll('[data-item-id="carrot_nosework_mat"]').forEach((node) => {
           if (node.style.display === "none" || !node.isConnected) return;
@@ -8828,12 +8887,12 @@
             }
           }
         }
-        // 노즈워크 당근 매트(carrot_nosework_mat): 토끼·사막여우·햄스터가 다가가 킁킁대며 당근 흔들기
+        // 노즈워크 당근 매트(carrot_nosework_mat): 토끼·판다·햄스터가 높은 빈도로 다가가 킁킁대며 당근 흔들기
         if (
           (itemId === "white_rabbit" || itemId === "fennec_fox" || itemId === "panda_temp" || itemId === "hamster_friend") &&
           onFloor &&
-          roll >= 0.30 &&
-          roll < 0.42
+          roll >= 0.26 &&
+          roll < 0.48
         ) {
           const mats = [];
           this.svg.querySelectorAll('[data-item-id="carrot_nosework_mat"]').forEach((node) => {
@@ -8862,12 +8921,12 @@
             return;
           }
         }
-        // 깃털 오뚝이 장난감(feather_tumbler_toy): 고양이 2종·사막여우가 다가가 앞발로 툭 쳐서 흔들기
+        // 깃털 오뚝이 장난감(feather_tumbler_toy): 고양이 2종·판다가 높은 빈도로 다가가 앞발로 툭 쳐서 흔들기
         if (
           (itemId === "window_cat" || itemId === "tuxedo_cat" || itemId === "fennec_fox" || itemId === "panda_temp") &&
           onFloor &&
           roll >= 0.44 &&
-          roll < 0.56
+          roll < 0.66
         ) {
           const toys = [];
           this.svg.querySelectorAll('[data-item-id="feather_tumbler_toy"]').forEach((node) => {
@@ -8896,12 +8955,12 @@
             return;
           }
         }
-        // 패브릭 펫 터널(fabric_pet_tunnel): 고양이 2종·토끼·사막여우가 빈 터널에 들어가 빼꼼 휴식
+        // 패브릭 펫 터널(fabric_pet_tunnel): 고양이 2종·토끼·판다가 빈 터널에 들어가 빼꼼 휴식
         if (
           (itemId === "window_cat" || itemId === "tuxedo_cat" || itemId === "white_rabbit" || itemId === "fennec_fox" || itemId === "panda_temp") &&
           onFloor &&
-          roll >= 0.56 &&
-          roll < 0.68
+          roll >= 0.66 &&
+          roll < 0.78
         ) {
           const freeTunnels = this.getActivePetTunnels().filter(
             (tn) => tn.y >= FLOOR_MIN_Y - 16 && (!this.tunnelOccupants || !this.tunnelOccupants.get(tn.key))
@@ -9888,6 +9947,10 @@
                   a.moveDir = -1;
                   a.state = "rest";
                   a.stateTimer = 8.0 + Math.random() * 6.0; // 패브릭 펫 터널 안에서 포근히 빼꼼 휴식
+                  if (tn.el) {
+                    if (!this.tunnelTapMap) this.tunnelTapMap = new Map();
+                    this.tunnelTapMap.set(tn.el, 0.78);
+                  }
                 } else {
                   this.releaseTunnel(a);
                   a.state = "idle";
@@ -9900,9 +9963,14 @@
                 if (matEl && matEl.isConnected && matEl.style.display !== "none") {
                   if (!this.carrotMatTapMap) this.carrotMatTapMap = new Map();
                   this.carrotMatTapMap.set(matEl, 0.95);
+                  a.activePlayPropEl = matEl;
+                  a.activePlayPropType = "carrot_mat";
+                  a.playPulseTimer = 0.8 + Math.random() * 0.4;
                   a.state = "play";
-                  a.stateTimer = 3.2 + Math.random() * 1.8;
+                  a.stateTimer = 4.2 + Math.random() * 2.2;
                 } else {
+                  a.activePlayPropEl = null;
+                  a.activePlayPropType = null;
                   a.state = "idle";
                   a.stateTimer = 2.0;
                 }
@@ -9913,9 +9981,14 @@
                 if (featherEl && featherEl.isConnected && featherEl.style.display !== "none") {
                   if (!this.featherSwayMap) this.featherSwayMap = new Map();
                   this.featherSwayMap.set(featherEl, 2.2);
+                  a.activePlayPropEl = featherEl;
+                  a.activePlayPropType = "feather_toy";
+                  a.playPulseTimer = 0.8 + Math.random() * 0.4;
                   a.state = "play";
-                  a.stateTimer = 2.4 + Math.random() * 1.4;
+                  a.stateTimer = 3.8 + Math.random() * 2.0;
                 } else {
+                  a.activePlayPropEl = null;
+                  a.activePlayPropType = null;
                   a.state = "idle";
                   a.stateTimer = 2.0;
                 }
@@ -10097,8 +10170,29 @@
               a.jumpDuration = FLYER_PETS.has(id) ? 0.42 : 0.34;
               a.state = FLYER_PETS.has(id) ? "fly" : "jump_arc";
             } else if (this.focusMode !== "running") {
+              // 노즈워크 당근 매트·깃털 오뚝이 놀이 중 0.8~1.2초 주기로 연속·반복 액션 트리거 (0.5x 캐시 미갱신)
+              if (a.state === "play" && a.activePlayPropEl) {
+                if (!a.activePlayPropEl.isConnected || a.activePlayPropEl.style.display === "none") {
+                  a.activePlayPropEl = null;
+                  a.activePlayPropType = null;
+                } else {
+                  a.playPulseTimer = (a.playPulseTimer || 0) - dt;
+                  if (a.playPulseTimer <= 0) {
+                    if (a.activePlayPropType === "carrot_mat") {
+                      if (!this.carrotMatTapMap) this.carrotMatTapMap = new Map();
+                      this.carrotMatTapMap.set(a.activePlayPropEl, 0.95);
+                    } else if (a.activePlayPropType === "feather_toy") {
+                      if (!this.featherSwayMap) this.featherSwayMap = new Map();
+                      this.featherSwayMap.set(a.activePlayPropEl, 2.2);
+                    }
+                    a.playPulseTimer = 0.8 + Math.random() * 0.4;
+                  }
+                }
+              }
               a.stateTimer -= dt;
               if (a.stateTimer <= 0) {
+                a.activePlayPropEl = null;
+                a.activePlayPropType = null;
                 this.pickNextAnimalState(id, a);
               }
             }
@@ -11118,7 +11212,7 @@
           const wand = targetEl.querySelector('[data-part="feather-wand"]');
           if (wand) {
             const rot = next > 0 ? Math.sin(elapsedSec * 12.5) * 22 * norm * norm : 0;
-            wand.setAttribute("transform", next > 0 ? `translate(0, -8.5) rotate(${rot.toFixed(1)}) translate(0, 8.5)` : "");
+            wand.setAttribute("transform", next > 0 ? `translate(0, -10.8) rotate(${rot.toFixed(1)}) translate(0, 10.8)` : "");
           }
           if (next <= 0) {
             this.featherSwayMap.delete(targetEl);
@@ -11128,7 +11222,7 @@
         });
       }
 
-      // 패브릭 펫 터널 인스턴스별 독립 천 들썩임 (Math.sin, 0.5x 캐시 미갱신)
+      // 패브릭 펫 터널 인스턴스별 독립 천 들썩임 + 입구 폼폼 방울 흔들림 (Math.sin, 0.5x 캐시 미갱신)
       if (this.tunnelTapMap && this.tunnelTapMap.size > 0) {
         this.tunnelTapMap.forEach((timer, targetEl) => {
           if (!targetEl || !targetEl.isConnected) {
@@ -11138,10 +11232,15 @@
           const next = Math.max(0, timer - dt);
           const norm = next / 0.78;
           const puff = next > 0 ? Math.sin(elapsedSec * 18) * 0.055 * norm : 0;
+          const pomSwing = next > 0 ? Math.sin(elapsedSec * 15) * 18 * norm : 0;
           const tKey = this.getPropKey(targetEl, "fabric_pet_tunnel");
           const frontOverlay = this.svg?.querySelector(`.tunnel-front-overlay[data-tunnel-key="${tKey}"] > g`);
           if (frontOverlay) {
             frontOverlay.setAttribute("transform", next > 0 ? `scale(${(1 + puff).toFixed(3)}, ${(1 - puff).toFixed(3)})` : "");
+            const pompom = frontOverlay.querySelector('[data-part="tunnel-pompom"]');
+            if (pompom) {
+              pompom.setAttribute("transform", next > 0 ? `rotate(${pomSwing.toFixed(1)} -22.4 -23.2)` : "");
+            }
           }
           if (next <= 0) {
             this.tunnelTapMap.delete(targetEl);
@@ -11442,10 +11541,15 @@
                 if (matEl && matEl.isConnected && matEl.style.display !== "none") {
                   if (!this.carrotMatTapMap) this.carrotMatTapMap = new Map();
                   this.carrotMatTapMap.set(matEl, 0.95);
+                  d.activePlayPropEl = matEl;
+                  d.activePlayPropType = "carrot_mat";
+                  d.playPulseTimer = 0.8 + Math.random() * 0.4;
                   d.state = "play";
                   d.playSubMode = "patter";
-                  d.stateTimer = 3.2 + Math.random() * 1.8;
+                  d.stateTimer = 4.2 + Math.random() * 2.2;
                 } else {
+                  d.activePlayPropEl = null;
+                  d.activePlayPropType = null;
                   d.state = "idle";
                   d.stateTimer = 2.0;
                   this.setDogLegs(0, dogGroup);
@@ -11530,8 +11634,25 @@
             }
 
             if (d.state === "play" && d.userHoldTimer <= 0) {
+              if (d.activePlayPropEl) {
+                if (!d.activePlayPropEl.isConnected || d.activePlayPropEl.style.display === "none") {
+                  d.activePlayPropEl = null;
+                  d.activePlayPropType = null;
+                } else {
+                  d.playPulseTimer = (d.playPulseTimer || 0) - dt;
+                  if (d.playPulseTimer <= 0) {
+                    if (d.activePlayPropType === "carrot_mat") {
+                      if (!this.carrotMatTapMap) this.carrotMatTapMap = new Map();
+                      this.carrotMatTapMap.set(d.activePlayPropEl, 0.95);
+                    }
+                    d.playPulseTimer = 0.8 + Math.random() * 0.4;
+                  }
+                }
+              }
               d.stateTimer -= dt;
               if (d.stateTimer <= 0) {
+                d.activePlayPropEl = null;
+                d.activePlayPropType = null;
                 this.resetDogPoseNeutral(dogGroup);
                 this.pickNextDogState(d);
               }
@@ -11855,12 +11976,7 @@
       <polygon points="5.2,-35.3 9.5,-36.2 7.6,-31.4" fill="#D2DFC2" stroke="#1F1E1D" stroke-width="1.05" stroke-linejoin="round" />
     `;
 
-      const TUNNEL_FRONT_MARKUP = `
-        <path d="M-24 -24 H22 A7.5 11.5 0 0 1 22 -1 H-24 A8.2 11.5 0 0 0 -24 -24 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-        <path d="M-9 -24 A6 11.5 0 0 1 -9 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
-        <path d="M7 -24 A6 11.5 0 0 1 7 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
-        <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
-      `;
+      const TUNNEL_FRONT_MARKUP = getTunnelFrontSVGMarkup();
 
       const pushItemToPreviewLayer = (id, pos, markup, flipAttr = "") => {
         const chunk = `<g transform="translate(${pos.x}, ${pos.y})${flipAttr}">${markup}</g>`;
@@ -12292,12 +12408,7 @@
     } else if (itemId === "fabric_pet_tunnel") {
       rawMarkup =
         getRawItemLocalSVGMarkup("fabric_pet_tunnel", false, false) +
-        `
-          <path d="M-24 -24 H22 A7.5 11.5 0 0 1 22 -1 H-24 A8.2 11.5 0 0 0 -24 -24 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
-          <path d="M-9 -24 A6 11.5 0 0 1 -9 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
-          <path d="M7 -24 A6 11.5 0 0 1 7 -1" fill="none" stroke="#D5C5AE" stroke-width="1.3" stroke-dasharray="3 2.5" />
-          <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#1F1E1D" stroke-width="1.65" stroke-linecap="round" />
-        `;
+        getTunnelFrontSVGMarkup();
     } else if (itemId === "mini_fireplace") {
       // 상점 썸네일에서는 따뜻한 불꽃이 켜진 미니 벽난로 모습 표시 (외곽 글로우만 제거해 카드 깔끔하게 유지)
       rawMarkup = getRawItemLocalSVGMarkup("mini_fireplace", false, true)
