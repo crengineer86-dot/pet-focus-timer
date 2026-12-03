@@ -3283,26 +3283,26 @@
       }
       ctx.fill();
 
-      // 2-C) 중앙 천장등: 레퍼런스 기준 갓 아래에서 아래로 부드럽게 퍼지는 원뿔형 확산 + 갓·전구 실루엣 내부 정밀 개방
+      // 2-C) 중앙 천장등: 레퍼런스 기준 갓 아래에서 자연스럽게 퍼지며 중하단에서 부드럽게 소멸하는 원뿔형 확산
       const drawCeilingLightCone = (stops) => {
         const cx = toSx(190);
-        const bulbY = toSy(-20);
-        const coneR = toSr(435);
+        const bulbY = toSy(-22);
+        const coneR = toSr(355);
         ctx.save();
         if ("filter" in ctx) {
           ctx.filter = `blur(${Math.max(7, Math.round(toSr(13)))}px)`;
         }
         ctx.beginPath();
         ctx.moveTo(toSx(190), toSy(-32));
-        ctx.bezierCurveTo(toSx(202), toSy(-32), toSx(210), toSy(-18), toSx(244), toSy(24));
-        ctx.bezierCurveTo(toSx(280), toSy(88), toSx(320), toSy(210), toSx(318), toSy(310));
-        ctx.bezierCurveTo(toSx(316), toSy(386), toSx(264), toSy(426), toSx(190), toSy(426));
-        ctx.bezierCurveTo(toSx(116), toSy(426), toSx(64), toSy(386), toSx(62), toSy(310));
-        ctx.bezierCurveTo(toSx(60), toSy(210), toSx(100), toSy(88), toSx(136), toSy(24));
-        ctx.bezierCurveTo(toSx(170), toSy(-18), toSx(178), toSy(-32), toSx(190), toSy(-32));
+        ctx.bezierCurveTo(toSx(204), toSy(-32), toSx(214), toSy(-18), toSx(248), toSy(24));
+        ctx.bezierCurveTo(toSx(278), toSy(86), toSx(306), toSy(190), toSx(322), toSy(310));
+        ctx.bezierCurveTo(toSx(324), toSy(368), toSx(262), toSy(390), toSx(190), toSy(390));
+        ctx.bezierCurveTo(toSx(118), toSy(390), toSx(56), toSy(368), toSx(58), toSy(310));
+        ctx.bezierCurveTo(toSx(74), toSy(190), toSx(102), toSy(86), toSx(132), toSy(24));
+        ctx.bezierCurveTo(toSx(166), toSy(-18), toSx(176), toSy(-32), toSx(190), toSy(-32));
         ctx.closePath();
 
-        const g = ctx.createRadialGradient(cx, bulbY, toSr(6), cx, bulbY + toSr(42), coneR);
+        const g = ctx.createRadialGradient(cx, bulbY, toSr(6), cx, bulbY + toSr(28), coneR);
         stops.forEach(([pos, col]) => g.addColorStop(pos, col));
         ctx.fillStyle = g;
         ctx.fill();
@@ -3327,10 +3327,10 @@
 
         drawCeilingLightCone([
           [0, "rgba(0,0,0,1)"],
-          [0.22, "rgba(0,0,0,0.86)"],
-          [0.48, "rgba(0,0,0,0.52)"],
-          [0.72, "rgba(0,0,0,0.22)"],
-          [0.90, "rgba(0,0,0,0.05)"],
+          [0.22, "rgba(0,0,0,0.82)"],
+          [0.45, "rgba(0,0,0,0.42)"],
+          [0.68, "rgba(0,0,0,0.14)"],
+          [0.86, "rgba(0,0,0,0.03)"],
           [1, "rgba(0,0,0,0)"]
         ]);
       }
@@ -3361,9 +3361,9 @@
       if (this.ceilingLightOn) {
         drawCeilingLightCone([
           [0, "rgba(255, 212, 128, 0.29)"],
-          [0.30, "rgba(255, 192, 94, 0.18)"],
-          [0.58, "rgba(245, 164, 66, 0.07)"],
-          [0.82, "rgba(230, 144, 50, 0.018)"],
+          [0.28, "rgba(255, 192, 94, 0.17)"],
+          [0.55, "rgba(245, 164, 66, 0.06)"],
+          [0.80, "rgba(230, 144, 50, 0.015)"],
           [1, "rgba(230, 144, 50, 0)"]
         ]);
       }
