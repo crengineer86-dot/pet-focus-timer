@@ -117,14 +117,16 @@
       glowRy: 74
     },
     mini_fireplace: {
-      bodyDy: -14,
-      bodyRx: 28,
-      bodyRy: 22,
-      ambientDy: -12,
-      maskRx: 108,
-      maskRy: 98,
-      glowRx: 96,
-      glowRy: 86
+      // 벽난로 화구·앞바닥 중심 가로 타원형 (위쪽 선반 위 확산 40% 축소 · 좌우·앞바닥 따뜻한 온기 확장)
+      bodyDy: -6,
+      bodyRx: 32,
+      bodyRy: 20,
+      ambientDy: 6,
+      maskRx: 112,
+      maskRy: 62,
+      glowRx: 104,
+      glowRy: 58,
+      directionalDown: true
     },
     glass_terrarium: {
       // 국소 보석함 무드등 비율: 유리 수조 내부는 환하게 밝히고 바깥 벽·바닥 빛 번짐은 랜턴의 약 42% 수준으로 은은하게 제한
@@ -3540,8 +3542,8 @@
         if (isLanternOrCandle || isFireplace) {
           flickerLamps.push({
             x: toSx(sx),
-            y: toSy(bodySy),
-            r: Math.max(8, (isFireplace ? 26 : 16) * scale),
+            y: toSy(isFireplace ? baseY + 2 : bodySy),
+            r: Math.max(8, (isFireplace ? 58 : 16) * scale),
             warmOrange: isFireplace
           });
         }
@@ -3652,6 +3654,7 @@
         ctx.scale(Math.max(1, l.glowRx), Math.max(1, l.glowRy));
         const cyNorm = l.directionalDown ? -0.12 : 0;
         const isTerrariumMood = l.itemId === "glass_terrarium";
+        const isFireplaceGlow = l.itemId === "mini_fireplace";
         const wg = ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
         if (isTerrariumMood) {
           wg.addColorStop(0, "rgba(255, 240, 195, 0.17)");
@@ -3659,6 +3662,13 @@
           wg.addColorStop(0.62, "rgba(220, 232, 185, 0.035)");
           wg.addColorStop(0.84, "rgba(210, 220, 170, 0.008)");
           wg.addColorStop(1, "rgba(210, 220, 170, 0)");
+        } else if (isFireplaceGlow) {
+          // 벽난로 화구·앞바닥 전용 따뜻한 장작불 호박·주황빛 틴트
+          wg.addColorStop(0, "rgba(255, 168, 72, 0.34)");
+          wg.addColorStop(0.30, "rgba(248, 132, 42, 0.22)");
+          wg.addColorStop(0.58, "rgba(235, 102, 26, 0.09)");
+          wg.addColorStop(0.82, "rgba(215, 84, 18, 0.022)");
+          wg.addColorStop(1, "rgba(215, 84, 18, 0)");
         } else {
           wg.addColorStop(0, l.directionalDown ? "rgba(255, 212, 128, 0.30)" : "rgba(255, 212, 128, 0.29)");
           wg.addColorStop(0.30, l.directionalDown ? "rgba(255, 192, 94, 0.19)" : "rgba(255, 192, 94, 0.18)");
@@ -3740,29 +3750,41 @@
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, w, h);
 
-      // 랜턴/아로마 캔들 불꽃 심지의 미세한 전구색 일렁임만 경량 오버레이 (본 어둠·조명은 #indoor-room-layer에 단일 source-atop 적용됨)
+      // 랜턴/아로마 캔들·미니 벽난로 불꽃의 미세한 숨 쉬는 일렁임만 경량 오버레이 (0.5x 어둠 캐시 미갱신)
       if (this.nightFlickerLamps && this.nightFlickerLamps.length > 0) {
         for (let i = 0; i < this.nightFlickerLamps.length; i += 1) {
           const fl = this.nightFlickerLamps[i];
-          const pulse = Math.sin(elapsedSec * 7.2 + i * 2.3) * 0.5 + Math.sin(elapsedSec * 12.7 + i) * 0.5;
-          const baseAlpha = fl.warmOrange ? 0.042 : 0.018;
-          const ampAlpha = fl.warmOrange ? 0.018 : 0.008;
+          const pulse = fl.warmOrange
+            ? Math.sin(elapsedSec * 2.6 + i * 2.1) * 0.65 + Math.sin(elapsedSec * 4.8 + i) * 0.35
+            : Math.sin(elapsedSec * 7.2 + i * 2.3) * 0.5 + Math.sin(elapsedSec * 12.7 + i) * 0.5;
+          const baseAlpha = fl.warmOrange ? 0.085 : 0.018;
+          const ampAlpha = fl.warmOrange ? 0.032 : 0.008;
           const alpha = baseAlpha + pulse * ampAlpha;
-          const r = fl.r * (1 + pulse * (fl.warmOrange ? 0.07 : 0.04));
-          const fg = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, r);
+          const r = fl.r * (1 + pulse * (fl.warmOrange ? 0.065 : 0.04));
+          ctx.save();
           if (fl.warmOrange) {
-            fg.addColorStop(0, `rgba(255, 164, 64, ${alpha.toFixed(3)})`);
-            fg.addColorStop(0.55, `rgba(245, 128, 38, ${(alpha * 0.45).toFixed(3)})`);
-            fg.addColorStop(1, "rgba(245, 128, 38, 0)");
+            ctx.translate(fl.x, fl.y);
+            ctx.scale(1.45, 0.86);
+            const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+            fg.addColorStop(0, `rgba(255, 162, 62, ${alpha.toFixed(3)})`);
+            fg.addColorStop(0.45, `rgba(246, 122, 34, ${(alpha * 0.55).toFixed(3)})`);
+            fg.addColorStop(0.78, `rgba(225, 92, 20, ${(alpha * 0.16).toFixed(3)})`);
+            fg.addColorStop(1, "rgba(225, 92, 20, 0)");
+            ctx.fillStyle = fg;
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fill();
           } else {
+            const fg = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, r);
             fg.addColorStop(0, `rgba(255, 212, 128, ${alpha.toFixed(3)})`);
             fg.addColorStop(0.55, `rgba(245, 164, 66, ${(alpha * 0.42).toFixed(3)})`);
             fg.addColorStop(1, "rgba(245, 164, 66, 0)");
+            ctx.fillStyle = fg;
+            ctx.beginPath();
+            ctx.arc(fl.x, fl.y, r, 0, Math.PI * 2);
+            ctx.fill();
           }
-          ctx.fillStyle = fg;
-          ctx.beginPath();
-          ctx.arc(fl.x, fl.y, r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.restore();
         }
       }
       ctx.restore();
@@ -12160,6 +12182,11 @@
         lampGlowFrontParts.push(
           `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmFrontGrad})" />`
         );
+        if (itemId === "mini_fireplace") {
+          lampGlowFrontParts.push(
+            `<ellipse cx="${x.toFixed(1)}" cy="${(y + 2).toFixed(1)}" rx="${(spec.glowRx * 0.85).toFixed(1)}" ry="${(spec.glowRy * 0.85).toFixed(1)}" fill="rgba(255, 146, 48, 0.14)" />`
+          );
+        }
       });
 
       const ceilingMaskMarkup = ceilingLightOn
