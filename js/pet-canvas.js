@@ -117,15 +117,15 @@
       glowRy: 74
     },
     mini_fireplace: {
-      // 벽난로 화구·앞바닥 중심 가로 타원형 (위쪽 선반 위 확산 40% 축소 · 좌우·앞바닥 따뜻한 온기 확장)
-      bodyDy: -6,
-      bodyRx: 32,
-      bodyRy: 20,
-      ambientDy: 6,
-      maskRx: 112,
-      maskRy: 62,
-      glowRx: 104,
-      glowRy: 58,
+      // 벽난로 화구·앞바닥 중심 부드러운 약한 타원형 (가로 폭 ~21% 축소 · 앞바닥 중심으로 하향 · 60~100% 초완만 페더링)
+      bodyDy: -4,
+      bodyRx: 28,
+      bodyRy: 19,
+      ambientDy: 14,
+      maskRx: 88,
+      maskRy: 68,
+      glowRx: 84,
+      glowRy: 64,
       directionalDown: true
     },
     glass_terrarium: {
@@ -1520,6 +1520,25 @@
         <stop offset="100%" stop-color="#C8681C" stop-opacity="0"/>
       </radialGradient>
 
+      <radialGradient id="${prefix}fireplaceSoftMaskGrad" cx="50%" cy="50%" fx="50%" fy="38%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.96"/>
+        <stop offset="16%" stop-color="#000000" stop-opacity="0.80"/>
+        <stop offset="32%" stop-color="#000000" stop-opacity="0.54"/>
+        <stop offset="48%" stop-color="#000000" stop-opacity="0.30"/>
+        <stop offset="62%" stop-color="#000000" stop-opacity="0.14"/>
+        <stop offset="76%" stop-color="#000000" stop-opacity="0.05"/>
+        <stop offset="88%" stop-color="#000000" stop-opacity="0.014"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="${prefix}fireplaceSoftWarmGrad" cx="50%" cy="50%" fx="50%" fy="38%" r="50%">
+        <stop offset="0%" stop-color="#FFA848" stop-opacity="0.30"/>
+        <stop offset="20%" stop-color="#FA8C30" stop-opacity="0.20"/>
+        <stop offset="40%" stop-color="#F27622" stop-opacity="0.11"/>
+        <stop offset="58%" stop-color="#E86218" stop-opacity="0.048"/>
+        <stop offset="74%" stop-color="#DC5612" stop-opacity="0.016"/>
+        <stop offset="88%" stop-color="#D24E10" stop-opacity="0.004"/>
+        <stop offset="100%" stop-color="#D24E10" stop-opacity="0"/>
+      </radialGradient>
       <!-- 어둠 마스크: 중앙 천장등 순수 다단계 radialGradient (타원 경계 내 완전 감쇠 · feGaussianBlur 미사용) -->
       <radialGradient id="${prefix}ceilingMaskConeGrad" cx="50%" cy="46%" fx="50%" fy="24%" r="48%">
         <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
@@ -3542,8 +3561,8 @@
         if (isLanternOrCandle || isFireplace) {
           flickerLamps.push({
             x: toSx(sx),
-            y: toSy(isFireplace ? baseY + 2 : bodySy),
-            r: Math.max(8, (isFireplace ? 58 : 16) * scale),
+            y: toSy(isFireplace ? baseY + 10 : bodySy),
+            r: Math.max(8, (isFireplace ? 48 : 16) * scale),
             warmOrange: isFireplace
           });
         }
@@ -3615,20 +3634,34 @@
         ]);
       }
 
-      // 2-D) 상점 조명: 기존 shopLampMaskGrad / shopLampDownMaskGrad 6단계 지수 감쇠 1:1 재현
+      // 2-D) 상점 조명: 기존 shopLampMaskGrad / shopLampDownMaskGrad 6단계 지수 감쇠 1:1 재현 (+ 미니 벽난로 8단계 초완만 페더링)
       litLamps.forEach((l) => {
         ctx.save();
         ctx.translate(l.cx, l.cy);
         ctx.scale(Math.max(1, l.maskRx), Math.max(1, l.maskRy));
-        const cyNorm = l.directionalDown ? -0.12 : 0;
-        const g = ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
-        g.addColorStop(0, "rgba(0,0,0,1)");
-        g.addColorStop(0.24, "rgba(0,0,0,0.90)");
-        g.addColorStop(0.50, l.directionalDown ? "rgba(0,0,0,0.48)" : "rgba(0,0,0,0.46)");
-        g.addColorStop(0.76, l.directionalDown ? "rgba(0,0,0,0.12)" : "rgba(0,0,0,0.11)");
-        g.addColorStop(0.92, "rgba(0,0,0,0.02)");
-        g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = g;
+        const isFireplaceMask = l.itemId === "mini_fireplace";
+        if (isFireplaceMask) {
+          const g = ctx.createRadialGradient(0, -0.22, 0, 0, 0, 0.98);
+          g.addColorStop(0, "rgba(0,0,0,0.96)");
+          g.addColorStop(0.16, "rgba(0,0,0,0.80)");
+          g.addColorStop(0.32, "rgba(0,0,0,0.54)");
+          g.addColorStop(0.48, "rgba(0,0,0,0.30)");
+          g.addColorStop(0.62, "rgba(0,0,0,0.14)");
+          g.addColorStop(0.76, "rgba(0,0,0,0.05)");
+          g.addColorStop(0.88, "rgba(0,0,0,0.014)");
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g;
+        } else {
+          const cyNorm = l.directionalDown ? -0.12 : 0;
+          const g = ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
+          g.addColorStop(0, "rgba(0,0,0,1)");
+          g.addColorStop(0.24, "rgba(0,0,0,0.90)");
+          g.addColorStop(0.50, l.directionalDown ? "rgba(0,0,0,0.48)" : "rgba(0,0,0,0.46)");
+          g.addColorStop(0.76, l.directionalDown ? "rgba(0,0,0,0.12)" : "rgba(0,0,0,0.11)");
+          g.addColorStop(0.92, "rgba(0,0,0,0.02)");
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g;
+        }
         ctx.beginPath();
         ctx.arc(0, 0, 1, 0, Math.PI * 2);
         ctx.fill();
@@ -3655,7 +3688,9 @@
         const cyNorm = l.directionalDown ? -0.12 : 0;
         const isTerrariumMood = l.itemId === "glass_terrarium";
         const isFireplaceGlow = l.itemId === "mini_fireplace";
-        const wg = ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
+        const wg = isFireplaceGlow
+          ? ctx.createRadialGradient(0, -0.22, 0, 0, 0, 0.98)
+          : ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
         if (isTerrariumMood) {
           wg.addColorStop(0, "rgba(255, 240, 195, 0.17)");
           wg.addColorStop(0.32, "rgba(235, 245, 205, 0.10)");
@@ -3663,12 +3698,14 @@
           wg.addColorStop(0.84, "rgba(210, 220, 170, 0.008)");
           wg.addColorStop(1, "rgba(210, 220, 170, 0)");
         } else if (isFireplaceGlow) {
-          // 벽난로 화구·앞바닥 전용 따뜻한 장작불 호박·주황빛 틴트
-          wg.addColorStop(0, "rgba(255, 168, 72, 0.34)");
-          wg.addColorStop(0.30, "rgba(248, 132, 42, 0.22)");
-          wg.addColorStop(0.58, "rgba(235, 102, 26, 0.09)");
-          wg.addColorStop(0.82, "rgba(215, 84, 18, 0.022)");
-          wg.addColorStop(1, "rgba(215, 84, 18, 0)");
+          // 벽난로 화구·앞바닥 전용 7단계 초완만 페더링 호박·주황빛 틴트
+          wg.addColorStop(0, "rgba(255, 168, 72, 0.30)");
+          wg.addColorStop(0.20, "rgba(250, 140, 48, 0.20)");
+          wg.addColorStop(0.40, "rgba(242, 118, 34, 0.11)");
+          wg.addColorStop(0.58, "rgba(232, 98, 24, 0.048)");
+          wg.addColorStop(0.74, "rgba(220, 86, 18, 0.016)");
+          wg.addColorStop(0.88, "rgba(210, 78, 16, 0.004)");
+          wg.addColorStop(1, "rgba(210, 78, 16, 0)");
         } else {
           wg.addColorStop(0, l.directionalDown ? "rgba(255, 212, 128, 0.30)" : "rgba(255, 212, 128, 0.29)");
           wg.addColorStop(0.30, l.directionalDown ? "rgba(255, 192, 94, 0.19)" : "rgba(255, 192, 94, 0.18)");
@@ -3764,12 +3801,13 @@
           ctx.save();
           if (fl.warmOrange) {
             ctx.translate(fl.x, fl.y);
-            ctx.scale(1.45, 0.86);
-            const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+            ctx.scale(1.22, 0.94);
+            const fg = ctx.createRadialGradient(0, -r * 0.18, 0, 0, 0, r);
             fg.addColorStop(0, `rgba(255, 162, 62, ${alpha.toFixed(3)})`);
-            fg.addColorStop(0.45, `rgba(246, 122, 34, ${(alpha * 0.55).toFixed(3)})`);
-            fg.addColorStop(0.78, `rgba(225, 92, 20, ${(alpha * 0.16).toFixed(3)})`);
-            fg.addColorStop(1, "rgba(225, 92, 20, 0)");
+            fg.addColorStop(0.32, `rgba(246, 122, 34, ${(alpha * 0.56).toFixed(3)})`);
+            fg.addColorStop(0.60, `rgba(232, 98, 22, ${(alpha * 0.20).toFixed(3)})`);
+            fg.addColorStop(0.82, `rgba(220, 86, 18, ${(alpha * 0.05).toFixed(3)})`);
+            fg.addColorStop(1, "rgba(220, 86, 18, 0)");
             ctx.fillStyle = fg;
             ctx.beginPath();
             ctx.arc(0, 0, r, 0, Math.PI * 2);
@@ -12170,9 +12208,22 @@
         const spec = LAMP_GLOW_SPECS[itemId];
         if (!spec) return;
         const ambY = y + spec.ambientDy;
-        const maskGrad = spec.directionalDown ? `${idPrefix}shopLampDownMaskGrad` : `${idPrefix}shopLampMaskGrad`;
-        const warmBackGrad = spec.directionalDown ? `${idPrefix}shopLampDownWarmBackGrad` : `${idPrefix}shopLampWarmBackGrad`;
-        const warmFrontGrad = spec.directionalDown ? `${idPrefix}shopLampDownWarmFrontGrad` : `${idPrefix}shopLampWarmFrontGrad`;
+        const isFireplace = itemId === "mini_fireplace";
+        const maskGrad = isFireplace
+          ? `${idPrefix}fireplaceSoftMaskGrad`
+          : spec.directionalDown
+            ? `${idPrefix}shopLampDownMaskGrad`
+            : `${idPrefix}shopLampMaskGrad`;
+        const warmBackGrad = isFireplace
+          ? `${idPrefix}fireplaceSoftWarmGrad`
+          : spec.directionalDown
+            ? `${idPrefix}shopLampDownWarmBackGrad`
+            : `${idPrefix}shopLampWarmBackGrad`;
+        const warmFrontGrad = isFireplace
+          ? `${idPrefix}fireplaceSoftWarmGrad`
+          : spec.directionalDown
+            ? `${idPrefix}shopLampDownWarmFrontGrad`
+            : `${idPrefix}shopLampWarmFrontGrad`;
         lampMaskParts.push(
           `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#${maskGrad})" />`
         );
@@ -12182,11 +12233,6 @@
         lampGlowFrontParts.push(
           `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmFrontGrad})" />`
         );
-        if (itemId === "mini_fireplace") {
-          lampGlowFrontParts.push(
-            `<ellipse cx="${x.toFixed(1)}" cy="${(y + 2).toFixed(1)}" rx="${(spec.glowRx * 0.85).toFixed(1)}" ry="${(spec.glowRy * 0.85).toFixed(1)}" fill="rgba(255, 146, 48, 0.14)" />`
-          );
-        }
       });
 
       const ceilingMaskMarkup = ceilingLightOn
