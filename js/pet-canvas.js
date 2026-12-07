@@ -13058,30 +13058,36 @@
           Number.isFinite(curW) &&
           Number.isFinite(curH) &&
           curW > 1 &&
-          curH > 1 &&
-          (vbX < curX - 1 || vbX + vbW > curX + curW + 1 || vbY < curY - 1 || vbY + vbH > curY + curH + 1)
+          curH > 1
         ) {
-          const extX = Math.min(curX, vbX - 20);
-          const extY = Math.min(curY, vbY - 20);
-          const extR = Math.max(curX + curW, vbX + vbW + 20);
-          const extB = Math.max(curY + curH, vbY + vbH + 20);
-          const extW = extR - extX;
-          const extH = extB - extY;
+          // 상점 미니 프리뷰(0..380)·그림일기(-220..600) 모두 컨테이너 좌우 끝까지
+          // 정수 픽셀 정렬로 0.5x 캐시를 그대로 확장해 1px 안티앨리어싱/세로 경계선 원천 제거
+          const targetMinX = Math.min(curX, vbX - 240);
+          const targetMaxX = Math.max(curX + curW, vbX + vbW + 240);
+          const targetMinY = Math.min(curY, vbY - 120);
+          const targetMaxY = Math.max(curY + curH, vbY + vbH + 120);
           const srcCanvas = liveScene.nightCacheCanvas;
           const pxPerUnitX = srcCanvas.width / curW;
           const pxPerUnitY = srcCanvas.height / curH;
+          const padLeftPx = Math.max(0, Math.ceil((curX - targetMinX) * pxPerUnitX));
+          const padRightPx = Math.max(0, Math.ceil((targetMaxX - (curX + curW)) * pxPerUnitX));
+          const padTopPx = Math.max(0, Math.ceil((curY - targetMinY) * pxPerUnitY));
+          const padBottomPx = Math.max(0, Math.ceil((targetMaxY - (curY + curH)) * pxPerUnitY));
+
           const extCanvas = document.createElement("canvas");
-          extCanvas.width = Math.max(2, Math.round(extW * pxPerUnitX));
-          extCanvas.height = Math.max(2, Math.round(extH * pxPerUnitY));
+          extCanvas.width = srcCanvas.width + padLeftPx + padRightPx;
+          extCanvas.height = srcCanvas.height + padTopPx + padBottomPx;
           const extCtx = extCanvas.getContext("2d");
           if (extCtx) {
             extCtx.fillStyle = "rgba(10, 9, 8, 0.90)";
             extCtx.fillRect(0, 0, extCanvas.width, extCanvas.height);
-            const dx = (curX - extX) * pxPerUnitX;
-            const dy = (curY - extY) * pxPerUnitY;
-            extCtx.clearRect(dx, dy, srcCanvas.width, srcCanvas.height);
-            extCtx.drawImage(srcCanvas, dx, dy);
+            extCtx.clearRect(padLeftPx, padTopPx, srcCanvas.width, srcCanvas.height);
+            extCtx.drawImage(srcCanvas, padLeftPx, padTopPx);
             const extUrl = extCanvas.toDataURL("image/png");
+            const extX = curX - padLeftPx / pxPerUnitX;
+            const extY = curY - padTopPx / pxPerUnitY;
+            const extW = extCanvas.width / pxPerUnitX;
+            const extH = extCanvas.height / pxPerUnitY;
             const xStr = extX.toFixed(3);
             const yStr = extY.toFixed(3);
             const wStr = extW.toFixed(3);
@@ -13106,7 +13112,7 @@
     backdropRect.setAttribute("y", "-260");
     backdropRect.setAttribute("width", "1220");
     backdropRect.setAttribute("height", "1120");
-    backdropRect.setAttribute("fill", isDarkMode ? "#262421" : "#FEF9F1");
+    backdropRect.setAttribute("fill", isDarkMode ? "#272522" : "#FEF9F1");
     const defsNode = clone.querySelector("defs");
     if (defsNode && defsNode.nextSibling) {
       clone.insertBefore(backdropRect, defsNode.nextSibling);

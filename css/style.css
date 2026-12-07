@@ -1132,7 +1132,7 @@ button {
 }
 
 body.room-lights-off .mini-preview-canvas {
-  background-color: #22211F;
+  background-color: #272522;
   border-color: rgba(255, 224, 182, 0.14);
 }
 
@@ -3917,7 +3917,7 @@ body.room-lights-off .mini-preview-canvas {
 }
 
 body.room-lights-off .polaroid-photo-frame {
-  background-color: #22211F;
+  background-color: #272522;
 }
 
 .polaroid-scene-svg {
