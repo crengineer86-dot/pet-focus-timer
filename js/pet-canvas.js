@@ -4634,13 +4634,16 @@
     }
 
     getStageSvgBounds() {
+      // 소품 상점(#screen-shop) 오픈 시 메인 거실이 display:none이 되어 rect가 0이더라도
+      // 마지막 유효 메인 거실 경계를 그대로 유지해 상단 벽면 소품(시계·달력 등)이 천장등 아래로 눌리지 않도록 보호
+      const fallback = this._lastValidStageBounds || { minX: 10, maxX: 370, minY: -76, maxY: 505 };
       const stageEl = this.svg?.parentElement;
       if (!stageEl) {
-        return { minX: 10, maxX: 370, minY: -36, maxY: 505 };
+        return fallback;
       }
       const rect = stageEl.getBoundingClientRect();
       if (!rect.width || !rect.height) {
-        return { minX: 10, maxX: 370, minY: -36, maxY: 505 };
+        return fallback;
       }
 
       const marginSidePx = 12;
@@ -4655,12 +4658,14 @@
         rect.bottom - marginBottomPx
       );
 
-      return {
+      const computed = {
         minX: Math.min(topLeft.x, bottomRight.x),
         maxX: Math.max(topLeft.x, bottomRight.x),
         minY: Math.min(topLeft.y, bottomRight.y),
         maxY: Math.max(topLeft.y, bottomRight.y)
       };
+      this._lastValidStageBounds = computed;
+      return computed;
     }
 
     getFocusButtonSvgMetrics() {
