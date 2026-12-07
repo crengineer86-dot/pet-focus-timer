@@ -3213,6 +3213,7 @@
     constructor(svgElement, speechBubbleEl) {
       this.svg = svgElement;
       this.bubbleEl = speechBubbleEl;
+      PetFocus._liveScene = this;
 
       this.placedItems = new Set([]);
       this.focusMode = "idle"; // 'idle' | 'running' | 'paused'
@@ -3629,22 +3630,24 @@
 
     getNightLightScreenMetrics() {
       const screenMain = document.getElementById("screen-main");
-      if (!screenMain || !this.svg) return null;
+      if (!screenMain || !this.svg) return this.lastValidNightMetrics || null;
       const screenRect = screenMain.getBoundingClientRect();
       const svgRect = this.svg.getBoundingClientRect();
       if (screenRect.width < 2 || screenRect.height < 2 || svgRect.width < 2 || svgRect.height < 2) {
-        return null;
+        return this.lastValidNightMetrics || null;
       }
       const scale = Math.min(svgRect.width / VIEWBOX_W, svgRect.height / VIEWBOX_H);
       const offsetX = svgRect.left - screenRect.left + (svgRect.width - VIEWBOX_W * scale) * 0.5;
       const offsetY = svgRect.top - screenRect.top + (svgRect.height - VIEWBOX_H * scale) * 0.5;
-      return {
+      const metrics = {
         w: Math.max(1, Math.round(screenRect.width)),
         h: Math.max(1, Math.round(screenRect.height)),
         scale,
         offsetX,
         offsetY
       };
+      this.lastValidNightMetrics = metrics;
+      return metrics;
     }
 
     rebuildNightLightCache() {
@@ -12925,9 +12928,250 @@
     `;
   }
 
+  /**
+   * 메인 거실(#living-room-svg)의 최종 렌더링 결과(0.5x 어둠·조명 캐시 source-atop 합성, 창밖 풍경,
+   * 배치된 동물·소품의 실시간 위치/자세/ON·OFF 상태, 반딧불이/야광 도마뱀 오버레이)를
+   * 별도 조명 계산 없이 100% 그대로 미러링 복제해 상점 미니 프리뷰 및 오늘의 그림일기(저장/공유 포함)에 출력합니다.
+   */
+  function buildMirroredMainRoomSVG(config) {
+    const {
+      idPrefix,
+      svgId = "",
+      svgClass = "",
+      viewBox,
+      width = null,
+      height = null,
+      preserveAspectRatio = "xMidYMid meet",
+      isDarkMode = false,
+      ceilingLightOn = false
+    } = config;
+
+    const liveScene = PetFocus._liveScene || null;
+    const liveSvg = liveScene?.svg || document.getElementById("living-room-svg");
+    if (!liveSvg) return null;
+
+    // 밤 모드일 때 메인 거실의 0.5x 어둠·조명 캐시가 최신 배치/ON·OFF 상태를 반영하도록 동기화
+    if (liveScene && isDarkMode && typeof liveScene.rebuildNightLightCache === "function") {
+      liveScene.rebuildNightLightCache();
+    }
+
+    const clone = liveSvg.cloneNode(true);
+
+    // 1) 일시적 클릭 이펙트·히트박스 및 비활성 레거시 레이어 정리
+    [
+      "#room-darkness-overlay",
+      "#room-warm-glow-back",
+      "#room-warm-glow-front",
+      "#pet-reaction-fx-layer",
+      "#bowl-particle-fx-layer"
+    ].forEach((sel) => {
+      const node = clone.querySelector(sel);
+      if (node) node.remove();
+    });
+    clone.querySelectorAll(".prop-touch-hitbox").forEach((n) => n.remove());
+    if (isDarkMode) {
+      clone.querySelectorAll(".lamp-light-effect, .lamp-dark-aura").forEach((n) => {
+        n.style.display = "none";
+      });
+    }
+
+    // 2) 단독 SVG 직렬화(그림일기 PNG 저장/공유) 및 DOM 프리뷰 모두에서 메인 거실 CSS와 100% 동일하게 보이도록 핵심 스타일 인라인화
+    const indoorLayer = clone.querySelector("#indoor-room-layer");
+    if (indoorLayer) {
+      if (isDarkMode) {
+        indoorLayer.style.filter = `url(#${idPrefix}indoor-night-atop-filter)`;
+      } else {
+        indoorLayer.style.filter = "none";
+      }
+    }
+
+    const ceilingEl = clone.querySelector("#ceiling-pendant-light");
+    if (ceilingEl) {
+      const wire = clone.querySelector("#ceiling-pendant-wire");
+      const cap = ceilingEl.querySelector(".ceiling-cap-fill");
+      const shade = ceilingEl.querySelector(".ceiling-shade-fill");
+      const bulb = ceilingEl.querySelector(".ceiling-bulb-fill");
+      const dayGlow = ceilingEl.querySelector(".ceiling-day-glow");
+      const strokes = ceilingEl.querySelectorAll(".ceiling-stroke");
+      if (!isDarkMode) {
+        if (shade) shade.style.fill = ceilingLightOn ? "#FFECB8" : "#FEF9F1";
+        if (bulb) bulb.style.fill = ceilingLightOn ? "#FFE18C" : "#EFE9DD";
+        if (dayGlow) dayGlow.style.opacity = ceilingLightOn ? "0.92" : "0";
+      } else {
+        if (dayGlow) dayGlow.style.opacity = "0";
+        if (wire) wire.style.opacity = "0.55";
+        if (ceilingLightOn) {
+          strokes.forEach((s) => { s.style.stroke = "#1B1510"; });
+          if (cap) cap.style.fill = "#5E4F40";
+          if (shade) shade.style.fill = "#F6D898";
+          if (bulb) bulb.style.fill = "#F2CA78";
+        }
+      }
+    }
+
+    const swEl = clone.querySelector("#room-wall-switch");
+    if (swEl && isDarkMode) {
+      const plate = swEl.querySelector(".wall-switch-plate");
+      const well = swEl.querySelector(".wall-switch-well");
+      const screws = swEl.querySelectorAll(".wall-switch-screw");
+      const dot = swEl.querySelector(".wall-switch-night-dot");
+      if (plate) {
+        plate.style.fill = ceilingLightOn ? "#352E28" : "#25201C";
+        plate.style.stroke = "#110E0C";
+      }
+      if (well) {
+        well.style.fill = ceilingLightOn ? "#29231E" : "#1C1815";
+        well.style.stroke = "#110E0C";
+      }
+      screws.forEach((sc) => { sc.style.fill = "#1C1714"; });
+      if (dot) dot.style.fill = "#F5A648";
+    }
+
+    // 3) 가로형 폴라로이드·상점 프리뷰 좌우 여백 없이 배경·밤 어둠을 동일 필터로 100% 이음새 없이 확장 (중앙 거실 크기/비율 100% 보존)
+    const vbParts = String(viewBox || "0 -72 380 590").trim().split(/\s+/).map(Number);
+    const vbX = Number.isFinite(vbParts[0]) ? vbParts[0] : 0;
+    const vbY = Number.isFinite(vbParts[1]) ? vbParts[1] : -72;
+    const vbW = Number.isFinite(vbParts[2]) ? vbParts[2] : 380;
+    const vbH = Number.isFinite(vbParts[3]) ? vbParts[3] : 590;
+
+    const wallBg = clone.querySelector("#room-wall-bg");
+    if (wallBg) {
+      const hasWinHole = Boolean(liveScene?.currentWindowViewId);
+      const wideOuter = "M-420 -260 H800 V900 H-420 Z";
+      wallBg.setAttribute(
+        "d",
+        hasWinHole ? `${wideOuter} M122 ${WINDOW_TOP_Y} H258 V${WINDOW_SILL_Y} H122 Z` : wideOuter
+      );
+    }
+
+    if (isDarkMode && liveScene?.nightCacheCanvas) {
+      const atopFilter = clone.querySelector("#indoor-night-atop-filter");
+      const feImg = clone.querySelector("#indoor-night-light-fe");
+      if (atopFilter && feImg) {
+        const curX = parseFloat(feImg.getAttribute("x"));
+        const curY = parseFloat(feImg.getAttribute("y"));
+        const curW = parseFloat(feImg.getAttribute("width"));
+        const curH = parseFloat(feImg.getAttribute("height"));
+        if (
+          Number.isFinite(curX) &&
+          Number.isFinite(curY) &&
+          Number.isFinite(curW) &&
+          Number.isFinite(curH) &&
+          curW > 1 &&
+          curH > 1 &&
+          (vbX < curX - 1 || vbX + vbW > curX + curW + 1 || vbY < curY - 1 || vbY + vbH > curY + curH + 1)
+        ) {
+          const extX = Math.min(curX, vbX - 20);
+          const extY = Math.min(curY, vbY - 20);
+          const extR = Math.max(curX + curW, vbX + vbW + 20);
+          const extB = Math.max(curY + curH, vbY + vbH + 20);
+          const extW = extR - extX;
+          const extH = extB - extY;
+          const srcCanvas = liveScene.nightCacheCanvas;
+          const pxPerUnitX = srcCanvas.width / curW;
+          const pxPerUnitY = srcCanvas.height / curH;
+          const extCanvas = document.createElement("canvas");
+          extCanvas.width = Math.max(2, Math.round(extW * pxPerUnitX));
+          extCanvas.height = Math.max(2, Math.round(extH * pxPerUnitY));
+          const extCtx = extCanvas.getContext("2d");
+          if (extCtx) {
+            extCtx.fillStyle = "rgba(10, 9, 8, 0.90)";
+            extCtx.fillRect(0, 0, extCanvas.width, extCanvas.height);
+            const dx = (curX - extX) * pxPerUnitX;
+            const dy = (curY - extY) * pxPerUnitY;
+            extCtx.clearRect(dx, dy, srcCanvas.width, srcCanvas.height);
+            extCtx.drawImage(srcCanvas, dx, dy);
+            const extUrl = extCanvas.toDataURL("image/png");
+            const xStr = extX.toFixed(3);
+            const yStr = extY.toFixed(3);
+            const wStr = extW.toFixed(3);
+            const hStr = extH.toFixed(3);
+            atopFilter.setAttribute("x", xStr);
+            atopFilter.setAttribute("y", yStr);
+            atopFilter.setAttribute("width", wStr);
+            atopFilter.setAttribute("height", hStr);
+            feImg.setAttribute("x", xStr);
+            feImg.setAttribute("y", yStr);
+            feImg.setAttribute("width", wStr);
+            feImg.setAttribute("height", hStr);
+            feImg.setAttribute("href", extUrl);
+            feImg.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", extUrl);
+          }
+        }
+      }
+    }
+
+    const backdropRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    backdropRect.setAttribute("x", "-420");
+    backdropRect.setAttribute("y", "-260");
+    backdropRect.setAttribute("width", "1220");
+    backdropRect.setAttribute("height", "1120");
+    backdropRect.setAttribute("fill", isDarkMode ? "#262421" : "#FEF9F1");
+    const defsNode = clone.querySelector("defs");
+    if (defsNode && defsNode.nextSibling) {
+      clone.insertBefore(backdropRect, defsNode.nextSibling);
+    } else {
+      clone.insertBefore(backdropRect, clone.firstChild);
+    }
+
+    // 4) DOM ID 충돌 방지를 위해 복제 SVG 내부의 모든 id 및 url(#...)/href="#..." 참조에 idPrefix 부여
+    const idMap = new Set();
+    clone.querySelectorAll("[id]").forEach((el) => {
+      const oldId = el.getAttribute("id");
+      if (oldId) {
+        idMap.add(oldId);
+        el.setAttribute("id", `${idPrefix}${oldId}`);
+      }
+    });
+    const rewriteRef = (val) => {
+      if (!val || val.indexOf("#") === -1) return val;
+      return val.replace(/url\(#([^)]+)\)/g, (m, refId) =>
+        idMap.has(refId) ? `url(#${idPrefix}${refId})` : m
+      );
+    };
+    const allEls = clone.querySelectorAll("*");
+    allEls.forEach((el) => {
+      for (let i = 0; i < el.attributes.length; i += 1) {
+        const attr = el.attributes[i];
+        const name = attr.name;
+        const val = attr.value;
+        if (!val) continue;
+        if ((name === "href" || name === "xlink:href") && val.startsWith("#")) {
+          const refId = val.slice(1);
+          if (idMap.has(refId)) {
+            el.setAttribute(name, `#${idPrefix}${refId}`);
+          }
+        } else if (val.indexOf("url(#") !== -1) {
+          const next = rewriteRef(val);
+          if (next !== val) el.setAttribute(name, next);
+        }
+      }
+    });
+
+    // 5) 최상위 SVG 속성 설정 (메인 거실 비율 유지 · 축소 미러링)
+    if (svgId) {
+      clone.setAttribute("id", svgId);
+    } else {
+      clone.removeAttribute("id");
+    }
+    if (svgClass) {
+      clone.setAttribute("class", svgClass);
+    }
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    clone.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
+    clone.setAttribute("viewBox", viewBox);
+    clone.setAttribute("preserveAspectRatio", preserveAspectRatio);
+    if (width !== null) clone.setAttribute("width", String(width));
+    else clone.removeAttribute("width");
+    if (height !== null) clone.setAttribute("height", String(height));
+    else clone.removeAttribute("height");
+    clone.style.pointerEvents = "none";
+
+    return new XMLSerializer().serializeToString(clone);
+  }
+
   function renderShopMiniPreviewSVG(placedItemIds = [], opts = null) {
-    // 상단 중앙 천장등·벽 스위치(-72)부터 하단 배치 가구(최대 y≈518)까지 잘림 없이 안정적으로 담기도록 viewBox 확보
-    // 그림일기 폴라로이드 프리뷰와 동일한 방식으로 현재 메인 거실의 낮/밤·소등·천장등·상점 조명 상태를 그대로 동기화
+    // 메인 거실(#living-room-svg)의 최종 합성 결과를 별도 조명 계산 없이 그대로 축소 미러링
     const previewMinY = -72;
     const previewH = 590;
     const isDarkMode =
@@ -12938,6 +13182,17 @@
       opts && typeof opts.ceilingLightOn === "boolean"
         ? opts.ceilingLightOn
         : !Boolean(document.body?.classList?.contains("ceiling-light-off"));
+
+    const mirrored = buildMirroredMainRoomSVG({
+      idPrefix: "shopPreview_",
+      svgClass: "mini-room-svg",
+      viewBox: `${VIEWBOX_MIN_X} ${previewMinY} ${VIEWBOX_W} ${previewH}`,
+      preserveAspectRatio: "xMidYMid meet",
+      isDarkMode,
+      ceilingLightOn
+    });
+    if (mirrored) return mirrored;
+
     return `
       <svg viewBox="${VIEWBOX_MIN_X} ${previewMinY} ${VIEWBOX_W} ${previewH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-room-svg" preserveAspectRatio="xMidYMid meet">
         <rect x="-420" y="${previewMinY - 40}" width="1220" height="${previewH + 80}" fill="#FEF9F1" />
@@ -12947,8 +13202,7 @@
   }
 
   function renderPolaroidSceneSVG(placedItemIds = [], opts = null) {
-    // 그림일기 폴라로이드 프레임(및 저장/공유 캡처): 중앙 거실(x:0~380) 크기·비율은 그대로 유지하고,
-    // 가로형 프레임(320:230 / 584:420) 좌우 배경·밤 어둠만 100% 끝까지 자연스럽게 확장
+    // 오늘의 그림일기(모달 + 저장/공유 이미지): 메인 거실(#living-room-svg) 최종 합성 결과를 그대로 미러링
     const polaroidMinY = -72;
     const polaroidH = 590;
     const polaroidViewMinX = -220;
@@ -12961,6 +13215,20 @@
       opts && typeof opts.ceilingLightOn === "boolean"
         ? opts.ceilingLightOn
         : !Boolean(document.body?.classList?.contains("ceiling-light-off"));
+
+    const mirrored = buildMirroredMainRoomSVG({
+      idPrefix: "polaroid_",
+      svgId: "polaroid-scene-svg",
+      svgClass: "polaroid-scene-svg",
+      viewBox: `${polaroidViewMinX} ${polaroidMinY} ${polaroidViewW} ${polaroidH}`,
+      width: polaroidViewW,
+      height: polaroidH,
+      preserveAspectRatio: "xMidYMid meet",
+      isDarkMode,
+      ceilingLightOn
+    });
+    if (mirrored) return mirrored;
+
     return `
       <svg id="polaroid-scene-svg" width="${polaroidViewW}" height="${polaroidH}" viewBox="${polaroidViewMinX} ${polaroidMinY} ${polaroidViewW} ${polaroidH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="polaroid-scene-svg" preserveAspectRatio="xMidYMid meet">
         <rect x="-420" y="${polaroidMinY - 40}" width="1220" height="${polaroidH + 80}" fill="#FEF9F1" />
