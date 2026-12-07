@@ -953,14 +953,27 @@
             </div>
           </article>
 
-          <!-- 하단 매트 블랙 알약 버튼: 그림일기 카드로 저장 / 공유 -->
-          <button type="button" class="pill-btn-save-diary" id="btn-save-share-diary">
-            <svg class="camera-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-              <circle cx="12" cy="13" r="4" />
-            </svg>
-            <span>그림일기 카드로 저장 / 공유</span>
-          </button>
+          <!-- 하단 가로 2분할 버튼: 이미지 저장(보조) | 공유하기(메인) -->
+          <div class="diary-action-btn-row">
+            <button type="button" class="pill-btn-diary-action is-secondary" id="btn-save-diary-image">
+              <svg class="diary-action-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>이미지 저장</span>
+            </button>
+            <button type="button" class="pill-btn-diary-action is-primary" id="btn-share-diary-image">
+              <svg class="diary-action-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+              <span>공유하기</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

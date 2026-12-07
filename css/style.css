@@ -4129,35 +4129,58 @@ body.room-lights-off .polaroid-photo-frame {
   transform: scale(0.94);
 }
 
-/* 모달 하단 매트 블랙 알약 버튼: [📷 그림일기 카드로 저장 / 공유] */
-.pill-btn-save-diary {
+/* 모달 하단 가로 2분할 버튼: [이미지 저장] (보조) | [공유하기] (메인) */
+.diary-action-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+  width: 100%;
+  margin-bottom: 0.625rem;
+}
+
+.pill-btn-diary-action {
   width: 100%;
   height: 2.75rem;
-  background-color: var(--ink-black);
-  color: #FFFFFF;
   border-radius: 999px;
   font-size: 0.8438rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  box-shadow: 0 6px 16px rgba(31, 30, 29, 0.14);
-  margin-bottom: 0.625rem;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  gap: 0.4375rem;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.pill-btn-save-diary:hover {
-  background-color: #32302E;
-}
-
-.pill-btn-save-diary:active {
+.pill-btn-diary-action:active {
   transform: scale(0.97);
 }
 
-.camera-svg-icon {
-  width: 1.0625rem;
-  height: 1.0625rem;
+.pill-btn-diary-action.is-secondary {
+  background-color: var(--bg-ivory);
+  color: var(--ink-black);
+  border: 1.25px solid #DED6C8;
+}
+
+.pill-btn-diary-action.is-secondary:hover {
+  background-color: #F6EFE3;
+  border-color: #CFC5B4;
+}
+
+.pill-btn-diary-action.is-primary {
+  background-color: var(--ink-black);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(31, 30, 29, 0.14);
+}
+
+.pill-btn-diary-action.is-primary:hover {
+  background-color: #32302E;
+}
+
+.diary-action-svg-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
   color: #FFFFFF;
   flex-shrink: 0;
 }

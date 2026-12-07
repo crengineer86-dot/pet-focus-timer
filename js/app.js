@@ -767,8 +767,12 @@
         appStorage.setCustomDiaryNote(normalized.trim());
       });
 
-      document.getElementById("btn-save-share-diary")?.addEventListener("click", () => {
-        this.exportAndShareDiaryCard();
+      document.getElementById("btn-save-diary-image")?.addEventListener("click", () => {
+        this.exportAndShareDiaryCard("save");
+      });
+
+      document.getElementById("btn-share-diary-image")?.addEventListener("click", () => {
+        this.exportAndShareDiaryCard("share");
       });
 
       this.modalReceiptEl?.addEventListener("click", (e) => {
@@ -2996,7 +3000,7 @@
      * 폴라로이드 엽서 영역을 고화질 PNG(HTML5 Canvas 2x)로 렌더링하여
      * 모바일 Web Share API 공유 또는 즉시 PNG 다운로드를 수행합니다.
      */
-    async exportAndShareDiaryCard() {
+    async exportAndShareDiaryCard(mode = "share") {
       try {
         // 웹폰트(KyoboHand / Gowun Dodum)가 캔버스에 깨지지 않고 렌더링되도록 폰트 로딩 완료 대기
         if (document.fonts && document.fonts.ready) {
@@ -3245,7 +3249,39 @@
         const fileName = `pet-focus-diary-${ymdSlug}.png`;
         const file = new File([pngBlob], fileName, { type: "image/png" });
 
-        // 1순위: Android 네이티브 브릿지(MediaStore 갤러리 실제 저장 + 시스템 공유 시트 오픈)
+        const triggerDownload = (toastMsg) => {
+          const downloadUrl = URL.createObjectURL(pngBlob);
+          const link = document.createElement("a");
+          link.href = downloadUrl;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(downloadUrl), 2000);
+          this.showMiniToast(toastMsg);
+        };
+
+        // [모드 1] 이미지 저장 전용: navigator.share를 호출하지 않고 즉시 파일 다운로드
+        if (mode === "save") {
+          if (
+            window.PetFocusNative &&
+            typeof window.PetFocusNative.saveDiaryImage === "function"
+          ) {
+            const rawResult = window.PetFocusNative.saveDiaryImage(pngDataUrl, fileName);
+            let parsed = null;
+            try {
+              parsed = typeof rawResult === "string" ? JSON.parse(rawResult) : rawResult;
+            } catch (_) {}
+            if (parsed && parsed.saved) {
+              this.showMiniToast("그림일기가 저장되었어요");
+              return;
+            }
+          }
+          triggerDownload("그림일기가 저장되었어요");
+          return;
+        }
+
+        // [모드 2] 공유하기: 네이티브 브릿지 -> Web Share API -> 미지원 환경(PC 등) 자동 다운로드 폴백
         if (
           window.PetFocusNative &&
           typeof window.PetFocusNative.saveAndShareDiaryImage === "function"
@@ -3263,14 +3299,13 @@
             this.showMiniToast(
               parsed.shared
                 ? "📷 갤러리(Pictures/PetFocusTimer)에 저장하고 공유 창을 열었어요!"
-                : "📷 갤러리(Pictures/PetFocusTimer)에 그림일기를 저장했어요!"
+                : "그림일기가 저장되었어요"
             );
             return;
           }
           throw new Error(parsed?.error || "안드로이드 갤러리 저장 실패");
         }
 
-        // 2순위: 모바일 Web Share API 지원 시 공유 시트 오픈
         if (
           navigator.canShare &&
           navigator.share &&
@@ -3294,17 +3329,8 @@
           throw new Error("네이티브 갤러리 저장 브릿지가 연결되지 않았습니다. 최신 안드로이드 빌드를 적용해 주세요.");
         }
 
-        // 3순위: 데스크탑 및 일반 웹 브라우저 고화질 PNG 다운로드
-        const downloadUrl = URL.createObjectURL(pngBlob);
-        const link = document.createElement("a");
-        link.href = downloadUrl;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(downloadUrl), 2000);
-
-        this.showMiniToast("📷 그림일기 폴라로이드 카드를 이미지로 저장했어요!");
+        // Web Share API 미지원 환경(PC 등) 자동 이미지 다운로드 폴백
+        triggerDownload("그림일기가 저장되었어요");
       } catch (err) {
         console.error("[DiaryExport]", err);
         this.showMiniToast(`이미지 저장/공유에 실패했어요 (${err?.message || "오류"})`);
