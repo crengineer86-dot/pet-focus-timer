@@ -209,6 +209,8 @@
         customDiaryNote: "",
         dndEnabled: false,
         dndAllowRepeatCalls: true,
+        roomLightsOn: true,
+        ceilingLightOn: false,
         lampLit: false,
         lightStates: {
           stand_lamp: false,
@@ -498,10 +500,29 @@
           settings: {
             ...defaults.settings,
             ...(parsed.settings || {}),
-            // 매 실행 시 어둠 모드 이전 조명 프리셋이 자동 점등되지 않도록 깔끔한 기본 OFF 상태로 시작
-            lampLit: false,
-            lightStates: { ...(defaults.settings.lightStates || {}) },
-            instanceLightStates: {}
+            // 재실행 시 마지막 거실 조명 단계(주간/야간·천장등) 및 모든 개별 조명 ON/OFF 상태 그대로 복원
+            roomLightsOn:
+              typeof parsed.settings?.roomLightsOn === "boolean"
+                ? parsed.settings.roomLightsOn
+                : defaults.settings.roomLightsOn,
+            ceilingLightOn:
+              typeof parsed.settings?.ceilingLightOn === "boolean"
+                ? parsed.settings.ceilingLightOn
+                : defaults.settings.ceilingLightOn,
+            lampLit:
+              typeof parsed.settings?.lampLit === "boolean"
+                ? parsed.settings.lampLit
+                : defaults.settings.lampLit,
+            lightStates: {
+              ...(defaults.settings.lightStates || {}),
+              ...(parsed.settings?.lightStates && typeof parsed.settings.lightStates === "object"
+                ? parsed.settings.lightStates
+                : {})
+            },
+            instanceLightStates:
+              parsed.settings?.instanceLightStates && typeof parsed.settings.instanceLightStates === "object"
+                ? { ...parsed.settings.instanceLightStates }
+                : {}
           }
         };
       } catch (e) {
@@ -679,6 +700,25 @@
       if (Object.prototype.hasOwnProperty.call(this.state.settings.instanceLightStates, instanceId)) {
         delete this.state.settings.instanceLightStates[instanceId];
       }
+    }
+
+    getRoomLightState() {
+      const s = this.state.settings || {};
+      return {
+        roomLightsOn: typeof s.roomLightsOn === "boolean" ? s.roomLightsOn : true,
+        ceilingLightOn: typeof s.ceilingLightOn === "boolean" ? s.ceilingLightOn : false
+      };
+    }
+
+    setRoomLightState(roomLightsOn, ceilingLightOn) {
+      if (!this.state.settings) this.state.settings = {};
+      if (typeof roomLightsOn === "boolean") {
+        this.state.settings.roomLightsOn = roomLightsOn;
+      }
+      if (typeof ceilingLightOn === "boolean") {
+        this.state.settings.ceilingLightOn = ceilingLightOn;
+      }
+      this.save({ silent: true });
     }
 
     getLampLit(itemId = "stand_lamp", instanceId = null) {

@@ -3021,7 +3021,8 @@
         const glowOpacity = isLampLit ? "1" : "0";
         const backBg = isLampLit ? "#F1F9F5" : "#E4EDE8";
         const ledWashOpacity = isLampLit ? "0.78" : "0";
-        const ledStripFill = isLampLit ? "#FFF7C9" : "#9E978E";
+        const ledStripFill = isLampLit ? "#FFF7C9" : "#F2F4EE";
+        const ledStripStroke = isLampLit ? "none" : "#463E38";
         return `
           <!-- 밤 모드 점등 시 유리 테두리 바로 바깥에만 얇게 감도는 가로형 국소 잔광 -->
           <ellipse class="lamp-dark-aura" cx="0" cy="-39" rx="54" ry="31" fill="url(#lampDarkAuraGrad)" style="opacity:${glowOpacity}; pointer-events:none;" />
@@ -3165,7 +3166,7 @@
             </g>
             <!-- 천장 풀와이드 슬림 식물등 (LED 바) -->
             <rect x="-42.5" y="-62.4" width="85" height="2.6" rx="1.1" fill="#463E38" stroke="#1F1E1D" stroke-width="0.95" />
-            <rect data-part="terrarium-led-strip" x="-40.5" y="-60.0" width="81" height="1.6" rx="0.7" fill="${ledStripFill}" />
+            <rect data-part="terrarium-led-strip" x="-40.5" y="-60.0" width="81" height="1.6" rx="0.7" fill="${ledStripFill}" stroke="${ledStripStroke}" stroke-width="0.55" />
           </g>
           <!-- 맨 앞 유리 수조 테두리(94x50 · 하단 슬림 블랙 프레임 라인 포함) & 은은한 사선 흰색 유리 반사광 -->
           <rect x="-47" y="-64" width="94" height="50" rx="3.2" fill="none" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
@@ -3553,13 +3554,26 @@
         <g id="terrarium-firefly-overlay" style="pointer-events:none;"></g>
       `;
 
-      this.roomLightsOn = true;
-      this.ceilingLightOn = false;
+      const savedRoomLight = appStorage?.getRoomLightState?.() || { roomLightsOn: true, ceilingLightOn: false };
+      this.roomLightsOn = Boolean(savedRoomLight.roomLightsOn);
+      this.ceilingLightOn = Boolean(savedRoomLight.ceilingLightOn);
       this.daytimeLightSnapshot = null;
-      document.body.classList.add("ceiling-light-off");
+      document.body.classList.toggle("room-lights-off", !this.roomLightsOn);
+      document.body.classList.toggle("ceiling-light-off", !this.ceilingLightOn);
+      if (this.svg) {
+        const sw = this.svg.querySelector("#room-wall-switch");
+        const onGroup = this.svg.querySelector("#wall-switch-on-group");
+        const offGroup = this.svg.querySelector("#wall-switch-off-group");
+        if (sw) sw.setAttribute("aria-pressed", String(this.roomLightsOn));
+        if (onGroup) onGroup.style.display = this.roomLightsOn ? "inline" : "none";
+        if (offGroup) offGroup.style.display = this.roomLightsOn ? "none" : "inline";
+        const lampEl = this.svg.querySelector("#ceiling-pendant-light");
+        if (lampEl) lampEl.setAttribute("aria-pressed", String(this.ceilingLightOn));
+      }
       this.initNightLightingCanvas();
       this.syncPositionsFromStorage();
       this.applyPlacedItemsVisibility();
+      this.syncAllLightsFromStorage();
       this.bindRoomLightControls();
       this.syncRoomLightingOverlay();
     }
@@ -4157,6 +4171,10 @@
         }
       }
 
+      if (appStorage && typeof appStorage.setRoomLightState === "function") {
+        appStorage.setRoomLightState(this.roomLightsOn, this.ceilingLightOn);
+      }
+
       this.syncRoomLightingOverlay();
 
       if (!nextOn) {
@@ -4351,6 +4369,9 @@
       const lampEl = this.svg?.querySelector("#ceiling-pendant-light");
       if (lampEl) {
         lampEl.setAttribute("aria-pressed", String(nextOn));
+      }
+      if (appStorage && typeof appStorage.setRoomLightState === "function") {
+        appStorage.setRoomLightState(this.roomLightsOn, this.ceilingLightOn);
       }
       this.syncRoomLightingOverlay();
     }
@@ -6341,7 +6362,10 @@
           const ledStrip = targetRoot.querySelector('[data-part="terrarium-led-strip"]');
           if (backBg) backBg.setAttribute("fill", lit ? "#F1F9F5" : "#E4EDE8");
           if (ledWash) ledWash.setAttribute("opacity", lit ? "0.78" : "0");
-          if (ledStrip) ledStrip.setAttribute("fill", lit ? "#FFF7C9" : "#9E978E");
+          if (ledStrip) {
+            ledStrip.setAttribute("fill", lit ? "#FFF7C9" : "#F2F4EE");
+            ledStrip.setAttribute("stroke", lit ? "none" : "#463E38");
+          }
         }
       }
 
