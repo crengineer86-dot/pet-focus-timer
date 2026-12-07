@@ -887,19 +887,32 @@
              [탭 2] 📔 오늘의 그림일기 패널 (폴라로이드 엽서 & 저장/공유)
              ================================================================= -->
         <div class="record-tab-pane" id="record-pane-diary" role="tabpanel">
-          <!-- 폴라로이드 엽서 프레임 영역 (이미지 저장/공유 캡처 대상) -->
+          <!-- 폴라로이드 엽서 프레임 영역 (상단 좌우 분할 + 하단 일기 1안 구도 · 이미지 저장/공유 캡처 대상) -->
           <article class="polaroid-postcard" id="polaroid-postcard">
-            <!-- 상단 사각 프레임: 현재 거실 배치 상태가 그대로 렌더링되는 미니 캔버스 -->
-            <div class="polaroid-photo-frame" id="polaroid-photo-frame">
-              <!-- JS에서 renderPolaroidSceneSVG() 렌더링 -->
-            </div>
+            <!-- 상단 2열 좌우 분할: 좌측 세로형 거실 프리뷰(47%) + 우측 오늘의 기록(53%) -->
+            <div class="polaroid-top-split">
+              <div class="polaroid-photo-frame" id="polaroid-photo-frame">
+                <!-- JS에서 renderPolaroidSceneSVG() 렌더링 -->
+              </div>
 
-            <!-- 하단 여백 영역 -->
-            <div class="polaroid-caption-area">
-              <!-- 상단 좌측 날짜 & 우측 발바닥 도장 + 오늘 집중 시간/뼈다귀 요약 -->
-              <div class="polaroid-meta-row">
-                <span class="polaroid-date" id="diary-date-text">2026.11.18</span>
-                <div class="polaroid-stamp-badge">
+              <div class="polaroid-info-col">
+                <div class="polaroid-date-block">
+                  <span class="polaroid-date-eyebrow">TODAY'S LOG</span>
+                  <span class="polaroid-date" id="diary-date-text">2026.12.07</span>
+                </div>
+
+                <div class="polaroid-stat-stack">
+                  <div class="polaroid-stat-chip">
+                    <span class="polaroid-stat-icon" aria-hidden="true">⏱️</span>
+                    <span class="polaroid-stat-value" id="diary-focus-minutes-text">오늘 총 0분 집중</span>
+                  </div>
+                  <div class="polaroid-stat-chip">
+                    <span class="polaroid-stat-icon" aria-hidden="true">🦴</span>
+                    <span class="polaroid-stat-value" id="diary-reward-bones-text">간식 +0</span>
+                  </div>
+                </div>
+
+                <div class="polaroid-mood-stamp">
                   <svg class="stamp-paw-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <ellipse cx="12" cy="15.5" rx="4.4" ry="3.6" />
                     <ellipse cx="6.3" cy="10.3" rx="1.8" ry="2.4" transform="rotate(-20 6.3 10.3)" />
@@ -907,10 +920,18 @@
                     <ellipse cx="14.2" cy="7.6" rx="1.8" ry="2.5" transform="rotate(7 14.2 7.6)" />
                     <ellipse cx="17.7" cy="10.3" rx="1.8" ry="2.4" transform="rotate(20 17.7 10.3)" />
                   </svg>
-                  <span id="diary-focus-summary">오늘 총 50분 집중 · 🦴 +30</span>
+                  <div class="polaroid-mood-text-wrap">
+                    <span class="polaroid-mood-label">오늘의 창밖</span>
+                    <span class="polaroid-mood-theme" id="diary-window-theme-text">포근한 나의 거실</span>
+                  </div>
                 </div>
               </div>
+            </div>
 
+            <div class="polaroid-divider" aria-hidden="true"></div>
+
+            <!-- 하단 전체 폭 일기 영역 -->
+            <div class="polaroid-caption-area">
               <!-- 중앙 손글씨 한 줄 일기 (클릭하여 직접 수정 가능 - 모바일에서도 항상 딱 2줄 유지) -->
               <div class="polaroid-quote-wrap">
                 <div
