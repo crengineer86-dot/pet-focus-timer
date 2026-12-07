@@ -3960,12 +3960,12 @@ body.room-lights-off .polaroid-photo-frame {
   overflow: hidden;
 }
 
-/* 우측 TODAY'S LOG 컬럼 (통합 박스 우측 내부) */
+/* 우측 TODAY'S LOG 컬럼 (통합 박스 우측 내부 · 상하 균형 정렬) */
 .polaroid-info-col {
   min-width: 0;
   min-height: 0;
   height: 100%;
-  padding: 0.8125rem 0.8125rem 0.6875rem 0.875rem;
+  padding: 0.9375rem 0.8125rem 0.9375rem 0.875rem;
   display: flex;
   flex-direction: column;
   text-align: left;
@@ -3975,9 +3975,8 @@ body.room-lights-off .polaroid-photo-frame {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
-  padding-bottom: 0.5625rem;
-  margin-bottom: 0.25rem;
-  border-bottom: 1px solid #E8E0D2;
+  padding-bottom: 0;
+  margin-bottom: 0.5rem;
 }
 
 .polaroid-date-eyebrow {
@@ -4001,7 +4000,7 @@ body.room-lights-off .polaroid-photo-frame {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
+  justify-content: space-between;
   min-height: 0;
 }
 
@@ -4010,14 +4009,9 @@ body.room-lights-off .polaroid-photo-frame {
   align-items: center;
   justify-content: space-between;
   gap: 0.375rem;
-  padding: 0.3125rem 0;
+  padding: 0.25rem 0 0.375rem;
   border-bottom: 1px solid #EFE8DC;
   min-width: 0;
-}
-
-.polaroid-log-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
 }
 
 .polaroid-log-key {
@@ -4101,6 +4095,14 @@ body.room-lights-off .polaroid-photo-frame {
   word-break: keep-all;
   outline: none;
   cursor: text;
+}
+
+.diary-quote-emoji {
+  display: inline-block;
+  font-size: 0.74em;
+  line-height: 1;
+  vertical-align: middle;
+  transform: translateY(-0.08em);
 }
 
 .polaroid-edit-hint-row {

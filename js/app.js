@@ -767,6 +767,13 @@
         appStorage.setCustomDiaryNote(normalized.trim());
       });
 
+      this.diaryQuoteEditableEl?.addEventListener("blur", () => {
+        const cur = (this.diaryQuoteEditableEl.innerText || "").trim();
+        if (cur) {
+          this.setDiaryQuoteDisplay(cur);
+        }
+      });
+
       document.getElementById("btn-save-diary-image")?.addEventListener("click", () => {
         this.exportAndShareDiaryCard("save");
       });
@@ -2516,9 +2523,23 @@
       const nextQuote = pool[this.diaryQuoteIndex % pool.length];
 
       if (this.diaryQuoteEditableEl) {
-        this.diaryQuoteEditableEl.innerText = nextQuote;
+        this.setDiaryQuoteDisplay(nextQuote);
       }
       appStorage.setCustomDiaryNote(nextQuote);
+    }
+
+    setDiaryQuoteDisplay(text) {
+      if (!this.diaryQuoteEditableEl) return;
+      const escaped = String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      // 문구 끝(또는 줄 끝) 이모티콘을 살짝 줄이고 왼편 글씨의 세로 중앙에 정렬
+      const withStyledEmoji = escaped.replace(
+        /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu,
+        '<span class="diary-quote-emoji">$1</span>'
+      );
+      this.diaryQuoteEditableEl.innerHTML = withStyledEmoji;
     }
 
     renderReceiptModalContent() {
@@ -2617,8 +2638,7 @@
           savedNote = LEGACY_SINGLE_LINE_QUOTE_MAP[savedNote];
           appStorage.setCustomDiaryNote(savedNote);
         }
-        this.diaryQuoteEditableEl.innerText =
-          savedNote || this.getRecommendedDiaryQuote(totalMins);
+        this.setDiaryQuoteDisplay(savedNote || this.getRecommendedDiaryQuote(totalMins));
       }
     }
 
@@ -3146,37 +3166,29 @@
         const padLeft = 26;
         const padRight = 24;
 
-        // 4-1) 헤더: TODAY'S LOG + 굵은 날짜 + 얇은 구분선
+        // 4-1) 헤더: TODAY'S LOG + 굵은 날짜 (날짜 아래 구분선 없음 · 상하 균형 정렬)
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#9C968C";
         ctx.font = "700 15px 'Space Grotesk', 'Pretendard', sans-serif";
-        ctx.fillText("TODAY'S LOG", infoX + padLeft, topY + 40);
+        ctx.fillText("TODAY'S LOG", infoX + padLeft, topY + 42);
 
         ctx.fillStyle = "#1F1E1D";
         ctx.font = "800 29px 'Space Grotesk', 'Pretendard', sans-serif";
         ctx.fillText(dateStr, infoX + padLeft, topY + 76);
 
-        const headLineY = topY + 108;
-        ctx.strokeStyle = "#E8E0D2";
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.moveTo(infoX + padLeft, headLineY);
-        ctx.lineTo(infoX + infoW - padRight, headLineY);
-        ctx.stroke();
-
-        // 4-2) 2글자 라벨 4줄 기록 ([공용 검은 테두리 뼈다귀] +0 + 창밖 테마 이모티콘 포함)
+        // 4-2) 2글자 라벨 4줄 기록 (친구 행 아래까지 4줄 모두 동일한 밑줄 · 상하단 균일 여백)
         const rows = [
           { key: "집중", val: focusTimeLabel, isBone: false },
           { key: "간식", val: rewardLabel, isBone: true },
           { key: "창밖", val: windowThemeLabel, isBone: false },
           { key: friendsKey, val: friendsVal, isBone: false }
         ];
-        const listTop = headLineY + 10;
-        const listBottom = topY + photoH - 16;
+        const listTop = topY + 114;
+        const listBottom = topY + photoH - 28;
         const rowH = (listBottom - listTop) / rows.length;
         rows.forEach((row, idx) => {
-          const cy = listTop + rowH * (idx + 0.5);
+          const cy = listTop + rowH * (idx + 0.48);
           ctx.textAlign = "left";
           ctx.fillStyle = "#8C857B";
           ctx.font = "600 19px 'Pretendard', sans-serif";
@@ -3213,15 +3225,13 @@
             ctx.fillText(row.val, infoX + infoW - padRight, cy);
           }
 
-          if (idx < rows.length - 1) {
-            const sepY = listTop + rowH * (idx + 1);
-            ctx.strokeStyle = "#EFE8DC";
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(infoX + padLeft, sepY);
-            ctx.lineTo(infoX + infoW - padRight, sepY);
-            ctx.stroke();
-          }
+          const sepY = listTop + rowH * (idx + 1);
+          ctx.strokeStyle = "#EFE8DC";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(infoX + padLeft, sepY);
+          ctx.lineTo(infoX + infoW - padRight, sepY);
+          ctx.stroke();
         });
 
         // 5. 상단 통합 박스와 하단 일기 영역 사이 은은한 가로 점선 구분선
@@ -3236,19 +3246,43 @@
         ctx.stroke();
         ctx.restore();
 
-        // 6. 하단 전체 폭 손글씨 일기 문구 영역 (연한 베이지 둥근 박스 · 편집 안내·문구 변경 버튼 제외)
+        // 6. 하단 전체 폭 손글씨 일기 문구 영역 (연한 베이지 둥근 박스 · 이모티콘 크기 축소 & 세로 중앙 정렬)
         const quoteBoxY = dividerY + 20;
         const quoteBoxH = 128;
         this.drawRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 18, "#FEF9F1", null, 0);
 
+        const textFont = "400 36px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
+        const emojiFont = "400 26px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+        const quoteLines = String(quoteStr || "")
+          .split(/\n+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const lineStep = 52;
+        const firstLineY = quoteBoxY + quoteBoxH / 2 + 2 - ((quoteLines.length - 1) * lineStep) / 2;
+        const emojiTokenRe = /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu;
+
         ctx.fillStyle = "#2C2A29";
-        ctx.font = "400 36px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
-        if ("letterSpacing" in ctx) {
-          ctx.letterSpacing = "0.3px";
-        }
-        ctx.textAlign = "center";
+        ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        this.drawWrappedText(ctx, quoteStr, logicalW / 2, quoteBoxY + quoteBoxH / 2 + 2, innerW - 36, 52);
+        quoteLines.forEach((lineText, lIdx) => {
+          const ly = firstLineY + lIdx * lineStep;
+          const parts = lineText.split(emojiTokenRe).filter((p) => p.length > 0);
+          const measured = parts.map((part) => {
+            const isEmoji = emojiTokenRe.test(part);
+            emojiTokenRe.lastIndex = 0;
+            ctx.font = isEmoji ? emojiFont : textFont;
+            if ("letterSpacing" in ctx) ctx.letterSpacing = isEmoji ? "0px" : "0.3px";
+            return { part, isEmoji, w: ctx.measureText(part).width };
+          });
+          const totalW = measured.reduce((acc, m) => acc + m.w, 0);
+          let curX = logicalW / 2 - totalW / 2;
+          measured.forEach((m) => {
+            ctx.font = m.isEmoji ? emojiFont : textFont;
+            if ("letterSpacing" in ctx) ctx.letterSpacing = m.isEmoji ? "0px" : "0.3px";
+            ctx.fillText(m.part, curX, m.isEmoji ? ly - 2 : ly);
+            curX += m.w;
+          });
+        });
         if ("letterSpacing" in ctx) {
           ctx.letterSpacing = "0px";
         }
