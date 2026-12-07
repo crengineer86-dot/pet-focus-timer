@@ -3960,12 +3960,12 @@ body.room-lights-off .polaroid-photo-frame {
   overflow: hidden;
 }
 
-/* 우측 TODAY'S LOG 컬럼 (통합 박스 우측 내부 · 상하 균형 정렬) */
+/* 우측 TODAY'S LOG 컬럼 (통합 박스 우측 내부 · 날짜-항목 여유 간격 + 상하 대칭 여백) */
 .polaroid-info-col {
   min-width: 0;
   min-height: 0;
   height: 100%;
-  padding: 0.9375rem 0.8125rem 0.9375rem 0.875rem;
+  padding: 1.0625rem 0.8125rem 1.0625rem 0.875rem;
   display: flex;
   flex-direction: column;
   text-align: left;
@@ -3976,7 +3976,7 @@ body.room-lights-off .polaroid-photo-frame {
   flex-direction: column;
   gap: 0.125rem;
   padding-bottom: 0;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.875rem;
 }
 
 .polaroid-date-eyebrow {
@@ -4009,7 +4009,7 @@ body.room-lights-off .polaroid-photo-frame {
   align-items: center;
   justify-content: space-between;
   gap: 0.375rem;
-  padding: 0.25rem 0 0.375rem;
+  padding: 0.1875rem 0 0.3125rem;
   border-bottom: 1px solid #EFE8DC;
   min-width: 0;
 }
@@ -4046,11 +4046,9 @@ body.room-lights-off .polaroid-photo-frame {
   color: var(--ink-black);
 }
 
-/* 상단 통합 박스와 하단 일기 영역 사이 은은한 가로 점선 구분선 */
+/* 상단 통합 박스와 하단 일기 영역 사이 점선 제거 · 깔끔한 여백 연결 */
 .polaroid-divider {
-  width: 100%;
-  border-top: 1px dashed var(--border-line);
-  margin: 0.75rem 0 0.625rem;
+  display: none;
 }
 
 /* 폴라로이드 하단 전체 폭 일기 영역 */
@@ -4059,6 +4057,7 @@ body.room-lights-off .polaroid-photo-frame {
   flex-direction: column;
   text-align: left;
   padding: 0;
+  margin-top: 0.6875rem;
 }
 
 /* 중앙 손글씨 2줄 일기 문구 (연한 베이지 톤 둥근 박스) */

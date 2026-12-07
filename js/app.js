@@ -3166,29 +3166,29 @@
         const padLeft = 26;
         const padRight = 24;
 
-        // 4-1) 헤더: TODAY'S LOG + 굵은 날짜 (날짜 아래 구분선 없음 · 상하 균형 정렬)
+        // 4-1) 헤더: TODAY'S LOG + 굵은 날짜 (날짜 아래 넉넉한 여백 · 상하 대칭 정렬)
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#9C968C";
         ctx.font = "700 15px 'Space Grotesk', 'Pretendard', sans-serif";
-        ctx.fillText("TODAY'S LOG", infoX + padLeft, topY + 42);
+        ctx.fillText("TODAY'S LOG", infoX + padLeft, topY + 44);
 
         ctx.fillStyle = "#1F1E1D";
         ctx.font = "800 29px 'Space Grotesk', 'Pretendard', sans-serif";
-        ctx.fillText(dateStr, infoX + padLeft, topY + 76);
+        ctx.fillText(dateStr, infoX + padLeft, topY + 78);
 
-        // 4-2) 2글자 라벨 4줄 기록 (친구 행 아래까지 4줄 모두 동일한 밑줄 · 상하단 균일 여백)
+        // 4-2) 2글자 라벨 4줄 기록 (날짜 아래 여유 간격 + 하단 동일 대칭 여백)
         const rows = [
           { key: "집중", val: focusTimeLabel, isBone: false },
           { key: "간식", val: rewardLabel, isBone: true },
           { key: "창밖", val: windowThemeLabel, isBone: false },
           { key: friendsKey, val: friendsVal, isBone: false }
         ];
-        const listTop = topY + 114;
-        const listBottom = topY + photoH - 28;
+        const listTop = topY + 128;
+        const listBottom = topY + photoH - 34;
         const rowH = (listBottom - listTop) / rows.length;
         rows.forEach((row, idx) => {
-          const cy = listTop + rowH * (idx + 0.48);
+          const cy = listTop + rowH * (idx + 0.46);
           ctx.textAlign = "left";
           ctx.fillStyle = "#8C857B";
           ctx.font = "600 19px 'Pretendard', sans-serif";
@@ -3234,21 +3234,9 @@
           ctx.stroke();
         });
 
-        // 5. 상단 통합 박스와 하단 일기 영역 사이 은은한 가로 점선 구분선
-        const dividerY = topY + photoH + 28;
-        ctx.save();
-        ctx.strokeStyle = "#E6DEC8";
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.moveTo(innerX, dividerY);
-        ctx.lineTo(innerX + innerW, dividerY);
-        ctx.stroke();
-        ctx.restore();
-
-        // 6. 하단 전체 폭 손글씨 일기 문구 영역 (연한 베이지 둥근 박스 · 이모티콘 크기 축소 & 세로 중앙 정렬)
-        const quoteBoxY = dividerY + 20;
-        const quoteBoxH = 128;
+        // 5. 하단 전체 폭 손글씨 일기 문구 영역 (가로 점선 제거 · 상단 박스와 깔끔한 간격으로 바로 연결)
+        const quoteBoxY = topY + photoH + 22;
+        const quoteBoxH = 148;
         this.drawRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 18, "#FEF9F1", null, 0);
 
         const textFont = "400 36px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
