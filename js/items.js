@@ -1438,16 +1438,17 @@
       defaultPlaced: false,
       defaultPos: { x: 102, y: 318 },
       badge: "식물",
-      description: "작은 도마뱀과 나비가 쉬어가는 원목 스탠드 테라리움",
-      reactionQuote: "식물등 아래 작은 도마뱀과 나비가 쉬어가는 작은 숲 테라리움 🌿 (부스트 +3%)",
+      description: "아기 도마뱀 두 마리와 나비가 쉬어가는 작은 숲 테라리움",
+      reactionQuote: "식물등 아래 아기 도마뱀 두 마리와 나비가 쉬어가는 작은 숲 테라리움 🌿 (부스트 +3%)",
       cardBg: "#ECF3F0",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 67) scale(0.86)">
-            <path d="M-30 -14 L-34 0 H-28.5 L-25 -14 Z" fill="#D8C2A6" stroke="#1F1E1D" stroke-width="1.6"/>
-            <path d="M30 -14 L34 0 H28.5 L25 -14 Z" fill="#D8C2A6" stroke="#1F1E1D" stroke-width="1.6"/>
-            <rect x="-38" y="-17.5" width="76" height="5" rx="2" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.6"/>
-            <rect x="-35" y="-58" width="70" height="40.5" rx="3.2" fill="#F1F9F5" stroke="#1F1E1D" stroke-width="1.75"/>
+          <g transform="translate(50, 61) scale(0.72)">
+            <line x1="-36.5" y1="-14" x2="-38.5" y2="-2.2" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="36.5" y1="-14" x2="38.5" y2="-2.2" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="-42.2" y1="-14" x2="-45.2" y2="0" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round"/>
+            <line x1="42.2" y1="-14" x2="45.2" y2="0" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round"/>
+            <rect x="-47" y="-56.5" width="94" height="42.5" rx="3.2" fill="#F1F9F5" stroke="#1F1E1D" stroke-width="2.1"/>
           </g>
         </svg>
       `
