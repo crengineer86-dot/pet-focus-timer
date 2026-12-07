@@ -1001,12 +1001,61 @@
       this.currentModeId = null;
     }
 
+    getReactionNoiseBuffer() {
+      if (!this.ctx) return null;
+      if (this._reactionNoiseBuf && this._reactionNoiseBuf.sampleRate === this.ctx.sampleRate) {
+        return this._reactionNoiseBuf;
+      }
+      const len = Math.floor(this.ctx.sampleRate * 0.65);
+      const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const out = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i += 1) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        out[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + w * 0.22) * 1.35));
+      }
+      this._reactionNoiseBuf = buf;
+      return buf;
+    }
+
+    createReactionBus(startTime, durationSec, cutoffHz = 3800) {
+      const bus = this.ctx.createGain();
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(cutoffHz, startTime);
+      lp.Q.setValueAtTime(0.65, startTime);
+      bus.gain.setValueAtTime(1.0, startTime);
+      bus.gain.setValueAtTime(1.0, startTime + durationSec + 0.02);
+      bus.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec + 0.07);
+      bus.connect(lp);
+      lp.connect(this.ctx.destination);
+      return bus;
+    }
+
     playPetReactionSound(type = "bark") {
-      // 상단 '알림 · 방해금지' 3단계 모드 준수 (진동·무음 모드에서는 소리 완전 차단)
+      // 상단 '알림 · 방해금지' 3단계 모드 및 무음 설정 준수 (진동·무음 모드에서는 모든 효과음 완전 차단)
       if (PetFocus.feedbackEngine && PetFocus.feedbackEngine.getMode() !== "sound_vibrate") {
         this.lastReactionSound = { type, played: false, reason: "mode_muted", timestamp: Date.now() };
         return false;
       }
+      if (PetFocus.storage?.state?.settings?.dndEnabled === true || this.isSfxMuted === true) {
+        this.lastReactionSound = { type, played: false, reason: "muted", timestamp: Date.now() };
+        return false;
+      }
+
+      // 연타 시 겹침·클리핑 방지를 위한 짧은 쿨다운 (115ms)
+      const nowMs = Date.now();
+      if (!this.reactionCooldownMap) this.reactionCooldownMap = new Map();
+      const lastMs = this.reactionCooldownMap.get(type) || 0;
+      if (nowMs - lastMs < 115) {
+        this.lastReactionSound = { type, played: false, reason: "cooldown", timestamp: nowMs };
+        return false;
+      }
+      this.reactionCooldownMap.set(type, nowMs);
+
       this.ensureContext();
       if (!this.ctx) return false;
       if (this.ctx.state === "suspended" && typeof this.ctx.resume === "function") {
@@ -1014,151 +1063,398 @@
       }
 
       const now = this.ctx.currentTime + 0.005;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
+      // 매 재생마다 자연스러운 ±6.5% 피치 · ±6% 길이 미세 랜덤 변주
+      const p = 0.935 + Math.random() * 0.13;
+      const d = 0.94 + Math.random() * 0.12;
+      const noiseBuf = this.getReactionNoiseBuffer();
+
+      const spawnNoise = (dest, s, dur, filterType, fStart, fEnd, q, peak) => {
+        if (!noiseBuf) return;
+        const src = this.ctx.createBufferSource();
+        src.buffer = noiseBuf;
+        const flt = this.ctx.createBiquadFilter();
+        flt.type = filterType;
+        flt.frequency.setValueAtTime(fStart, s);
+        if (fEnd && fEnd !== fStart) {
+          flt.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), s + dur);
+        }
+        flt.Q.setValueAtTime(q, s);
+        const ng = this.ctx.createGain();
+        const atk = Math.min(0.014, dur * 0.28);
+        ng.gain.setValueAtTime(0.0001, s);
+        ng.gain.linearRampToValueAtTime(peak, s + atk);
+        ng.gain.exponentialRampToValueAtTime(0.0002, s + dur);
+        src.connect(flt);
+        flt.connect(ng);
+        ng.connect(dest);
+        src.start(s, Math.random() * 0.25, dur + 0.02);
+      };
 
       if (type === "fireplace_on") {
-        // 미니 벽난로 점화음: 포근한 장작 "타닥/화르륵" (짧은 밴드패스 노이즈 + 따뜻한 저중음 swell)
-        const sr = this.ctx.sampleRate;
-        const len = Math.floor(sr * 0.24);
-        const buf = this.ctx.createBuffer(1, len, sr);
-        const ch = buf.getChannelData(0);
-        for (let i = 0; i < len; i += 1) {
-          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sr * 0.095));
+        // [퀄리티 업] 미니 벽난로 점화음: 로우패스 화로 온기(낮은 불꽃 숨결) + 불규칙한 고주파 장작 타닥·타닥 임펄스
+        const bus = this.createReactionBus(now, 0.34 * d, 4200);
+        // 1) 은은한 화로 온기 (로우패스 브라운/핑크 불꽃 숨결)
+        spawnNoise(bus, now, 0.29 * d, "lowpass", 340 * p, 190 * p, 0.75, 0.088);
+        // 2) 따뜻한 저음 불꽃 swell
+        const swell = this.ctx.createOscillator();
+        const sg = this.ctx.createGain();
+        swell.type = "sine";
+        swell.frequency.setValueAtTime(148 * p, now);
+        swell.frequency.exponentialRampToValueAtTime(225 * p, now + 0.10 * d);
+        swell.frequency.exponentialRampToValueAtTime(175 * p, now + 0.24 * d);
+        sg.gain.setValueAtTime(0.0001, now);
+        sg.gain.linearRampToValueAtTime(0.036, now + 0.025);
+        sg.gain.exponentialRampToValueAtTime(0.0002, now + 0.25 * d);
+        swell.connect(sg);
+        sg.connect(bus);
+        swell.start(now);
+        swell.stop(now + 0.27 * d);
+        // 3) 아주 짧은 고주파 임펄스 노이즈 3~4회 (불규칙한 '타닥- 타닥' 장작 튀는 질감)
+        const pops = 3 + (Math.random() < 0.45 ? 1 : 0);
+        let cursor = now + 0.012;
+        for (let i = 0; i < pops; i += 1) {
+          const popDur = (0.011 + Math.random() * 0.013) * d;
+          const popFreq = (1750 + Math.random() * 1450) * p;
+          const popAmp = 0.045 + Math.random() * 0.032;
+          spawnNoise(bus, cursor, popDur, "bandpass", popFreq, popFreq * 0.72, 2.2, popAmp);
+          cursor += (0.042 + Math.random() * 0.068) * d;
         }
-        const nSrc = this.ctx.createBufferSource();
-        nSrc.buffer = buf;
-        const bp = this.ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.setValueAtTime(980, now);
-        bp.frequency.exponentialRampToValueAtTime(1650, now + 0.09);
-        bp.frequency.exponentialRampToValueAtTime(620, now + 0.22);
-        bp.Q.setValueAtTime(1.4, now);
-        const ng = this.ctx.createGain();
-        ng.gain.setValueAtTime(0.0001, now);
-        ng.gain.linearRampToValueAtTime(0.075, now + 0.014);
-        ng.gain.exponentialRampToValueAtTime(0.0006, now + 0.23);
-        nSrc.connect(bp);
-        bp.connect(ng);
-        ng.connect(this.ctx.destination);
-        nSrc.start(now);
-        nSrc.stop(now + 0.24);
-
-        // 포근한 불꽃 점화 공명
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(195, now);
-        osc.frequency.exponentialRampToValueAtTime(310, now + 0.085);
-        osc.frequency.exponentialRampToValueAtTime(240, now + 0.2);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.048, now + 0.018);
-        gain.gain.exponentialRampToValueAtTime(0.0006, now + 0.21);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.22);
       } else if (type === "fireplace_off") {
-        // 미니 벽난로 소등음: 불씨가 잔잔히 사그라드는 "스르르"
-        const sr = this.ctx.sampleRate;
-        const len = Math.floor(sr * 0.22);
-        const buf = this.ctx.createBuffer(1, len, sr);
-        const ch = buf.getChannelData(0);
-        for (let i = 0; i < len; i += 1) {
-          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sr * 0.085));
-        }
-        const nSrc = this.ctx.createBufferSource();
-        nSrc.buffer = buf;
-        const lp = this.ctx.createBiquadFilter();
-        lp.type = "lowpass";
-        lp.frequency.setValueAtTime(720, now);
-        lp.frequency.exponentialRampToValueAtTime(220, now + 0.2);
-        const ng = this.ctx.createGain();
-        ng.gain.setValueAtTime(0.0001, now);
-        ng.gain.linearRampToValueAtTime(0.042, now + 0.015);
-        ng.gain.exponentialRampToValueAtTime(0.0006, now + 0.21);
-        nSrc.connect(lp);
-        lp.connect(ng);
-        ng.connect(this.ctx.destination);
-        nSrc.start(now);
-        nSrc.stop(now + 0.22);
-
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(260, now);
-        osc.frequency.exponentialRampToValueAtTime(165, now + 0.17);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.032, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0006, now + 0.18);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.19);
-      } else if (type === "terrarium_chime") {
-        // 유리 돔 테라리움 터치음: 맑고 포근한 유리 돔 공명 "팅~링" (부드러운 배음 sine 2음)
-        const chimeNotes = [
-          { t: now, freq: 1046.5, dur: 0.24, g: 0.042 },
-          { t: now + 0.055, freq: 1318.5, dur: 0.28, g: 0.032 }
+        // 미니 벽난로 소등음: 따뜻한 화로 온기가 잔잔히 사그라드는 '스르르'
+        const bus = this.createReactionBus(now, 0.26 * d, 2600);
+        spawnNoise(bus, now, 0.23 * d, "lowpass", 620 * p, 175 * p, 0.7, 0.056);
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(235 * p, now);
+        o.frequency.exponentialRampToValueAtTime(145 * p, now + 0.19 * d);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.028, now + 0.016);
+        g.gain.exponentialRampToValueAtTime(0.0002, now + 0.20 * d);
+        o.connect(g);
+        g.connect(bus);
+        o.start(now);
+        o.stop(now + 0.22 * d);
+      } else if (type === "tennis_bounce") {
+        // 통통 테니스공: 탄력 있고 맑은 '통- 통-' 바운스음 (2회, 두 번째는 살짝 작고 빠르게)
+        const bus = this.createReactionBus(now, 0.28 * d, 3200);
+        const hits = [
+          { off: 0, f0: 365 * p, f1: 210 * p, dur: 0.105 * d, g: 0.072 },
+          { off: 0.115 * d, f0: 410 * p, f1: 245 * p, dur: 0.082 * d, g: 0.048 }
         ];
-        chimeNotes.forEach((n) => {
+        hits.forEach((h) => {
+          const s = now + h.off;
           const o = this.ctx.createOscillator();
-          const ng = this.ctx.createGain();
-          o.type = "sine";
-          o.frequency.setValueAtTime(n.freq, n.t);
-          ng.gain.setValueAtTime(0.0001, n.t);
-          ng.gain.linearRampToValueAtTime(n.g, n.t + 0.009);
-          ng.gain.exponentialRampToValueAtTime(0.0005, n.t + n.dur);
-          o.connect(ng);
-          ng.connect(this.ctx.destination);
-          o.start(n.t);
-          o.stop(n.t + n.dur + 0.02);
+          const g = this.ctx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(h.f0, s);
+          o.frequency.exponentialRampToValueAtTime(h.f1, s + h.dur);
+          g.gain.setValueAtTime(0.0001, s);
+          g.gain.linearRampToValueAtTime(h.g, s + 0.007);
+          g.gain.exponentialRampToValueAtTime(0.0002, s + h.dur);
+          o.connect(g);
+          g.connect(bus);
+          o.start(s);
+          o.stop(s + h.dur + 0.02);
+          spawnNoise(bus, s, 0.022 * d, "bandpass", 1150 * p, 700 * p, 1.5, h.g * 0.45);
         });
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(2093, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.012, now + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.0004, now + 0.18);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.2);
-      } else if (type === "olive_rustle") {
-        // 키 큰 올리브 나무 터치음: 산들바람에 나뭇잎이 사르르 스치는 소리 (부드러운 밴드패스 노이즈 스윕)
-        const sr = this.ctx.sampleRate;
-        const len = Math.floor(sr * 0.32);
-        const buf = this.ctx.createBuffer(1, len, sr);
-        const ch = buf.getChannelData(0);
-        for (let i = 0; i < len; i += 1) {
-          const env = Math.sin((i / len) * Math.PI);
-          ch[i] = (Math.random() * 2 - 1) * env;
+      } else if (type === "wood_wheel") {
+        // 우드 햄스터 쳇바퀴: 경쾌한 나무 회전음 '달그락/차르르' (부드럽게 감속하는 우드 클릭 4~5회)
+        const count = 4 + (Math.random() < 0.5 ? 1 : 0);
+        const bus = this.createReactionBus(now, 0.42 * d, 3000);
+        let cursor = now;
+        for (let i = 0; i < count; i += 1) {
+          const stepGap = (0.042 + i * 0.018 + Math.random() * 0.008) * d;
+          const decay = Math.pow(0.84, i);
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = "triangle";
+          const f = (380 + (i % 2 === 0 ? 45 : -25) + Math.random() * 25) * p;
+          o.frequency.setValueAtTime(f * 1.12, cursor);
+          o.frequency.exponentialRampToValueAtTime(f * 0.78, cursor + 0.036 * d);
+          g.gain.setValueAtTime(0.0001, cursor);
+          g.gain.linearRampToValueAtTime(0.048 * decay, cursor + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0002, cursor + 0.042 * d);
+          o.connect(g);
+          g.connect(bus);
+          o.start(cursor);
+          o.stop(cursor + 0.05 * d);
+          spawnNoise(bus, cursor, 0.018 * d, "bandpass", 1050 * p, 780 * p, 2.1, 0.035 * decay);
+          cursor += stepGap;
         }
-        const nSrc = this.ctx.createBufferSource();
-        nSrc.buffer = buf;
-        const bp = this.ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.setValueAtTime(1450, now);
-        bp.frequency.exponentialRampToValueAtTime(2350, now + 0.14);
-        bp.frequency.exponentialRampToValueAtTime(1280, now + 0.30);
-        bp.Q.setValueAtTime(2.0, now);
-        const ng = this.ctx.createGain();
-        ng.gain.setValueAtTime(0.0001, now);
-        ng.gain.linearRampToValueAtTime(0.055, now + 0.06);
-        ng.gain.exponentialRampToValueAtTime(0.0006, now + 0.31);
-        nSrc.connect(bp);
-        bp.connect(ng);
-        ng.connect(this.ctx.destination);
-        nSrc.start(now);
-        nSrc.stop(now + 0.32);
-
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(392, now);
-        osc.frequency.exponentialRampToValueAtTime(440, now + 0.16);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.015, now + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0004, now + 0.22);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.24);
+      } else if (type === "tunnel_rustle") {
+        // 패브릭 펫 터널: 천과 속지가 가볍게 스치는 '바스락/사각' (HP+BP 필터 노이즈 짧은 2단 스윕)
+        const bus = this.createReactionBus(now, 0.28 * d, 4200);
+        const sweeps = [
+          { off: 0, dur: 0.095 * d, f0: 1350 * p, f1: 2150 * p, amp: 0.052 },
+          { off: 0.088 * d, dur: 0.125 * d, f0: 1950 * p, f1: 1180 * p, amp: 0.044 }
+        ];
+        sweeps.forEach((sw) => {
+          if (!noiseBuf) return;
+          const s = now + sw.off;
+          const src = this.ctx.createBufferSource();
+          src.buffer = noiseBuf;
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(680 * p, s);
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(sw.f0, s);
+          bp.frequency.exponentialRampToValueAtTime(sw.f1, s + sw.dur);
+          bp.Q.setValueAtTime(1.65, s);
+          const ng = this.ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, s);
+          ng.gain.linearRampToValueAtTime(sw.amp, s + 0.016);
+          ng.gain.exponentialRampToValueAtTime(0.0002, s + sw.dur);
+          src.connect(hp);
+          hp.connect(bp);
+          bp.connect(ng);
+          ng.connect(bus);
+          src.start(s, Math.random() * 0.2, sw.dur + 0.02);
+        });
+      } else if (type === "yarn_roll") {
+        // 포근 털실 뭉치: 테니스공과 대비되는 먹먹하고 부드러운 '폭- 스윽' (낮은 LP 노이즈 + 부드러운 저음 텀프)
+        const bus = this.createReactionBus(now, 0.28 * d, 1450);
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(165 * p, now);
+        o.frequency.exponentialRampToValueAtTime(92 * p, now + 0.095 * d);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.068, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0002, now + 0.11 * d);
+        o.connect(g);
+        g.connect(bus);
+        o.start(now);
+        o.stop(now + 0.13 * d);
+        spawnNoise(bus, now + 0.02, 0.19 * d, "lowpass", 520 * p, 240 * p, 0.7, 0.056);
+      } else if (type === "cushion_puff") {
+        // 폭신폭신 베이지 방석: 솜방석을 손으로 톡 누르는 가볍고 푹신한 '폭-/푹-'
+        const bus = this.createReactionBus(now, 0.24 * d, 1900);
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(215 * p, now);
+        o.frequency.exponentialRampToValueAtTime(125 * p, now + 0.105 * d);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.065, now + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0002, now + 0.12 * d);
+        o.connect(g);
+        g.connect(bus);
+        o.start(now);
+        o.stop(now + 0.14 * d);
+        spawnNoise(bus, now, 0.15 * d, "bandpass", 620 * p, 380 * p, 1.0, 0.052);
+      } else if (type === "tent_canvas") {
+        // 아늑한 텐트 숨숨집: 패브릭 터널보다 차분하고 두툼한 면 천막이 스치는 '사락-/쓱-'
+        const bus = this.createReactionBus(now, 0.28 * d, 2400);
+        spawnNoise(bus, now, 0.21 * d, "bandpass", 760 * p, 1080 * p, 1.25, 0.056);
+        spawnNoise(bus, now + 0.045 * d, 0.18 * d, "lowpass", 540 * p, 310 * p, 0.7, 0.038);
+      } else if (type === "pet_cot_press") {
+        // 포근한 펫 코트: 원목 프레임 위 탄탄한 쿠션이 눌리는 단정하고 살짝 탄성 있는 쿠션음
+        const bus = this.createReactionBus(now, 0.24 * d, 2600);
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(275 * p, now);
+        o.frequency.exponentialRampToValueAtTime(170 * p, now + 0.085 * d);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.058, now + 0.009);
+        g.gain.exponentialRampToValueAtTime(0.0002, now + 0.10 * d);
+        o.connect(g);
+        g.connect(bus);
+        o.start(now);
+        o.stop(now + 0.12 * d);
+        // 원목 프레임 미세 목재 탭 + 팽팽한 캔버스 질감
+        spawnNoise(bus, now, 0.065 * d, "bandpass", 920 * p, 640 * p, 1.8, 0.042);
+      } else if (type === "sofa_sink") {
+        // 포근 1인용 소파: 베이지 방석보다 한 톤 더 깊고 낮은 '푹-' 패브릭 소파음
+        const bus = this.createReactionBus(now, 0.29 * d, 1400);
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(148 * p, now);
+        o.frequency.exponentialRampToValueAtTime(82 * p, now + 0.145 * d);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.075, now + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.0002, now + 0.165 * d);
+        o.connect(g);
+        g.connect(bus);
+        o.start(now);
+        o.stop(now + 0.18 * d);
+        spawnNoise(bus, now + 0.01, 0.21 * d, "lowpass", 440 * p, 210 * p, 0.75, 0.058);
+      } else if (type === "lantern_ignite" || type === "lantern_off") {
+        // 빈티지 캠핑 랜턴: 심지에 불을 켜는 가벼운 '탁-/치익' 점화음 (소등 시 잔잔한 '탁- 후')
+        const bus = this.createReactionBus(now, 0.26 * d, 3800);
+        const isOn = type === "lantern_ignite";
+        // 작은 금속 레버/부싯돌 '탁'
+        const clickOsc = this.ctx.createOscillator();
+        const cg = this.ctx.createGain();
+        clickOsc.type = "triangle";
+        clickOsc.frequency.setValueAtTime((isOn ? 1180 : 880) * p, now);
+        clickOsc.frequency.exponentialRampToValueAtTime((isOn ? 520 : 410) * p, now + 0.024 * d);
+        cg.gain.setValueAtTime(0.0001, now);
+        cg.gain.linearRampToValueAtTime(0.046, now + 0.003);
+        cg.gain.exponentialRampToValueAtTime(0.0002, now + 0.028 * d);
+        clickOsc.connect(cg);
+        cg.connect(bus);
+        clickOsc.start(now);
+        clickOsc.stop(now + 0.035 * d);
+        if (isOn) {
+          // 심지 점화 '치익'
+          spawnNoise(bus, now + 0.018, 0.14 * d, "bandpass", 1950 * p, 1280 * p, 1.9, 0.052);
+          spawnNoise(bus, now + 0.025, 0.16 * d, "lowpass", 420 * p, 220 * p, 0.7, 0.042);
+        } else {
+          spawnNoise(bus, now + 0.015, 0.13 * d, "lowpass", 580 * p, 210 * p, 0.7, 0.042);
+        }
+      } else if (type === "calendar_flip") {
+        // 감성 미니 달력: 종이 한 장을 가볍게 넘기는 '팔랑/사각' 종이음
+        const bus = this.createReactionBus(now, 0.24 * d, 4600);
+        if (noiseBuf) {
+          const src = this.ctx.createBufferSource();
+          src.buffer = noiseBuf;
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(1150 * p, now);
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(2200 * p, now);
+          bp.frequency.exponentialRampToValueAtTime(3400 * p, now + 0.055 * d);
+          bp.frequency.exponentialRampToValueAtTime(1650 * p, now + 0.155 * d);
+          bp.Q.setValueAtTime(1.4, now);
+          const ng = this.ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, now);
+          ng.gain.linearRampToValueAtTime(0.058, now + 0.014);
+          ng.gain.exponentialRampToValueAtTime(0.0002, now + 0.165 * d);
+          src.connect(hp);
+          hp.connect(bp);
+          bp.connect(ng);
+          ng.connect(bus);
+          src.start(now, Math.random() * 0.2, 0.18 * d);
+        }
+        // 종이 끝이 살짝 튕기는 미세 톤
+        spawnNoise(bus, now + 0.055 * d, 0.045 * d, "bandpass", 2950 * p, 1900 * p, 2.2, 0.032);
+      } else if (type === "candle_on") {
+        // 따뜻한 아로마 캔들 점등: 심지에 불이 붙는 작고 부드러운 '치익-/톡'
+        const bus = this.createReactionBus(now, 0.24 * d, 3600);
+        spawnNoise(bus, now, 0.13 * d, "bandpass", 2100 * p, 1250 * p, 2.0, 0.046);
+        const pop = this.ctx.createOscillator();
+        const pg = this.ctx.createGain();
+        pop.type = "sine";
+        pop.frequency.setValueAtTime(340 * p, now + 0.04 * d);
+        pop.frequency.exponentialRampToValueAtTime(230 * p, now + 0.11 * d);
+        pg.gain.setValueAtTime(0.0001, now + 0.04 * d);
+        pg.gain.linearRampToValueAtTime(0.038, now + 0.048 * d);
+        pg.gain.exponentialRampToValueAtTime(0.0002, now + 0.12 * d);
+        pop.connect(pg);
+        pg.connect(bus);
+        pop.start(now + 0.04 * d);
+        pop.stop(now + 0.14 * d);
+      } else if (type === "candle_off") {
+        // 따뜻한 아로마 캔들 소등: 은은한 '후-' 촛불 끄는 숨결음
+        const bus = this.createReactionBus(now, 0.28 * d, 2200);
+        spawnNoise(bus, now, 0.22 * d, "bandpass", 880 * p, 420 * p, 1.35, 0.062);
+        spawnNoise(bus, now + 0.02, 0.19 * d, "lowpass", 460 * p, 190 * p, 0.7, 0.036);
+      } else if (type === "dreamcatcher_chime") {
+        // 포근 드림캐처: 깃털과 구슬이 살랑거리는 맑고 은은한 '차랑-' 풍경음 (높은 배음 짧은 차임 3음)
+        const bus = this.createReactionBus(now, 0.44 * d, 4600);
+        const notes = [
+          { off: 0, freq: 1318.5 * p, dur: 0.26 * d, g: 0.032 },
+          { off: 0.052 * d, freq: 1568.0 * p, dur: 0.28 * d, g: 0.026 },
+          { off: 0.108 * d, freq: 1975.5 * p, dur: 0.30 * d, g: 0.020 }
+        ];
+        notes.forEach((n) => {
+          const s = now + n.off;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(n.freq, s);
+          g.gain.setValueAtTime(0.0001, s);
+          g.gain.linearRampToValueAtTime(n.g, s + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0002, s + n.dur);
+          o.connect(g);
+          g.connect(bus);
+          o.start(s);
+          o.stop(s + n.dur + 0.02);
+        });
+        spawnNoise(bus, now, 0.14 * d, "bandpass", 2800 * p, 2200 * p, 2.5, 0.016);
+      } else if (type === "clock_ticktock") {
+        // 빈티지 아날로그 벽시계: 짧고 단정한 '똑딱' 시계음 (톤이 미세하게 다른 우드/메탈 클릭 2회)
+        const bus = this.createReactionBus(now, 0.26 * d, 3600);
+        const ticks = [
+          { off: 0, f: 1120 * p, nf: 2150 * p, g: 0.052 },
+          { off: 0.135 * d, f: 920 * p, nf: 1760 * p, g: 0.044 }
+        ];
+        ticks.forEach((tk) => {
+          const s = now + tk.off;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(tk.f, s);
+          o.frequency.exponentialRampToValueAtTime(tk.f * 0.58, s + 0.022 * d);
+          g.gain.setValueAtTime(0.0001, s);
+          g.gain.linearRampToValueAtTime(tk.g, s + 0.0025);
+          g.gain.exponentialRampToValueAtTime(0.0002, s + 0.028 * d);
+          o.connect(g);
+          g.connect(bus);
+          o.start(s);
+          o.stop(s + 0.034 * d);
+          spawnNoise(bus, s, 0.014 * d, "bandpass", tk.nf, tk.nf * 0.8, 2.6, tk.g * 0.65);
+        });
+      } else if (type === "terrarium_switch" || type === "terrarium_chime") {
+        // 작은 숲 테라리움: 맑은 유리·물방울 느낌의 은은하고 투명한 스위치음
+        const bus = this.createReactionBus(now, 0.32 * d, 4200);
+        // 1) 투명한 물방울 톡- (부드러운 상향 sine)
+        const drop = this.ctx.createOscillator();
+        const dg = this.ctx.createGain();
+        drop.type = "sine";
+        drop.frequency.setValueAtTime(640 * p, now);
+        drop.frequency.exponentialRampToValueAtTime(1180 * p, now + 0.075 * d);
+        dg.gain.setValueAtTime(0.0001, now);
+        dg.gain.linearRampToValueAtTime(0.044, now + 0.009);
+        dg.gain.exponentialRampToValueAtTime(0.0002, now + 0.13 * d);
+        drop.connect(dg);
+        dg.connect(bus);
+        drop.start(now);
+        drop.stop(now + 0.15 * d);
+        // 2) 맑은 유리 여운 (은은한 배음 sine)
+        const glass = this.ctx.createOscillator();
+        const gg = this.ctx.createGain();
+        glass.type = "sine";
+        glass.frequency.setValueAtTime(1568 * p, now + 0.038 * d);
+        gg.gain.setValueAtTime(0.0001, now + 0.038 * d);
+        gg.gain.linearRampToValueAtTime(0.024, now + 0.048 * d);
+        gg.gain.exponentialRampToValueAtTime(0.0002, now + 0.25 * d);
+        glass.connect(gg);
+        gg.connect(bus);
+        glass.start(now + 0.038 * d);
+        glass.stop(now + 0.27 * d);
+      } else if (type === "plant_rustle" || type === "olive_rustle") {
+        // [식물 4종 공통음] 잎사귀가 바람·손길에 가볍게 스치는 맑고 산뜻한 '살랑/사각' (패브릭 터널보다 가볍고 산뜻한 고음역 필터 노이즈)
+        const bus = this.createReactionBus(now, 0.30 * d, 4800);
+        if (noiseBuf) {
+          const src = this.ctx.createBufferSource();
+          src.buffer = noiseBuf;
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(1400 * p, now);
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(2350 * p, now);
+          bp.frequency.exponentialRampToValueAtTime(3250 * p, now + 0.11 * d);
+          bp.frequency.exponentialRampToValueAtTime(1950 * p, now + 0.24 * d);
+          bp.Q.setValueAtTime(1.85, now);
+          const ng = this.ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, now);
+          ng.gain.linearRampToValueAtTime(0.052, now + 0.038);
+          ng.gain.exponentialRampToValueAtTime(0.0002, now + 0.25 * d);
+          src.connect(hp);
+          hp.connect(bp);
+          bp.connect(ng);
+          ng.connect(bus);
+          src.start(now, Math.random() * 0.2, 0.27 * d);
+        }
       } else if (type === "fabric_rustle") {
-        // 포근한 패브릭 뽀시락 효과음 (노즈워크 당근 매트·패브릭 펫 터널 공통, 무음 모드 준수)
+        // [기존 유지] 노즈워크 당근 매트 개별음
         const sr = this.ctx.sampleRate;
         const len = Math.floor(sr * 0.22);
         const buf = this.ctx.createBuffer(1, len, sr);
@@ -1185,6 +1481,8 @@
         nSrc.start(now);
         nSrc.stop(now + 0.22);
 
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(310, now);
         osc.frequency.exponentialRampToValueAtTime(420, now + 0.075);
@@ -1196,7 +1494,7 @@
         osc.start(now);
         osc.stop(now + 0.15);
       } else if (type === "feather_swish") {
-        // 깃털 오뚝이 장난감 효과음: 경쾌한 미니 방울 팅 + 살랑 스윕 (무음 모드 준수)
+        // [기존 유지] 깃털 오뚝이 장난감 개별음
         const bell = this.ctx.createOscillator();
         const bg = this.ctx.createGain();
         bell.type = "sine";
@@ -1210,6 +1508,8 @@
         bell.start(now + 0.02);
         bell.stop(now + 0.22);
 
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(480, now);
         osc.frequency.exponentialRampToValueAtTime(760, now + 0.085);
@@ -1222,7 +1522,7 @@
         osc.start(now);
         osc.stop(now + 0.21);
       } else if (type === "feeder") {
-        // 원목 2단 식기대 터치 효과음: 사료 토독-통(2연타 소프트 마림바) + 맑은 물결 퐁(부드러운 상향 sine)
+        // [기존 유지] 원목 2구 식기대 개별음
         const kibbleNotes = [
           { t: now, f0: 460, f1: 580, dur: 0.065, g: 0.048 },
           { t: now + 0.052, f0: 590, f1: 710, dur: 0.072, g: 0.044 }
@@ -1241,8 +1541,9 @@
           o.start(n.t);
           o.stop(n.t + n.dur + 0.015);
         });
-        // 잔잔한 물결 퐁!
         const wt = now + 0.095;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(420, wt);
         osc.frequency.exponentialRampToValueAtTime(760, wt + 0.11);
@@ -1254,6 +1555,9 @@
         osc.start(wt);
         osc.stop(wt + 0.18);
       } else if (type === "meow") {
+        // [기존 유지] 거실 기본 터치 공통음 (원목 나뭇가지·새 횃대·캣타워·책꽂이·데스크·액자)
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(520, now);
         osc.frequency.exponentialRampToValueAtTime(680, now + 0.12);
@@ -1266,6 +1570,8 @@
         osc.start(now);
         osc.stop(now + 0.36);
       } else {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(340, now);
         osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
@@ -1277,7 +1583,7 @@
         osc.start(now);
         osc.stop(now + 0.17);
       }
-      this.lastReactionSound = { type, played: true, timestamp: Date.now() };
+      this.lastReactionSound = { type, played: true, timestamp: nowMs };
       return true;
     }
 

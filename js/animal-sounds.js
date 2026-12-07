@@ -167,9 +167,9 @@
         return res;
       }
 
-      // 매번 똑같은 기계음처럼 들리지 않도록 ±5% 피치 · ±4% 길이 미세 랜덤 변주
-      const pitchJitter = 0.95 + Math.random() * 0.10;
-      const durJitter = 0.96 + Math.random() * 0.08;
+      // 매번 똑같은 기계음처럼 들리지 않도록 ±6% 피치 · ±6% 길이 미세 랜덤 변주
+      const pitchJitter = 0.94 + Math.random() * 0.12;
+      const durJitter = 0.94 + Math.random() * 0.12;
       const t0 = ctx.currentTime + 0.008;
 
       switch (animalKey) {
@@ -221,50 +221,66 @@
       return res;
     }
 
-    // 1) 강아지: 로우패스로 모서리를 둥글게 다듬은 작고 포근한 "멍!" (자연스러운 짧은 하강 피치)
+    // 1) 강아지: 작고 귀여운 반려견 톤 "멍! / 멍, 멍!" (550~650Hz -> 200~250Hz 빠른 피치 드롭 + 초반 30~50ms 숨소리 노이즈 + 단발/2연발 랜덤)
     synthDog(ctx, t0, p, d) {
-      const bus = this.createMasterBus(ctx, t0, 0.22 * d);
-      const dur = 0.145 * d;
-      const oscMain = ctx.createOscillator();
-      const oscBody = ctx.createOscillator();
-      const lp = ctx.createBiquadFilter();
-      const g = ctx.createGain();
-      const bodyMix = ctx.createGain();
+      const isDouble = Math.random() < 0.42;
+      const gap = (0.135 + Math.random() * 0.03) * d;
+      const totalDur = isDouble ? gap + 0.18 * d : 0.18 * d;
+      const bus = this.createMasterBus(ctx, t0, totalDur + 0.04);
 
-      oscMain.type = "triangle";
-      oscBody.type = "sine";
-      const fBase = 310 * p;
-      oscMain.frequency.setValueAtTime(fBase * 1.12, t0);
-      oscMain.frequency.exponentialRampToValueAtTime(fBase * 1.24, t0 + 0.022 * d);
-      oscMain.frequency.exponentialRampToValueAtTime(fBase * 0.66, t0 + dur);
+      const barkCount = isDouble ? 2 : 1;
+      for (let i = 0; i < barkCount; i += 1) {
+        const s = t0 + i * gap;
+        const dur = (i === 0 ? 0.125 : 0.115) * d;
+        const toneShift = i === 0 ? 1.0 : 1.06;
+        const peakGain = i === 0 ? 0.62 : 0.50;
 
-      oscBody.frequency.setValueAtTime(fBase * 0.56, t0);
-      oscBody.frequency.exponentialRampToValueAtTime(fBase * 0.62, t0 + 0.022 * d);
-      oscBody.frequency.exponentialRampToValueAtTime(fBase * 0.36, t0 + dur);
+        const oscTri = ctx.createOscillator();
+        const oscSaw = ctx.createOscillator();
+        const sawMix = ctx.createGain();
+        const lp = ctx.createBiquadFilter();
+        const g = ctx.createGain();
 
-      lp.type = "lowpass";
-      lp.frequency.setValueAtTime(980 * p, t0);
-      lp.frequency.exponentialRampToValueAtTime(420 * p, t0 + dur);
-      lp.Q.setValueAtTime(1.15, t0);
+        oscTri.type = "triangle";
+        oscSaw.type = "sawtooth";
 
-      bodyMix.gain.setValueAtTime(0.45, t0);
+        const fStart = (575 + Math.random() * 55) * p * toneShift; // ~550~650Hz
+        const fEnd = (215 + Math.random() * 28) * p * toneShift;   // ~200~250Hz
 
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.linearRampToValueAtTime(0.68, t0 + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        oscTri.frequency.setValueAtTime(fStart * 0.94, s);
+        oscTri.frequency.exponentialRampToValueAtTime(fStart, s + 0.014 * d);
+        oscTri.frequency.exponentialRampToValueAtTime(fEnd, s + dur);
 
-      oscMain.connect(lp);
-      oscBody.connect(bodyMix);
-      bodyMix.connect(lp);
-      lp.connect(g);
-      g.connect(bus);
+        oscSaw.frequency.setValueAtTime(fStart * 0.94, s);
+        oscSaw.frequency.exponentialRampToValueAtTime(fStart, s + 0.014 * d);
+        oscSaw.frequency.exponentialRampToValueAtTime(fEnd, s + dur);
 
-      oscMain.start(t0);
-      oscBody.start(t0);
-      oscMain.stop(t0 + dur + 0.02);
-      oscBody.stop(t0 + dur + 0.02);
+        sawMix.gain.setValueAtTime(0.28, s);
 
-      this.addNoiseBurst(ctx, bus, t0, 0.042 * d, 840 * p, 1.4, 0.085);
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(1450 * p, s);
+        lp.frequency.exponentialRampToValueAtTime(460 * p, s + dur);
+        lp.Q.setValueAtTime(1.1, s);
+
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.linearRampToValueAtTime(peakGain, s + 0.011);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+
+        oscTri.connect(lp);
+        oscSaw.connect(sawMix);
+        sawMix.connect(lp);
+        lp.connect(g);
+        g.connect(bus);
+
+        oscTri.start(s);
+        oscSaw.start(s);
+        oscTri.stop(s + dur + 0.02);
+        oscSaw.stop(s + dur + 0.02);
+
+        // 초반 30~50ms 옅은 필터링 노이즈 (숨소리 타격감)
+        const breathDur = (0.034 + Math.random() * 0.014) * d;
+        this.addNoiseBurst(ctx, bus, s, breathDur, 920 * p, 1.35, 0.11 * (i === 0 ? 1 : 0.85));
+      }
     }
 
     // 2 & 3) 하얀 고양이(1.0) · 까만 고양이(0.80): 듀얼 포먼트 밴드패스 스윕 "야옹~"
@@ -333,50 +349,68 @@
       this.addNoiseBurst(ctx, bus, t0 + 0.02, dur * 0.7, 1550 * toneScale * p, 2.6, 0.08);
     }
 
-    // 4) 토끼: 경쾌하고 몽글몽글한 "뿅 / 깡총" 부드러운 상향 피치 글라이드 단음
+    // 4) 토끼: 부드러운 코 킁킁 2~3회 + 끝에 아주 작고 동글동글한 저볼륨 사인파 피치 넛지(500~700Hz)
     synthRabbit(ctx, t0, p, d) {
-      const dur = 0.155 * d;
-      const bus = this.createMasterBus(ctx, t0, dur + 0.04);
+      const sniffCount = Math.random() < 0.45 ? 3 : 2;
+      const step = (0.068 + Math.random() * 0.012) * d;
+      const nudgeTime = t0 + sniffCount * step + 0.012 * d;
+      const nudgeDur = 0.085 * d;
+      const totalDur = (nudgeTime - t0) + nudgeDur + 0.04;
+      const bus = this.createMasterBus(ctx, t0, totalDur);
 
-      const oscSine = ctx.createOscillator();
-      const oscTri = ctx.createOscillator();
+      // 하이패스 + 밴드패스 필터를 거친 아주 부드러운 짧은 숨소리 2~3회 ("킁-킁-")
+      for (let i = 0; i < sniffCount; i += 1) {
+        const s = t0 + i * step;
+        const sDur = (0.044 + Math.random() * 0.01) * d;
+        const src = ctx.createBufferSource();
+        src.buffer = this.getNoiseBuffer(ctx);
+
+        const hp = ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.setValueAtTime(1450 * p, s);
+        hp.Q.setValueAtTime(0.7, s);
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime((2350 + i * 160) * p, s);
+        bp.Q.setValueAtTime(1.8, s);
+
+        const g = ctx.createGain();
+        const peak = (0.15 + (i === sniffCount - 1 ? 0.025 : 0));
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.linearRampToValueAtTime(peak, s + 0.011);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + sDur);
+
+        src.connect(hp);
+        hp.connect(bp);
+        bp.connect(g);
+        g.connect(bus);
+        src.start(s, Math.random() * 0.15, sDur + 0.02);
+      }
+
+      // 끝에 아주 작고 동글동글한 저볼륨 사인파 피치 넛지 (500~700Hz)
+      const osc = ctx.createOscillator();
       const lp = ctx.createBiquadFilter();
-      const triMix = ctx.createGain();
-      const g = ctx.createGain();
+      const ng = ctx.createGain();
 
-      oscSine.type = "sine";
-      oscTri.type = "triangle";
-
-      const fStart = 320 * p;
-      const fPeak = 640 * p;
-      oscSine.frequency.setValueAtTime(fStart, t0);
-      oscSine.frequency.exponentialRampToValueAtTime(fPeak, t0 + 0.088 * d);
-      oscSine.frequency.exponentialRampToValueAtTime(fPeak * 0.94, t0 + dur);
-
-      oscTri.frequency.setValueAtTime(fStart, t0);
-      oscTri.frequency.exponentialRampToValueAtTime(fPeak, t0 + 0.088 * d);
-      oscTri.frequency.exponentialRampToValueAtTime(fPeak * 0.94, t0 + dur);
+      osc.type = "sine";
+      const fBase = (530 + Math.random() * 60) * p;
+      osc.frequency.setValueAtTime(fBase, nudgeTime);
+      osc.frequency.exponentialRampToValueAtTime(fBase * 1.20, nudgeTime + nudgeDur * 0.55);
+      osc.frequency.exponentialRampToValueAtTime(fBase * 1.08, nudgeTime + nudgeDur);
 
       lp.type = "lowpass";
-      lp.frequency.setValueAtTime(2200, t0);
-      lp.Q.setValueAtTime(0.7, t0);
+      lp.frequency.setValueAtTime(1800, nudgeTime);
 
-      triMix.gain.setValueAtTime(0.24, t0);
+      ng.gain.setValueAtTime(0.0001, nudgeTime);
+      ng.gain.linearRampToValueAtTime(0.22, nudgeTime + 0.014);
+      ng.gain.exponentialRampToValueAtTime(0.0001, nudgeTime + nudgeDur);
 
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.linearRampToValueAtTime(0.58, t0 + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-
-      oscSine.connect(lp);
-      oscTri.connect(triMix);
-      triMix.connect(lp);
-      lp.connect(g);
-      g.connect(bus);
-
-      oscSine.start(t0);
-      oscTri.start(t0);
-      oscSine.stop(t0 + dur + 0.02);
-      oscTri.stop(t0 + dur + 0.02);
+      osc.connect(lp);
+      lp.connect(ng);
+      ng.connect(bus);
+      osc.start(nudgeTime);
+      osc.stop(nudgeTime + nudgeDur + 0.02);
     }
 
     // 5) 햄스터: 앙증맞은 고음 2연타 "찍찍" (귀 아프지 않게 로우패스·볼륨 억제)
@@ -410,37 +444,59 @@
       }
     }
 
-    // 6) 아기 오리: 밴드패스 코맹맹이 공명 2연타 "꽥꽥"
+    // 6) 새끼 오리: 따뜻한 삼각파 + 콧소리 밴드패스 포먼트(1200~2400Hz) "삐약! / 삐약-삐약!" (가끔 0.12~0.18초 간격 2연발)
     synthDuck(ctx, t0, p, d) {
-      const bus = this.createMasterBus(ctx, t0, 0.34 * d);
-      for (let i = 0; i < 2; i += 1) {
-        const s = t0 + i * 0.14 * d;
-        const dur = 0.105 * d;
+      const isDouble = Math.random() < 0.44;
+      const gap = (0.125 + Math.random() * 0.05) * d; // 0.12~0.18초 간격
+      const totalDur = isDouble ? gap + 0.14 * d : 0.14 * d;
+      const bus = this.createMasterBus(ctx, t0, totalDur + 0.04);
+
+      const count = isDouble ? 2 : 1;
+      for (let i = 0; i < count; i += 1) {
+        const s = t0 + i * gap;
+        const dur = (i === 0 ? 0.105 : 0.095) * d;
+        const stepShift = i === 0 ? 1.0 : 1.08;
+
         const osc = ctx.createOscillator();
+        const sub = ctx.createOscillator();
+        const subMix = ctx.createGain();
         const bp = ctx.createBiquadFilter();
         const g = ctx.createGain();
 
-        osc.type = "sawtooth";
-        const base = (i === 0 ? 395 : 425) * p;
-        osc.frequency.setValueAtTime(base * 0.94, s);
-        osc.frequency.exponentialRampToValueAtTime(base * 1.18, s + 0.028 * d);
-        osc.frequency.exponentialRampToValueAtTime(base * 0.72, s + dur);
+        osc.type = "triangle";
+        sub.type = "sine";
 
+        const base = (660 + Math.random() * 70) * p * stepShift;
+        osc.frequency.setValueAtTime(base * 0.90, s);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.24, s + dur * 0.42);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.94, s + dur);
+
+        sub.frequency.setValueAtTime(base * 0.90, s);
+        sub.frequency.exponentialRampToValueAtTime(base * 1.24, s + dur * 0.42);
+        sub.frequency.exponentialRampToValueAtTime(base * 0.94, s + dur);
+        subMix.gain.setValueAtTime(0.32, s);
+
+        // 콧소리(nasal) 느낌의 밴드패스 포먼트 필터 (1,200~2,400Hz)
         bp.type = "bandpass";
-        bp.frequency.setValueAtTime(980 * p, s);
-        bp.frequency.exponentialRampToValueAtTime(1260 * p, s + 0.03 * d);
-        bp.frequency.exponentialRampToValueAtTime(760 * p, s + dur);
-        bp.Q.setValueAtTime(3.2, s);
+        bp.frequency.setValueAtTime(1450 * p * stepShift, s);
+        bp.frequency.exponentialRampToValueAtTime(2220 * p * stepShift, s + dur * 0.45);
+        bp.frequency.exponentialRampToValueAtTime(1320 * p * stepShift, s + dur);
+        bp.Q.setValueAtTime(2.6, s);
 
         g.gain.setValueAtTime(0.0001, s);
-        g.gain.linearRampToValueAtTime(0.75, s + 0.01);
+        g.gain.linearRampToValueAtTime(i === 0 ? 0.72 : 0.60, s + 0.011);
         g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
 
         osc.connect(bp);
+        sub.connect(subMix);
+        subMix.connect(bp);
         bp.connect(g);
         g.connect(bus);
+
         osc.start(s);
+        sub.start(s);
         osc.stop(s + dur + 0.02);
+        sub.stop(s + dur + 0.02);
       }
     }
 
