@@ -13176,10 +13176,17 @@
     return new XMLSerializer().serializeToString(clone);
   }
 
+  // 소품 상점 '나의 미니 거실 프리뷰'와 '오늘의 그림일기'(저장/공유 카드 포함) 공용 세로형 viewBox
+  // 메인 거실(#living-room-svg)의 좌표를 1픽셀도 재계산하지 않고 1:1 축소 미러링하며, 사방 균일한 내부 여백 확보
+  const SHARED_PREVIEW_PAD_X = 24;
+  const SHARED_PREVIEW_PAD_Y = 30;
+  const SHARED_PREVIEW_MIN_X = VIEWBOX_MIN_X - SHARED_PREVIEW_PAD_X; // -24
+  const SHARED_PREVIEW_MIN_Y = -76 - SHARED_PREVIEW_PAD_Y;           // -106
+  const SHARED_PREVIEW_W = VIEWBOX_W + SHARED_PREVIEW_PAD_X * 2;     // 428
+  const SHARED_PREVIEW_H = 590 + SHARED_PREVIEW_PAD_Y * 2;           // 650
+
   function renderShopMiniPreviewSVG(placedItemIds = [], opts = null) {
-    // 메인 거실(#living-room-svg)의 최종 합성 결과를 별도 조명 계산 없이 그대로 축소 미러링
-    const previewMinY = -72;
-    const previewH = 590;
+    // 메인 거실(#living-room-svg)의 최종 합성 결과를 별도 조명/좌표 계산 없이 1:1 그대로 축소 미러링
     const isDarkMode =
       opts && typeof opts.isDarkMode === "boolean"
         ? opts.isDarkMode
@@ -13192,7 +13199,7 @@
     const mirrored = buildMirroredMainRoomSVG({
       idPrefix: "shopPreview_",
       svgClass: "mini-room-svg",
-      viewBox: `${VIEWBOX_MIN_X} ${previewMinY} ${VIEWBOX_W} ${previewH}`,
+      viewBox: `${SHARED_PREVIEW_MIN_X} ${SHARED_PREVIEW_MIN_Y} ${SHARED_PREVIEW_W} ${SHARED_PREVIEW_H}`,
       preserveAspectRatio: "xMidYMid meet",
       isDarkMode,
       ceilingLightOn
@@ -13200,21 +13207,15 @@
     if (mirrored) return mirrored;
 
     return `
-      <svg viewBox="${VIEWBOX_MIN_X} ${previewMinY} ${VIEWBOX_W} ${previewH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-room-svg" preserveAspectRatio="xMidYMid meet">
-        <rect x="-420" y="${previewMinY - 40}" width="1220" height="${previewH + 80}" fill="#FEF9F1" />
+      <svg viewBox="${SHARED_PREVIEW_MIN_X} ${SHARED_PREVIEW_MIN_Y} ${SHARED_PREVIEW_W} ${SHARED_PREVIEW_H}" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-room-svg" preserveAspectRatio="xMidYMid meet">
+        <rect x="-420" y="${SHARED_PREVIEW_MIN_Y - 40}" width="1220" height="${SHARED_PREVIEW_H + 80}" fill="#FEF9F1" />
         ${buildSharedLivingRoomMarkup(placedItemIds, "shopPreview_", { isDarkMode, ceilingLightOn })}
       </svg>
     `;
   }
 
   function renderPolaroidSceneSVG(placedItemIds = [], opts = null) {
-    // 오늘의 그림일기(좌측 세로형 액자 + 저장/공유 이미지): 상단 시계·달력과 하단 올리브 나무가 테두리에 붙지 않도록 사방 여유 패딩을 포함한 세로형 viewBox로 메인 거실 100% 미러링
-    const padX = 26;
-    const padY = 32;
-    const polaroidMinY = -72 - padY;
-    const polaroidH = 590 + padY * 2;
-    const polaroidViewMinX = VIEWBOX_MIN_X - padX;
-    const polaroidViewW = VIEWBOX_W + padX * 2;
+    // 오늘의 그림일기(좌측 세로형 액자 + 저장/공유 이미지): 소품 상점 프리뷰와 100% 동일한 공용 viewBox로 메인 거실 1:1 미러링
     const isDarkMode =
       opts && typeof opts.isDarkMode === "boolean"
         ? opts.isDarkMode
@@ -13228,9 +13229,9 @@
       idPrefix: "polaroid_",
       svgId: "polaroid-scene-svg",
       svgClass: "polaroid-scene-svg",
-      viewBox: `${polaroidViewMinX} ${polaroidMinY} ${polaroidViewW} ${polaroidH}`,
-      width: polaroidViewW,
-      height: polaroidH,
+      viewBox: `${SHARED_PREVIEW_MIN_X} ${SHARED_PREVIEW_MIN_Y} ${SHARED_PREVIEW_W} ${SHARED_PREVIEW_H}`,
+      width: SHARED_PREVIEW_W,
+      height: SHARED_PREVIEW_H,
       preserveAspectRatio: "xMidYMid meet",
       isDarkMode,
       ceilingLightOn
@@ -13238,8 +13239,8 @@
     if (mirrored) return mirrored;
 
     return `
-      <svg id="polaroid-scene-svg" width="${polaroidViewW}" height="${polaroidH}" viewBox="${polaroidViewMinX} ${polaroidMinY} ${polaroidViewW} ${polaroidH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="polaroid-scene-svg" preserveAspectRatio="xMidYMid meet">
-        <rect x="-420" y="${polaroidMinY - 40}" width="1220" height="${polaroidH + 80}" fill="#FEF9F1" />
+      <svg id="polaroid-scene-svg" width="${SHARED_PREVIEW_W}" height="${SHARED_PREVIEW_H}" viewBox="${SHARED_PREVIEW_MIN_X} ${SHARED_PREVIEW_MIN_Y} ${SHARED_PREVIEW_W} ${SHARED_PREVIEW_H}" fill="none" xmlns="http://www.w3.org/2000/svg" class="polaroid-scene-svg" preserveAspectRatio="xMidYMid meet">
+        <rect x="-420" y="${SHARED_PREVIEW_MIN_Y - 40}" width="1220" height="${SHARED_PREVIEW_H + 80}" fill="#FEF9F1" />
         ${buildSharedLivingRoomMarkup(placedItemIds, "polaroid_", { isDarkMode, ceilingLightOn })}
       </svg>
     `;

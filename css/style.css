@@ -1099,10 +1099,10 @@ button {
   white-space: nowrap;
 }
 
-/* 좌측 미니 거실 : 우측 배치 목록 정확한 50:50 분할 및 하단 끝선 수평 일치 */
+/* 좌측 미니 거실(세로형 비율 최적화) : 우측 배치 목록 및 하단 끝선 수평 일치 */
 .mini-preview-split-body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   gap: 0.75rem;
   height: 13.75rem;
