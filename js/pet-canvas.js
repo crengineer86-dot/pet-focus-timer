@@ -129,15 +129,15 @@
       directionalDown: true
     },
     glass_terrarium: {
-      // 와이드 비바리움 전용: 94px 유리 수조 가로 폭을 균일하게 밝히고 유리 테두리 주변에만 얇고 부드러운 국소 잔광 유지
-      bodyDy: -35,
+      // 와이드 비바리움(높이 +17.6% 보정): 94x50 유리 수조 전체를 균일하게 밝히고 유리 테두리 주변에만 얇은 국소 잔광 유지
+      bodyDy: -39,
       bodyRx: 47,
-      bodyRy: 21.5,
-      ambientDy: -35,
+      bodyRy: 25,
+      ambientDy: -39,
       maskRx: 62,
-      maskRy: 35,
+      maskRy: 40,
       glowRx: 58,
-      glowRy: 31
+      glowRy: 36
     }
   };
 
@@ -359,7 +359,7 @@
     aroma_candle:        { top: 30, bottom: 4,  left: 12, right: 12 },
     cozy_dreamcatcher:   { top: 24, bottom: 29, left: 14, right: 14 },
     mini_desk_calendar:  { top: 27, bottom: 4,  left: 16, right: 17 },
-    glass_terrarium:     { top: 59, bottom: 4,  left: 50, right: 50 },
+    glass_terrarium:     { top: 67, bottom: 4,  left: 50, right: 50 },
     tall_olive_tree:     { top: 88, bottom: 4,  left: 26, right: 26 }
   };
 
@@ -1575,7 +1575,7 @@
   function getSharedLightingDefs(prefix = "") {
     return `
       <clipPath id="terrarium-tank-clip">
-        <rect x="-45.6" y="-55.2" width="91.2" height="39.8" rx="2.0" />
+        <rect x="-45.6" y="-62.6" width="91.2" height="47.2" rx="2.0" />
       </clipPath>
       <linearGradient id="terrariumLedConeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#FFF9DC" stop-opacity="0.72"/>
@@ -1955,6 +1955,29 @@
       <!-- 왼쪽 입구 도톰한 원목/브라운 바이어스 테두리 마감 -->
       <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#9D8368" stroke-width="3.2" stroke-linecap="round" />
       <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+    `;
+  }
+
+  function getTerrariumGlowGeckoMarkup() {
+    // 밤 모드 + 테라리움 소등(OFF) 전용: 어둠 레이어 위쪽 오버레이에 그려지는 은은한 축광 파스텔 민트·아쿠아 아기 도마뱀
+    return `
+      <!-- 아기 도마뱀 몸 바로 주변만 감싸는 아주 옅고 좁은 야광 후광 (수조 전체 비추지 않음) -->
+      <ellipse cx="1.0" cy="-0.3" rx="10.2" ry="5.2" fill="#8BF2D8" opacity="0.16" />
+      <ellipse cx="1.0" cy="-0.3" rx="7.0" ry="3.5" fill="#B8FBE8" opacity="0.24" />
+      <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#9CF0DA" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#2D5A50" stroke-width="0.75" stroke-linecap="round" opacity="0.7" />
+      <line x1="-2.8" y1="1.2" x2="-3.6" y2="2.9" stroke="#8CEBD3" stroke-width="1.25" stroke-linecap="round" />
+      <line x1="2.2" y1="1.2" x2="3.0" y2="2.9" stroke="#8CEBD3" stroke-width="1.25" stroke-linecap="round" />
+      <ellipse cx="0" cy="0" rx="5.2" ry="2.4" fill="#BDF9E8" stroke="#4D8C7D" stroke-width="0.85" />
+      <ellipse cx="0.2" cy="0.75" rx="3.5" ry="1.05" fill="#EAFFF8" opacity="0.95" />
+      <circle cx="-2.3" cy="-0.85" r="0.58" fill="#6BD1B8" />
+      <circle cx="-0.1" cy="-1.15" r="0.62" fill="#6BD1B8" />
+      <circle cx="1.9" cy="-0.8" r="0.52" fill="#6BD1B8" />
+      <ellipse cx="5.2" cy="-0.6" rx="3.3" ry="2.5" fill="#BDF9E8" stroke="#4D8C7D" stroke-width="0.85" />
+      <circle data-part="glow-gecko2-eye" cx="6.2" cy="-1.2" r="1.12" fill="#182622" />
+      <circle cx="6.5" cy="-1.5" r="0.38" fill="#FFFFFF" />
+      <ellipse cx="5.4" cy="0.3" rx="0.9" ry="0.5" fill="#F6A6B8" opacity="0.78" />
+      <path data-part="glow-gecko2-tongue" d="M8.4 -0.3 L10.6 -0.8 M10.6 -0.8 L11.4 -1.4 M10.6 -0.8 L11.4 -0.2" fill="none" stroke="#F89CB0" stroke-width="1.0" stroke-linecap="round" style="display:none;" />
     `;
   }
 
@@ -2994,27 +3017,27 @@
       }
 
       case "glass_terrarium": {
-        // 작은 숲 테라리움 (자체 미니멀 블랙 다리 + 1.34배 와이드 사각 유리 비바리움 · 도마뱀 2마리[살구/하늘]·무당벌레 2마리·노랑나비 1마리 + 풀와이드 천장 LED 하향광)
+        // 작은 숲 테라리움 (자체 미니멀 블랙 다리 + 94x50 와이드 비바리움 · 살구/민트아쿠아 도마뱀 2마리·선명한 체리레드 무당벌레 2마리·노랑나비 1마리 + 풀와이드 천장 LED)
         const glowOpacity = isLampLit ? "1" : "0";
         const backBg = isLampLit ? "#F1F9F5" : "#E4EDE8";
         const ledWashOpacity = isLampLit ? "0.78" : "0";
         const ledStripFill = isLampLit ? "#FFF7C9" : "#9E978E";
         return `
           <!-- 밤 모드 점등 시 유리 테두리 바로 바깥에만 얇게 감도는 가로형 국소 잔광 -->
-          <ellipse class="lamp-dark-aura" cx="0" cy="-35" rx="54" ry="27" fill="url(#lampDarkAuraGrad)" style="opacity:${glowOpacity}; pointer-events:none;" />
+          <ellipse class="lamp-dark-aura" cx="0" cy="-39" rx="54" ry="31" fill="url(#lampDarkAuraGrad)" style="opacity:${glowOpacity}; pointer-events:none;" />
           <g data-part="light-glow-glass_terrarium" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
-            <ellipse cx="0" cy="-35" rx="48" ry="24" fill="url(#lampNaturalGlowGrad)" opacity="0.16" />
+            <ellipse cx="0" cy="-39" rx="48" ry="28" fill="url(#lampNaturalGlowGrad)" opacity="0.16" />
           </g>
-          <!-- 유리 수조 하단 양쪽 끝에 직접 결합된 가늘고 깔끔한 자체 블랙 프레임 다리 (스탠드 조명 삼발 다리 톤 일치) -->
+          <!-- 유리 수조 하단 양쪽 끝에 직접 결합된 가늘고 깔끔한 자체 블랙 프레임 다리 (기존 길이·스타일 유지) -->
           <line x1="-36.5" y1="-14" x2="-38.5" y2="-2.2" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
           <line x1="36.5" y1="-14" x2="38.5" y2="-2.2" stroke="#1F1E1D" stroke-width="1.4" stroke-linecap="round" />
           <line x1="-42.2" y1="-14" x2="-45.2" y2="0" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
           <line x1="42.2" y1="-14" x2="45.2" y2="0" stroke="#1F1E1D" stroke-width="1.7" stroke-linecap="round" />
           <!-- 유리 수조 내부 (모든 지층·식물·생물·빛 효과를 유리 영역에 clip 처리해 경계 이탈 원천 차단) -->
           <g clip-path="url(#terrarium-tank-clip)">
-            <!-- 수조 배경 & 좌우 끝까지 고르게 내려오는 풀와이드 직선/완만 사다리꼴 천장 LED 하향광 -->
-            <rect data-part="terrarium-back-bg" x="-47" y="-56.5" width="94" height="42.5" fill="${backBg}" />
-            <path data-part="terrarium-led-wash" d="M-43.5 -51.8 L43.5 -51.8 L45.6 -15.4 L-45.6 -15.4 Z" fill="url(#terrariumLedConeGrad)" opacity="${ledWashOpacity}" />
+            <!-- 수조 배경 & 좌우 끝까지 바닥으로 고르게 내려오는 풀와이드 직선/완만 사다리꼴 천장 LED 하향광 -->
+            <rect data-part="terrarium-back-bg" x="-47" y="-64" width="94" height="50" fill="${backBg}" />
+            <path data-part="terrarium-led-wash" d="M-43.5 -59.2 L43.5 -59.2 L45.6 -15.4 L-45.6 -15.4 Z" fill="url(#terrariumLedConeGrad)" opacity="${ledWashOpacity}" />
             <!-- 1) 바닥 자갈 & 갈색 흙 지층 -->
             <rect x="-47" y="-17.8" width="94" height="3.8" fill="#CFC3B2" />
             <circle cx="-38" cy="-16.0" r="1.2" fill="#B5A692" />
@@ -3025,46 +3048,48 @@
             <circle cx="28" cy="-15.7" r="1.1" fill="#DED4C6" />
             <circle cx="39" cy="-16.1" r="1.2" fill="#B5A692" />
             <path d="M-47 -17.6 L47 -17.6 L47 -21.8 Q0 -23.4 -47 -21.5 Z" fill="#9E7C5E" stroke="#1F1E1D" stroke-width="1.0" />
-            <!-- 2) 넓고 완만한 2단 연두·초록 이끼 언덕 -->
-            <path d="M-47 -21.2 Q-28 -30.5 -8 -26.2 Q14 -31.8 47 -21.4 L47 -17.6 L-47 -17.6 Z" fill="#92B57D" stroke="#1F1E1D" stroke-width="1.1" stroke-linejoin="round" />
-            <path d="M-47 -20.5 Q-27 -27.4 -7 -24.0 Q16 -28.6 47 -20.6 L47 -17.6 L-47 -17.6 Z" fill="#C1D9A5" stroke="#1F1E1D" stroke-width="1.0" stroke-linejoin="round" />
-            <!-- 뒤쪽 풍성한 관엽 식물 & 고사리 잎 (톤다운된 딥그린/올리브 줄기·잎으로 도마뱀 2마리 시인성 극대화) -->
+            <!-- 2) 넓고 완만한 2단 연두·초록 이끼 언덕 (체리레드 무당벌레가 선명하게 돋보이는 밝은 초록 바탕) -->
+            <path d="M-47 -21.2 Q-28 -31.8 -8 -26.8 Q14 -32.6 47 -21.4 L47 -17.6 L-47 -17.6 Z" fill="#92B57D" stroke="#1F1E1D" stroke-width="1.1" stroke-linejoin="round" />
+            <path d="M-47 -20.5 Q-27 -28.4 -7 -24.4 Q16 -29.2 47 -20.6 L47 -17.6 L-47 -17.6 Z" fill="#C1D9A5" stroke="#1F1E1D" stroke-width="1.0" stroke-linejoin="round" />
+            <!-- 뒤쪽 풍성한 관엽 식물 & 고사리 잎 (높아진 수조에 맞춰 상·하단 레이어 분리, 상단 나비 비행 여백 확보) -->
             <g data-part="terrarium-plants">
-              <!-- 좌측 풍성한 고사리·둥근 잎 관엽 -->
-              <path d="M-38.5 -24.0 C-40.8 -32.8, -42.2 -39.5, -39.4 -46.2" fill="none" stroke="#4F6744" stroke-width="0.9" stroke-linecap="round" />
-              <ellipse cx="-42.0" cy="-36.8" rx="3.4" ry="1.45" transform="rotate(-26 -42.0 -36.8)" fill="#89AF77" stroke="#3E5236" stroke-width="0.8" />
-              <ellipse cx="-37.2" cy="-39.4" rx="3.2" ry="1.45" transform="rotate(24 -37.2 -39.4)" fill="#A9C794" stroke="#3E5236" stroke-width="0.8" />
-              <ellipse cx="-40.0" cy="-44.2" rx="2.9" ry="1.4" transform="rotate(-14 -40.0 -44.2)" fill="#BFD6A8" stroke="#3E5236" stroke-width="0.8" />
-              <path d="M-32.8 -25.4 C-32.6 -32.2, -30.4 -37.5, -28.2 -42.2" fill="none" stroke="#4F6744" stroke-width="0.85" stroke-linecap="round" />
-              <ellipse cx="-28.6" cy="-42.4" rx="3.5" ry="2.1" transform="rotate(-18 -28.6 -42.4)" fill="#95BC82" stroke="#3E5236" stroke-width="0.8" />
-              <ellipse cx="-32.6" cy="-34.8" rx="3.1" ry="1.7" transform="rotate(-28 -32.6 -34.8)" fill="#7FA46D" stroke="#3E5236" stroke-width="0.8" />
-              <path d="M-26.2 -26.2 C-25.2 -31.2, -23.4 -34.5, -21.8 -37.2" fill="none" stroke="#4F6744" stroke-width="0.8" stroke-linecap="round" />
-              <ellipse cx="-21.8" cy="-37.5" rx="2.9" ry="1.75" transform="rotate(14 -21.8 -37.5)" fill="#A9C794" stroke="#3E5236" stroke-width="0.75" />
-              <!-- 중앙 배경 낮은 잎사귀 (상단 나비 비행 여백 유지) -->
-              <path d="M-9.5 -25.8 C-10.2 -30.5, -9.0 -34.2, -7.2 -36.8" fill="none" stroke="#4F6744" stroke-width="0.8" stroke-linecap="round" />
-              <ellipse cx="-7.5" cy="-36.8" rx="2.7" ry="1.5" transform="rotate(-14 -7.5 -36.8)" fill="#95BC82" stroke="#3E5236" stroke-width="0.75" />
-              <path d="M13.5 -27.2 C14.5 -31.8, 16.0 -34.8, 17.6 -37.2" fill="none" stroke="#4F6744" stroke-width="0.8" stroke-linecap="round" />
-              <ellipse cx="17.8" cy="-37.2" rx="2.8" ry="1.55" transform="rotate(18 17.8 -37.2)" fill="#89AF77" stroke="#3E5236" stroke-width="0.75" />
-              <!-- 우측 풍성한 관엽·고사리 -->
-              <path d="M37.8 -24.2 C40.2 -32.5, 41.8 -39.2, 39.2 -46.0" fill="none" stroke="#4F6744" stroke-width="0.9" stroke-linecap="round" />
-              <ellipse cx="36.6" cy="-36.6" rx="3.4" ry="1.45" transform="rotate(-24 36.6 -36.6)" fill="#A9C794" stroke="#3E5236" stroke-width="0.8" />
-              <ellipse cx="41.4" cy="-39.4" rx="3.2" ry="1.45" transform="rotate(26 41.4 -39.4)" fill="#89AF77" stroke="#3E5236" stroke-width="0.8" />
-              <ellipse cx="39.4" cy="-44.2" rx="2.8" ry="1.35" transform="rotate(12 39.4 -44.2)" fill="#BFD6A8" stroke="#3E5236" stroke-width="0.8" />
-              <path d="M32.0 -25.2 C31.4 -31.5, 29.5 -36.4, 27.6 -40.8" fill="none" stroke="#4F6744" stroke-width="0.85" stroke-linecap="round" />
-              <ellipse cx="27.6" cy="-41.0" rx="3.3" ry="1.95" transform="rotate(18 27.6 -41.0)" fill="#BFD6A8" stroke="#3E5236" stroke-width="0.8" />
-              <ellipse cx="32.2" cy="-33.8" rx="3.0" ry="1.65" transform="rotate(26 32.2 -33.8)" fill="#7FA46D" stroke="#3E5236" stroke-width="0.8" />
-              <path d="M24.8 -26.0 C24.0 -30.5, 22.4 -33.8, 20.8 -36.2" fill="none" stroke="#4F6744" stroke-width="0.8" stroke-linecap="round" />
-              <ellipse cx="20.8" cy="-36.4" rx="2.8" ry="1.65" transform="rotate(-14 20.8 -36.4)" fill="#95BC82" stroke="#3E5236" stroke-width="0.75" />
+              <!-- 좌측 키 큰 고사리·둥근 잎 관엽 -->
+              <path d="M-38.5 -24.2 C-41.2 -34.8, -42.5 -43.5, -39.2 -52.2" fill="none" stroke="#4F6744" stroke-width="0.9" stroke-linecap="round" />
+              <ellipse cx="-42.2" cy="-39.2" rx="3.5" ry="1.5" transform="rotate(-26 -42.2 -39.2)" fill="#89AF77" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="-37.2" cy="-42.6" rx="3.3" ry="1.5" transform="rotate(24 -37.2 -42.6)" fill="#A9C794" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="-41.0" cy="-47.6" rx="3.1" ry="1.45" transform="rotate(-18 -41.0 -47.6)" fill="#95BC82" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="-38.8" cy="-51.4" rx="2.8" ry="1.35" transform="rotate(10 -38.8 -51.4)" fill="#BFD6A8" stroke="#3E5236" stroke-width="0.8" />
+              <path d="M-32.5 -25.8 C-32.4 -34.2, -30.0 -41.2, -27.4 -47.4" fill="none" stroke="#4F6744" stroke-width="0.85" stroke-linecap="round" />
+              <ellipse cx="-27.8" cy="-47.6" rx="3.6" ry="2.15" transform="rotate(-18 -27.8 -47.6)" fill="#95BC82" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="-32.5" cy="-37.2" rx="3.2" ry="1.75" transform="rotate(-28 -32.5 -37.2)" fill="#7FA46D" stroke="#3E5236" stroke-width="0.8" />
+              <path d="M-26.0 -26.8 C-25.0 -32.6, -23.0 -36.8, -21.2 -40.2" fill="none" stroke="#4F6744" stroke-width="0.8" stroke-linecap="round" />
+              <ellipse cx="-21.2" cy="-40.5" rx="3.0" ry="1.8" transform="rotate(14 -21.2 -40.5)" fill="#A9C794" stroke="#3E5236" stroke-width="0.75" />
+              <!-- 중앙 배경 낮은 잎사귀 (상단 나비 비행 여백 확보) -->
+              <path d="M-9.5 -26.2 C-10.2 -31.8, -8.8 -36.0, -7.0 -39.2" fill="none" stroke="#4F6744" stroke-width="0.8" stroke-linecap="round" />
+              <ellipse cx="-7.2" cy="-39.4" rx="2.8" ry="1.55" transform="rotate(-14 -7.2 -39.4)" fill="#95BC82" stroke="#3E5236" stroke-width="0.75" />
+              <path d="M13.5 -27.6 C14.5 -32.8, 16.2 -36.4, 17.8 -39.5" fill="none" stroke="#4F6744" stroke-width="0.8" stroke-linecap="round" />
+              <ellipse cx="18.0" cy="-39.6" rx="2.9" ry="1.6" transform="rotate(18 18.0 -39.6)" fill="#89AF77" stroke="#3E5236" stroke-width="0.75" />
+              <!-- 우측 키 큰 관엽·고사리 -->
+              <path d="M37.8 -24.4 C40.5 -34.5, 42.0 -43.2, 39.0 -52.0" fill="none" stroke="#4F6744" stroke-width="0.9" stroke-linecap="round" />
+              <ellipse cx="36.4" cy="-39.0" rx="3.5" ry="1.5" transform="rotate(-24 36.4 -39.0)" fill="#A9C794" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="41.6" cy="-42.4" rx="3.3" ry="1.5" transform="rotate(26 41.6 -42.4)" fill="#89AF77" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="38.2" cy="-47.4" rx="3.0" ry="1.4" transform="rotate(-14 38.2 -47.4)" fill="#95BC82" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="39.8" cy="-51.2" rx="2.8" ry="1.35" transform="rotate(12 39.8 -51.2)" fill="#BFD6A8" stroke="#3E5236" stroke-width="0.8" />
+              <path d="M31.8 -25.6 C31.2 -33.4, 29.2 -39.8, 27.0 -45.8" fill="none" stroke="#4F6744" stroke-width="0.85" stroke-linecap="round" />
+              <ellipse cx="27.0" cy="-46.0" rx="3.4" ry="2.0" transform="rotate(18 27.0 -46.0)" fill="#BFD6A8" stroke="#3E5236" stroke-width="0.8" />
+              <ellipse cx="32.0" cy="-36.2" rx="3.1" ry="1.7" transform="rotate(26 32.0 -36.2)" fill="#7FA46D" stroke="#3E5236" stroke-width="0.8" />
+              <path d="M24.6 -26.4 C23.8 -31.8, 22.2 -35.6, 20.6 -38.8" fill="none" stroke="#4F6744" stroke-width="0.8" stroke-linecap="round" />
+              <ellipse cx="20.6" cy="-39.0" rx="2.9" ry="1.7" transform="rotate(-14 20.6 -39.0)" fill="#95BC82" stroke="#3E5236" stroke-width="0.75" />
             </g>
-            <!-- 3) 넓어진 수조를 채우는 바위·메인 유목·보조 낮은 가지 & 미니 버섯 -->
+            <!-- 3) 넓고 높아진 수조를 채우는 바위·각도를 높인 메인 유목·보조 낮은 가지 & 미니 버섯 -->
             <ellipse cx="-28.0" cy="-23.2" rx="6.6" ry="3.5" fill="#CFC4B4" stroke="#1F1E1D" stroke-width="1.15" />
             <ellipse cx="-2.5" cy="-21.6" rx="4.2" ry="2.2" fill="#DDD2C3" stroke="#1F1E1D" stroke-width="0.95" />
             <ellipse cx="25.5" cy="-22.6" rx="5.6" ry="2.9" fill="#DDD2C3" stroke="#1F1E1D" stroke-width="1.05" />
-            <!-- 메인 상단 대각선 유목 (살구 도마뱀 주 활동 경로 + 위쪽 잔가지 끝은 밤 모드 나비 휴식 자리) -->
-            <path d="M-33.5 -21.8 C-19.5 -25.4, 1.5 -32.2, 21.5 -39.6 C23.2 -40.3, 24.2 -38.4, 22.5 -37.4 C3.5 -30.0, -16.5 -23.0, -31.8 -19.5 Z" fill="#B89572" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
-            <path d="M2.5 -32.4 C6.2 -36.2, 9.2 -39.6, 12.2 -42.5" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-            <path d="M-14.5 -26.2 C-17.2 -29.2, -19.2 -31.4, -21.0 -33.2" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
-            <!-- 반대편 우측 낮은 보조 유목 가지 (하늘색 아기 도마뱀 전용 경로) -->
+            <!-- 메인 상단 대각선 유목 (각도를 살짝 높여 상·하단 레이어 분리 + 잔가지 끝은 밤 모드 나비 휴식 자리) -->
+            <path d="M-33.5 -21.8 C-19.0 -26.8, 2.0 -35.8, 21.8 -45.2 C23.5 -46.0, 24.6 -44.0, 22.8 -43.0 C3.8 -33.4, -16.2 -24.2, -31.8 -19.5 Z" fill="#B89572" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M2.8 -36.2 C6.4 -40.8, 9.6 -45.0, 12.5 -48.6" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+            <path d="M-14.2 -28.0 C-17.0 -31.8, -19.2 -34.5, -21.2 -36.8" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
+            <!-- 반대편 우측 낮은 보조 유목 가지 (파스텔 민트·아쿠아 아기 도마뱀 전용 경로) -->
             <path d="M36.5 -21.6 C27.0 -23.2, 16.5 -25.5, 7.2 -26.6 C5.8 -26.8, 5.6 -25.1, 7.0 -24.7 C16.2 -23.4, 26.2 -21.0, 35.6 -19.6 Z" fill="#A98664" stroke="#1F1E1D" stroke-width="1.1" stroke-linejoin="round" />
             <!-- 아주 작은 미니 버섯 3개 (좌 1 + 우 2) -->
             <rect x="-37.2" y="-23.8" width="1.6" height="2.4" rx="0.7" fill="#FAF1E2" stroke="#1F1E1D" stroke-width="0.75" />
@@ -3075,7 +3100,7 @@
             <rect x="35.2" y="-23.6" width="1.5" height="2.2" rx="0.7" fill="#FAF1E2" stroke="#1F1E1D" stroke-width="0.75" />
             <path d="M33.8 -23.4 C34.0 -25.8, 37.8 -25.8, 38.0 -23.4 Z" fill="#F0A58F" stroke="#1F1E1D" stroke-width="0.85" stroke-linejoin="round" />
             <!-- ① 메인 아기 도마뱀 (살구·피치 오렌지 + 밝은 크림 배 + 테라코타 점무늬 · 상단 유목 경로) -->
-            <g data-part="terrarium-gecko" transform="translate(-8, -30.5) rotate(-18)">
+            <g data-part="terrarium-gecko" transform="translate(-8, -33.2) rotate(-24)">
               <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#F4A968" stroke-width="2.4" stroke-linecap="round" />
               <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#1F1E1D" stroke-width="0.9" stroke-linecap="round" />
               <line x1="-2.8" y1="1.2" x2="-3.6" y2="2.9" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
@@ -3091,53 +3116,62 @@
               <ellipse cx="5.4" cy="0.3" rx="0.9" ry="0.5" fill="#F28A82" opacity="0.7" />
               <path data-part="gecko-tongue" d="M8.4 -0.3 L10.6 -0.8 M10.6 -0.8 L11.4 -1.4 M10.6 -0.8 L11.4 -0.2" fill="none" stroke="#F08796" stroke-width="0.95" stroke-linecap="round" style="display:none;" />
             </g>
-            <!-- ①-2 작은 아기 도마뱀 (약 78% 크기 · 맑은 파스텔 스카이블루 + 크림 배 + 작은 점무늬 · 반대편 낮은 가지/이끼 경로) -->
-            <g data-part="terrarium-gecko-2" transform="translate(21, -25.2) rotate(11) scale(-0.78, 0.78)">
-              <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#84C3E8" stroke-width="2.4" stroke-linecap="round" />
+            <!-- ①-2 작은 아기 도마뱀 (약 78% 크기 · 맑은 파스텔 민트·아쿠아 + 크림 배 · 밤 모드 소등 시 오버레이 야광 발광) -->
+            <g data-part="terrarium-gecko-2" transform="translate(21, -25.2) rotate(10) scale(-0.78, 0.78)">
+              <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#7FD5C3" stroke-width="2.4" stroke-linecap="round" />
               <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#1F1E1D" stroke-width="0.95" stroke-linecap="round" />
               <line x1="-2.8" y1="1.2" x2="-3.6" y2="2.9" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
               <line x1="2.2" y1="1.2" x2="3.0" y2="2.9" stroke="#1F1E1D" stroke-width="1.25" stroke-linecap="round" />
-              <ellipse cx="0" cy="0" rx="5.2" ry="2.4" fill="#9FD6F2" stroke="#1F1E1D" stroke-width="1.1" />
-              <ellipse cx="0.2" cy="0.75" rx="3.5" ry="1.05" fill="#F4FAFE" opacity="0.92" />
-              <circle cx="-2.3" cy="-0.85" r="0.58" fill="#5A9AC0" />
-              <circle cx="-0.1" cy="-1.15" r="0.62" fill="#5A9AC0" />
-              <circle cx="1.9" cy="-0.8" r="0.52" fill="#5A9AC0" />
-              <ellipse cx="5.2" cy="-0.6" rx="3.3" ry="2.5" fill="#9FD6F2" stroke="#1F1E1D" stroke-width="1.1" />
+              <ellipse cx="0" cy="0" rx="5.2" ry="2.4" fill="#9EE5D4" stroke="#1F1E1D" stroke-width="1.1" />
+              <ellipse cx="0.2" cy="0.75" rx="3.5" ry="1.05" fill="#F2FDFA" opacity="0.94" />
+              <circle cx="-2.3" cy="-0.85" r="0.58" fill="#4EA896" />
+              <circle cx="-0.1" cy="-1.15" r="0.62" fill="#4EA896" />
+              <circle cx="1.9" cy="-0.8" r="0.52" fill="#4EA896" />
+              <ellipse cx="5.2" cy="-0.6" rx="3.3" ry="2.5" fill="#9EE5D4" stroke="#1F1E1D" stroke-width="1.1" />
               <circle data-part="gecko2-eye" cx="6.2" cy="-1.2" r="1.08" fill="#1F1E1D" />
               <circle cx="6.5" cy="-1.5" r="0.36" fill="#FFFDF8" />
               <ellipse cx="5.4" cy="0.3" rx="0.9" ry="0.5" fill="#F4A2B0" opacity="0.72" />
               <path data-part="gecko2-tongue" d="M8.4 -0.3 L10.6 -0.8 M10.6 -0.8 L11.4 -1.4 M10.6 -0.8 L11.4 -0.2" fill="none" stroke="#F08796" stroke-width="1.0" stroke-linecap="round" style="display:none;" />
             </g>
-            <!-- ② 무당벌레 2마리 (각각 다른 위치·속도로 이끼 언덕·돌 주변을 느긋하게 이동) -->
-            <g data-part="terrarium-ladybug-1" transform="translate(-20, -24.8)">
-              <ellipse cx="0" cy="-1.2" rx="2.2" ry="1.6" fill="#E36B5B" stroke="#1F1E1D" stroke-width="0.9" />
-              <circle cx="1.95" cy="-1.1" r="0.9" fill="#2A2624" />
-              <circle cx="-0.65" cy="-1.5" r="0.44" fill="#2A2624" />
-              <circle cx="0.6" cy="-1.75" r="0.4" fill="#2A2624" />
-              <circle cx="-0.1" cy="-0.6" r="0.38" fill="#2A2624" />
+            <!-- ② 시인성 강화 무당벌레 2마리 (체리/토마토 레드 등딱지 + 까만 반원 머리 + 검은 등 세로선 + 또렷한 점 4개 · 초록 이끼/잎 위 보색 대비 동선) -->
+            <g data-part="terrarium-ladybug-1" transform="translate(-24, -29.2)">
+              <!-- 까만 반원 머리 -->
+              <path d="M2.1 -2.8 A1.75 1.75 0 0 1 2.1 0.1 Z" fill="#1A1817" />
+              <!-- 체리/토마토 레드 등딱지 + 밝은 하이라이트 -->
+              <ellipse cx="0" cy="-1.4" rx="3.05" ry="2.2" fill="#E8453C" stroke="#1A1817" stroke-width="0.95" />
+              <ellipse cx="-0.7" cy="-2.25" rx="1.25" ry="0.52" fill="#FF857B" opacity="0.65" />
+              <!-- 등 가운데 검은 세로선 & 또렷한 까만 점 4개 -->
+              <line x1="-2.9" y1="-1.4" x2="2.8" y2="-1.4" stroke="#1A1817" stroke-width="0.7" stroke-linecap="round" />
+              <circle cx="-1.25" cy="-2.2" r="0.52" fill="#1A1817" />
+              <circle cx="0.75" cy="-2.3" r="0.5" fill="#1A1817" />
+              <circle cx="-1.1" cy="-0.55" r="0.5" fill="#1A1817" />
+              <circle cx="0.85" cy="-0.5" r="0.48" fill="#1A1817" />
             </g>
-            <g data-part="terrarium-ladybug-2" transform="translate(16, -24.2) scale(-0.88, 0.88)">
-              <ellipse cx="0" cy="-1.2" rx="2.2" ry="1.6" fill="#E36B5B" stroke="#1F1E1D" stroke-width="0.9" />
-              <circle cx="1.95" cy="-1.1" r="0.9" fill="#2A2624" />
-              <circle cx="-0.65" cy="-1.5" r="0.44" fill="#2A2624" />
-              <circle cx="0.6" cy="-1.75" r="0.4" fill="#2A2624" />
-              <circle cx="-0.1" cy="-0.6" r="0.38" fill="#2A2624" />
+            <g data-part="terrarium-ladybug-2" transform="translate(23, -29.0) scale(-0.92, 0.92)">
+              <path d="M2.1 -2.8 A1.75 1.75 0 0 1 2.1 0.1 Z" fill="#1A1817" />
+              <ellipse cx="0" cy="-1.4" rx="3.05" ry="2.2" fill="#E8453C" stroke="#1A1817" stroke-width="0.95" />
+              <ellipse cx="-0.7" cy="-2.25" rx="1.25" ry="0.52" fill="#FF857B" opacity="0.65" />
+              <line x1="-2.9" y1="-1.4" x2="2.8" y2="-1.4" stroke="#1A1817" stroke-width="0.7" stroke-linecap="round" />
+              <circle cx="-1.25" cy="-2.2" r="0.52" fill="#1A1817" />
+              <circle cx="0.75" cy="-2.3" r="0.5" fill="#1A1817" />
+              <circle cx="-1.1" cy="-0.55" r="0.5" fill="#1A1817" />
+              <circle cx="0.85" cy="-0.5" r="0.48" fill="#1A1817" />
             </g>
-            <!-- ③ 작은 노랑나비 1마리 유지 (상단 넓은 여백 비행 + 밤 모드 소등 시 유목 잔가지 끝 휴식) -->
-            <g data-part="terrarium-butterfly" transform="translate(12, -43.5)">
+            <!-- ③ 작은 노랑나비 1마리 유지 (넓어진 상단 여백 비행 + 밤 모드 소등 시 유목 잔가지 끝 휴식) -->
+            <g data-part="terrarium-butterfly" transform="translate(12.5, -50.2)">
               <ellipse data-part="butterfly-wing-l" cx="-2.4" cy="-1.2" rx="2.6" ry="1.8" transform="rotate(-22 -2.4 -1.2)" fill="#FCE07E" stroke="#1F1E1D" stroke-width="0.85" />
               <ellipse data-part="butterfly-wing-r" cx="2.4" cy="-1.2" rx="2.6" ry="1.8" transform="rotate(22 2.4 -1.2)" fill="#FFF0B0" stroke="#1F1E1D" stroke-width="0.85" />
               <line x1="0" y1="-2.2" x2="0" y2="1.4" stroke="#3B332C" stroke-width="1.05" stroke-linecap="round" />
             </g>
             <!-- 천장 풀와이드 슬림 식물등 (LED 바) -->
-            <rect x="-42.5" y="-55.0" width="85" height="2.6" rx="1.1" fill="#463E38" stroke="#1F1E1D" stroke-width="0.95" />
-            <rect data-part="terrarium-led-strip" x="-40.5" y="-52.6" width="81" height="1.6" rx="0.7" fill="${ledStripFill}" />
+            <rect x="-42.5" y="-62.4" width="85" height="2.6" rx="1.1" fill="#463E38" stroke="#1F1E1D" stroke-width="0.95" />
+            <rect data-part="terrarium-led-strip" x="-40.5" y="-60.0" width="81" height="1.6" rx="0.7" fill="${ledStripFill}" />
           </g>
-          <!-- 맨 앞 유리 수조 테두리(하단 슬림 블랙 프레임 라인 포함) & 은은한 사선 흰색 유리 반사광 -->
-          <rect x="-47" y="-56.5" width="94" height="42.5" rx="3.2" fill="none" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
+          <!-- 맨 앞 유리 수조 테두리(94x50 · 하단 슬림 블랙 프레임 라인 포함) & 은은한 사선 흰색 유리 반사광 -->
+          <rect x="-47" y="-64" width="94" height="50" rx="3.2" fill="none" stroke="#1F1E1D" stroke-width="1.75" stroke-linejoin="round" />
           <line x1="-45.2" y1="-14" x2="45.2" y2="-14" stroke="#1F1E1D" stroke-width="2.1" stroke-linecap="round" />
-          <line x1="-40" y1="-50.8" x2="-31" y2="-41.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.62" />
-          <line x1="-35.8" y1="-50.8" x2="-32.3" y2="-47.3" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.52" />
+          <line x1="-40" y1="-58.0" x2="-30.5" y2="-48.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.62" />
+          <line x1="-35.8" y1="-58.0" x2="-32.0" y2="-54.2" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.52" />
           <line x1="32" y1="-25.5" x2="40" y2="-17.5" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" opacity="0.42" />
         `;
       }
@@ -11400,7 +11434,7 @@
           }
           const tapNorm = tapLeft / 1.35;
 
-          // ① 메인 아기 도마뱀 (살구·피치 오렌지): 상단 대각선 유목 경로를 따라 천천히 기어다니다가 멈춰 눈 깜빡임 + 분홍 혀 낼름
+          // ① 메인 아기 도마뱀 (살구·피치 오렌지): 각도가 높아진 상단 대각선 유목 경로를 따라 이동
           const gecko = targetEl.querySelector('[data-part="terrarium-gecko"]');
           if (gecko) {
             const cycle = (elapsedSec * 0.062 + phase * 0.3) % 1;
@@ -11423,8 +11457,8 @@
               paused = true;
             }
             const gx = -24 + prog * 38;
-            const gy = -24.5 - prog * 12.6 + (paused ? 0 : Math.sin(elapsedSec * 10 + phase) * 0.38);
-            const slopeDeg = -19 + (tapNorm > 0 ? Math.sin(elapsedSec * 18) * 7 * tapNorm : 0);
+            const gy = -24.8 - prog * 16.8 + (paused ? 0 : Math.sin(elapsedSec * 10 + phase) * 0.38);
+            const slopeDeg = -24 + (tapNorm > 0 ? Math.sin(elapsedSec * 18) * 7 * tapNorm : 0);
             gecko.setAttribute(
               "transform",
               `translate(${gx.toFixed(1)}, ${gy.toFixed(1)}) rotate(${slopeDeg.toFixed(1)}) scale(${dir}, 1)`
@@ -11442,83 +11476,85 @@
             }
           }
 
-          // ①-2 작은 아기 도마뱀 (파스텔 스카이블루 · 0.78배): 반대편 우측 낮은 가지·이끼 경로에서 독립 속도·타이밍으로 이동
+          // ①-2 작은 아기 도마뱀 (파스텔 민트·아쿠아 · 0.78배): 반대편 낮은 가지·이끼 경로 이동 (+ 밤 모드 OFF 시 어둠 위 야광 오버레이 동기화)
+          const cycle2 = (elapsedSec * 0.082 + phase * 0.47 + 0.37) % 1;
+          let prog2 = 0;
+          let dir2 = -1;
+          let paused2 = false;
+          if (cycle2 < 0.32) {
+            prog2 = cycle2 / 0.32;
+            dir2 = -1;
+          } else if (cycle2 < 0.50) {
+            prog2 = 1;
+            dir2 = -1;
+            paused2 = true;
+          } else if (cycle2 < 0.82) {
+            prog2 = 1 - (cycle2 - 0.50) / 0.32;
+            dir2 = 1;
+          } else {
+            prog2 = 0;
+            dir2 = 1;
+            paused2 = true;
+          }
+          const g2x = 32 - prog2 * 22;
+          const g2y = -22.8 - prog2 * 4.0 + (paused2 ? 0 : Math.sin(elapsedSec * 11.5 + phase + 1.4) * 0.32);
+          const slope2Deg = 10 + (tapNorm > 0 ? -Math.sin(elapsedSec * 19 + 0.8) * 6 * tapNorm : 0);
+          const blinkPulse2 = (elapsedSec + phase + 1.9) % 3.9;
+          const isBlink2 = blinkPulse2 < 0.13;
+          const flick2 = (paused2 && (elapsedSec * 1.65 + phase + 1.1) % 2.2 < 0.38) || tapNorm > 0.45;
+
           const gecko2 = targetEl.querySelector('[data-part="terrarium-gecko-2"]');
           if (gecko2) {
-            const cycle2 = (elapsedSec * 0.082 + phase * 0.47 + 0.37) % 1;
-            let prog2 = 0;
-            let dir2 = -1;
-            let paused2 = false;
-            if (cycle2 < 0.32) {
-              prog2 = cycle2 / 0.32;
-              dir2 = -1;
-            } else if (cycle2 < 0.50) {
-              prog2 = 1;
-              dir2 = -1;
-              paused2 = true;
-            } else if (cycle2 < 0.82) {
-              prog2 = 1 - (cycle2 - 0.50) / 0.32;
-              dir2 = 1;
-            } else {
-              prog2 = 0;
-              dir2 = 1;
-              paused2 = true;
-            }
-            const g2x = 32 - prog2 * 22;
-            const g2y = -22.8 - prog2 * 4.0 + (paused2 ? 0 : Math.sin(elapsedSec * 11.5 + phase + 1.4) * 0.32);
-            const slope2Deg = 10 + (tapNorm > 0 ? -Math.sin(elapsedSec * 19 + 0.8) * 6 * tapNorm : 0);
             gecko2.setAttribute(
               "transform",
               `translate(${g2x.toFixed(1)}, ${g2y.toFixed(1)}) rotate(${slope2Deg.toFixed(1)}) scale(${(dir2 * 0.78).toFixed(2)}, 0.78)`
             );
             const eye2 = gecko2.querySelector('[data-part="gecko2-eye"]');
             const tongue2 = gecko2.querySelector('[data-part="gecko2-tongue"]');
-            const blinkPulse2 = (elapsedSec + phase + 1.9) % 3.9;
             if (eye2) {
-              eye2.setAttribute("ry", blinkPulse2 < 0.13 ? "0.2" : "1.08");
-              eye2.setAttribute("r", blinkPulse2 < 0.13 ? "0.24" : "1.08");
+              eye2.setAttribute("ry", isBlink2 ? "0.2" : "1.08");
+              eye2.setAttribute("r", isBlink2 ? "0.24" : "1.08");
             }
             if (tongue2) {
-              const flick2 = (paused2 && (elapsedSec * 1.65 + phase + 1.1) % 2.2 < 0.38) || tapNorm > 0.45;
               tongue2.style.display = flick2 ? "inline" : "none";
             }
           }
 
-          // ② 무당벌레 2마리: 각각 다른 위치(좌측 이끼 언덕 / 우측 돌·이끼)와 속도로 종종걸음
+          // ② 시인성 강화 무당벌레 2마리: 밝은 초록 이끼 언덕 능선·잎사귀 주변에서 빨강-초록 보색 대비로 돋보이게 이동
           const ladybug1 = targetEl.querySelector('[data-part="terrarium-ladybug-1"]');
           if (ladybug1) {
             const rawSin1 = Math.sin(elapsedSec * 0.34 + phase);
             const cosDir1 = Math.cos(elapsedSec * 0.34 + phase) >= 0 ? 1 : -1;
-            const l1x = -16 + rawSin1 * 18;
-            const l1y = -24.4 - Math.abs(Math.cos(elapsedSec * 0.68 + phase)) * 2.1;
+            const l1x = -23 + rawSin1 * 12;
+            const l1y = -28.6 - Math.abs(Math.cos(elapsedSec * 0.68 + phase)) * 2.2;
             ladybug1.setAttribute("transform", `translate(${l1x.toFixed(1)}, ${l1y.toFixed(1)}) scale(${cosDir1}, 1)`);
           }
           const ladybug2 = targetEl.querySelector('[data-part="terrarium-ladybug-2"]');
           if (ladybug2) {
-            const rawSin2 = Math.sin(elapsedSec * 0.45 + phase + 2.3);
-            const cosDir2 = Math.cos(elapsedSec * 0.45 + phase + 2.3) >= 0 ? 1 : -1;
-            const l2x = 20 + rawSin2 * 15;
-            const l2y = -24.0 - Math.abs(Math.cos(elapsedSec * 0.9 + phase + 2.3)) * 1.9;
-            ladybug2.setAttribute("transform", `translate(${l2x.toFixed(1)}, ${l2y.toFixed(1)}) scale(${(cosDir2 * 0.88).toFixed(2)}, 0.88)`);
+            const rawSin2 = Math.sin(elapsedSec * 0.44 + phase + 2.3);
+            const cosDir2 = Math.cos(elapsedSec * 0.44 + phase + 2.3) >= 0 ? 1 : -1;
+            const l2x = 24 + rawSin2 * 11;
+            const l2y = -28.2 - Math.abs(Math.cos(elapsedSec * 0.88 + phase + 2.3)) * 2.0;
+            ladybug2.setAttribute("transform", `translate(${l2x.toFixed(1)}, ${l2y.toFixed(1)}) scale(${(cosDir2 * 0.92).toFixed(2)}, 0.92)`);
           }
 
-          // ③ 작은 노랑나비 1마리: 낮 모드 또는 식물등 ON 시 넓은 상단 여백 비행 + 밤 모드 소등 시 유목 잔가지 끝 휴식
+          // ③ 작은 노랑나비 1마리: 낮 모드 또는 식물등 ON 시 높아진 상단 여백 비행 + 밤 모드 소등 시 유목 잔가지 끝 휴식
           const butterfly = targetEl.querySelector('[data-part="terrarium-butterfly"]');
           if (butterfly) {
             const canFly = this.roomLightsOn || isLit;
             const bCycle = (elapsedSec * 0.11 + phase * 0.4) % 1;
             const isPerching = !canFly || bCycle > 0.72;
-            let bx = 12.2;
-            let by = -43.0;
+            let bx = 12.5;
+            let by = -48.8;
             let flapScale = 1;
             if (isPerching) {
-              bx = 12.2;
-              by = -43.0 + (tapNorm > 0 ? -Math.sin(elapsedSec * 14) * 2.2 * tapNorm : 0);
+              bx = 12.5;
+              by = -48.8 + (tapNorm > 0 ? -Math.sin(elapsedSec * 14) * 2.2 * tapNorm : 0);
               flapScale = 0.35 + 0.65 * Math.abs(Math.sin(elapsedSec * 1.6 + phase));
             } else {
               const ft = elapsedSec * 1.25 + phase;
               bx = Math.sin(ft) * 28.0;
-              by = -44.6 + Math.sin(ft * 2.0) * 4.2 - (tapNorm > 0 ? 2.0 * tapNorm : 0);
+              by = -51.2 + Math.sin(ft * 2.0) * 4.4 - (tapNorm > 0 ? 2.0 * tapNorm : 0);
               flapScale = 0.25 + 0.75 * Math.abs(Math.sin(elapsedSec * 15 + phase));
             }
             const bDir = isPerching ? 1 : Math.cos(elapsedSec * 1.25 + phase) >= 0 ? 1 : -1;
@@ -11540,7 +11576,7 @@
             }
           }
 
-          // ④ 밤 모드 반딧불이 3마리 (넓어진 수조 폭에 맞춰 은은하게 명멸·부유, 0.5x 캐시 미갱신)
+          // ④ 밤 모드 반딧불이 3마리 + 소등(OFF) 시 은은한 축광 파스텔 민트·아쿠아 아기 도마뱀 (어둠 위 오버레이 · 0.5x 캐시 미갱신)
           if (fireflyLayer && !this.roomLightsOn) {
             const tf = targetEl.getAttribute("transform") || "";
             const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
@@ -11554,17 +11590,43 @@
                 fg = document.createElementNS("http://www.w3.org/2000/svg", "g");
                 fg.setAttribute("data-firefly-key", fKey);
                 fg.innerHTML = `
+                  <g data-part="glow-gecko2" style="display:none; pointer-events:none;">
+                    ${getTerrariumGlowGeckoMarkup()}
+                  </g>
                   <g data-part="ff-0"><circle r="4.2" fill="#E6FA8A" opacity="0.32" /><circle r="1.45" fill="#FFFFC4" /></g>
                   <g data-part="ff-1"><circle r="3.8" fill="#DDF77E" opacity="0.28" /><circle r="1.3" fill="#FFF8B8" /></g>
                   <g data-part="ff-2"><circle r="3.5" fill="#E6FA8A" opacity="0.26" /><circle r="1.2" fill="#FFFFC4" /></g>
                 `;
                 fireflyLayer.appendChild(fg);
               }
+              const glowGecko = fg.querySelector('[data-part="glow-gecko2"]');
+              if (glowGecko) {
+                if (!isLit) {
+                  glowGecko.style.display = "inline";
+                  const glowBreath = 0.88 + 0.12 * Math.sin(elapsedSec * 1.8 + phase);
+                  glowGecko.setAttribute("opacity", glowBreath.toFixed(2));
+                  glowGecko.setAttribute(
+                    "transform",
+                    `translate(${(tx + g2x).toFixed(1)}, ${(ty + g2y).toFixed(1)}) rotate(${slope2Deg.toFixed(1)}) scale(${(dir2 * 0.78).toFixed(2)}, 0.78)`
+                  );
+                  const gEye = glowGecko.querySelector('[data-part="glow-gecko2-eye"]');
+                  const gTongue = glowGecko.querySelector('[data-part="glow-gecko2-tongue"]');
+                  if (gEye) {
+                    gEye.setAttribute("ry", isBlink2 ? "0.2" : "1.12");
+                    gEye.setAttribute("r", isBlink2 ? "0.24" : "1.12");
+                  }
+                  if (gTongue) {
+                    gTongue.style.display = flick2 ? "inline" : "none";
+                  }
+                } else {
+                  glowGecko.style.display = "none";
+                }
+              }
               const brightnessBoost = isLit ? 0.52 : 1.0;
               const specs = [
-                { ox: -24, oy: -40, rx: 12, ry: 6, sp: 0.9, blink: 2.1, off: 0.0 },
-                { ox: 2, oy: -36, rx: 14, ry: 7, sp: 0.72, blink: 1.7, off: 2.1 },
-                { ox: 25, oy: -43, rx: 11, ry: 5.5, sp: 1.05, blink: 2.5, off: 4.3 }
+                { ox: -24, oy: -46, rx: 12, ry: 6, sp: 0.9, blink: 2.1, off: 0.0 },
+                { ox: 2, oy: -41, rx: 14, ry: 7, sp: 0.72, blink: 1.7, off: 2.1 },
+                { ox: 25, oy: -49, rx: 11, ry: 5.5, sp: 1.05, blink: 2.5, off: 4.3 }
               ];
               specs.forEach((sp, fi) => {
                 const dot = fg.querySelector(`[data-part="ff-${fi}"]`);
@@ -12485,12 +12547,47 @@
           ${lampGlowBackParts.join("")}
         </g>
       `;
+      const offTerrariumGlowParts = [];
+      if (set.has("glass_terrarium")) {
+        const pushOffTerrariumOverlay = (tx, ty, isLit) => {
+          const ffOpacity = isLit ? 0.52 : 0.92;
+          offTerrariumGlowParts.push(`
+            <g opacity="${ffOpacity}">
+              <g transform="translate(${(tx - 22).toFixed(1)}, ${(ty - 46).toFixed(1)})"><circle r="4.0" fill="#E6FA8A" opacity="0.30" /><circle r="1.35" fill="#FFFFC4" /></g>
+              <g transform="translate(${(tx + 4).toFixed(1)}, ${(ty - 41).toFixed(1)})"><circle r="3.6" fill="#DDF77E" opacity="0.26" /><circle r="1.25" fill="#FFF8B8" /></g>
+              <g transform="translate(${(tx + 24).toFixed(1)}, ${(ty - 49).toFixed(1)})"><circle r="3.4" fill="#E6FA8A" opacity="0.24" /><circle r="1.15" fill="#FFFFC4" /></g>
+            </g>
+          `);
+          if (!isLit) {
+            offTerrariumGlowParts.push(`
+              <g data-part="static-glow-gecko2" transform="translate(${(tx + 21).toFixed(1)}, ${(ty - 25.2).toFixed(1)}) rotate(10) scale(-0.78, 0.78)" opacity="0.94">
+                ${getTerrariumGlowGeckoMarkup()}
+              </g>
+            `);
+          }
+        };
+        if (appStorage && typeof appStorage.getPlacedInstances === "function") {
+          appStorage.getPlacedInstances().forEach((inst) => {
+            if (!inst || inst.itemId !== "glass_terrarium") return;
+            const pos = clampPreviewItemPosition("glass_terrarium", inst.x, inst.y);
+            pushOffTerrariumOverlay(pos.x, pos.y, appStorage.getLampLit("glass_terrarium", inst.instanceId));
+          });
+        } else {
+          const primaryInstId = appStorage?.getPrimaryInstanceId?.("glass_terrarium") ?? null;
+          const rawPos = appStorage ? appStorage.getItemPosition("glass_terrarium") : null;
+          if (rawPos) {
+            const pos = clampPreviewItemPosition("glass_terrarium", rawPos.x, rawPos.y);
+            pushOffTerrariumOverlay(pos.x, pos.y, appStorage ? appStorage.getLampLit("glass_terrarium", primaryInstId) : true);
+          }
+        }
+      }
       darkOverlayMarkup = `
         <g opacity="0.14">
           ${ceilingWarmFrontMarkup}
           ${lampGlowFrontParts.join("")}
         </g>
         <rect x="-420" y="-120" width="1220" height="760" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticDarkMask)" />
+        ${offTerrariumGlowParts.join("")}
       `;
     }
 
@@ -12672,7 +12769,7 @@
     monstera_pot:      { cx: 50, cy: 71, scale: 0.96 },
     wall_clock:        { cx: 50, cy: 40, scale: 1.15 },
     mini_desk_calendar:{ cx: 50, cy: 58, scale: 1.25 },
-    glass_terrarium:   { cx: 50, cy: 61, scale: 0.72 },
+    glass_terrarium:   { cx: 50, cy: 62, scale: 0.68 },
     tall_olive_tree:   { cx: 50, cy: 73, scale: 0.76 }
   };
 
@@ -12720,7 +12817,7 @@
       // 상점 썸네일에서도 식물등이 켜진 '작은 숲 테라리움'을 와이드 유리 영역 클리핑과 함께 잘림 없이 표시
       rawMarkup =
         `<defs>
-          <clipPath id="terrarium-tank-clip"><rect x="-45.6" y="-55.2" width="91.2" height="39.8" rx="2.0" /></clipPath>
+          <clipPath id="terrarium-tank-clip"><rect x="-45.6" y="-62.6" width="91.2" height="47.2" rx="2.0" /></clipPath>
           <linearGradient id="terrariumLedConeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#FFF9DC" stop-opacity="0.72"/>
             <stop offset="35%" stop-color="#F2FBE4" stop-opacity="0.46"/>

@@ -1443,12 +1443,12 @@
       cardBg: "#ECF3F0",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(50, 61) scale(0.72)">
+          <g transform="translate(50, 62) scale(0.68)">
             <line x1="-36.5" y1="-14" x2="-38.5" y2="-2.2" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round"/>
             <line x1="36.5" y1="-14" x2="38.5" y2="-2.2" stroke="#1F1E1D" stroke-width="1.6" stroke-linecap="round"/>
             <line x1="-42.2" y1="-14" x2="-45.2" y2="0" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round"/>
             <line x1="42.2" y1="-14" x2="45.2" y2="0" stroke="#1F1E1D" stroke-width="2.0" stroke-linecap="round"/>
-            <rect x="-47" y="-56.5" width="94" height="42.5" rx="3.2" fill="#F1F9F5" stroke="#1F1E1D" stroke-width="2.1"/>
+            <rect x="-47" y="-64" width="94" height="50" rx="3.2" fill="#F1F9F5" stroke="#1F1E1D" stroke-width="2.1"/>
           </g>
         </svg>
       `
