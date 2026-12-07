@@ -4049,7 +4049,7 @@ body.room-lights-off .polaroid-photo-frame {
   width: 0.9375rem;
   height: 0.5625rem;
   flex-shrink: 0;
-  color: var(--accent-orange);
+  color: var(--ink-black);
 }
 
 /* 상단 통합 박스와 하단 일기 영역 사이 은은한 가로 점선 구분선 */

@@ -2600,10 +2600,10 @@
           (inst) => getItemById(inst.itemId)?.category === "pet"
         ).length;
         if (animalCount > 0) {
-          friendsLabelEl.textContent = "함께한 친구";
+          friendsLabelEl.textContent = "친구";
           friendsValueEl.textContent = `${animalCount}마리`;
         } else {
-          friendsLabelEl.textContent = "배치 소품";
+          friendsLabelEl.textContent = "소품";
           friendsValueEl.textContent = `${placedInsts.length}개`;
         }
       }
@@ -3026,14 +3026,18 @@
         const windowThemeLabel =
           document.getElementById("diary-window-theme-text")?.textContent || "🪟 포근한 거실";
         const friendsKey =
-          document.getElementById("diary-friends-label")?.textContent || "함께한 친구";
+          document.getElementById("diary-friends-label")?.textContent || "친구";
         const friendsVal =
           document.getElementById("diary-friends-value")?.textContent || "1마리";
         const quoteStr =
           (this.diaryQuoteEditableEl?.innerText || "").trim() ||
           "오늘도 차곡차곡 쌓인 평온,\n내일도 창가에서 기다릴게요 ☀️";
 
-        const svgMarkup = renderPolaroidSceneSVG(state.placedItems);
+        // 3배 고해상도 SVG 래스터화(1284 x 1950)로 저장/공유 이미지의 선명도 극대화
+        const rawSvgMarkup = renderPolaroidSceneSVG(state.placedItems);
+        const svgMarkup = rawSvgMarkup
+          .replace(/width="428"/, 'width="1284"')
+          .replace(/height="650"/, 'height="1950"');
         const svgBlob = new Blob([svgMarkup], {
           type: "image/svg+xml;charset=utf-8"
         });
@@ -3059,50 +3063,66 @@
           });
         }
 
-        // 720 x 760 고화질 폴라로이드 엽서(상단 통합 박스 + 여백 세로 점선 + TODAY'S LOG + 하단 일기) 캔버스 생성
+        // 논리 760 x 800 (사방 56px 넉넉한 포토카드 여백) × 2.5배 고해상도(1900 x 2000px) 캔버스 생성
+        const logicalW = 760;
+        const logicalH = 800;
+        const exportScale = 2.5;
         const canvas = document.createElement("canvas");
-        canvas.width = 720;
-        canvas.height = 760;
+        canvas.width = Math.round(logicalW * exportScale);
+        canvas.height = Math.round(logicalH * exportScale);
         const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.scale(exportScale, exportScale);
 
-        // 1. 바깥 배경 (#FEF9F1 크림 아이보리)
-        ctx.fillStyle = "#FEF9F1";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // 1. 바깥 포토카드 여백 배경 (#F5EFE4 포근한 크림 베이지)
+        ctx.fillStyle = "#F5EFE4";
+        ctx.fillRect(0, 0, logicalW, logicalH);
 
-        // 2. 폴라로이드 엽서 카드 외곽 프레임 (#FFFDF9 & #1F1E1D 매트 블랙 라인)
-        const cardX = 36;
-        const cardY = 36;
+        // 2. 폴라로이드 엽서 카드 외곽 프레임 (#FFFDF9 & #1F1E1D 매트 블랙 라인 + 은은한 그림자)
+        const cardX = 56;
+        const cardY = 56;
         const cardW = 648;
         const cardH = 688;
-        this.drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 28, "#FFFDF9", "#1F1E1D", 3.5);
+        ctx.save();
+        ctx.shadowColor = "rgba(31, 30, 29, 0.08)";
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 10;
+        this.drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 28, "#FFFDF9", null, 0);
+        ctx.restore();
+        this.drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 28, null, "#1F1E1D", 3.5);
 
         // 3. 상단 통합 베이지 박스 (좌측 거실 프리뷰 | 위아래 여백 세로 점선 | 우측 TODAY'S LOG)
         const isDarkMode = Boolean(document.body?.classList?.contains("room-lights-off"));
-        const innerX = 68;
+        const innerX = cardX + 32; // 88
         const innerW = 584;
-        const topY = 68;
+        const topY = cardY + 32;   // 88
         const photoH = 408;
-        const halfW = innerW / 2; // 292px
+        const halfW = innerW / 2;  // 292px
 
-        // 통합 박스 내부 클립 (야간 모드 시 좌측 배경색이 왼쪽 둥근 모서리 안쪽에 깔끔하게 수납)
+        // 통합 박스 내부 클립 (야간 모드 시 좌측 배경·조명이 왼쪽 둥근 모서리 안쪽에 깨짐 없이 깔끔하게 수납)
         ctx.save();
         this.clipRoundedRect(ctx, innerX, topY, innerW, photoH, 22);
         // 전체 통합 박스 베이지 바탕
         ctx.fillStyle = "#FEF9F1";
         ctx.fillRect(innerX, topY, innerW, photoH);
-        // 좌측 거실 프리뷰 배경 및 1:1 미러링 이미지
-        if (isDarkMode) {
-          ctx.fillStyle = "#272522";
-          ctx.fillRect(innerX, topY, halfW, photoH);
-        }
-        const srcW = img.naturalWidth || 428;
-        const srcH = img.naturalHeight || 650;
+
+        // 좌측 거실 프리뷰 전용 절반 클립 (우측 TODAY'S LOG로 배경·조명이 번지지 않도록 보호)
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(innerX, topY, halfW, photoH);
+        ctx.clip();
+        ctx.fillStyle = isDarkMode ? "#272522" : "#FEF9F1";
+        ctx.fillRect(innerX, topY, halfW, photoH);
+        const srcW = img.naturalWidth || 1284;
+        const srcH = img.naturalHeight || 1950;
         const fitScale = Math.min(halfW / srcW, photoH / srcH);
         const drawW = srcW * fitScale;
         const drawH = srcH * fitScale;
         const drawX = innerX + (halfW - drawW) / 2;
         const drawY = topY + (photoH - drawH) / 2;
         ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        ctx.restore();
         ctx.restore();
         if (svgUrl) URL.revokeObjectURL(svgUrl);
 
@@ -3145,10 +3165,10 @@
         ctx.lineTo(infoX + infoW - padRight, headLineY);
         ctx.stroke();
 
-        // 4-2) 4개 키-값 기록 행 (획득 간식 공용 뼈다귀 아이콘 + 창밖 테마 이모티콘 포함)
+        // 4-2) 2글자 라벨 4줄 기록 ([공용 검은 테두리 뼈다귀] +0 + 창밖 테마 이모티콘 포함)
         const rows = [
-          { key: "집중 시간", val: focusTimeLabel, isBone: false },
-          { key: "획득 간식", val: rewardLabel, isBone: true },
+          { key: "집중", val: focusTimeLabel, isBone: false },
+          { key: "간식", val: rewardLabel, isBone: true },
           { key: "창밖", val: windowThemeLabel, isBone: false },
           { key: friendsKey, val: friendsVal, isBone: false }
         ];
@@ -3166,13 +3186,15 @@
           ctx.fillStyle = "#1F1E1D";
           ctx.font = "700 20px 'Pretendard', sans-serif";
           if (row.isBone) {
+            const valRightX = infoX + infoW - padRight;
+            const valWidth = ctx.measureText(row.val).width;
+            ctx.fillText(row.val, valRightX, cy);
+
+            // [뼈다귀] +0 순서: 값 왼쪽에 앱 공용 기본 뼈다귀 아이콘(검은 테두리 + 흰색 채움) 렌더링
             const boneW = 26;
             const boneH = 15;
-            const boneX = infoX + infoW - padRight - boneW;
+            const boneX = valRightX - valWidth - 8 - boneW;
             const boneY = cy - boneH / 2;
-            ctx.fillText(row.val, boneX - 7, cy);
-
-            // 공용 뼈다귀 SVG와 동일한 벡터 아이콘 렌더링
             ctx.save();
             ctx.translate(boneX, boneY);
             ctx.scale(boneW / 24, boneH / 14);
@@ -3181,7 +3203,7 @@
             );
             ctx.fillStyle = "#FFFDF8";
             ctx.fill(bonePath);
-            ctx.strokeStyle = "#D97736";
+            ctx.strokeStyle = "#1F1E1D";
             ctx.lineWidth = 1.9;
             ctx.lineJoin = "round";
             ctx.lineCap = "round";
@@ -3226,7 +3248,7 @@
         }
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        this.drawWrappedText(ctx, quoteStr, canvas.width / 2, quoteBoxY + quoteBoxH / 2 + 2, innerW - 36, 52);
+        this.drawWrappedText(ctx, quoteStr, logicalW / 2, quoteBoxY + quoteBoxH / 2 + 2, innerW - 36, 52);
         if ("letterSpacing" in ctx) {
           ctx.letterSpacing = "0px";
         }
@@ -3236,7 +3258,7 @@
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#9C968C";
         ctx.font = "600 15px 'Space Grotesk', 'Pretendard', sans-serif";
-        ctx.fillText("PET FOCUS TIMER · PICTURE DIARY", canvas.width / 2, cardY + cardH - 22);
+        ctx.fillText("PET FOCUS TIMER · PICTURE DIARY", logicalW / 2, cardY + cardH - 22);
 
         const pngDataUrl = canvas.toDataURL("image/png", 1.0);
         const pngBlob = await new Promise((resolve) =>
@@ -3261,7 +3283,7 @@
           this.showMiniToast(toastMsg);
         };
 
-        // [모드 1] 이미지 저장 전용: navigator.share를 호출하지 않고 즉시 파일 다운로드
+        // [모드 1] 이미지 저장 전용: navigator.share를 호출하지 않고 즉시 파일 저장
         if (mode === "save") {
           if (
             window.PetFocusNative &&
@@ -3273,15 +3295,15 @@
               parsed = typeof rawResult === "string" ? JSON.parse(rawResult) : rawResult;
             } catch (_) {}
             if (parsed && parsed.saved) {
-              this.showMiniToast("그림일기가 저장되었어요");
+              this.showMiniToast("앨범에 저장되었어요");
               return;
             }
           }
-          triggerDownload("그림일기가 저장되었어요");
+          triggerDownload("앨범에 저장되었어요");
           return;
         }
 
-        // [모드 2] 공유하기: 네이티브 브릿지 -> Web Share API -> 미지원 환경(PC 등) 자동 다운로드 폴백
+        // [모드 2] 이미지 공유: 네이티브 브릿지 -> Web Share API -> 미지원 환경(PC 등) 자동 다운로드 폴백
         if (
           window.PetFocusNative &&
           typeof window.PetFocusNative.saveAndShareDiaryImage === "function"
@@ -3299,7 +3321,7 @@
             this.showMiniToast(
               parsed.shared
                 ? "📷 갤러리(Pictures/PetFocusTimer)에 저장하고 공유 창을 열었어요!"
-                : "그림일기가 저장되었어요"
+                : "앨범에 저장되었어요"
             );
             return;
           }
@@ -3330,7 +3352,7 @@
         }
 
         // Web Share API 미지원 환경(PC 등) 자동 이미지 다운로드 폴백
-        triggerDownload("그림일기가 저장되었어요");
+        triggerDownload("앨범에 저장되었어요");
       } catch (err) {
         console.error("[DiaryExport]", err);
         this.showMiniToast(`이미지 저장/공유에 실패했어요 (${err?.message || "오류"})`);
