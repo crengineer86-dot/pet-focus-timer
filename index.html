@@ -929,10 +929,17 @@
 
             <div class="polaroid-divider" aria-hidden="true"></div>
 
-            <!-- 하단 전체 폭 일기 영역 -->
+            <!-- 하단 전체 폭 일기 영역 (약간 구김이 있는 1글자 1칸 원고지 스타일) -->
             <div class="polaroid-caption-area">
-              <!-- 중앙 손글씨 2줄 일기 (클릭하여 직접 수정 가능 - 모바일에서도 항상 딱 2줄 유지) -->
-              <div class="polaroid-quote-wrap">
+              <!-- 평소에는 16칸 × 2줄 원고지로 표시 · 클릭 시 자유롭게 직접 수정 -->
+              <div class="polaroid-quote-wrap" id="diary-quote-wrap">
+                <div
+                  class="diary-manuscript-grid"
+                  id="diary-manuscript-grid"
+                  role="button"
+                  tabindex="0"
+                  aria-label="오늘의 그림일기 원고지 (클릭하여 직접 수정)"
+                ></div>
                 <div
                   class="polaroid-handwriting-quote"
                   id="diary-quote-editable"

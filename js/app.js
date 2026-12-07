@@ -291,6 +291,8 @@
       this.polaroidPhotoFrameEl = document.getElementById("polaroid-photo-frame");
       this.diaryDateTextEl = document.getElementById("diary-date-text");
       this.diaryFocusSummaryEl = document.getElementById("diary-focus-summary");
+      this.diaryQuoteWrapEl = document.getElementById("diary-quote-wrap");
+      this.diaryManuscriptGridEl = document.getElementById("diary-manuscript-grid");
       this.diaryQuoteEditableEl = document.getElementById("diary-quote-editable");
       this.diaryQuoteIndex = 0;
 
@@ -767,7 +769,30 @@
         appStorage.setCustomDiaryNote(normalized.trim());
       });
 
+      const enterQuoteEditMode = () => {
+        if (!this.diaryQuoteWrapEl || !this.diaryQuoteEditableEl) return;
+        this.diaryQuoteWrapEl.classList.add("is-editing");
+        this.diaryQuoteEditableEl.focus();
+        try {
+          const range = document.createRange();
+          const sel = window.getSelection();
+          range.selectNodeContents(this.diaryQuoteEditableEl);
+          range.collapse(false);
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+        } catch (_) {}
+      };
+
+      this.diaryManuscriptGridEl?.addEventListener("click", enterQuoteEditMode);
+      this.diaryManuscriptGridEl?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          enterQuoteEditMode();
+        }
+      });
+
       this.diaryQuoteEditableEl?.addEventListener("blur", () => {
+        this.diaryQuoteWrapEl?.classList.remove("is-editing");
         const cur = (this.diaryQuoteEditableEl.innerText || "").trim();
         if (cur) {
           this.setDiaryQuoteDisplay(cur);
@@ -2528,18 +2553,71 @@
       appStorage.setCustomDiaryNote(nextQuote);
     }
 
+    splitToGraphemes(str) {
+      const s = String(str || "");
+      if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
+        const seg = new Intl.Segmenter("ko", { granularity: "grapheme" });
+        return Array.from(seg.segment(s), (item) => item.segment);
+      }
+      return Array.from(s);
+    }
+
+    buildManuscriptRowsData(text, cols = 16) {
+      const rawLines = String(text || "")
+        .replace(/\r\n/g, "\n")
+        .split("\n")
+        .map((l) => l.trim());
+      const line1 = rawLines[0] || "";
+      const line2 = rawLines.slice(1).join(" ").trim();
+      const lines = [line1, line2];
+      return lines.map((line) => {
+        const chars = this.splitToGraphemes(line).slice(0, cols);
+        const cells = new Array(cols).fill("");
+        const startCol = Math.max(0, Math.floor((cols - chars.length) / 2));
+        chars.forEach((ch, idx) => {
+          if (startCol + idx < cols) cells[startCol + idx] = ch;
+        });
+        return cells;
+      });
+    }
+
     setDiaryQuoteDisplay(text) {
       if (!this.diaryQuoteEditableEl) return;
-      const escaped = String(text || "")
+      const cleanText = String(text || "");
+      const escaped = cleanText
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
-      // 문구 끝(또는 줄 끝) 이모티콘을 살짝 줄이고 왼편 글씨의 세로 중앙에 정렬
+      // 편집 모드 텍스트용 스타일링
       const withStyledEmoji = escaped.replace(
         /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu,
         '<span class="diary-quote-emoji">$1</span>'
       );
       this.diaryQuoteEditableEl.innerHTML = withStyledEmoji;
+
+      // 16칸 × 2줄 진짜 1글자 1칸 원고지 그리드 렌더링
+      if (this.diaryManuscriptGridEl) {
+        const emojiRe = /\p{Extended_Pictographic}/u;
+        const rows = this.buildManuscriptRowsData(cleanText, 16);
+        this.diaryManuscriptGridEl.innerHTML = rows
+          .map((cells) => {
+            const cellsHtml = cells
+              .map((ch) => {
+                if (!ch || ch === " ") return '<span class="manuscript-cell"></span>';
+                const escCh = ch
+                  .replace(/&/g, "&amp;")
+                  .replace(/</g, "&lt;")
+                  .replace(/>/g, "&gt;");
+                if (emojiRe.test(ch)) {
+                  return `<span class="manuscript-cell"><span class="manuscript-cell-emoji">${escCh}</span></span>`;
+                }
+                return `<span class="manuscript-cell">${escCh}</span>`;
+              })
+              .join("");
+            return `<div class="manuscript-row">${cellsHtml}</div>`;
+          })
+          .join("");
+      }
     }
 
     renderReceiptModalContent() {
@@ -3234,46 +3312,84 @@
           ctx.stroke();
         });
 
-        // 5. 하단 전체 폭 손글씨 일기 문구 영역 (가로 점선 제거 · 상단 박스와 깔끔한 간격으로 바로 연결)
+        // 5. 하단 전체 폭 원고지 일기 영역 (약간 구김이 표현된 연베이지 16칸 × 2줄 원고지)
         const quoteBoxY = topY + photoH + 22;
         const quoteBoxH = 148;
-        this.drawRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 18, "#FEF9F1", null, 0);
+        ctx.save();
+        this.clipRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 16);
+        // 기본 한지·원고지 크림 바탕
+        ctx.fillStyle = "#FAF4E8";
+        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
 
-        const textFont = "400 36px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
-        const emojiFont = "400 26px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
-        const quoteLines = String(quoteStr || "")
-          .split(/\n+/)
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const lineStep = 52;
-        const firstLineY = quoteBoxY + quoteBoxH / 2 + 2 - ((quoteLines.length - 1) * lineStep) / 2;
-        const emojiTokenRe = /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu;
+        // 은은한 종이 구김(사선 빛·그림자 주름) 표현
+        const crease1 = ctx.createLinearGradient(innerX, quoteBoxY, innerX + innerW * 0.65, quoteBoxY + quoteBoxH);
+        crease1.addColorStop(0, "rgba(255, 255, 255, 0)");
+        crease1.addColorStop(0.32, "rgba(255, 255, 255, 0.52)");
+        crease1.addColorStop(0.37, "rgba(170, 152, 126, 0.11)");
+        crease1.addColorStop(0.54, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = crease1;
+        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
 
-        ctx.fillStyle = "#2C2A29";
-        ctx.textAlign = "left";
+        const crease2 = ctx.createLinearGradient(innerX + innerW * 0.25, quoteBoxY + quoteBoxH, innerX + innerW, quoteBoxY);
+        crease2.addColorStop(0, "rgba(255, 255, 255, 0)");
+        crease2.addColorStop(0.46, "rgba(165, 146, 120, 0.09)");
+        crease2.addColorStop(0.51, "rgba(255, 255, 255, 0.48)");
+        crease2.addColorStop(0.75, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = crease2;
+        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
+        ctx.restore();
+
+        this.drawRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 16, null, "#E7DEC9", 1.8);
+
+        // 16칸 × 2줄 원고지 격자 & 1글자 1칸 텍스트 렌더링
+        const cols = 16;
+        const gridPadX = 18;
+        const gridW = innerW - gridPadX * 2;
+        const cellW = gridW / cols;
+        const cellH = 48;
+        const rowGap = 10;
+        const totalGridH = cellH * 2 + rowGap;
+        const gridStartX = innerX + gridPadX;
+        const gridStartY = quoteBoxY + (quoteBoxH - totalGridH) / 2;
+
+        const rowsData = this.buildManuscriptRowsData(quoteStr, cols);
+        const cellTextFont = "400 28px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
+        const cellEmojiFont = "400 21px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+        const emojiCheckRe = /\p{Extended_Pictographic}/u;
+
+        ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        quoteLines.forEach((lineText, lIdx) => {
-          const ly = firstLineY + lIdx * lineStep;
-          const parts = lineText.split(emojiTokenRe).filter((p) => p.length > 0);
-          const measured = parts.map((part) => {
-            const isEmoji = emojiTokenRe.test(part);
-            emojiTokenRe.lastIndex = 0;
-            ctx.font = isEmoji ? emojiFont : textFont;
-            if ("letterSpacing" in ctx) ctx.letterSpacing = isEmoji ? "0px" : "0.3px";
-            return { part, isEmoji, w: ctx.measureText(part).width };
-          });
-          const totalW = measured.reduce((acc, m) => acc + m.w, 0);
-          let curX = logicalW / 2 - totalW / 2;
-          measured.forEach((m) => {
-            ctx.font = m.isEmoji ? emojiFont : textFont;
-            if ("letterSpacing" in ctx) ctx.letterSpacing = m.isEmoji ? "0px" : "0.3px";
-            ctx.fillText(m.part, curX, m.isEmoji ? ly - 2 : ly);
-            curX += m.w;
+        rowsData.forEach((cells, rIdx) => {
+          const ry = gridStartY + rIdx * (cellH + rowGap);
+          // 원고지 행 배경
+          ctx.fillStyle = "rgba(255, 253, 248, 0.46)";
+          ctx.fillRect(gridStartX, ry, gridW, cellH);
+
+          // 원고지 행 외곽선 + 세로 칸 선
+          ctx.strokeStyle = "#DDD2BE";
+          ctx.lineWidth = 1.4;
+          ctx.strokeRect(gridStartX, ry, gridW, cellH);
+          ctx.strokeStyle = "#E3D9C7";
+          ctx.lineWidth = 1.2;
+          for (let c = 1; c < cols; c += 1) {
+            const cxLine = gridStartX + c * cellW;
+            ctx.beginPath();
+            ctx.moveTo(cxLine, ry);
+            ctx.lineTo(cxLine, ry + cellH);
+            ctx.stroke();
+          }
+
+          // 각 칸 중앙에 1글자씩 배치
+          cells.forEach((ch, cIdx) => {
+            if (!ch || ch === " ") return;
+            const cx = gridStartX + (cIdx + 0.5) * cellW;
+            const cy = ry + cellH / 2 + 1;
+            const isEmoji = emojiCheckRe.test(ch);
+            ctx.font = isEmoji ? cellEmojiFont : cellTextFont;
+            ctx.fillStyle = "#2C2A29";
+            ctx.fillText(ch, cx, isEmoji ? cy - 1 : cy);
           });
         });
-        if ("letterSpacing" in ctx) {
-          ctx.letterSpacing = "0px";
-        }
 
         // 7. 하단 워터마크
         ctx.textAlign = "center";
