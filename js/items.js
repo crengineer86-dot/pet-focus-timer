@@ -1659,18 +1659,24 @@
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="thumbDawnGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#C8BBE0"/>
-              <stop offset="38%" stop-color="#EFAFC2"/>
-              <stop offset="72%" stop-color="#FBD4B8"/>
-              <stop offset="100%" stop-color="#FEF2DC"/>
+              <stop offset="0%" stop-color="#A899CE"/>
+              <stop offset="34%" stop-color="#D9A8CA"/>
+              <stop offset="68%" stop-color="#F6BEBE"/>
+              <stop offset="100%" stop-color="#FDE8C4"/>
             </linearGradient>
+            <clipPath id="thumbDawnClip"><rect x="24" y="14" width="52" height="52" rx="3"/></clipPath>
           </defs>
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbDawnGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
-          <circle cx="62" cy="58" r="10" fill="#FFF2D0" opacity="0.65"/>
-          <path d="M33 22 L33.8 23.6 L35.4 24.4 L33.8 25.2 L33 26.8 L32.2 25.2 L30.6 24.4 L32.2 23.6 Z" fill="#FFFDF5"/>
-          <path d="M30 33 Q38 29 46 33" stroke="#FFF7F0" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M55 29 Q63 26 70 30" stroke="#FFF7F0" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M24 61 Q44 56 60 60 T76 59 L76 66 L24 66 Z" fill="#9E7E94" opacity="0.42"/>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbDawnGrad)"/>
+          <g clip-path="url(#thumbDawnClip)">
+            <circle cx="62" cy="58" r="10" fill="#FFF2CE" opacity="0.72"/>
+            <path d="M33 21 L33.7 22.6 L35.3 23.3 L33.7 24.0 L33 25.6 L32.3 24.0 L30.7 23.3 L32.3 22.6 Z" fill="#FFFDF6"/>
+            <circle cx="40" cy="19.5" r="0.85" fill="#FFFDF6" opacity="0.8"/>
+            <path d="M27 30 C32 29.2, 41 29.2, 49 30.2 C51 30.5, 51 31.8, 48 31.9 L28 31.9 C26 31.9, 26 30.3, 27 30 Z" fill="#F8ECF6" opacity="0.65"/>
+            <path d="M46 37 C52 35.8, 63 35.8, 72 37.2 C74 37.6, 74 39.2, 70 39.3 L48 39.3 C45 39.3, 45 37.4, 46 37 Z" fill="#FFF4EC" opacity="0.78"/>
+            <path d="M31 48 C36 47.2, 44 47.2, 51 48.2 C53 48.5, 53 49.8, 50 49.9 L32 49.9 C30 49.9, 30 48.3, 31 48 Z" fill="#FFF7EA" opacity="0.68"/>
+            <path d="M24 61 Q44 56 60 60 T76 59 L76 66 L24 66 Z" fill="#9A7A90" opacity="0.42"/>
+          </g>
+          <rect x="24" y="14" width="52" height="52" rx="3" stroke="#1F1E1D" stroke-width="1.9"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1696,20 +1702,31 @@
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="thumbSummerGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#BEE0EC"/>
-              <stop offset="48%" stop-color="#E4F3E7"/>
-              <stop offset="100%" stop-color="#FCFBF3"/>
+              <stop offset="0%" stop-color="#AED8EE"/>
+              <stop offset="46%" stop-color="#D4EFE5"/>
+              <stop offset="100%" stop-color="#FAFBF2"/>
             </linearGradient>
+            <linearGradient id="thumbSummerRay" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF8D2" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="thumbSummerClip"><rect x="24" y="14" width="52" height="52" rx="3"/></clipPath>
           </defs>
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbSummerGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
-          <circle cx="42" cy="28" r="4.5" fill="#FFF7C8" opacity="0.55"/>
-          <path d="M25 18 Q36 22 44 33" stroke="#4F6B40" stroke-width="1.3" stroke-linecap="round"/>
-          <ellipse cx="32" cy="23" rx="5.5" ry="3" transform="rotate(24 32 23)" fill="#BBD9A6" stroke="#3B5231" stroke-width="0.95"/>
-          <ellipse cx="41" cy="29" rx="5" ry="2.7" transform="rotate(-14 41 29)" fill="#D2E8BE" stroke="#3B5231" stroke-width="0.95"/>
-          <path d="M75 17 Q66 23 60 33" stroke="#4F6B40" stroke-width="1.3" stroke-linecap="round"/>
-          <ellipse cx="68" cy="23" rx="5.5" ry="3" transform="rotate(-24 68 23)" fill="#BBD9A6" stroke="#3B5231" stroke-width="0.95"/>
-          <ellipse cx="60" cy="30" rx="4.8" ry="2.5" transform="rotate(18 60 30)" fill="#D2E8BE" stroke="#3B5231" stroke-width="0.95"/>
-          <path d="M24 61 Q44 57 62 60 T76 59 L76 66 L24 66 Z" fill="#B5D4A3" opacity="0.45"/>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbSummerGrad)"/>
+          <g clip-path="url(#thumbSummerClip)">
+            <path d="M24 56 C28 50, 35 50, 39 54 C44 48, 54 48, 58 54 C63 50, 71 50, 76 55 L76 66 L24 66 Z" fill="#FFFFFF" opacity="0.78"/>
+            <path d="M24 61 Q44 57 62 60 T76 59 L76 66 L24 66 Z" fill="#B5D4A3" opacity="0.52"/>
+            <polygon points="24,16 40,14 72,66 52,66" fill="url(#thumbSummerRay)"/>
+            <circle cx="44" cy="46" r="1.2" fill="#FFFCE0" opacity="0.85"/>
+            <circle cx="58" cy="52" r="1.1" fill="#FFFCE0" opacity="0.8"/>
+            <path d="M25 18 Q36 22 44 33" stroke="#4F6B40" stroke-width="1.3" stroke-linecap="round"/>
+            <ellipse cx="32" cy="23" rx="5.5" ry="3" transform="rotate(24 32 23)" fill="#BBD9A6" stroke="#3B5231" stroke-width="0.95"/>
+            <ellipse cx="41" cy="29" rx="5" ry="2.7" transform="rotate(-14 41 29)" fill="#D2E8BE" stroke="#3B5231" stroke-width="0.95"/>
+            <path d="M75 17 Q66 23 60 33" stroke="#4F6B40" stroke-width="1.3" stroke-linecap="round"/>
+            <ellipse cx="68" cy="23" rx="5.5" ry="3" transform="rotate(-24 68 23)" fill="#BBD9A6" stroke="#3B5231" stroke-width="0.95"/>
+            <ellipse cx="60" cy="30" rx="4.8" ry="2.5" transform="rotate(18 60 30)" fill="#D2E8BE" stroke="#3B5231" stroke-width="0.95"/>
+          </g>
+          <rect x="24" y="14" width="52" height="52" rx="3" stroke="#1F1E1D" stroke-width="1.9"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1777,13 +1794,30 @@
               <stop offset="72%" stop-color="#F0A25C"/>
               <stop offset="100%" stop-color="#FCE0A6"/>
             </linearGradient>
+            <radialGradient id="thumbAutumnSun" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0.95"/>
+              <stop offset="50%" stop-color="#FFD07C" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#F0A25C" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="thumbAutumnClip"><rect x="24" y="14" width="52" height="52" rx="3"/></clipPath>
           </defs>
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbAutumnGrad)" stroke="#1F1E1D" stroke-width="1.9"/>
-          <circle cx="44" cy="54" r="8" fill="#FFF1C6" opacity="0.88"/>
-          <path d="M24 60 Q46 55 62 59 T76 58 L76 66 L24 66 Z" fill="#4E2928" opacity="0.72"/>
-          <path d="M36 22 L38 26 L35 28 L33 25 Z" fill="#D96634" stroke="#592818" stroke-width="0.8"/>
-          <path d="M62 25 L65 29 L61 31 L59 27 Z" fill="#E6A84C" stroke="#592818" stroke-width="0.8"/>
-          <path d="M63 50 L66 54 L62 56 L60 52 Z" fill="#C94E32" stroke="#592818" stroke-width="0.8"/>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbAutumnGrad)"/>
+          <g clip-path="url(#thumbAutumnClip)">
+            <circle cx="44" cy="54" r="15" fill="url(#thumbAutumnSun)"/>
+            <circle cx="44" cy="54" r="6.8" fill="#FFF3CD" opacity="0.94"/>
+            <path d="M24 58 Q42 53 60 57 T76 56 L76 66 L24 66 Z" fill="#78413A" opacity="0.52"/>
+            <path d="M24 61 Q46 56 62 60 T76 59 L76 66 L24 66 Z" fill="#522B29" opacity="0.74"/>
+            <g transform="translate(36, 25) rotate(-18) scale(0.75)">
+              <path d="M0 -5.6 L1.3 -2.0 L4.9 -2.5 L2.3 0.4 L4.1 3.4 L0.8 2.1 L0.4 4.6 L-0.4 4.6 L-0.8 2.1 L-4.1 3.4 L-2.3 0.4 L-4.9 -2.5 L-1.3 -2.0 Z" fill="#E07432" stroke="#592818" stroke-width="0.9" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(62, 27) rotate(22) scale(0.8)">
+              <path d="M-4.8 2.8 C-3.2 -2.6, 1.2 -5.2, 5.4 -3.6 C4.0 1.4, 0.2 4.0, -4.8 2.8 Z" fill="#E6AE46" stroke="#592818" stroke-width="0.9" stroke-linejoin="round"/>
+            </g>
+            <g transform="translate(63, 50) rotate(-14) scale(0.76)">
+              <path d="M0 -5.6 L1.3 -2.0 L4.9 -2.5 L2.3 0.4 L4.1 3.4 L0.8 2.1 L0.4 4.6 L-0.4 4.6 L-0.8 2.1 L-4.1 3.4 L-2.3 0.4 L-4.9 -2.5 L-1.3 -2.0 Z" fill="#C6462E" stroke="#592818" stroke-width="0.9" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <rect x="24" y="14" width="52" height="52" rx="3" stroke="#1F1E1D" stroke-width="1.9"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1813,17 +1847,25 @@
               <stop offset="55%" stop-color="#E4F2FA"/>
               <stop offset="100%" stop-color="#FDFBF6"/>
             </linearGradient>
+            <clipPath id="thumbRainbowClip"><rect x="24" y="14" width="52" height="52" rx="3"/></clipPath>
           </defs>
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbRainbowSky)" stroke="#1F1E1D" stroke-width="1.9"/>
-          <g opacity="0.78">
-            <path d="M27 54 A24 24 0 0 1 73 54" stroke="#F6B2B8" stroke-width="2.4" fill="none"/>
-            <path d="M29.4 54 A21.6 21.6 0 0 1 70.6 54" stroke="#FACCA4" stroke-width="2.4" fill="none"/>
-            <path d="M31.8 54 A19.2 19.2 0 0 1 68.2 54" stroke="#FBF0A6" stroke-width="2.4" fill="none"/>
-            <path d="M34.2 54 A16.8 16.8 0 0 1 65.8 54" stroke="#C5E6BC" stroke-width="2.4" fill="none"/>
-            <path d="M36.6 54 A14.4 14.4 0 0 1 63.4 54" stroke="#AEE0F2" stroke-width="2.4" fill="none"/>
-            <path d="M39 54 A12 12 0 0 1 61 54" stroke="#D7C4F0" stroke-width="2.2" fill="none"/>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbRainbowSky)"/>
+          <g clip-path="url(#thumbRainbowClip)">
+            <path d="M29 24 C29 22, 33 21, 35 22.5 C37 20, 42 20.5, 43 23 C45 23, 45.5 25, 43 25.5 L30 25.5 C28 25.5, 28 24, 29 24 Z" fill="#FFFFFF" opacity="0.86"/>
+            <path d="M58 28 C58 26.2, 61.5 25.5, 63 26.8 C64.5 24.8, 69 25.2, 70 27.4 C71.5 27.4, 72 29, 70 29.5 L59 29.5 C57.2 29.5, 57.2 28, 58 28 Z" fill="#FFFFFF" opacity="0.78"/>
+            <g opacity="0.78">
+              <path d="M27 54 A24 24 0 0 1 73 54" stroke="#F6B2B8" stroke-width="2.4" fill="none"/>
+              <path d="M29.4 54 A21.6 21.6 0 0 1 70.6 54" stroke="#FACCA4" stroke-width="2.4" fill="none"/>
+              <path d="M31.8 54 A19.2 19.2 0 0 1 68.2 54" stroke="#FBF0A6" stroke-width="2.4" fill="none"/>
+              <path d="M34.2 54 A16.8 16.8 0 0 1 65.8 54" stroke="#C5E6BC" stroke-width="2.4" fill="none"/>
+              <path d="M36.6 54 A14.4 14.4 0 0 1 63.4 54" stroke="#AEE0F2" stroke-width="2.4" fill="none"/>
+              <path d="M39 54 A12 12 0 0 1 61 54" stroke="#D7C4F0" stroke-width="2.2" fill="none"/>
+            </g>
+            <path d="M30 55 C30 51, 35 50, 37 52 C39 49, 45 50, 46 53 C48 53, 49 56, 46 57 L31 57 C29 57, 29 55, 30 55 Z" fill="#FFFFFF" stroke="#C5C9CC" stroke-width="0.9" stroke-linejoin="round"/>
+            <path d="M35 31 L35.6 32.8 L37.4 33.4 L35.6 34.0 L35 35.8 L34.4 34.0 L32.6 33.4 L34.4 32.8 Z" fill="#FFFFFF"/>
+            <path d="M64 31 L64.5 32.4 L65.9 32.9 L64.5 33.4 L64 34.8 L63.5 33.4 L62.1 32.9 L63.5 32.4 Z" fill="#FFFFFF"/>
           </g>
-          <path d="M30 55 C30 51, 35 50, 37 52 C39 49, 45 50, 46 53 C48 53, 49 56, 46 57 L31 57 C29 57, 29 55, 30 55 Z" fill="#FFFFFF" stroke="#C5C9CC" stroke-width="0.9" stroke-linejoin="round"/>
+          <rect x="24" y="14" width="52" height="52" rx="3" stroke="#1F1E1D" stroke-width="1.9"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.5"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.5"/>
         </svg>
@@ -1853,17 +1895,31 @@
               <stop offset="55%" stop-color="#1A2E38"/>
               <stop offset="100%" stop-color="#2B4642"/>
             </linearGradient>
+            <radialGradient id="thumbFireflyHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F6FF9E" stop-opacity="0.92"/>
+              <stop offset="45%" stop-color="#C8F060" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#9BD648" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="thumbFireflyClip"><rect x="24" y="14" width="52" height="52" rx="3"/></clipPath>
           </defs>
-          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbFireflySky)" stroke="#1F1E1D" stroke-width="1.9"/>
-          <path d="M24 58 Q36 50 48 56 Q62 49 76 56 L76 66 L24 66 Z" fill="#0F1D1C" opacity="0.88"/>
-          <circle cx="36" cy="28" r="4.5" fill="#ECFA84" opacity="0.34"/>
-          <circle cx="36" cy="28" r="1.8" fill="#EFFC92"/>
-          <circle cx="62" cy="25" r="4.8" fill="#ECFA84" opacity="0.32"/>
-          <circle cx="62" cy="25" r="1.9" fill="#EFFC92"/>
-          <circle cx="42" cy="50" r="4.2" fill="#ECFA84" opacity="0.34"/>
-          <circle cx="42" cy="50" r="1.7" fill="#EFFC92"/>
-          <circle cx="65" cy="49" r="3.8" fill="#ECFA84" opacity="0.3"/>
-          <circle cx="65" cy="49" r="1.6" fill="#EFFC92"/>
+          <rect x="24" y="14" width="52" height="52" rx="3" fill="url(#thumbFireflySky)"/>
+          <g clip-path="url(#thumbFireflyClip)">
+            <circle cx="32" cy="20" r="0.7" fill="#DCEBD8" opacity="0.6"/>
+            <circle cx="44" cy="18" r="0.65" fill="#DCEBD8" opacity="0.5"/>
+            <circle cx="58" cy="19" r="0.75" fill="#DCEBD8" opacity="0.58"/>
+            <circle cx="69" cy="22" r="0.65" fill="#DCEBD8" opacity="0.48"/>
+            <path d="M24 55 Q34 47 45 52 Q56 46 67 52 Q72 49 76 52 L76 66 L24 66 Z" fill="#1F3B39" opacity="0.86"/>
+            <path d="M24 59 Q36 52 48 57 Q62 51 76 57 L76 66 L24 66 Z" fill="#0E1E1D" opacity="0.94"/>
+            <circle cx="36" cy="29" r="5.6" fill="url(#thumbFireflyHalo)"/>
+            <circle cx="36" cy="29" r="1.7" fill="#F2FF9C"/>
+            <circle cx="62" cy="26" r="5.8" fill="url(#thumbFireflyHalo)"/>
+            <circle cx="62" cy="26" r="1.8" fill="#F2FF9C"/>
+            <circle cx="42" cy="50" r="5.2" fill="url(#thumbFireflyHalo)"/>
+            <circle cx="42" cy="50" r="1.6" fill="#F2FF9C"/>
+            <circle cx="65" cy="49" r="4.8" fill="url(#thumbFireflyHalo)"/>
+            <circle cx="65" cy="49" r="1.5" fill="#F2FF9C"/>
+          </g>
+          <rect x="24" y="14" width="52" height="52" rx="3" stroke="#1F1E1D" stroke-width="1.9"/>
           <line x1="50" y1="14" x2="50" y2="66" stroke="#1F1E1D" stroke-width="1.6"/>
           <line x1="24" y1="40" x2="76" y2="40" stroke="#1F1E1D" stroke-width="1.6"/>
         </svg>
