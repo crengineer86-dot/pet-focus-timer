@@ -117,15 +117,15 @@
       glowRy: 74
     },
     mini_fireplace: {
-      // 벽난로 화구·앞바닥 중심 부드러운 약한 타원형 (가로 폭 ~21% 축소 · 앞바닥 중심으로 하향 · 60~100% 초완만 페더링)
-      bodyDy: -4,
-      bodyRx: 28,
-      bodyRy: 19,
-      ambientDy: 14,
-      maskRx: 88,
-      maskRy: 68,
-      glowRx: 84,
-      glowRy: 64,
+      // 벽난로 아치 화구 코어 + 앞쪽 바닥으로 가로로 넓고 납작하게 쏟아지는 부채꼴/타원형 장작불빛 (상단 선반 위 침범 최소화)
+      bodyDy: -12,
+      bodyRx: 20,
+      bodyRy: 16,
+      ambientDy: 20,
+      maskRx: 96,
+      maskRy: 36,
+      glowRx: 94,
+      glowRy: 35,
       directionalDown: true
     },
     glass_terrarium: {
@@ -1608,24 +1608,24 @@
         <stop offset="100%" stop-color="#C8681C" stop-opacity="0"/>
       </radialGradient>
 
-      <radialGradient id="${prefix}fireplaceSoftMaskGrad" cx="50%" cy="50%" fx="50%" fy="38%" r="50%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.96"/>
-        <stop offset="16%" stop-color="#000000" stop-opacity="0.80"/>
-        <stop offset="32%" stop-color="#000000" stop-opacity="0.54"/>
-        <stop offset="48%" stop-color="#000000" stop-opacity="0.30"/>
-        <stop offset="62%" stop-color="#000000" stop-opacity="0.14"/>
-        <stop offset="76%" stop-color="#000000" stop-opacity="0.05"/>
-        <stop offset="88%" stop-color="#000000" stop-opacity="0.014"/>
+      <radialGradient id="${prefix}fireplaceSoftMaskGrad" cx="50%" cy="50%" fx="50%" fy="32%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.94"/>
+        <stop offset="16%" stop-color="#000000" stop-opacity="0.76"/>
+        <stop offset="32%" stop-color="#000000" stop-opacity="0.50"/>
+        <stop offset="48%" stop-color="#000000" stop-opacity="0.27"/>
+        <stop offset="64%" stop-color="#000000" stop-opacity="0.12"/>
+        <stop offset="78%" stop-color="#000000" stop-opacity="0.042"/>
+        <stop offset="90%" stop-color="#000000" stop-opacity="0.010"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
-      <radialGradient id="${prefix}fireplaceSoftWarmGrad" cx="50%" cy="50%" fx="50%" fy="38%" r="50%">
-        <stop offset="0%" stop-color="#FFA848" stop-opacity="0.30"/>
-        <stop offset="20%" stop-color="#FA8C30" stop-opacity="0.20"/>
-        <stop offset="40%" stop-color="#F27622" stop-opacity="0.11"/>
-        <stop offset="58%" stop-color="#E86218" stop-opacity="0.048"/>
-        <stop offset="74%" stop-color="#DC5612" stop-opacity="0.016"/>
-        <stop offset="88%" stop-color="#D24E10" stop-opacity="0.004"/>
-        <stop offset="100%" stop-color="#D24E10" stop-opacity="0"/>
+      <radialGradient id="${prefix}fireplaceSoftWarmGrad" cx="50%" cy="50%" fx="50%" fy="32%" r="50%">
+        <stop offset="0%" stop-color="#FF9E3D" stop-opacity="0.35"/>
+        <stop offset="20%" stop-color="#F87E26" stop-opacity="0.23"/>
+        <stop offset="40%" stop-color="#EB6418" stop-opacity="0.125"/>
+        <stop offset="58%" stop-color="#D95010" stop-opacity="0.052"/>
+        <stop offset="74%" stop-color="#C4420C" stop-opacity="0.018"/>
+        <stop offset="88%" stop-color="#B43808" stop-opacity="0.004"/>
+        <stop offset="100%" stop-color="#B43808" stop-opacity="0"/>
       </radialGradient>
       <!-- 어둠 마스크: 중앙 천장등 순수 다단계 radialGradient (타원 경계 내 완전 감쇠 · feGaussianBlur 미사용) -->
       <radialGradient id="${prefix}ceilingMaskConeGrad" cx="50%" cy="46%" fx="50%" fy="24%" r="48%">
@@ -2887,10 +2887,10 @@
         const flameDisplay = isLampLit ? "block" : "none";
         const backFill = isLampLit ? "#5C3B24" : "#4A3A30";
         return `
-          <circle class="lamp-dark-aura" cx="0" cy="-14" r="56" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
+          <ellipse class="lamp-dark-aura" cx="0" cy="6" rx="46" ry="22" fill="url(#lampDarkAuraGrad)" style="opacity:0; pointer-events:none; transition:opacity 0.45s ease;" />
           <g data-part="light-glow-mini_fireplace" class="lamp-light-effect" style="opacity:${glowOpacity}; pointer-events:none;">
-            <ellipse cx="0" cy="-13" rx="34" ry="24" fill="url(#lampNaturalGlowGrad)" />
-            <ellipse cx="0" cy="-13" rx="16" ry="12" fill="url(#lampCoreGlowGrad)" />
+            <ellipse cx="0" cy="-6" rx="28" ry="15" fill="url(#fireplaceSoftWarmGrad)" opacity="0.85" />
+            <ellipse cx="0" cy="-12" rx="14" ry="11" fill="url(#fireplaceSoftWarmGrad)" opacity="0.95" />
           </g>
           <!-- 밝은 크림 콘솔 본체 (밤 모드 소등 시에도 형태 선명 유지) -->
           <rect x="-25" y="-34" width="50" height="34" rx="2" fill="#FEF9F1" stroke="#1F1E1D" stroke-width="1.65" stroke-linejoin="round" />
@@ -3707,6 +3707,7 @@
           itemId,
           cx: toSx(sx),
           cy: toSy(sy),
+          bodyCy: toSy(bodySy),
           bodyRx: toSr(spec.bodyRx || spec.maskRx),
           bodyRy: toSr(spec.bodyRy || spec.maskRy),
           maskRx: toSr(spec.maskRx),
@@ -3718,8 +3719,8 @@
         if (isLanternOrCandle || isFireplace) {
           flickerLamps.push({
             x: toSx(sx),
-            y: toSy(isFireplace ? baseY + 10 : bodySy),
-            r: Math.max(8, (isFireplace ? 48 : 16) * scale),
+            y: toSy(isFireplace ? baseY + 14 : bodySy),
+            r: Math.max(8, (isFireplace ? 52 : 16) * scale),
             warmOrange: isFireplace
           });
         }
@@ -3834,16 +3835,41 @@
         ctx.scale(Math.max(1, l.maskRx), Math.max(1, l.maskRy));
         const isFireplaceMask = l.itemId === "mini_fireplace";
         if (isFireplaceMask) {
-          const g = ctx.createRadialGradient(0, -0.22, 0, 0, 0, 0.98);
-          g.addColorStop(0, "rgba(0,0,0,0.96)");
-          g.addColorStop(0.16, "rgba(0,0,0,0.80)");
-          g.addColorStop(0.32, "rgba(0,0,0,0.54)");
-          g.addColorStop(0.48, "rgba(0,0,0,0.30)");
-          g.addColorStop(0.62, "rgba(0,0,0,0.14)");
-          g.addColorStop(0.76, "rgba(0,0,0,0.05)");
-          g.addColorStop(0.88, "rgba(0,0,0,0.014)");
+          // 1) 아치형 화구 내부 장작불 코어 (선반·기둥 위로 과도하게 새지 않도록 화구 주변만 또렷하게 밝힘)
+          ctx.restore();
+          ctx.save();
+          ctx.translate(l.cx, l.bodyCy);
+          ctx.scale(Math.max(1, l.bodyRx), Math.max(1, l.bodyRy));
+          const coreG = ctx.createRadialGradient(0, 0.06, 0, 0, 0, 0.98);
+          coreG.addColorStop(0, "rgba(0,0,0,0.98)");
+          coreG.addColorStop(0.38, "rgba(0,0,0,0.82)");
+          coreG.addColorStop(0.70, "rgba(0,0,0,0.30)");
+          coreG.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = coreG;
+          ctx.beginPath();
+          ctx.arc(0, 0, 1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // 2) 앞쪽 거실 바닥으로 가로로 넓고 납작하게 쏟아지는 부채꼴/타원형 바닥 빛
+          ctx.save();
+          ctx.translate(l.cx, l.cy);
+          ctx.scale(Math.max(1, l.maskRx), Math.max(1, l.maskRy));
+          const g = ctx.createRadialGradient(0, -0.35, 0, 0, 0, 0.98);
+          g.addColorStop(0, "rgba(0,0,0,0.92)");
+          g.addColorStop(0.18, "rgba(0,0,0,0.72)");
+          g.addColorStop(0.36, "rgba(0,0,0,0.46)");
+          g.addColorStop(0.54, "rgba(0,0,0,0.24)");
+          g.addColorStop(0.70, "rgba(0,0,0,0.10)");
+          g.addColorStop(0.84, "rgba(0,0,0,0.032)");
+          g.addColorStop(0.94, "rgba(0,0,0,0.008)");
           g.addColorStop(1, "rgba(0,0,0,0)");
           ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, 1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          return;
         } else {
           const cyNorm = l.directionalDown ? -0.12 : 0;
           const g = ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
@@ -3882,7 +3908,7 @@
         const isTerrariumMood = l.itemId === "glass_terrarium";
         const isFireplaceGlow = l.itemId === "mini_fireplace";
         const wg = isFireplaceGlow
-          ? ctx.createRadialGradient(0, -0.22, 0, 0, 0, 0.98)
+          ? ctx.createRadialGradient(0, -0.35, 0, 0, 0, 0.98)
           : ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
         if (isTerrariumMood) {
           wg.addColorStop(0, "rgba(255, 244, 208, 0.14)");
@@ -3891,14 +3917,14 @@
           wg.addColorStop(0.88, "rgba(210, 222, 175, 0.005)");
           wg.addColorStop(1, "rgba(210, 222, 175, 0)");
         } else if (isFireplaceGlow) {
-          // 벽난로 화구·앞바닥 전용 7단계 초완만 페더링 호박·주황빛 틴트
-          wg.addColorStop(0, "rgba(255, 168, 72, 0.30)");
-          wg.addColorStop(0.20, "rgba(250, 140, 48, 0.20)");
-          wg.addColorStop(0.40, "rgba(242, 118, 34, 0.11)");
-          wg.addColorStop(0.58, "rgba(232, 98, 24, 0.048)");
-          wg.addColorStop(0.74, "rgba(220, 86, 18, 0.016)");
-          wg.addColorStop(0.88, "rgba(210, 78, 16, 0.004)");
-          wg.addColorStop(1, "rgba(210, 78, 16, 0)");
+          // 벽난로 화구·앞바닥 전용 따뜻한 앰버·오렌지 장작불 잔광 (천장/스탠드 전구빛과 색온도 구분)
+          wg.addColorStop(0, "rgba(255, 158, 61, 0.36)");
+          wg.addColorStop(0.20, "rgba(248, 126, 38, 0.24)");
+          wg.addColorStop(0.40, "rgba(235, 100, 24, 0.13)");
+          wg.addColorStop(0.58, "rgba(217, 80, 16, 0.055)");
+          wg.addColorStop(0.74, "rgba(196, 66, 12, 0.018)");
+          wg.addColorStop(0.88, "rgba(180, 56, 8, 0.004)");
+          wg.addColorStop(1, "rgba(180, 56, 8, 0)");
         } else {
           wg.addColorStop(0, l.directionalDown ? "rgba(255, 212, 128, 0.30)" : "rgba(255, 212, 128, 0.29)");
           wg.addColorStop(0.30, l.directionalDown ? "rgba(255, 192, 94, 0.19)" : "rgba(255, 192, 94, 0.18)");
@@ -3994,13 +4020,13 @@
           ctx.save();
           if (fl.warmOrange) {
             ctx.translate(fl.x, fl.y);
-            ctx.scale(1.22, 0.94);
-            const fg = ctx.createRadialGradient(0, -r * 0.18, 0, 0, 0, r);
-            fg.addColorStop(0, `rgba(255, 162, 62, ${alpha.toFixed(3)})`);
-            fg.addColorStop(0.32, `rgba(246, 122, 34, ${(alpha * 0.56).toFixed(3)})`);
-            fg.addColorStop(0.60, `rgba(232, 98, 22, ${(alpha * 0.20).toFixed(3)})`);
-            fg.addColorStop(0.82, `rgba(220, 86, 18, ${(alpha * 0.05).toFixed(3)})`);
-            fg.addColorStop(1, "rgba(220, 86, 18, 0)");
+            ctx.scale(1.65, 0.68);
+            const fg = ctx.createRadialGradient(0, -r * 0.28, 0, 0, 0, r);
+            fg.addColorStop(0, `rgba(255, 152, 54, ${alpha.toFixed(3)})`);
+            fg.addColorStop(0.32, `rgba(242, 110, 26, ${(alpha * 0.58).toFixed(3)})`);
+            fg.addColorStop(0.60, `rgba(222, 84, 18, ${(alpha * 0.22).toFixed(3)})`);
+            fg.addColorStop(0.82, `rgba(198, 66, 12, ${(alpha * 0.055).toFixed(3)})`);
+            fg.addColorStop(1, "rgba(198, 66, 12, 0)");
             ctx.fillStyle = fg;
             ctx.beginPath();
             ctx.arc(0, 0, r, 0, Math.PI * 2);
@@ -11538,27 +11564,113 @@
             ladybug2.setAttribute("transform", `translate(${l2x.toFixed(1)}, ${l2y.toFixed(1)}) scale(${(cosDir2 * 0.92).toFixed(2)}, 0.92)`);
           }
 
-          // ③ 작은 노랑나비 1마리: 낮 모드 또는 식물등 ON 시 중앙 상단 여유 공간 비행 + 휴식(낮/ON 잠깐 휴식 & 밤/OFF 휴식) 시 높아진 잔가지 끝에 정확히 착지
+          // ③ 작은 노랑나비 1마리: 인스턴스별 상태 머신(비행 ↔ 부드러운 곡선 착륙 ↔ 휴식 ↔ 이륙)으로 순간이동 완전 제거
           const butterfly = targetEl.querySelector('[data-part="terrarium-butterfly"]');
           if (butterfly) {
+            if (!this.terrariumButterflyStateMap) this.terrariumButterflyStateMap = new Map();
             const canFly = this.roomLightsOn || isLit;
             const bCycle = (elapsedSec * 0.11 + phase * 0.4) % 1;
-            const isPerching = !canFly || bCycle > 0.72;
-            let bx = 13.2;
-            let by = -49.4;
-            let flapScale = 1;
-            if (isPerching) {
-              bx = 13.2;
-              by = -49.4 + (tapNorm > 0 ? -Math.sin(elapsedSec * 14) * 2.2 * tapNorm : 0);
-              flapScale = 0.35 + 0.65 * Math.abs(Math.sin(elapsedSec * 1.6 + phase));
-            } else {
-              const ft = elapsedSec * 1.25 + phase;
-              bx = Math.sin(ft) * 27.5;
-              by = -48.8 + Math.sin(ft * 2.0) * 4.2 - (tapNorm > 0 ? 2.0 * tapNorm : 0);
-              flapScale = 0.25 + 0.75 * Math.abs(Math.sin(elapsedSec * 15 + phase));
+            const wantPerch = !canFly || bCycle > 0.72;
+            const perchX = 13.2;
+            const perchY = -49.4;
+            const ft = elapsedSec * 1.25 + phase;
+            const flyX = Math.sin(ft) * 27.5;
+            const flyY = -48.8 + Math.sin(ft * 2.0) * 4.2 - (tapNorm > 0 ? 2.0 * tapNorm : 0);
+
+            let st = this.terrariumButterflyStateMap.get(targetEl);
+            if (!st) {
+              st = {
+                x: wantPerch ? perchX : flyX,
+                y: wantPerch ? perchY : flyY,
+                dir: 1,
+                mode: wantPerch ? "perched" : "fly",
+                t: 1,
+                dur: 1.1,
+                fromX: perchX,
+                fromY: perchY,
+                ctrlX: perchX,
+                ctrlY: perchY - 4,
+                flapPhase: phase,
+                flapRate: wantPerch ? 1.6 : 15
+              };
+              this.terrariumButterflyStateMap.set(targetEl, st);
             }
-            const bDir = isPerching ? 1 : Math.cos(elapsedSec * 1.25 + phase) >= 0 ? 1 : -1;
-            butterfly.setAttribute("transform", `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) scale(${bDir}, 1)`);
+
+            const safeDt = Math.min(0.05, Math.max(0.001, dt || 0.016));
+            const prevX = st.x;
+
+            if (wantPerch) {
+              if (st.mode === "fly" || st.mode === "takeoff") {
+                const dist = Math.hypot(perchX - st.x, perchY - st.y);
+                st.mode = "landing";
+                st.t = 0;
+                st.dur = Math.max(0.85, Math.min(1.4, 0.72 + dist * 0.015));
+                st.fromX = st.x;
+                st.fromY = st.y;
+                st.ctrlX = (st.x + perchX) * 0.5;
+                st.ctrlY = Math.max(-55.5, Math.min(st.y, perchY) - 4.2);
+              }
+            } else if (st.mode === "perched" || st.mode === "landing") {
+              const dist = Math.hypot(flyX - st.x, flyY - st.y);
+              st.mode = "takeoff";
+              st.t = 0;
+              st.dur = Math.max(0.85, Math.min(1.25, 0.75 + dist * 0.012));
+              st.fromX = st.x;
+              st.fromY = st.y;
+            }
+
+            let flapScale = 1;
+            if (st.mode === "landing") {
+              st.t = Math.min(1, st.t + safeDt / st.dur);
+              const u = 1 - Math.pow(1 - st.t, 3); // ease-out cubic
+              const inv = 1 - u;
+              st.x = inv * inv * st.fromX + 2 * inv * u * st.ctrlX + u * u * perchX;
+              st.y = inv * inv * st.fromY + 2 * inv * u * st.ctrlY + u * u * perchY;
+              if (Math.abs(st.x - prevX) > 0.02) {
+                st.dir = st.x >= prevX ? 1 : -1;
+              }
+              st.flapRate = 15 * (1 - 0.84 * u) + 1.8 * u;
+              st.flapPhase += safeDt * st.flapRate;
+              const minFold = 0.25 + 0.14 * u;
+              flapScale = minFold + (1 - minFold) * Math.abs(Math.sin(st.flapPhase));
+              if (st.t >= 1) {
+                st.mode = "perched";
+                st.x = perchX;
+                st.y = perchY;
+                st.dir = 1;
+              }
+            } else if (st.mode === "perched") {
+              st.x = perchX;
+              st.y = perchY + (tapNorm > 0 ? -Math.sin(elapsedSec * 14) * 2.2 * tapNorm : 0);
+              st.dir = 1;
+              st.flapRate = 1.6;
+              st.flapPhase += safeDt * st.flapRate;
+              flapScale = 0.35 + 0.65 * Math.abs(Math.sin(st.flapPhase));
+            } else if (st.mode === "takeoff") {
+              st.t = Math.min(1, st.t + safeDt / st.dur);
+              const u = 1 - Math.pow(1 - st.t, 2.5); // smooth ease-out climb
+              const arcLift = Math.sin(u * Math.PI) * 3.6;
+              st.x = st.fromX + (flyX - st.fromX) * u;
+              st.y = Math.max(-55.5, st.fromY + (flyY - st.fromY) * u - arcLift);
+              if (Math.abs(st.x - prevX) > 0.02) {
+                st.dir = st.x >= prevX ? 1 : -1;
+              }
+              st.flapRate = 3.2 + 11.8 * u;
+              st.flapPhase += safeDt * st.flapRate;
+              flapScale = 0.25 + 0.75 * Math.abs(Math.sin(st.flapPhase));
+              if (st.t >= 1) {
+                st.mode = "fly";
+              }
+            } else {
+              st.x = flyX;
+              st.y = flyY;
+              st.dir = Math.cos(ft) >= 0 ? 1 : -1;
+              st.flapRate = 15;
+              st.flapPhase += safeDt * st.flapRate;
+              flapScale = 0.25 + 0.75 * Math.abs(Math.sin(st.flapPhase));
+            }
+
+            butterfly.setAttribute("transform", `translate(${st.x.toFixed(1)}, ${st.y.toFixed(1)}) scale(${st.dir}, 1)`);
             const wl = butterfly.querySelector('[data-part="butterfly-wing-l"]');
             const wr = butterfly.querySelector('[data-part="butterfly-wing-r"]');
             if (wl) wl.setAttribute("transform", `scale(${flapScale.toFixed(2)}, 1) rotate(-22 -2.4 -1.2)`);
@@ -12426,7 +12538,8 @@
           if (idPrefix) {
             markup = markup
               .replace(/url\(#lampNaturalGlowGrad\)/g, `url(#${idPrefix}lampNaturalGlowGrad)`)
-              .replace(/url\(#lampCoreGlowGrad\)/g, `url(#${idPrefix}lampCoreGlowGrad)`);
+              .replace(/url\(#lampCoreGlowGrad\)/g, `url(#${idPrefix}lampCoreGlowGrad)`)
+              .replace(/url\(#fireplaceSoftWarmGrad\)/g, `url(#${idPrefix}fireplaceSoftWarmGrad)`);
           }
         }
         pushItemToPreviewLayer(inst.itemId, pos, markup, flipAttr);
@@ -12504,6 +12617,25 @@
           );
           lampGlowFrontParts.push(
             `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmFrontGrad})" opacity="0.48" />`
+          );
+          return;
+        }
+        if (isFireplace) {
+          const coreY = y + (spec.bodyDy !== undefined ? spec.bodyDy : -12);
+          lampMaskParts.push(
+            `<ellipse cx="${x.toFixed(1)}" cy="${coreY.toFixed(1)}" rx="${spec.bodyRx}" ry="${spec.bodyRy}" fill="url(#${maskGrad})" opacity="0.96" />`
+          );
+          lampMaskParts.push(
+            `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.maskRx}" ry="${spec.maskRy}" fill="url(#${maskGrad})" />`
+          );
+          lampGlowBackParts.push(
+            `<ellipse cx="${x.toFixed(1)}" cy="${coreY.toFixed(1)}" rx="${spec.bodyRx}" ry="${spec.bodyRy}" fill="url(#${warmBackGrad})" opacity="0.85" />`
+          );
+          lampGlowBackParts.push(
+            `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmBackGrad})" />`
+          );
+          lampGlowFrontParts.push(
+            `<ellipse cx="${x.toFixed(1)}" cy="${ambY.toFixed(1)}" rx="${spec.glowRx}" ry="${spec.glowRy}" fill="url(#${warmFrontGrad})" />`
           );
           return;
         }
