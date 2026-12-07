@@ -3015,18 +3015,19 @@
         const cardH = 748;
         this.drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 28, "#FFFDF9", "#1F1E1D", 3.5);
 
-        // 3. 상단 거실 미니 캔버스 프레임
+        // 3. 상단 거실 미니 캔버스 프레임 (낮/밤 배경·어둠 좌우 여백 없이 100% 확장)
+        const isDarkMode = Boolean(document.body?.classList?.contains("room-lights-off"));
         const photoX = 68;
         const photoY = 68;
         const photoW = 584;
         const photoH = 420;
         ctx.save();
         this.clipRoundedRect(ctx, photoX, photoY, photoW, photoH, 18);
-        ctx.fillStyle = "#FEF9F1";
+        ctx.fillStyle = isDarkMode ? "#22211F" : "#FEF9F1";
         ctx.fillRect(photoX, photoY, photoW, photoH);
-        const srcW = img.naturalWidth || 380;
-        const srcH = img.naturalHeight || 576;
-        const fitScale = Math.min(photoW / srcW, photoH / srcH);
+        const srcW = img.naturalWidth || 820;
+        const srcH = img.naturalHeight || 590;
+        const fitScale = Math.max(photoW / srcW, photoH / srcH);
         const drawW = srcW * fitScale;
         const drawH = srcH * fitScale;
         const drawX = photoX + (photoW - drawW) / 2;

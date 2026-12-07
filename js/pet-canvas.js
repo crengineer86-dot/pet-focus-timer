@@ -1938,7 +1938,7 @@
   }
 
   function getTunnelFrontSVGMarkup() {
-    // 패브릭 펫 터널 앞면 원통 (3등분 와이어 마디 오목 주름 + 베이지/세이지 올리브 투톤 배색 + 윗면 빼꼼 구멍 + 왼쪽 바이어스 테두리 + 입구 폼폼 방울)
+    // 패브릭 펫 터널 앞면 원통 (3등분 와이어 마디 오목 주름 + 베이지/세이지 올리브 투톤 배색 + 윗면 빼꼼 구멍 + 왼쪽 바이어스 테두리)
     return `
       <!-- 좌측 1번 마디 (따뜻한 베이지 크림 · 마디 경계로 갈수록 살짝 오목하게 들어가는 천 실루엣) -->
       <path d="M-24 -24 Q-16 -25.2 -8 -23.1 A5.6 10.6 0 0 1 -8 -1.9 Q-16 0.2 -24 -1 A8.2 11.5 0 0 0 -24 -24 Z" fill="#F5EBDC" stroke="#1F1E1D" stroke-width="1.55" stroke-linejoin="round" />
@@ -1955,12 +1955,6 @@
       <!-- 왼쪽 입구 도톰한 원목/브라운 바이어스 테두리 마감 -->
       <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#9D8368" stroke-width="3.2" stroke-linecap="round" />
       <path d="M-24 -24 A8.2 11.5 0 0 1 -15.8 -12.5 A8.2 11.5 0 0 1 -24 -1" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
-      <!-- 왼쪽 입구 안쪽 상단에 매달린 작고 동그란 폼폼(털실 방울) -->
-      <g data-part="tunnel-pompom">
-        <line x1="-22.4" y1="-23.2" x2="-21.2" y2="-17.0" stroke="#1F1E1D" stroke-width="1.15" stroke-linecap="round" />
-        <circle cx="-21.0" cy="-15.4" r="2.65" fill="#F5D0B5" stroke="#1F1E1D" stroke-width="1.2" />
-        <circle cx="-21.8" cy="-16.2" r="0.7" fill="#FFFDF8" opacity="0.75" />
-      </g>
     `;
   }
 
@@ -8012,7 +8006,7 @@
             if (!this.tunnelTapMap) this.tunnelTapMap = new Map();
             this.tunnelTapMap.set(el, 0.78);
           }
-          audioEngine.playPetReactionSound("fabric_rustle");
+          audioEngine.playPetReactionSound("meow");
           const tunnelKey = this.getPropKey(el, "fabric_pet_tunnel");
           const tunnel = this.getActivePetTunnels().find((t) => t.key === tunnelKey);
           if (tunnel && this.tunnelOccupants && this.tunnelOccupants.get(tunnelKey)) {
@@ -11334,10 +11328,6 @@
           const frontOverlay = this.svg?.querySelector(`.tunnel-front-overlay[data-tunnel-key="${tKey}"] > g`);
           if (frontOverlay) {
             frontOverlay.setAttribute("transform", scaleTf);
-            const pompom = frontOverlay.querySelector('[data-part="tunnel-pompom"]');
-            if (pompom) {
-              pompom.setAttribute("transform", next > 0 ? `rotate(${pomSwing.toFixed(1)} -22.4 -23.2)` : "");
-            }
           }
           if (next <= 0) {
             this.tunnelTapMap.delete(targetEl);
@@ -12477,8 +12467,8 @@
         : "";
 
       darkMaskDef = `
-        <mask id="${idPrefix}staticDarkMask" maskUnits="userSpaceOnUse" x="-40" y="-80" width="460" height="650">
-          <rect x="-40" y="-80" width="460" height="650" fill="#FFFFFF" />
+        <mask id="${idPrefix}staticDarkMask" maskUnits="userSpaceOnUse" x="-420" y="-120" width="1220" height="760">
+          <rect x="-420" y="-120" width="1220" height="760" fill="#FFFFFF" />
           ${
             activeViewId
               ? `<ellipse cx="190" cy="92" rx="84" ry="78" fill="url(#${idPrefix}windowMaskGrad)" />
@@ -12500,7 +12490,7 @@
           ${ceilingWarmFrontMarkup}
           ${lampGlowFrontParts.join("")}
         </g>
-        <rect x="-40" y="-80" width="460" height="650" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticDarkMask)" />
+        <rect x="-420" y="-120" width="1220" height="760" fill="rgba(10, 9, 8, 0.90)" mask="url(#${idPrefix}staticDarkMask)" />
       `;
     }
 
@@ -12617,16 +12607,19 @@
         : !Boolean(document.body?.classList?.contains("ceiling-light-off"));
     return `
       <svg viewBox="${VIEWBOX_MIN_X} ${previewMinY} ${VIEWBOX_W} ${previewH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="mini-room-svg" preserveAspectRatio="xMidYMid meet">
-        <rect x="-260" y="${previewMinY}" width="900" height="${previewH}" fill="#FEF9F1" />
+        <rect x="-420" y="${previewMinY - 40}" width="1220" height="${previewH + 80}" fill="#FEF9F1" />
         ${buildSharedLivingRoomMarkup(placedItemIds, "shopPreview_", { isDarkMode, ceilingLightOn })}
       </svg>
     `;
   }
 
   function renderPolaroidSceneSVG(placedItemIds = [], opts = null) {
-    // 그림일기 폴라로이드 프레임(및 저장/공유 캡처): 중앙 천장등·벽 스위치 및 현재 거실 점등/소등 상태 자연스럽게 연동
+    // 그림일기 폴라로이드 프레임(및 저장/공유 캡처): 중앙 거실(x:0~380) 크기·비율은 그대로 유지하고,
+    // 가로형 프레임(320:230 / 584:420) 좌우 배경·밤 어둠만 100% 끝까지 자연스럽게 확장
     const polaroidMinY = -72;
     const polaroidH = 590;
+    const polaroidViewMinX = -220;
+    const polaroidViewW = 820;
     const isDarkMode =
       opts && typeof opts.isDarkMode === "boolean"
         ? opts.isDarkMode
@@ -12636,8 +12629,8 @@
         ? opts.ceilingLightOn
         : !Boolean(document.body?.classList?.contains("ceiling-light-off"));
     return `
-      <svg id="polaroid-scene-svg" viewBox="${VIEWBOX_MIN_X} ${polaroidMinY} ${VIEWBOX_W} ${polaroidH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="polaroid-scene-svg" preserveAspectRatio="xMidYMid meet">
-        <rect x="-260" y="${polaroidMinY}" width="900" height="${polaroidH}" fill="#FEF9F1" />
+      <svg id="polaroid-scene-svg" width="${polaroidViewW}" height="${polaroidH}" viewBox="${polaroidViewMinX} ${polaroidMinY} ${polaroidViewW} ${polaroidH}" fill="none" xmlns="http://www.w3.org/2000/svg" class="polaroid-scene-svg" preserveAspectRatio="xMidYMid meet">
+        <rect x="-420" y="${polaroidMinY - 40}" width="1220" height="${polaroidH + 80}" fill="#FEF9F1" />
         ${buildSharedLivingRoomMarkup(placedItemIds, "polaroid_", { isDarkMode, ceilingLightOn })}
       </svg>
     `;
