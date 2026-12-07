@@ -13208,11 +13208,13 @@
   }
 
   function renderPolaroidSceneSVG(placedItemIds = [], opts = null) {
-    // 오늘의 그림일기(1안 좌측 세로형 액자 + 저장/공유 이미지): 소품 상점 '나의 미니 거실 프리뷰'와 동일한 세로형 비율로 메인 거실 100% 미러링
-    const polaroidMinY = -72;
-    const polaroidH = 590;
-    const polaroidViewMinX = VIEWBOX_MIN_X;
-    const polaroidViewW = VIEWBOX_W;
+    // 오늘의 그림일기(좌측 세로형 액자 + 저장/공유 이미지): 상단 시계·달력과 하단 올리브 나무가 테두리에 붙지 않도록 사방 여유 패딩을 포함한 세로형 viewBox로 메인 거실 100% 미러링
+    const padX = 26;
+    const padY = 32;
+    const polaroidMinY = -72 - padY;
+    const polaroidH = 590 + padY * 2;
+    const polaroidViewMinX = VIEWBOX_MIN_X - padX;
+    const polaroidViewW = VIEWBOX_W + padX * 2;
     const isDarkMode =
       opts && typeof opts.isDarkMode === "boolean"
         ? opts.isDarkMode

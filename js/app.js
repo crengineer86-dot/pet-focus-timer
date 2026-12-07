@@ -3067,8 +3067,8 @@
         this.clipRoundedRect(ctx, innerX, topY, photoW, photoH, 22);
         ctx.fillStyle = isDarkMode ? "#272522" : "#FEF9F1";
         ctx.fillRect(innerX, topY, photoW, photoH);
-        const srcW = img.naturalWidth || 380;
-        const srcH = img.naturalHeight || 590;
+        const srcW = img.naturalWidth || 432;
+        const srcH = img.naturalHeight || 654;
         const fitScale = Math.min(photoW / srcW, photoH / srcH);
         const drawW = srcW * fitScale;
         const drawH = srcH * fitScale;
