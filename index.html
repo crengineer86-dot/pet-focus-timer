@@ -889,40 +889,36 @@
         <div class="record-tab-pane" id="record-pane-diary" role="tabpanel">
           <!-- 폴라로이드 엽서 프레임 영역 (상단 좌우 분할 + 하단 일기 1안 구도 · 이미지 저장/공유 캡처 대상) -->
           <article class="polaroid-postcard" id="polaroid-postcard">
-            <!-- 상단 2열 좌우 분할: 좌측 세로형 거실 프리뷰(47%) + 우측 오늘의 기록(53%) -->
+            <!-- 상단 2열 50:50 분할: 좌측 세로형 거실 프리뷰(소품 상점과 100% 동일 비율) + 우측 통일된 오늘의 기록 리스트 -->
             <div class="polaroid-top-split">
               <div class="polaroid-photo-frame" id="polaroid-photo-frame">
                 <!-- JS에서 renderPolaroidSceneSVG() 렌더링 -->
               </div>
 
               <div class="polaroid-info-col">
-                <div class="polaroid-date-block">
-                  <span class="polaroid-date-eyebrow">TODAY'S LOG</span>
-                  <span class="polaroid-date" id="diary-date-text">2026.12.07</span>
-                </div>
-
-                <div class="polaroid-stat-stack">
-                  <div class="polaroid-stat-chip">
-                    <span class="polaroid-stat-icon" aria-hidden="true">⏱️</span>
-                    <span class="polaroid-stat-value" id="diary-focus-minutes-text">오늘 총 0분 집중</span>
+                <div class="polaroid-log-card">
+                  <div class="polaroid-date-block">
+                    <span class="polaroid-date-eyebrow">TODAY'S LOG</span>
+                    <span class="polaroid-date" id="diary-date-text">2026.12.07</span>
                   </div>
-                  <div class="polaroid-stat-chip">
-                    <span class="polaroid-stat-icon" aria-hidden="true">🦴</span>
-                    <span class="polaroid-stat-value" id="diary-reward-bones-text">간식 +0</span>
-                  </div>
-                </div>
 
-                <div class="polaroid-mood-stamp">
-                  <svg class="stamp-paw-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <ellipse cx="12" cy="15.5" rx="4.4" ry="3.6" />
-                    <ellipse cx="6.3" cy="10.3" rx="1.8" ry="2.4" transform="rotate(-20 6.3 10.3)" />
-                    <ellipse cx="9.8" cy="7.6" rx="1.8" ry="2.5" transform="rotate(-7 9.8 7.6)" />
-                    <ellipse cx="14.2" cy="7.6" rx="1.8" ry="2.5" transform="rotate(7 14.2 7.6)" />
-                    <ellipse cx="17.7" cy="10.3" rx="1.8" ry="2.4" transform="rotate(20 17.7 10.3)" />
-                  </svg>
-                  <div class="polaroid-mood-text-wrap">
-                    <span class="polaroid-mood-label">오늘의 창밖</span>
-                    <span class="polaroid-mood-theme" id="diary-window-theme-text">포근한 나의 거실</span>
+                  <div class="polaroid-log-list">
+                    <div class="polaroid-log-row">
+                      <span class="polaroid-log-key">집중 시간</span>
+                      <span class="polaroid-log-val" id="diary-focus-minutes-text">0분</span>
+                    </div>
+                    <div class="polaroid-log-row">
+                      <span class="polaroid-log-key">획득 간식</span>
+                      <span class="polaroid-log-val" id="diary-reward-bones-text">+0개</span>
+                    </div>
+                    <div class="polaroid-log-row">
+                      <span class="polaroid-log-key">오늘의 창밖</span>
+                      <span class="polaroid-log-val" id="diary-window-theme-text">포근한 거실</span>
+                    </div>
+                    <div class="polaroid-log-row">
+                      <span class="polaroid-log-key" id="diary-friends-label">함께한 친구</span>
+                      <span class="polaroid-log-val" id="diary-friends-value">1마리</span>
+                    </div>
                   </div>
                 </div>
               </div>

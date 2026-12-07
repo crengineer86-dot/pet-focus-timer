@@ -2560,16 +2560,34 @@
 
       const focusMinEl = document.getElementById("diary-focus-minutes-text");
       if (focusMinEl) {
-        focusMinEl.textContent = `오늘 총 ${totalMins}분 집중`;
+        focusMinEl.textContent = `${totalMins}분`;
       }
       const rewardBonesEl = document.getElementById("diary-reward-bones-text");
       if (rewardBonesEl) {
-        rewardBonesEl.textContent = `간식 +${formatBones(totalBones)}`;
+        rewardBonesEl.textContent = `+${formatBones(totalBones)}개`;
       }
       const windowThemeEl = document.getElementById("diary-window-theme-text");
       if (windowThemeEl) {
         const winItem = state.activeWindowView ? getItemById(state.activeWindowView) : null;
-        windowThemeEl.textContent = winItem ? winItem.name : "포근한 나의 거실";
+        windowThemeEl.textContent = winItem ? winItem.name : "포근한 거실";
+      }
+      const friendsLabelEl = document.getElementById("diary-friends-label");
+      const friendsValueEl = document.getElementById("diary-friends-value");
+      if (friendsLabelEl && friendsValueEl) {
+        const placedInsts =
+          typeof appStorage.getPlacedInstances === "function"
+            ? appStorage.getPlacedInstances()
+            : [];
+        const animalCount = placedInsts.filter(
+          (inst) => getItemById(inst.itemId)?.category === "pet"
+        ).length;
+        if (animalCount > 0) {
+          friendsLabelEl.textContent = "함께한 친구";
+          friendsValueEl.textContent = `${animalCount}마리`;
+        } else {
+          friendsLabelEl.textContent = "배치 소품";
+          friendsValueEl.textContent = `${placedInsts.length}개`;
+        }
       }
       if (this.diaryFocusSummaryEl) {
         this.diaryFocusSummaryEl.textContent = `오늘 총 ${totalMins}분 집중 · 🦴 +${formatBones(totalBones)}`;
@@ -2980,11 +2998,15 @@
         const state = appStorage.getState();
         const dateStr = this.diaryDateTextEl?.textContent || "2026.12.07";
         const focusTimeLabel =
-          document.getElementById("diary-focus-minutes-text")?.textContent || "오늘 총 0분 집중";
+          document.getElementById("diary-focus-minutes-text")?.textContent || "0분";
         const rewardLabel =
-          document.getElementById("diary-reward-bones-text")?.textContent || "간식 +0";
+          document.getElementById("diary-reward-bones-text")?.textContent || "+0개";
         const windowThemeLabel =
-          document.getElementById("diary-window-theme-text")?.textContent || "포근한 나의 거실";
+          document.getElementById("diary-window-theme-text")?.textContent || "포근한 거실";
+        const friendsKey =
+          document.getElementById("diary-friends-label")?.textContent || "함께한 친구";
+        const friendsVal =
+          document.getElementById("diary-friends-value")?.textContent || "1마리";
         const quoteStr =
           (this.diaryQuoteEditableEl?.innerText || "").trim() ||
           "오늘도 차곡차곡 쌓인 평온,\n내일도 창가에서 기다릴게요 ☀️";
@@ -3015,7 +3037,7 @@
           });
         }
 
-        // 720 x 760 고화질 1안(상단 좌우 분할 + 하단 일기) 폴라로이드 엽서 캔버스 생성
+        // 720 x 760 고화질 1안(상단 50:50 좌우 분할 + 통일된 기록 리스트 카드 + 하단 일기) 폴라로이드 엽서 캔버스 생성
         const canvas = document.createElement("canvas");
         canvas.width = 720;
         canvas.height = 760;
@@ -3032,15 +3054,17 @@
         const cardH = 688;
         this.drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 28, "#FFFDF9", "#1F1E1D", 3.5);
 
-        // 3. 상단 2열 좌측: 세로형 거실 프리뷰 액자 (약 47% 폭 · 소품 상점 미니 프리뷰와 동일 비율 · 확대/자르기 없음)
+        // 3. 상단 2열 좌측: 소품 상점 '나의 미니 거실 프리뷰'와 100% 동일한 50:50 비율 세로 액자
         const isDarkMode = Boolean(document.body?.classList?.contains("room-lights-off"));
         const innerX = 68;
         const innerW = 584;
+        const colGap = 22;
+        const colW = (innerW - colGap) / 2; // 281px (정확한 50:50)
         const topY = 68;
-        const photoW = 274;
+        const photoW = colW;
         const photoH = 408;
         ctx.save();
-        this.clipRoundedRect(ctx, innerX, topY, photoW, photoH, 20);
+        this.clipRoundedRect(ctx, innerX, topY, photoW, photoH, 22);
         ctx.fillStyle = isDarkMode ? "#272522" : "#FEF9F1";
         ctx.fillRect(innerX, topY, photoW, photoH);
         const srcW = img.naturalWidth || 380;
@@ -3060,60 +3084,69 @@
           topY,
           photoW,
           photoH,
-          20,
+          22,
           null,
-          isDarkMode ? "rgba(62, 58, 53, 0.9)" : "#DDD5C7",
-          2.4
+          isDarkMode ? "rgba(62, 58, 53, 0.9)" : "#EAE5DC",
+          2.2
         );
 
-        // 4. 상단 2열 우측: 오늘의 기록 컬럼 (날짜 → 집중 시간 칩 → 간식 보상 칩 → 창밖 풍경/발바닥 스탬프)
-        const infoX = innerX + photoW + 24;
-        const infoW = innerW - photoW - 24;
+        // 4. 상단 2열 우측: 하나의 연한 베이지 톤 미니 카드 안에 정돈된 기록 리스트
+        const infoX = innerX + photoW + colGap;
+        const infoW = colW;
+        this.drawRoundedRect(ctx, infoX, topY, infoW, photoH, 22, "#FEF9F1", "#EDE6DA", 2.2);
 
-        // 4-1) 날짜 타이틀
+        const padX = 24;
+        // 4-1) 상단 헤더: TODAY'S LOG + 굵은 날짜 + 얇은 구분선
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#9C968C";
-        ctx.font = "700 16px 'Space Grotesk', 'Pretendard', sans-serif";
-        ctx.fillText("TODAY'S LOG", infoX + 2, topY + 20);
+        ctx.font = "700 15px 'Space Grotesk', 'Pretendard', sans-serif";
+        ctx.fillText("TODAY'S LOG", infoX + padX, topY + 38);
 
         ctx.fillStyle = "#1F1E1D";
-        ctx.font = "800 32px 'Space Grotesk', 'Pretendard', sans-serif";
-        ctx.fillText(dateStr, infoX + 2, topY + 56);
+        ctx.font = "800 29px 'Space Grotesk', 'Pretendard', sans-serif";
+        ctx.fillText(dateStr, infoX + padX, topY + 74);
 
-        // 4-2) 집중 시간 칩
-        const chip1Y = topY + 104;
-        const chipH = 74;
-        this.drawRoundedRect(ctx, infoX, chip1Y, infoW, chipH, 18, "#F7F0E4", "#E6DEC8", 2);
-        ctx.fillStyle = "#1F1E1D";
-        ctx.font = "700 22px 'Pretendard', sans-serif";
-        ctx.fillText(`⏱️  ${focusTimeLabel}`, infoX + 20, chip1Y + chipH / 2 + 1);
+        const headLineY = topY + 106;
+        ctx.strokeStyle = "#E8E0D2";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(infoX + padX, headLineY);
+        ctx.lineTo(infoX + infoW - padX, headLineY);
+        ctx.stroke();
 
-        // 4-3) 획득 보상 칩
-        const chip2Y = chip1Y + chipH + 18;
-        this.drawRoundedRect(ctx, infoX, chip2Y, infoW, chipH, 18, "#F7F0E4", "#E6DEC8", 2);
-        ctx.fillStyle = "#1F1E1D";
-        ctx.font = "700 22px 'Pretendard', sans-serif";
-        ctx.fillText(`🦴  ${rewardLabel}`, infoX + 20, chip2Y + chipH / 2 + 1);
+        // 4-2) 통일된 4개 키-값 기록 행 (균일 간격 + 은은한 구분선)
+        const rows = [
+          { key: "집중 시간", val: focusTimeLabel },
+          { key: "획득 간식", val: rewardLabel },
+          { key: "오늘의 창밖", val: windowThemeLabel },
+          { key: friendsKey, val: friendsVal }
+        ];
+        const listTop = headLineY + 10;
+        const listBottom = topY + photoH - 16;
+        const rowH = (listBottom - listTop) / rows.length;
+        rows.forEach((row, idx) => {
+          const cy = listTop + rowH * (idx + 0.5);
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#8C857B";
+          ctx.font = "600 19px 'Pretendard', sans-serif";
+          ctx.fillText(row.key, infoX + padX, cy);
 
-        // 4-4) 하단 감성 스탬프 (오늘의 창밖 풍경)
-        const stampH = 82;
-        const stampY = topY + photoH - stampH;
-        ctx.save();
-        ctx.fillStyle = "#FEF9F1";
-        ctx.strokeStyle = "#DED5C6";
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 5]);
-        this.drawRoundedRect(ctx, infoX, stampY, infoW, stampH, 18, "#FEF9F1", "#DED5C6", 2);
-        ctx.restore();
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#1F1E1D";
+          ctx.font = "700 20px 'Pretendard', sans-serif";
+          ctx.fillText(row.val, infoX + infoW - padX, cy);
 
-        ctx.fillStyle = "#9C968C";
-        ctx.font = "600 16px 'Pretendard', sans-serif";
-        ctx.fillText("🐾  오늘의 창밖", infoX + 20, stampY + 28);
-
-        ctx.fillStyle = "#1F1E1D";
-        ctx.font = "700 21px 'Pretendard', sans-serif";
-        ctx.fillText(windowThemeLabel, infoX + 20, stampY + 57);
+          if (idx < rows.length - 1) {
+            const sepY = listTop + rowH * (idx + 1);
+            ctx.strokeStyle = "#EFE8DC";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(infoX + padX, sepY);
+            ctx.lineTo(infoX + infoW - padX, sepY);
+            ctx.stroke();
+          }
+        });
 
         // 5. 상단-하단 점선 구분선
         const dividerY = topY + photoH + 28;
