@@ -3312,67 +3312,47 @@
           ctx.stroke();
         });
 
-        // 5. 하단 전체 폭 원고지 일기 영역 (약간 구김이 표현된 연베이지 16칸 × 2줄 원고지)
+        // 5. 하단 전체 폭 원고지 일기 영역 (흰색 종이 바탕 + 공백 없이 꽉 차는 빨간 원고지 + 뚜렷한 구김)
         const quoteBoxY = topY + photoH + 22;
-        const quoteBoxH = 148;
-        ctx.save();
-        this.clipRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 16);
-        // 기본 한지·원고지 크림 바탕
-        ctx.fillStyle = "#FAF4E8";
-        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
-
-        // 은은한 종이 구김(사선 빛·그림자 주름) 표현
-        const crease1 = ctx.createLinearGradient(innerX, quoteBoxY, innerX + innerW * 0.65, quoteBoxY + quoteBoxH);
-        crease1.addColorStop(0, "rgba(255, 255, 255, 0)");
-        crease1.addColorStop(0.32, "rgba(255, 255, 255, 0.52)");
-        crease1.addColorStop(0.37, "rgba(170, 152, 126, 0.11)");
-        crease1.addColorStop(0.54, "rgba(255, 255, 255, 0)");
-        ctx.fillStyle = crease1;
-        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
-
-        const crease2 = ctx.createLinearGradient(innerX + innerW * 0.25, quoteBoxY + quoteBoxH, innerX + innerW, quoteBoxY);
-        crease2.addColorStop(0, "rgba(255, 255, 255, 0)");
-        crease2.addColorStop(0.46, "rgba(165, 146, 120, 0.09)");
-        crease2.addColorStop(0.51, "rgba(255, 255, 255, 0.48)");
-        crease2.addColorStop(0.75, "rgba(255, 255, 255, 0)");
-        ctx.fillStyle = crease2;
-        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
-        ctx.restore();
-
-        this.drawRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 16, null, "#E7DEC9", 1.8);
-
-        // 16칸 × 2줄 원고지 격자 & 1글자 1칸 텍스트 렌더링
+        const quoteBoxH = 144;
         const cols = 16;
-        const gridPadX = 18;
-        const gridW = innerW - gridPadX * 2;
-        const cellW = gridW / cols;
-        const cellH = 48;
         const rowGap = 10;
-        const totalGridH = cellH * 2 + rowGap;
-        const gridStartX = innerX + gridPadX;
-        const gridStartY = quoteBoxY + (quoteBoxH - totalGridH) / 2;
+        const cellW = innerW / cols;
+        const cellH = (quoteBoxH - rowGap) / 2;
 
+        ctx.save();
+        this.clipRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 10);
+        // 순백색 원고지 바탕
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
+
+        // 16칸 × 2줄 빨간 원고지 격자 (좌우·상하 공백 없이 끝까지 꽉 채움)
         const rowsData = this.buildManuscriptRowsData(quoteStr, cols);
-        const cellTextFont = "400 28px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
-        const cellEmojiFont = "400 21px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+        const cellTextFont = "400 30px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
+        const cellEmojiFont = "400 22px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
         const emojiCheckRe = /\p{Extended_Pictographic}/u;
+
+        // 행 사이 이중 가로선 (빨간 원고지)
+        const row1BottomY = quoteBoxY + cellH;
+        const row2TopY = row1BottomY + rowGap;
+        ctx.strokeStyle = "#D46A5E";
+        ctx.lineWidth = 2;
+        [row1BottomY, row2TopY].forEach((hy) => {
+          ctx.beginPath();
+          ctx.moveTo(innerX, hy);
+          ctx.lineTo(innerX + innerW, hy);
+          ctx.stroke();
+        });
 
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         rowsData.forEach((cells, rIdx) => {
-          const ry = gridStartY + rIdx * (cellH + rowGap);
-          // 원고지 행 배경
-          ctx.fillStyle = "rgba(255, 253, 248, 0.46)";
-          ctx.fillRect(gridStartX, ry, gridW, cellH);
-
-          // 원고지 행 외곽선 + 세로 칸 선
-          ctx.strokeStyle = "#DDD2BE";
-          ctx.lineWidth = 1.4;
-          ctx.strokeRect(gridStartX, ry, gridW, cellH);
-          ctx.strokeStyle = "#E3D9C7";
-          ctx.lineWidth = 1.2;
+          const ry = rIdx === 0 ? quoteBoxY : row2TopY;
+          // 세로 칸 선 (빨간 원고지)
+          ctx.strokeStyle = "rgba(212, 106, 94, 0.62)";
+          ctx.lineWidth = 1.5;
           for (let c = 1; c < cols; c += 1) {
-            const cxLine = gridStartX + c * cellW;
+            const cxLine = innerX + c * cellW;
             ctx.beginPath();
             ctx.moveTo(cxLine, ry);
             ctx.lineTo(cxLine, ry + cellH);
@@ -3382,7 +3362,7 @@
           // 각 칸 중앙에 1글자씩 배치
           cells.forEach((ch, cIdx) => {
             if (!ch || ch === " ") return;
-            const cx = gridStartX + (cIdx + 0.5) * cellW;
+            const cx = innerX + (cIdx + 0.5) * cellW;
             const cy = ry + cellH / 2 + 1;
             const isEmoji = emojiCheckRe.test(ch);
             ctx.font = isEmoji ? cellEmojiFont : cellTextFont;
@@ -3390,6 +3370,37 @@
             ctx.fillText(ch, cx, isEmoji ? cy - 1 : cy);
           });
         });
+
+        // 뚜렷한 종이 구김(다방향 접힘 음영) 오버레이 (글씨를 뿌옇게 가리지 않도록 순수 접힘 음영만 multiply로 적용)
+        ctx.save();
+        ctx.globalCompositeOperation = "multiply";
+        const crease1 = ctx.createLinearGradient(innerX, quoteBoxY, innerX + innerW * 0.55, quoteBoxY + quoteBoxH);
+        crease1.addColorStop(0, "rgba(255, 255, 255, 0)");
+        crease1.addColorStop(0.28, "rgba(255, 255, 255, 0)");
+        crease1.addColorStop(0.33, "rgba(115, 106, 96, 0.19)");
+        crease1.addColorStop(0.45, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = crease1;
+        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
+
+        const crease2 = ctx.createLinearGradient(innerX + innerW * 0.2, quoteBoxY + quoteBoxH, innerX + innerW * 0.9, quoteBoxY);
+        crease2.addColorStop(0, "rgba(255, 255, 255, 0)");
+        crease2.addColorStop(0.45, "rgba(110, 102, 92, 0.18)");
+        crease2.addColorStop(0.51, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = crease2;
+        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
+
+        const crease3 = ctx.createLinearGradient(innerX, quoteBoxY + quoteBoxH, innerX + innerW, quoteBoxY);
+        crease3.addColorStop(0, "rgba(118, 108, 98, 0.14)");
+        crease3.addColorStop(0.16, "rgba(255, 255, 255, 0)");
+        crease3.addColorStop(0.72, "rgba(112, 104, 94, 0.17)");
+        crease3.addColorStop(0.84, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = crease3;
+        ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
+        ctx.restore();
+        ctx.restore();
+
+        // 빨간 원고지 외곽 테두리
+        this.drawRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 10, null, "#D46A5E", 2.4);
 
         // 7. 하단 워터마크
         ctx.textAlign = "center";
