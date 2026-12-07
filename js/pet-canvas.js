@@ -3085,8 +3085,8 @@
             <ellipse cx="-28.0" cy="-23.2" rx="6.6" ry="3.5" fill="#CFC4B4" stroke="#1F1E1D" stroke-width="1.15" />
             <ellipse cx="-2.5" cy="-21.6" rx="4.2" ry="2.2" fill="#DDD2C3" stroke="#1F1E1D" stroke-width="0.95" />
             <ellipse cx="25.5" cy="-22.6" rx="5.6" ry="2.9" fill="#DDD2C3" stroke="#1F1E1D" stroke-width="1.05" />
-            <!-- 뒤쪽 레이어: 우측 하단→좌측 중상단으로 완만하게 길게 뻗어 메인 유목 뒤로 X자 교차하는 가느다란 보조 나뭇가지 -->
-            <path d="M36.5 -21.5 C16.0 -27.2, -5.5 -34.0, -25.2 -40.6 C-26.5 -41.0, -27.2 -39.5, -25.8 -38.9 C-6.2 -32.4, 15.2 -25.6, 35.8 -19.8 Z" fill="#A3805E" stroke="#1F1E1D" stroke-width="1.08" stroke-linejoin="round" />
+            <!-- 뒤쪽 레이어: 우측 하단→좌측 잎사귀 앞쪽까지 약 13.5% 더 길게 연장해 비대칭 자연미를 살린 가느다란 보조 나뭇가지 -->
+            <path d="M36.5 -21.5 C13.5 -28.2, -11.0 -35.8, -33.6 -43.2 C-34.9 -43.6, -35.6 -42.1, -34.2 -41.5 C-11.6 -34.2, 12.8 -26.6, 35.8 -19.8 Z" fill="#A3805E" stroke="#1F1E1D" stroke-width="1.08" stroke-linejoin="round" />
             <!-- ①-2 작은 아기 도마뱀 (약 78% 크기 · 선명한 청량 하늘파랑 등 + 진파랑 점무늬 · 뒤쪽 연장 가지 전체를 따라 X자 원근 이동) -->
             <g data-part="terrarium-gecko-2" transform="translate(18, -28.2) rotate(17.2) scale(-0.78, 0.78)">
               <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#4FAEEB" stroke-width="2.4" stroke-linecap="round" />
@@ -3104,9 +3104,9 @@
               <ellipse cx="5.4" cy="0.3" rx="0.9" ry="0.5" fill="#F49CB0" opacity="0.74" />
               <path data-part="gecko2-tongue" d="M8.4 -0.3 L10.6 -0.8 M10.6 -0.8 L11.4 -1.4 M10.6 -0.8 L11.4 -0.2" fill="none" stroke="#F08796" stroke-width="1.0" stroke-linecap="round" style="display:none;" />
             </g>
-            <!-- 앞쪽 레이어: 메인 상단 대각선 유목 (좌하단→우상단 · 기존 각도/잔가지 유지) -->
+            <!-- 앞쪽 레이어: 메인 상단 대각선 유목 (좌하단→우상단 · 기존 각도 유지, 나비 휴식용 얇은 잔가지만 약 70% 높이로 연장) -->
             <path d="M-33.5 -21.8 C-19.0 -25.4, 2.0 -32.2, 21.8 -39.4 C23.5 -40.1, 24.6 -38.1, 22.8 -37.2 C3.8 -30.0, -16.2 -23.0, -31.8 -19.5 Z" fill="#B89572" stroke="#1F1E1D" stroke-width="1.25" stroke-linejoin="round" />
-            <path d="M3.2 -32.8 C6.2 -36.2, 9.0 -39.6, 11.8 -42.4" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
+            <path d="M3.2 -32.8 C6.8 -38.6, 10.0 -44.2, 13.2 -49.2" fill="none" stroke="#1F1E1D" stroke-width="1.45" stroke-linecap="round" />
             <path d="M-14.2 -26.4 C-16.6 -29.0, -18.6 -31.2, -20.4 -33.2" fill="none" stroke="#1F1E1D" stroke-width="1.2" stroke-linecap="round" />
             <!-- 아주 작은 미니 버섯 3개 (좌 1 + 우 2) -->
             <rect x="-37.2" y="-23.8" width="1.6" height="2.4" rx="0.7" fill="#FAF1E2" stroke="#1F1E1D" stroke-width="0.75" />
@@ -3157,8 +3157,8 @@
               <circle cx="-1.1" cy="-0.55" r="0.5" fill="#1A1817" />
               <circle cx="0.85" cy="-0.5" r="0.48" fill="#1A1817" />
             </g>
-            <!-- ③ 작은 노랑나비 1마리 유지 (넓어진 상단 여백 비행 + 밤 모드 소등 시 유목 잔가지 끝 휴식) -->
-            <g data-part="terrarium-butterfly" transform="translate(11.8, -48.0)">
+            <!-- ③ 작은 노랑나비 1마리 유지 (넓어진 상단 여백 비행 + 휴식 시 높아진 잔가지 끝에 정확히 착지) -->
+            <g data-part="terrarium-butterfly" transform="translate(13.2, -49.6)">
               <ellipse data-part="butterfly-wing-l" cx="-2.4" cy="-1.2" rx="2.6" ry="1.8" transform="rotate(-22 -2.4 -1.2)" fill="#FCE07E" stroke="#1F1E1D" stroke-width="0.85" />
               <ellipse data-part="butterfly-wing-r" cx="2.4" cy="-1.2" rx="2.6" ry="1.8" transform="rotate(22 2.4 -1.2)" fill="#FFF0B0" stroke="#1F1E1D" stroke-width="0.85" />
               <line x1="0" y1="-2.2" x2="0" y2="1.4" stroke="#3B332C" stroke-width="1.05" stroke-linecap="round" />
@@ -11476,8 +11476,8 @@
             }
           }
 
-          // ①-2 작은 아기 도마뱀 (선명한 하늘파랑 · 0.78배): 우측→좌측 연장 나뭇가지 전체 구간을 따라 오르내리며 이동 (+ 밤 모드 OFF 시 민트·아쿠아 야광 동기화)
-          const cycle2 = (elapsedSec * 0.056 + phase * 0.47 + 0.37) % 1;
+          // ①-2 작은 아기 도마뱀 (선명한 하늘파랑 · 0.78배): 왼쪽으로 더 연장된 보조 나뭇가지 전체 구간을 따라 오르내리며 이동 (+ 밤 모드 OFF 시 민트·아쿠아 야광 동기화)
+          const cycle2 = (elapsedSec * 0.052 + phase * 0.47 + 0.37) % 1;
           let prog2 = 0;
           let dir2 = -1;
           let paused2 = false;
@@ -11496,8 +11496,8 @@
             dir2 = 1;
             paused2 = true;
           }
-          const g2x = 29 - prog2 * 48;
-          const g2y = -24.8 - prog2 * 14.9 + (paused2 ? 0 : Math.sin(elapsedSec * 11.0 + phase + 1.4) * 0.32);
+          const g2x = 29 - prog2 * 56.5;
+          const g2y = -24.8 - prog2 * 17.5 + (paused2 ? 0 : Math.sin(elapsedSec * 11.0 + phase + 1.4) * 0.32);
           const slope2Deg = 17.2 + (tapNorm > 0 ? -Math.sin(elapsedSec * 19 + 0.8) * 6 * tapNorm : 0);
           const blinkPulse2 = (elapsedSec + phase + 1.9) % 3.9;
           const isBlink2 = blinkPulse2 < 0.13;
@@ -11538,23 +11538,23 @@
             ladybug2.setAttribute("transform", `translate(${l2x.toFixed(1)}, ${l2y.toFixed(1)}) scale(${(cosDir2 * 0.92).toFixed(2)}, 0.92)`);
           }
 
-          // ③ 작은 노랑나비 1마리: 낮 모드 또는 식물등 ON 시 중앙 상단 여유 공간 비행 + 밤 모드 소등 시 낮아진 잔가지 끝에 정확히 휴식
+          // ③ 작은 노랑나비 1마리: 낮 모드 또는 식물등 ON 시 중앙 상단 여유 공간 비행 + 휴식(낮/ON 잠깐 휴식 & 밤/OFF 휴식) 시 높아진 잔가지 끝에 정확히 착지
           const butterfly = targetEl.querySelector('[data-part="terrarium-butterfly"]');
           if (butterfly) {
             const canFly = this.roomLightsOn || isLit;
             const bCycle = (elapsedSec * 0.11 + phase * 0.4) % 1;
             const isPerching = !canFly || bCycle > 0.72;
-            let bx = 11.8;
-            let by = -42.6;
+            let bx = 13.2;
+            let by = -49.4;
             let flapScale = 1;
             if (isPerching) {
-              bx = 11.8;
-              by = -42.6 + (tapNorm > 0 ? -Math.sin(elapsedSec * 14) * 2.2 * tapNorm : 0);
+              bx = 13.2;
+              by = -49.4 + (tapNorm > 0 ? -Math.sin(elapsedSec * 14) * 2.2 * tapNorm : 0);
               flapScale = 0.35 + 0.65 * Math.abs(Math.sin(elapsedSec * 1.6 + phase));
             } else {
               const ft = elapsedSec * 1.25 + phase;
               bx = Math.sin(ft) * 27.5;
-              by = -48.4 + Math.sin(ft * 2.0) * 4.2 - (tapNorm > 0 ? 2.0 * tapNorm : 0);
+              by = -48.8 + Math.sin(ft * 2.0) * 4.2 - (tapNorm > 0 ? 2.0 * tapNorm : 0);
               flapScale = 0.25 + 0.75 * Math.abs(Math.sin(elapsedSec * 15 + phase));
             }
             const bDir = isPerching ? 1 : Math.cos(elapsedSec * 1.25 + phase) >= 0 ? 1 : -1;
