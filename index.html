@@ -887,9 +887,9 @@
              [탭 2] 📔 오늘의 그림일기 패널 (폴라로이드 엽서 & 저장/공유)
              ================================================================= -->
         <div class="record-tab-pane" id="record-pane-diary" role="tabpanel">
-          <!-- 어린이 그림일기장(줄노트) 프레임 영역 (상단 좌우 분할 + 하단 줄노트 일기 · 이미지 저장/공유 캡처 대상) -->
+          <!-- 폴라로이드 엽서 프레임 영역 (상단 통합 박스 + 세로 점선 + 하단 일기 · 이미지 저장/공유 캡처 대상) -->
           <article class="polaroid-postcard" id="polaroid-postcard">
-            <!-- 상단 2열 50:50 분할: 좌측 그림 칸(미니 거실 프리뷰) + 우측 일기장 머리글(박스 없는 4줄 기록) -->
+            <!-- 상단 통합 베이지 박스: 좌측 미니 거실 프리뷰 | 위아래 여백이 있는 세로 점선 | 우측 TODAY'S LOG -->
             <div class="polaroid-top-split">
               <div class="polaroid-photo-frame" id="polaroid-photo-frame">
                 <!-- JS에서 renderPolaroidSceneSVG() 렌더링 -->
@@ -897,25 +897,30 @@
 
               <div class="polaroid-info-col">
                 <div class="polaroid-date-block">
-                  <span class="polaroid-date" id="diary-date-text">2026년 12월 7일</span>
-                  <span class="polaroid-weekday" id="diary-weekday-text">(월)</span>
+                  <span class="polaroid-date-eyebrow">TODAY'S LOG</span>
+                  <span class="polaroid-date" id="diary-date-text">2026.12.07</span>
                 </div>
 
                 <div class="polaroid-log-list">
                   <div class="polaroid-log-row">
-                    <span class="polaroid-log-key">⏱️ 집중</span>
+                    <span class="polaroid-log-key">집중 시간</span>
                     <span class="polaroid-log-val" id="diary-focus-minutes-text">0분</span>
                   </div>
                   <div class="polaroid-log-row">
-                    <span class="polaroid-log-key">🦴 간식</span>
-                    <span class="polaroid-log-val" id="diary-reward-bones-text">+0개</span>
+                    <span class="polaroid-log-key">획득 간식</span>
+                    <span class="polaroid-log-val polaroid-log-val-bone" id="diary-reward-bones-wrap">
+                      <span id="diary-reward-bones-text">+0</span>
+                      <svg class="cute-bone-icon diary-bone-svg" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M3.9 7C2.2 6.6 1.8 4.4 3.2 3.1C4.5 1.9 6.7 2.5 7.4 4.6H16.6C17.3 2.5 19.5 1.9 20.8 3.1C22.2 4.4 21.8 6.6 20.1 7C21.8 7.4 22.2 9.6 20.8 10.9C19.5 12.1 17.3 11.5 16.6 9.4H7.4C6.7 11.5 4.5 12.1 3.2 10.9C1.8 9.6 2.2 7.4 3.9 7Z" fill="#FFFDF8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
                   </div>
                   <div class="polaroid-log-row">
-                    <span class="polaroid-log-key"><span id="diary-window-emoji">🪟</span> 창밖</span>
-                    <span class="polaroid-log-val" id="diary-window-theme-text">포근한 거실</span>
+                    <span class="polaroid-log-key">창밖</span>
+                    <span class="polaroid-log-val" id="diary-window-theme-text">🪟 포근한 거실</span>
                   </div>
                   <div class="polaroid-log-row">
-                    <span class="polaroid-log-key" id="diary-friends-label">🐾 친구</span>
+                    <span class="polaroid-log-key" id="diary-friends-label">함께한 친구</span>
                     <span class="polaroid-log-val" id="diary-friends-value">1마리</span>
                   </div>
                 </div>
@@ -924,9 +929,9 @@
 
             <div class="polaroid-divider" aria-hidden="true"></div>
 
-            <!-- 하단 전체 폭 줄노트 일기 영역 -->
+            <!-- 하단 전체 폭 일기 영역 -->
             <div class="polaroid-caption-area">
-              <!-- 중앙 손글씨 2줄 일기 (줄노트 밑줄 위에 배치 · 클릭하여 직접 수정 가능) -->
+              <!-- 중앙 손글씨 2줄 일기 (클릭하여 직접 수정 가능 - 모바일에서도 항상 딱 2줄 유지) -->
               <div class="polaroid-quote-wrap">
                 <div
                   class="polaroid-handwriting-quote"
@@ -937,20 +942,6 @@
                   aria-label="오늘의 한 줄 일기 문구 (클릭하여 2줄 이내로 직접 수정 가능)"
                 >오늘도 차곡차곡 쌓인 평온,
 내일도 창가에서 기다릴게요 ☀️</div>
-
-                <!-- 감성 포인트: 은은한 코랄·붉은 톤 원형 '참 잘했어요' 발바닥 도장 -->
-                <div class="diary-goodjob-stamp" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.8" />
-                    <circle cx="32" cy="32" r="25.5" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.2 2" />
-                    <ellipse cx="32" cy="31" rx="6.4" ry="5.1" fill="currentColor" />
-                    <ellipse cx="23.5" cy="23.5" rx="2.5" ry="3.4" transform="rotate(-22 23.5 23.5)" fill="currentColor" />
-                    <ellipse cx="29" cy="19.6" rx="2.5" ry="3.5" transform="rotate(-7 29 19.6)" fill="currentColor" />
-                    <ellipse cx="35" cy="19.6" rx="2.5" ry="3.5" transform="rotate(7 35 19.6)" fill="currentColor" />
-                    <ellipse cx="40.5" cy="23.5" rx="2.5" ry="3.4" transform="rotate(22 40.5 23.5)" fill="currentColor" />
-                    <text x="32" y="48" text-anchor="middle" fill="currentColor" font-size="8.6" font-weight="800" font-family="'Pretendard', sans-serif" letter-spacing="-0.3">참 잘했어요</text>
-                  </svg>
-                </div>
               </div>
 
               <div class="polaroid-edit-hint-row">
