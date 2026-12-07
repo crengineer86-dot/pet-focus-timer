@@ -589,7 +589,7 @@
 
           <!-- 2) 중경: 입체 초승달 + 다중 달빛 무리(Halo) -->
           <g transform="translate(226, ${y + 30})">
-            <circle cx="0" cy="0" r="24" fill="url(#${prefix}wvMoonHalo)">
+            <circle cx="0" cy="0" r="28" fill="url(#${prefix}wvMoonHalo)">
               ${animated ? '<animate attributeName="opacity" values="0.72;1;0.72" dur="4.8s" repeatCount="indefinite"/>' : ""}
             </circle>
             <path d="M5 -12 C-7 -10, -10 5, 4 12 C-4 9, -5 -6, 5 -12 Z" fill="url(#${prefix}wvMoonSurface)" stroke="#FFF5D6" stroke-width="0.6" stroke-linejoin="round" />
@@ -620,14 +620,14 @@
           <circle cx="158" cy="${y + 66}" r="0.9" fill="#DCE4FF" opacity="0.7"/>
           <circle cx="218" cy="${y + 64}" r="0.85" fill="#DCE4FF" opacity="0.65"/>
 
-          <!-- 4) 포인트 액션: 12초마다 하늘을 가로지르는 가느다란 별똥별(유성) -->
+          <!-- 4) 포인트 액션: 8.6초 간격으로 밤하늘을 부드럽게 스쳐 지나가는 가느다란 별똥별 1줄기 -->
           ${
             animated
               ? `<g opacity="0">
-                  <line x1="0" y1="0" x2="26" y2="-13" stroke="url(#${prefix}wvMeteorGrad)" stroke-width="1.35" stroke-linecap="round"/>
-                  <circle cx="0" cy="0" r="1.2" fill="#FFFDF0"/>
-                  <animateTransform attributeName="transform" type="translate" values="244 ${y + 14}; 148 ${y + 62}; 148 ${y + 62}" keyTimes="0;0.14;1" dur="12.5s" begin="-3s" repeatCount="indefinite"/>
-                  <animate attributeName="opacity" values="0;0.95;0;0" keyTimes="0;0.05;0.14;1" dur="12.5s" begin="-3s" repeatCount="indefinite"/>
+                  <line x1="0" y1="0" x2="28" y2="-14" stroke="url(#${prefix}wvMeteorGrad)" stroke-width="1.35" stroke-linecap="round"/>
+                  <circle cx="0" cy="0" r="1.25" fill="#FFFDF0"/>
+                  <animateTransform attributeName="transform" type="translate" values="246 ${y + 14}; 146 ${y + 64}; 146 ${y + 64}" keyTimes="0;0.18;1" dur="8.6s" begin="-2.4s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="0;0.95;0;0" keyTimes="0;0.06;0.18;1" dur="8.6s" begin="-2.4s" repeatCount="indefinite"/>
                 </g>`
               : ""
           }
@@ -749,21 +749,33 @@
             ${animated ? `<g>${nearRain}<animateTransform attributeName="transform" type="translate" from="28 -136" to="-28 136" dur="1.04s" begin="-0.52s" repeatCount="indefinite"/></g>` : ""}
           </g>
 
-          <!-- 3) 포인트 액션: 유리창 표면에 맺혀 스르륵 흘러내리는 빗방울 -->
-          <g opacity="0.78">
-            <g transform="translate(${x + 34}, ${y + 26})">
-              <ellipse cx="0" cy="0" rx="1.6" ry="2.4" fill="#FFFFFF" stroke="#6E8290" stroke-width="0.6">
+          <!-- 3) 포인트 액션: 창틀 하단 은은한 습기(서림) + 유리창 표면에 맺혀 느리게 흘러내리는 물방울 5개 -->
+          <rect x="${x}" y="${y + 106}" width="${w}" height="30" fill="#F4F8FA" opacity="0.22" />
+          <path d="M122 ${y + 126} Q156 ${y + 118} 192 ${y + 124} T258 ${y + 120} L258 ${y + 136} L122 ${y + 136} Z" fill="#FFFFFF" opacity="0.24" />
+          <g opacity="0.80">
+            <g transform="translate(${x + 28}, ${y + 24})">
+              <ellipse cx="0" cy="0" rx="1.6" ry="2.4" fill="#FFFFFF" fill-opacity="0.72" stroke="#6E8290" stroke-width="0.6">
                 ${animated ? '<animateTransform attributeName="transform" type="translate" values="0 0; 0 2; -1 22; 0 68; -1 98" keyTimes="0;0.35;0.55;0.82;1" dur="9.4s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.85;0.85;0.7;0" keyTimes="0;0.1;0.65;0.9;1" dur="9.4s" begin="-1.5s" repeatCount="indefinite"/>' : ""}
               </ellipse>
             </g>
             <g transform="translate(${x + 96}, ${y + 18})">
-              <ellipse cx="0" cy="0" rx="1.4" ry="2.1" fill="#FFFFFF" stroke="#6E8290" stroke-width="0.55">
+              <ellipse cx="0" cy="0" rx="1.4" ry="2.1" fill="#FFFFFF" fill-opacity="0.72" stroke="#6E8290" stroke-width="0.55">
                 ${animated ? '<animateTransform attributeName="transform" type="translate" values="0 0; 0 1; 1 18; 0 58; 1 102" keyTimes="0;0.4;0.6;0.85;1" dur="11.2s" begin="-5.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.8;0.8;0.65;0" keyTimes="0;0.12;0.7;0.92;1" dur="11.2s" begin="-5.2s" repeatCount="indefinite"/>' : ""}
               </ellipse>
             </g>
-            <g transform="translate(${x + 64}, ${y + 42})">
-              <ellipse cx="0" cy="0" rx="1.3" ry="1.9" fill="#FFFFFF" stroke="#758A98" stroke-width="0.5">
-                ${animated ? '<animateTransform attributeName="transform" type="translate" values="0 0; 0 2; -1 24; 0 74" keyTimes="0;0.38;0.65;1" dur="8.6s" begin="-3.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.75;0.75;0" keyTimes="0;0.12;0.85;1" dur="8.6s" begin="-3.8s" repeatCount="indefinite"/>' : ""}
+            <g transform="translate(${x + 62}, ${y + 40})">
+              <ellipse cx="0" cy="0" rx="1.35" ry="2.0" fill="#FFFFFF" fill-opacity="0.70" stroke="#758A98" stroke-width="0.5">
+                ${animated ? '<animateTransform attributeName="transform" type="translate" values="0 0; 0 2; -1 24; 0 74" keyTimes="0;0.38;0.65;1" dur="8.8s" begin="-3.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.78;0.78;0" keyTimes="0;0.12;0.85;1" dur="8.8s" begin="-3.8s" repeatCount="indefinite"/>' : ""}
+              </ellipse>
+            </g>
+            <g transform="translate(${x + 114}, ${y + 34})">
+              <ellipse cx="0" cy="0" rx="1.25" ry="1.85" fill="#FFFFFF" fill-opacity="0.68" stroke="#758A98" stroke-width="0.5">
+                ${animated ? '<animateTransform attributeName="transform" type="translate" values="0 0; 0 2; 1 20; 0 66" keyTimes="0;0.42;0.68;1" dur="10.4s" begin="-7.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.76;0.76;0" keyTimes="0;0.12;0.86;1" dur="10.4s" begin="-7.1s" repeatCount="indefinite"/>' : ""}
+              </ellipse>
+            </g>
+            <g transform="translate(${x + 46}, ${y + 62})">
+              <ellipse cx="0" cy="0" rx="1.3" ry="1.95" fill="#FFFFFF" fill-opacity="0.68" stroke="#6E8290" stroke-width="0.5">
+                ${animated ? '<animateTransform attributeName="transform" type="translate" values="0 0; 0 1; -1 16; 0 54" keyTimes="0;0.36;0.64;1" dur="9.8s" begin="-2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.74;0.74;0" keyTimes="0;0.14;0.86;1" dur="9.8s" begin="-2.6s" repeatCount="indefinite"/>' : ""}
               </ellipse>
             </g>
           </g>
@@ -780,6 +792,12 @@
           { xOff: 118, r: 1.5, dur: 10.5, begin: -4.5, sway: 6, swayDur: 4.2 },
           { xOff: 50, r: 1.3, dur: 12.1, begin: -9.7, sway: -4, swayDur: 4.9 }
         ];
+        const midFlakes = [
+          { xOff: 18, r: 2.1, dur: 9.2, begin: -1.8, sway: 7, swayDur: 3.8 },
+          { xOff: 56, r: 2.0, dur: 9.8, begin: -5.4, sway: -7, swayDur: 4.0 },
+          { xOff: 88, r: 2.2, dur: 8.9, begin: -3.1, sway: 7, swayDur: 3.7 },
+          { xOff: 116, r: 2.0, dur: 9.5, begin: -7.2, sway: -6, swayDur: 3.9 }
+        ];
         const nearFlakes = [
           { xOff: 22, r: 3.1, dur: 7.2, begin: -1.2, sway: 9, swayDur: 3.2 },
           { xOff: 48, r: 2.5, dur: 8.1, begin: -4.9, sway: -8, swayDur: 3.6 },
@@ -787,16 +805,18 @@
           { xOff: 104, r: 2.7, dur: 7.7, begin: -6.2, sway: -9, swayDur: 3.5 },
           { xOff: 126, r: 2.9, dur: 7.4, begin: -3.4, sway: 8, swayDur: 3.3 }
         ];
-        const renderFlakes = (arr, isNear) =>
+        const renderFlakes = (arr, tier) =>
           arr
             .map((f, idx) => {
               const staticY = 16 + ((idx * 27) % 100);
+              const isNear = tier === "near";
+              const op = tier === "near" ? "0.94" : tier === "mid" ? "0.80" : "0.56";
               return `
                 <g transform="translate(${x + f.xOff}, ${y})">
                   <g>
                     <g>
                       ${isNear ? `<circle cx="0" cy="${animated ? 0 : staticY}" r="${(f.r * 1.65).toFixed(1)}" fill="#FFFFFF" opacity="0.34"/>` : ""}
-                      <circle cx="0" cy="${animated ? 0 : staticY}" r="${f.r}" fill="#FFFFFF" opacity="${isNear ? "0.94" : "0.62"}" stroke="${isNear ? "#95A8BA" : "none"}" stroke-width="${isNear ? "0.55" : "0"}"/>
+                      <circle cx="0" cy="${animated ? 0 : staticY}" r="${f.r}" fill="#FFFFFF" opacity="${op}" stroke="${isNear ? "#95A8BA" : "none"}" stroke-width="${isNear ? "0.55" : "0"}"/>
                       ${animated ? `<animateTransform attributeName="transform" type="translate" values="${-f.sway} 0; ${f.sway} 0; ${-f.sway} 0" dur="${f.swayDur}s" begin="${f.begin}s" repeatCount="indefinite"/>` : ""}
                     </g>
                     ${animated ? `<animateTransform attributeName="transform" type="translate" from="${isNear ? -4 : 0} -14" to="${isNear ? 10 : 4} 148" dur="${f.dur}s" begin="${f.begin}s" repeatCount="indefinite"/>` : ""}
@@ -818,15 +838,16 @@
           <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${prefix}wvSnowGrad)" />
           <!-- 원경 눈 덮인 언덕 실루엣 -->
           <path d="M122 ${y + 120} Q156 ${y + 108} 194 ${y + 118} Q228 ${y + 110} 258 ${y + 116} L258 ${y + 136} L122 ${y + 136} Z" fill="#C7D7E6" opacity="0.52" />
-          <!-- 2) 원경 작은 눈송이 + 근경 부드럽게 번지는 함박눈 (바람결 사선 쏠림 포함) -->
-          ${renderFlakes(farFlakes, false)}
+          <!-- 2) 소·중·대 3단계 원근 함박눈 레이어 -->
+          ${renderFlakes(farFlakes, "far")}
+          ${renderFlakes(midFlakes, "mid")}
           <g>
-            ${renderFlakes(nearFlakes, true)}
+            ${renderFlakes(nearFlakes, "near")}
             ${animated ? '<animateTransform attributeName="transform" type="translate" values="0 0; 6 0; 0 0; -3 0; 0 0" keyTimes="0;0.25;0.5;0.78;1" dur="13s" repeatCount="indefinite"/>' : ""}
           </g>
-          <!-- 3) 창틀 하단 가장자리에 보송하게 쌓인 눈 -->
-          <path d="M122 ${y + 132} Q142 ${y + 127} 166 ${y + 131} Q194 ${y + 126} 222 ${y + 130} Q242 ${y + 128} 258 ${y + 131} L258 ${y + 136} L122 ${y + 136} Z" fill="#FFFFFF" opacity="0.92" />
-          <path d="M122 ${y + 132} Q142 ${y + 127} 166 ${y + 131} Q194 ${y + 126} 222 ${y + 130} Q242 ${y + 128} 258 ${y + 131}" fill="none" stroke="#C5D5E4" stroke-width="0.9" />
+          <!-- 3) 창틀 하단에 봉긋하고 포근하게 쌓인 곡선 눈더미 -->
+          <path d="M122 ${y + 130} C134 ${y + 123}, 150 ${y + 122}, 164 ${y + 128} C178 ${y + 121}, 198 ${y + 121}, 214 ${y + 128} C228 ${y + 122}, 246 ${y + 123}, 258 ${y + 129} L258 ${y + 136} L122 ${y + 136} Z" fill="#FFFFFF" opacity="0.95" />
+          <path d="M122 ${y + 130} C134 ${y + 123}, 150 ${y + 122}, 164 ${y + 128} C178 ${y + 121}, 198 ${y + 121}, 214 ${y + 128} C228 ${y + 122}, 246 ${y + 123}, 258 ${y + 129}" fill="none" stroke="#C5D5E4" stroke-width="0.95" />
           ${glassSheen(0.14)}
         `;
       }
@@ -925,19 +946,22 @@
           <path d="M122 ${y + 125} Q158 ${y + 116} 198 ${y + 123} T258 ${y + 120} L258 ${y + 136} L122 ${y + 136} Z" fill="#F0CED9" opacity="0.52" />
 
           <!-- 2) 풍성한 근경 벚꽃 가지 4종 (중앙 시야는 시원하게 개방) -->
-          <!-- 2-A) 좌측 상단 메인 벚꽃 가지 -->
+          <!-- 2-A) 좌측 상단 메인 벚꽃 가지 (풍성한 꽃송이 + 아기자기한 꽃봉오리 보강) -->
           <g transform="translate(${x}, ${y})">
             <g>
-              <path d="M-2 10 Q22 16 44 30 M16 15 Q26 6 38 4" fill="none" stroke="#7A5B52" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="14" cy="14" r="6.5" fill="#F9CDD9" opacity="0.92"/>
-              <circle cx="24" cy="11" r="5.8" fill="#FCE0E8" opacity="0.94"/>
-              <circle cx="34" cy="7" r="5.2" fill="#F7C2D1" opacity="0.9"/>
-              <circle cx="30" cy="21" r="6.2" fill="#F9CDD9" opacity="0.92"/>
-              <circle cx="42" cy="28" r="5.4" fill="#FCE0E8" opacity="0.92"/>
-              <circle cx="19" cy="24" r="4.8" fill="#F7C2D1" opacity="0.88"/>
-              <circle cx="14" cy="14" r="1.4" fill="#E397A8"/>
+              <path d="M-2 10 Q22 16 46 31 M16 15 Q26 6 39 4 M8 14 Q14 25 22 33" fill="none" stroke="#7A5B52" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="13" cy="14" r="6.8" fill="#F9CDD9" opacity="0.94"/>
+              <circle cx="24" cy="11" r="6.0" fill="#FCE0E8" opacity="0.95"/>
+              <circle cx="34" cy="7" r="5.4" fill="#F7C2D1" opacity="0.92"/>
+              <circle cx="30" cy="21" r="6.4" fill="#F9CDD9" opacity="0.94"/>
+              <circle cx="43" cy="29" r="5.6" fill="#FCE0E8" opacity="0.93"/>
+              <circle cx="19" cy="26" r="5.2" fill="#F7C2D1" opacity="0.90"/>
+              <ellipse cx="49" cy="32" rx="2.4" ry="1.6" transform="rotate(24 49 32)" fill="#F19FB5"/>
+              <ellipse cx="41" cy="4" rx="2.1" ry="1.4" transform="rotate(-14 41 4)" fill="#F19FB5"/>
+              <circle cx="13" cy="14" r="1.4" fill="#E397A8"/>
+              <circle cx="24" cy="11" r="1.2" fill="#E397A8"/>
               <circle cx="30" cy="21" r="1.3" fill="#E397A8"/>
-              <circle cx="42" cy="28" r="1.2" fill="#E397A8"/>
+              <circle cx="43" cy="29" r="1.2" fill="#E397A8"/>
               ${animated ? '<animateTransform attributeName="transform" type="rotate" values="-2.5 0 10; 2.8 0 10; -2.5 0 10" dur="5.2s" repeatCount="indefinite"/>' : ""}
             </g>
           </g>
@@ -1503,10 +1527,15 @@
             <circle cx="0" cy="0" r="9.2" fill="#FBD07A" stroke="#E08B3C" stroke-width="0.9"/>
           </g>
 
-          <!-- 4) 원경 느린 뭉게구름 -->
-          <g transform="translate(${x}, ${y + 42})" opacity="0.66">
+          <!-- 4) 원경 느린 뭉게구름 2개 (구름 원근감 레이어) -->
+          <g transform="translate(${x}, ${y + 42})" opacity="0.64">
             <path d="M0 4 C0 0, 6 -2, 10 2 C14 -3, 24 -2, 26 3 C30 3, 31 7, 26 8 L2 8 C-2 8, -2 4, 0 4 Z" fill="#FFFFFF">
               ${animated ? '<animateTransform attributeName="transform" type="translate" from="-38 0" to="152 0" dur="30s" begin="-12s" repeatCount="indefinite"/>' : 'transform="translate(76, 0)"'}
+            </path>
+          </g>
+          <g transform="translate(${x}, ${y + 72})" opacity="0.54">
+            <path d="M0 3.5 C0 0.5, 5 -1.5, 8.5 1.5 C12 -2.5, 20 -1.5, 22 2.5 C25 2.5, 26 6, 22 6.8 L2 6.8 C-1.5 6.8, -1.5 3.5, 0 3.5 Z" fill="#FFFFFF">
+              ${animated ? '<animateTransform attributeName="transform" type="translate" from="-34 0" to="152 0" dur="35s" begin="-24s" repeatCount="indefinite"/>' : 'transform="translate(26, 0)"'}
             </path>
           </g>
 
