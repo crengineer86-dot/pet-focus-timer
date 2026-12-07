@@ -2571,7 +2571,9 @@
       const line2 = rawLines.slice(1).join(" ").trim();
       const lines = [line1, line2];
       return lines.map((line) => {
-        const chars = this.splitToGraphemes(line).slice(0, cols);
+        // 원고지에서는 이모티콘 앞 공백을 제거해 항상 마지막 글자 바로 옆 칸에 붙여서 배치
+        const compactLine = line.replace(/\s+(?=\p{Extended_Pictographic})/gu, "");
+        const chars = this.splitToGraphemes(compactLine).slice(0, cols);
         const cells = new Array(cols).fill("");
         const startCol = Math.max(0, Math.floor((cols - chars.length) / 2));
         chars.forEach((ch, idx) => {
