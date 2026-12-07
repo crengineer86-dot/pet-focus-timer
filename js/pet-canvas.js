@@ -117,15 +117,15 @@
       glowRy: 74
     },
     mini_fireplace: {
-      // 벽난로 아치 화구 코어 + 앞쪽 바닥으로 가로로 넓고 납작하게 쏟아지는 부채꼴/타원형 장작불빛 (상단 선반 위 침범 최소화)
-      bodyDy: -12,
-      bodyRx: 20,
-      bodyRy: 16,
-      ambientDy: 20,
+      // 벽난로 아치 화구 코어(가장 밝음) → 화구 입구·턱 연결 → 앞바닥 은은한 가로 타원 감쇠 (상단 선반 위 침범 없음)
+      bodyDy: -10,
+      bodyRx: 21,
+      bodyRy: 17,
+      ambientDy: 16,
       maskRx: 96,
-      maskRy: 36,
+      maskRy: 38,
       glowRx: 94,
-      glowRy: 35,
+      glowRy: 36,
       directionalDown: true
     },
     glass_terrarium: {
@@ -1608,22 +1608,22 @@
         <stop offset="100%" stop-color="#C8681C" stop-opacity="0"/>
       </radialGradient>
 
-      <radialGradient id="${prefix}fireplaceSoftMaskGrad" cx="50%" cy="50%" fx="50%" fy="32%" r="50%">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.94"/>
-        <stop offset="16%" stop-color="#000000" stop-opacity="0.76"/>
-        <stop offset="32%" stop-color="#000000" stop-opacity="0.50"/>
-        <stop offset="48%" stop-color="#000000" stop-opacity="0.27"/>
-        <stop offset="64%" stop-color="#000000" stop-opacity="0.12"/>
-        <stop offset="78%" stop-color="#000000" stop-opacity="0.042"/>
-        <stop offset="90%" stop-color="#000000" stop-opacity="0.010"/>
+      <radialGradient id="${prefix}fireplaceSoftMaskGrad" cx="50%" cy="50%" fx="50%" fy="22%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.75"/>
+        <stop offset="18%" stop-color="#000000" stop-opacity="0.58"/>
+        <stop offset="36%" stop-color="#000000" stop-opacity="0.37"/>
+        <stop offset="54%" stop-color="#000000" stop-opacity="0.20"/>
+        <stop offset="70%" stop-color="#000000" stop-opacity="0.088"/>
+        <stop offset="84%" stop-color="#000000" stop-opacity="0.028"/>
+        <stop offset="94%" stop-color="#000000" stop-opacity="0.007"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
-      <radialGradient id="${prefix}fireplaceSoftWarmGrad" cx="50%" cy="50%" fx="50%" fy="32%" r="50%">
-        <stop offset="0%" stop-color="#FF9E3D" stop-opacity="0.35"/>
-        <stop offset="20%" stop-color="#F87E26" stop-opacity="0.23"/>
-        <stop offset="40%" stop-color="#EB6418" stop-opacity="0.125"/>
-        <stop offset="58%" stop-color="#D95010" stop-opacity="0.052"/>
-        <stop offset="74%" stop-color="#C4420C" stop-opacity="0.018"/>
+      <radialGradient id="${prefix}fireplaceSoftWarmGrad" cx="50%" cy="50%" fx="50%" fy="22%" r="50%">
+        <stop offset="0%" stop-color="#FF9E3D" stop-opacity="0.29"/>
+        <stop offset="20%" stop-color="#F87E26" stop-opacity="0.19"/>
+        <stop offset="40%" stop-color="#EB6418" stop-opacity="0.105"/>
+        <stop offset="58%" stop-color="#D95010" stop-opacity="0.045"/>
+        <stop offset="74%" stop-color="#C4420C" stop-opacity="0.015"/>
         <stop offset="88%" stop-color="#B43808" stop-opacity="0.004"/>
         <stop offset="100%" stop-color="#B43808" stop-opacity="0"/>
       </radialGradient>
@@ -2903,8 +2903,8 @@
           <rect x="-27.5" y="-3.2" width="55" height="3.2" rx="1.4" fill="#E9DAC6" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
           <!-- 중앙 둥근 아치형 화구 -->
           <path data-part="fireplace-back-mini_fireplace" d="M-12.5 -3.2 L-12.5 -16.5 A12.5 12.5 0 0 1 12.5 -16.5 L12.5 -3.2 Z" fill="${backFill}" stroke="#1F1E1D" stroke-width="1.5" stroke-linejoin="round" />
-          <!-- 화구 내부 은은한 웜 오렌지 잔광 (ON일 때만 표시) -->
-          <ellipse data-part="fireplace-hearth-glow" cx="0" cy="-12" rx="10.5" ry="9" fill="#FF9838" opacity="${isLampLit ? "0.28" : "0"}" style="pointer-events:none;" />
+          <!-- 화구 내부 따뜻한 오렌지·앰버 잔광 (ON일 때 장작불이 가장 밝은 초점으로 빛나도록 보강) -->
+          <ellipse data-part="fireplace-hearth-glow" cx="0" cy="-12" rx="11.2" ry="9.8" fill="#FF9632" opacity="${isLampLit ? "0.38" : "0"}" style="pointer-events:none;" />
           <!-- 교차된 작은 장작 2개 (ON/OFF 공통 표시) -->
           <line x1="-8" y1="-5.2" x2="7.5" y2="-9.6" stroke="#1F1E1D" stroke-width="4.4" stroke-linecap="round" />
           <line x1="-8" y1="-5.2" x2="7.5" y2="-9.6" stroke="#A6744C" stroke-width="2.4" stroke-linecap="round" />
@@ -3719,7 +3719,7 @@
         if (isLanternOrCandle || isFireplace) {
           flickerLamps.push({
             x: toSx(sx),
-            y: toSy(isFireplace ? baseY + 14 : bodySy),
+            y: toSy(isFireplace ? baseY + 10 : bodySy),
             r: Math.max(8, (isFireplace ? 52 : 16) * scale),
             warmOrange: isFireplace
           });
@@ -3835,15 +3835,15 @@
         ctx.scale(Math.max(1, l.maskRx), Math.max(1, l.maskRy));
         const isFireplaceMask = l.itemId === "mini_fireplace";
         if (isFireplaceMask) {
-          // 1) 아치형 화구 내부 장작불 코어 (선반·기둥 위로 과도하게 새지 않도록 화구 주변만 또렷하게 밝힘)
+          // 1) 아치형 화구 내부 장작불 코어 (가장 밝은 초점 · 하단 턱을 자연스럽게 넘어 앞바닥과 연결)
           ctx.restore();
           ctx.save();
           ctx.translate(l.cx, l.bodyCy);
           ctx.scale(Math.max(1, l.bodyRx), Math.max(1, l.bodyRy));
-          const coreG = ctx.createRadialGradient(0, 0.06, 0, 0, 0, 0.98);
+          const coreG = ctx.createRadialGradient(0, -0.05, 0, 0, 0, 0.98);
           coreG.addColorStop(0, "rgba(0,0,0,0.98)");
-          coreG.addColorStop(0.38, "rgba(0,0,0,0.82)");
-          coreG.addColorStop(0.70, "rgba(0,0,0,0.30)");
+          coreG.addColorStop(0.42, "rgba(0,0,0,0.84)");
+          coreG.addColorStop(0.74, "rgba(0,0,0,0.34)");
           coreG.addColorStop(1, "rgba(0,0,0,0)");
           ctx.fillStyle = coreG;
           ctx.beginPath();
@@ -3851,18 +3851,18 @@
           ctx.fill();
           ctx.restore();
 
-          // 2) 앞쪽 거실 바닥으로 가로로 넓고 납작하게 쏟아지는 부채꼴/타원형 바닥 빛
+          // 2) 앞쪽 거실 바닥 타원 (초점을 화구 입구 쪽으로 끌어올리고 중심 강도를 ~18.5% 낮춰 뭉침 없이 은은하게 깔림)
           ctx.save();
           ctx.translate(l.cx, l.cy);
           ctx.scale(Math.max(1, l.maskRx), Math.max(1, l.maskRy));
-          const g = ctx.createRadialGradient(0, -0.35, 0, 0, 0, 0.98);
-          g.addColorStop(0, "rgba(0,0,0,0.92)");
-          g.addColorStop(0.18, "rgba(0,0,0,0.72)");
-          g.addColorStop(0.36, "rgba(0,0,0,0.46)");
-          g.addColorStop(0.54, "rgba(0,0,0,0.24)");
-          g.addColorStop(0.70, "rgba(0,0,0,0.10)");
-          g.addColorStop(0.84, "rgba(0,0,0,0.032)");
-          g.addColorStop(0.94, "rgba(0,0,0,0.008)");
+          const g = ctx.createRadialGradient(0, -0.58, 0, 0, 0, 0.98);
+          g.addColorStop(0, "rgba(0,0,0,0.75)");
+          g.addColorStop(0.18, "rgba(0,0,0,0.58)");
+          g.addColorStop(0.36, "rgba(0,0,0,0.37)");
+          g.addColorStop(0.54, "rgba(0,0,0,0.20)");
+          g.addColorStop(0.70, "rgba(0,0,0,0.088)");
+          g.addColorStop(0.84, "rgba(0,0,0,0.028)");
+          g.addColorStop(0.94, "rgba(0,0,0,0.007)");
           g.addColorStop(1, "rgba(0,0,0,0)");
           ctx.fillStyle = g;
           ctx.beginPath();
@@ -3907,24 +3907,49 @@
         const cyNorm = l.directionalDown ? -0.12 : 0;
         const isTerrariumMood = l.itemId === "glass_terrarium";
         const isFireplaceGlow = l.itemId === "mini_fireplace";
-        const wg = isFireplaceGlow
-          ? ctx.createRadialGradient(0, -0.35, 0, 0, 0, 0.98)
-          : ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
+        if (isFireplaceGlow) {
+          // 1) 화구 내부 장작불 따뜻한 앰버·오렌지 코어 잔광 (가장 밝은 초점)
+          ctx.restore();
+          ctx.save();
+          ctx.translate(l.cx, l.bodyCy);
+          ctx.scale(Math.max(1, l.bodyRx), Math.max(1, l.bodyRy));
+          const coreWg = ctx.createRadialGradient(0, -0.05, 0, 0, 0, 0.98);
+          coreWg.addColorStop(0, "rgba(255, 166, 66, 0.42)");
+          coreWg.addColorStop(0.42, "rgba(248, 126, 36, 0.24)");
+          coreWg.addColorStop(0.75, "rgba(226, 90, 20, 0.08)");
+          coreWg.addColorStop(1, "rgba(210, 72, 14, 0)");
+          ctx.fillStyle = coreWg;
+          ctx.beginPath();
+          ctx.arc(0, 0, 1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // 2) 앞바닥 가로 타원 잔광 (초점을 화구 입구 쪽으로 끌어올리고 중심 알파를 ~19% 낮춰 은은하게 감쇠)
+          ctx.save();
+          ctx.translate(l.cx, l.cy);
+          ctx.scale(Math.max(1, l.glowRx), Math.max(1, l.glowRy));
+          const floorWg = ctx.createRadialGradient(0, -0.58, 0, 0, 0, 0.98);
+          floorWg.addColorStop(0, "rgba(255, 158, 61, 0.29)");
+          floorWg.addColorStop(0.20, "rgba(248, 126, 38, 0.19)");
+          floorWg.addColorStop(0.40, "rgba(235, 100, 24, 0.105)");
+          floorWg.addColorStop(0.58, "rgba(217, 80, 16, 0.045)");
+          floorWg.addColorStop(0.74, "rgba(196, 66, 12, 0.015)");
+          floorWg.addColorStop(0.88, "rgba(180, 56, 8, 0.004)");
+          floorWg.addColorStop(1, "rgba(180, 56, 8, 0)");
+          ctx.fillStyle = floorWg;
+          ctx.beginPath();
+          ctx.arc(0, 0, 1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          return;
+        }
+        const wg = ctx.createRadialGradient(0, cyNorm, 0, 0, cyNorm, 0.96);
         if (isTerrariumMood) {
           wg.addColorStop(0, "rgba(255, 244, 208, 0.14)");
           wg.addColorStop(0.42, "rgba(235, 246, 210, 0.08)");
           wg.addColorStop(0.70, "rgba(220, 234, 190, 0.025)");
           wg.addColorStop(0.88, "rgba(210, 222, 175, 0.005)");
           wg.addColorStop(1, "rgba(210, 222, 175, 0)");
-        } else if (isFireplaceGlow) {
-          // 벽난로 화구·앞바닥 전용 따뜻한 앰버·오렌지 장작불 잔광 (천장/스탠드 전구빛과 색온도 구분)
-          wg.addColorStop(0, "rgba(255, 158, 61, 0.36)");
-          wg.addColorStop(0.20, "rgba(248, 126, 38, 0.24)");
-          wg.addColorStop(0.40, "rgba(235, 100, 24, 0.13)");
-          wg.addColorStop(0.58, "rgba(217, 80, 16, 0.055)");
-          wg.addColorStop(0.74, "rgba(196, 66, 12, 0.018)");
-          wg.addColorStop(0.88, "rgba(180, 56, 8, 0.004)");
-          wg.addColorStop(1, "rgba(180, 56, 8, 0)");
         } else {
           wg.addColorStop(0, l.directionalDown ? "rgba(255, 212, 128, 0.30)" : "rgba(255, 212, 128, 0.29)");
           wg.addColorStop(0.30, l.directionalDown ? "rgba(255, 192, 94, 0.19)" : "rgba(255, 192, 94, 0.18)");
@@ -4013,15 +4038,15 @@
           const pulse = fl.warmOrange
             ? Math.sin(elapsedSec * 2.6 + i * 2.1) * 0.65 + Math.sin(elapsedSec * 4.8 + i) * 0.35
             : Math.sin(elapsedSec * 7.2 + i * 2.3) * 0.5 + Math.sin(elapsedSec * 12.7 + i) * 0.5;
-          const baseAlpha = fl.warmOrange ? 0.085 : 0.018;
-          const ampAlpha = fl.warmOrange ? 0.032 : 0.008;
+          const baseAlpha = fl.warmOrange ? 0.068 : 0.018;
+          const ampAlpha = fl.warmOrange ? 0.026 : 0.008;
           const alpha = baseAlpha + pulse * ampAlpha;
           const r = fl.r * (1 + pulse * (fl.warmOrange ? 0.065 : 0.04));
           ctx.save();
           if (fl.warmOrange) {
             ctx.translate(fl.x, fl.y);
             ctx.scale(1.65, 0.68);
-            const fg = ctx.createRadialGradient(0, -r * 0.28, 0, 0, 0, r);
+            const fg = ctx.createRadialGradient(0, -r * 0.45, 0, 0, 0, r);
             fg.addColorStop(0, `rgba(255, 152, 54, ${alpha.toFixed(3)})`);
             fg.addColorStop(0.32, `rgba(242, 110, 26, ${(alpha * 0.58).toFixed(3)})`);
             fg.addColorStop(0.60, `rgba(222, 84, 18, ${(alpha * 0.22).toFixed(3)})`);
@@ -6309,7 +6334,7 @@
           const hearthGlow = targetRoot.querySelector('[data-part="fireplace-hearth-glow"]');
           if (flame) flame.style.display = lit ? "block" : "none";
           if (back) back.setAttribute("fill", lit ? "#5C3B24" : "#4A3A30");
-          if (hearthGlow) hearthGlow.setAttribute("opacity", lit ? "0.28" : "0");
+          if (hearthGlow) hearthGlow.setAttribute("opacity", lit ? "0.38" : "0");
         } else if (itemId === "glass_terrarium") {
           const backBg = targetRoot.querySelector('[data-part="terrarium-back-bg"]');
           const ledWash = targetRoot.querySelector('[data-part="terrarium-led-wash"]');
@@ -11420,7 +11445,7 @@
             const root = flame.closest('[data-item-id="mini_fireplace"]');
             const hearthGlow = root ? root.querySelector('[data-part="fireplace-hearth-glow"]') : null;
             if (hearthGlow) {
-              const gAlpha = 0.26 + Math.sin(elapsedSec * 8.4 + phase) * 0.07;
+              const gAlpha = 0.36 + Math.sin(elapsedSec * 8.4 + phase) * 0.07;
               hearthGlow.setAttribute("opacity", gAlpha.toFixed(2));
             }
           }
