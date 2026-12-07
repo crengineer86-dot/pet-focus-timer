@@ -4060,7 +4060,7 @@ body.room-lights-off .polaroid-photo-frame {
   margin-top: 0.6875rem;
 }
 
-/* 하단 원고지 일기 영역 (흰색 종이 바탕 + 뚜렷한 구김 + 공백 없이 꽉 차는 빨간 원고지) */
+/* 하단 원고지 일기 영역 (따뜻한 종이 화이트 #FFFEFA + 뚜렷한 구김 + 채도 15% 톤다운 빈티지 빨간 원고지) */
 .polaroid-quote-wrap {
   position: relative;
   width: 100%;
@@ -4068,8 +4068,8 @@ body.room-lights-off .polaroid-photo-frame {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  background-color: #FFFFFF;
-  border: 1.5px solid #D46A5E;
+  background-color: #FFFEFA;
+  border: 1.5px solid #C5786E;
   border-radius: 0.375rem;
   padding: 0;
   margin-bottom: 0.4375rem;
@@ -4136,7 +4136,7 @@ body.room-lights-off .polaroid-photo-frame {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  background-color: #FFFFFF;
+  background-color: #FFFEFA;
   cursor: text;
   outline: none;
 }
@@ -4148,20 +4148,20 @@ body.room-lights-off .polaroid-photo-frame {
 .manuscript-row {
   display: grid;
   grid-template-columns: repeat(16, minmax(0, 1fr));
-  background-color: #FFFFFF;
+  background-color: #FFFEFA;
 }
 
 .manuscript-row:first-child {
-  border-bottom: 1.25px solid #D46A5E;
+  border-bottom: 1.25px solid #C5786E;
 }
 
 .manuscript-row:last-child {
-  border-top: 1.25px solid #D46A5E;
+  border-top: 1.25px solid #C5786E;
 }
 
 .manuscript-cell {
   height: 2.0625rem;
-  border-right: 1px solid rgba(212, 106, 94, 0.62);
+  border-right: 1px solid rgba(197, 120, 110, 0.56);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -3324,20 +3324,20 @@
 
         ctx.save();
         this.clipRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 10);
-        // 순백색 원고지 바탕
-        ctx.fillStyle = "#FFFFFF";
+        // 따뜻한 종이 화이트(#FFFEFA) 원고지 바탕
+        ctx.fillStyle = "#FFFEFA";
         ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
 
-        // 16칸 × 2줄 빨간 원고지 격자 (좌우·상하 공백 없이 끝까지 꽉 채움)
+        // 16칸 × 2줄 빈티지 빨간 원고지 격자 (채도 15% 톤다운 · 좌우·상하 공백 없이 끝까지 꽉 채움)
         const rowsData = this.buildManuscriptRowsData(quoteStr, cols);
         const cellTextFont = "400 30px 'KyoboHand', 'Gowun Dodum', 'Pretendard', sans-serif";
         const cellEmojiFont = "400 22px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
         const emojiCheckRe = /\p{Extended_Pictographic}/u;
 
-        // 행 사이 이중 가로선 (빨간 원고지)
+        // 행 사이 이중 가로선 (톤다운 빈티지 빨간 원고지)
         const row1BottomY = quoteBoxY + cellH;
         const row2TopY = row1BottomY + rowGap;
-        ctx.strokeStyle = "#D46A5E";
+        ctx.strokeStyle = "#C5786E";
         ctx.lineWidth = 2;
         [row1BottomY, row2TopY].forEach((hy) => {
           ctx.beginPath();
@@ -3350,8 +3350,8 @@
         ctx.textBaseline = "middle";
         rowsData.forEach((cells, rIdx) => {
           const ry = rIdx === 0 ? quoteBoxY : row2TopY;
-          // 세로 칸 선 (빨간 원고지)
-          ctx.strokeStyle = "rgba(212, 106, 94, 0.62)";
+          // 세로 칸 선 (톤다운 빈티지 빨간 원고지)
+          ctx.strokeStyle = "rgba(197, 120, 110, 0.56)";
           ctx.lineWidth = 1.5;
           for (let c = 1; c < cols; c += 1) {
             const cxLine = innerX + c * cellW;
@@ -3401,8 +3401,8 @@
         ctx.restore();
         ctx.restore();
 
-        // 빨간 원고지 외곽 테두리
-        this.drawRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 10, null, "#D46A5E", 2.4);
+        // 빈티지 빨간 원고지 외곽 테두리
+        this.drawRoundedRect(ctx, innerX, quoteBoxY, innerW, quoteBoxH, 10, null, "#C5786E", 2.4);
 
         // 7. 하단 워터마크
         ctx.textAlign = "center";
