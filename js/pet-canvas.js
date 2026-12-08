@@ -1981,6 +1981,29 @@
     `;
   }
 
+  function getTerrariumGlowMainGeckoMarkup() {
+    // 밤 모드 + 테라리움 소등(OFF) 전용: 기존 민트 아기 도마뱀과 예쁘게 대비되는 따뜻한 살구·피치 오렌지빛(#FFB07C ~ #FF9A62) 은은한 야광 도마뱀
+    return `
+      <!-- 메인 도마뱀 몸 바로 주변만 감싸는 부드럽고 은은한 살구·피치 오렌지 야광 후광 (반딧불이 빛을 가리지 않는 강도) -->
+      <ellipse cx="1.0" cy="-0.3" rx="10.0" ry="5.0" fill="#FF9A62" opacity="0.13" />
+      <ellipse cx="1.0" cy="-0.3" rx="6.8" ry="3.4" fill="#FFB07C" opacity="0.20" />
+      <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#FFA870" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M-4.5 -0.2 C-7.5 0.6, -10.2 -0.6, -11.4 -2.0" fill="none" stroke="#7D4528" stroke-width="0.72" stroke-linecap="round" opacity="0.65" />
+      <line x1="-2.8" y1="1.2" x2="-3.6" y2="2.9" stroke="#FF9D64" stroke-width="1.2" stroke-linecap="round" />
+      <line x1="2.2" y1="1.2" x2="3.0" y2="2.9" stroke="#FF9D64" stroke-width="1.2" stroke-linecap="round" />
+      <ellipse cx="0" cy="0" rx="5.2" ry="2.4" fill="#FFC196" stroke="#8C4F2F" stroke-width="0.82" />
+      <ellipse cx="0.2" cy="1.05" rx="2.9" ry="0.78" fill="#FFE6D0" opacity="0.92" />
+      <circle cx="-2.3" cy="-0.85" r="0.58" fill="#F0864B" />
+      <circle cx="-0.1" cy="-1.15" r="0.62" fill="#F0864B" />
+      <circle cx="1.9" cy="-0.8" r="0.52" fill="#F0864B" />
+      <ellipse cx="5.2" cy="-0.6" rx="3.3" ry="2.5" fill="#FFC196" stroke="#8C4F2F" stroke-width="0.82" />
+      <circle data-part="glow-gecko1-eye" cx="6.2" cy="-1.2" r="1.08" fill="#291A12" />
+      <circle cx="6.5" cy="-1.5" r="0.36" fill="#FFFFFF" />
+      <ellipse cx="5.4" cy="0.3" rx="0.9" ry="0.5" fill="#F69B8C" opacity="0.74" />
+      <path data-part="glow-gecko1-tongue" d="M8.4 -0.3 L10.6 -0.8 M10.6 -0.8 L11.4 -1.4 M10.6 -0.8 L11.4 -0.2" fill="none" stroke="#F48C82" stroke-width="0.95" stroke-linecap="round" style="display:none;" />
+    `;
+  }
+
   function getRawItemLocalSVGMarkup(itemId, isInteractiveMain = false, isLampLit = true) {
     switch (itemId) {
       case "monstera_pot":
@@ -11685,45 +11708,45 @@
           }
           const tapNorm = tapLeft / 1.35;
 
-          // ① 메인 아기 도마뱀 (살구·피치 오렌지): 각도가 높아진 상단 대각선 유목 경로를 따라 이동
+          // ① 메인 아기 도마뱀 (살구·피치 오렌지): 각도가 높아진 상단 대각선 유목 경로를 따라 이동 (+ 밤 모드 OFF 시 살구·피치 오렌지 야광 동기화)
+          const cycle = (elapsedSec * 0.062 + phase * 0.3) % 1;
+          let prog = 0;
+          let dir1 = 1;
+          let paused = false;
+          if (cycle < 0.34) {
+            prog = cycle / 0.34;
+            dir1 = 1;
+          } else if (cycle < 0.52) {
+            prog = 1;
+            dir1 = 1;
+            paused = true;
+          } else if (cycle < 0.84) {
+            prog = 1 - (cycle - 0.52) / 0.32;
+            dir1 = -1;
+          } else {
+            prog = 0;
+            dir1 = -1;
+            paused = true;
+          }
+          const g1x = -24 + prog * 38;
+          const g1y = -25.4 - prog * 12.4 + (paused ? 0 : Math.sin(elapsedSec * 10 + phase) * 0.35);
+          const slope1Deg = -18.2 + (tapNorm > 0 ? Math.sin(elapsedSec * 18) * 7 * tapNorm : 0);
+          const isBlink1 = (elapsedSec + phase) % 4.6 < 0.14;
+          const flick1 = (paused && (elapsedSec * 1.4 + phase) % 2.4 < 0.42) || tapNorm > 0.35;
           const gecko = targetEl.querySelector('[data-part="terrarium-gecko"]');
           if (gecko) {
-            const cycle = (elapsedSec * 0.062 + phase * 0.3) % 1;
-            let prog = 0;
-            let dir = 1;
-            let paused = false;
-            if (cycle < 0.34) {
-              prog = cycle / 0.34;
-              dir = 1;
-            } else if (cycle < 0.52) {
-              prog = 1;
-              dir = 1;
-              paused = true;
-            } else if (cycle < 0.84) {
-              prog = 1 - (cycle - 0.52) / 0.32;
-              dir = -1;
-            } else {
-              prog = 0;
-              dir = -1;
-              paused = true;
-            }
-            const gx = -24 + prog * 38;
-            const gy = -25.4 - prog * 12.4 + (paused ? 0 : Math.sin(elapsedSec * 10 + phase) * 0.35);
-            const slopeDeg = -18.2 + (tapNorm > 0 ? Math.sin(elapsedSec * 18) * 7 * tapNorm : 0);
             gecko.setAttribute(
               "transform",
-              `translate(${gx.toFixed(1)}, ${gy.toFixed(1)}) rotate(${slopeDeg.toFixed(1)}) scale(${dir}, 1)`
+              `translate(${g1x.toFixed(1)}, ${g1y.toFixed(1)}) rotate(${slope1Deg.toFixed(1)}) scale(${dir1}, 1)`
             );
             const eye = gecko.querySelector('[data-part="gecko-eye"]');
             const tongue = gecko.querySelector('[data-part="gecko-tongue"]');
-            const blinkPulse = (elapsedSec + phase) % 4.6;
             if (eye) {
-              eye.setAttribute("ry", blinkPulse < 0.14 ? "0.2" : "1.05");
-              eye.setAttribute("r", blinkPulse < 0.14 ? "0.25" : "1.05");
+              eye.setAttribute("ry", isBlink1 ? "0.2" : "1.05");
+              eye.setAttribute("r", isBlink1 ? "0.25" : "1.05");
             }
             if (tongue) {
-              const flick = (paused && (elapsedSec * 1.4 + phase) % 2.4 < 0.42) || tapNorm > 0.35;
-              tongue.style.display = flick ? "inline" : "none";
+              tongue.style.display = flick1 ? "inline" : "none";
             }
           }
 
@@ -11930,6 +11953,9 @@
                   <g data-part="glow-gecko2" style="display:none; pointer-events:none;">
                     ${getTerrariumGlowGeckoMarkup()}
                   </g>
+                  <g data-part="glow-gecko1" style="display:none; pointer-events:none;">
+                    ${getTerrariumGlowMainGeckoMarkup()}
+                  </g>
                   <g data-part="ff-0"><circle r="4.2" fill="#E6FA8A" opacity="0.32" /><circle r="1.45" fill="#FFFFC4" /></g>
                   <g data-part="ff-1"><circle r="3.8" fill="#DDF77E" opacity="0.28" /><circle r="1.3" fill="#FFF8B8" /></g>
                   <g data-part="ff-2"><circle r="3.5" fill="#E6FA8A" opacity="0.26" /><circle r="1.2" fill="#FFFFC4" /></g>
@@ -11957,6 +11983,29 @@
                   }
                 } else {
                   glowGecko.style.display = "none";
+                }
+              }
+              const glowGecko1 = fg.querySelector('[data-part="glow-gecko1"]');
+              if (glowGecko1) {
+                if (!isLit) {
+                  glowGecko1.style.display = "inline";
+                  const glowBreath1 = 0.84 + 0.10 * Math.sin(elapsedSec * 1.55 + phase + 1.2);
+                  glowGecko1.setAttribute("opacity", glowBreath1.toFixed(2));
+                  glowGecko1.setAttribute(
+                    "transform",
+                    `translate(${(tx + g1x).toFixed(1)}, ${(ty + g1y).toFixed(1)}) rotate(${slope1Deg.toFixed(1)}) scale(${dir1}, 1)`
+                  );
+                  const g1Eye = glowGecko1.querySelector('[data-part="glow-gecko1-eye"]');
+                  const g1Tongue = glowGecko1.querySelector('[data-part="glow-gecko1-tongue"]');
+                  if (g1Eye) {
+                    g1Eye.setAttribute("ry", isBlink1 ? "0.2" : "1.08");
+                    g1Eye.setAttribute("r", isBlink1 ? "0.24" : "1.08");
+                  }
+                  if (g1Tongue) {
+                    g1Tongue.style.display = flick1 ? "inline" : "none";
+                  }
+                } else {
+                  glowGecko1.style.display = "none";
                 }
               }
               const brightnessBoost = isLit ? 0.52 : 1.0;
@@ -12919,6 +12968,9 @@
             offTerrariumGlowParts.push(`
               <g data-part="static-glow-gecko2" transform="translate(${(tx + 18).toFixed(1)}, ${(ty - 28.2).toFixed(1)}) rotate(17.2) scale(-0.78, 0.78)" opacity="0.94">
                 ${getTerrariumGlowGeckoMarkup()}
+              </g>
+              <g data-part="static-glow-gecko1" transform="translate(${(tx - 5).toFixed(1)}, ${(ty - 31.6).toFixed(1)}) rotate(-18.2)" opacity="0.88">
+                ${getTerrariumGlowMainGeckoMarkup()}
               </g>
             `);
           }
