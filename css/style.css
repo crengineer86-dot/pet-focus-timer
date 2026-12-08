@@ -1676,18 +1676,50 @@ body.room-lights-off .mini-preview-canvas {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
+  margin-top: auto;
   height: 2rem;
-  padding: 0 0.375rem;
+  padding: 0 0.5rem;
+  border: 0;
   border-radius: 0.5625rem;
   font-size: 0.7188rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: -0.02em;
+  text-align: center;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  appearance: none;
+  -webkit-appearance: none;
+  overflow: hidden;
+  transition: all 0.15s ease;
+}
+
+.shop-card-btn-label {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3125rem;
-  transition: all 0.15s ease;
+  line-height: 1;
+  padding-top: 0.03em;
+}
+
+.shop-card-btn .slot-bone-svg {
+  display: block;
+  width: 0.875rem;
+  height: 0.5625rem;
+  flex-shrink: 0;
+  transform: rotate(-20deg);
+  color: currentColor;
+}
+
+.shop-card-btn-check {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  color: currentColor;
 }
 
 .shop-btn-bone-svg {

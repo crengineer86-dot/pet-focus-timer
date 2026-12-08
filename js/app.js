@@ -1584,50 +1584,28 @@
             ? `<span class="item-badge">✨ +${item.boostPercent}%</span>`
             : `<span style="font-size:12px; color:#9C968C;">${isPlaced ? "🏡" : "♡"}</span>`;
 
-          const buyBtnBoneSvg = `
-            <svg class="slot-bone-svg" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M3.9 7C2.2 6.6 1.8 4.4 3.2 3.1C4.5 1.9 6.7 2.5 7.4 4.6H16.6C17.3 2.5 19.5 1.9 20.8 3.1C22.2 4.4 21.8 6.6 20.1 7C21.8 7.4 22.2 9.6 20.8 10.9C19.5 12.1 17.3 11.5 16.6 9.4H7.4C6.7 11.5 4.5 12.1 3.2 10.9C1.8 9.6 2.2 7.4 3.9 7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          `;
+          const buyBtnBoneSvg = `<svg class="slot-bone-svg" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.9 7C2.2 6.6 1.8 4.4 3.2 3.1C4.5 1.9 6.7 2.5 7.4 4.6H16.6C17.3 2.5 19.5 1.9 20.8 3.1C22.2 4.4 21.8 6.6 20.1 7C21.8 7.4 22.2 9.6 20.8 10.9C19.5 12.1 17.3 11.5 16.6 9.4H7.4C6.7 11.5 4.5 12.1 3.2 10.9C1.8 9.6 2.2 7.4 3.9 7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          const checkBtnSvg = `<svg class="shop-card-btn-check" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.6 7.3L5.6 10.2L11.4 4.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
           let buttonHtml = "";
           let cardAction = "open-buy";
           if (isOwned && isMultiCapable) {
             cardAction = "open-manage";
             const isMaxOwned = ownedCount >= maxOwned;
-            const btnLabel = isMaxOwned
-              ? isPlaced
-                ? "✓ 배치 관리"
-                : "배치 관리"
-              : isPlaced
-                ? "✓ 배치 · 추가 구매"
-                : "배치 · 추가 구매";
-            buttonHtml = `
-              <button type="button" class="shop-card-btn ${isPlaced ? "btn-placed" : "btn-equip"}" data-action="open-manage" data-id="${item.id}">
-                ${btnLabel}
-              </button>
-            `;
+            const btnText = isMaxOwned ? "배치 관리" : "배치 · 추가 구매";
+            const prefixIcon = isPlaced ? checkBtnSvg : "";
+            buttonHtml = `<button type="button" class="shop-card-btn ${isPlaced ? "btn-placed" : "btn-equip"}" data-action="open-manage" data-id="${item.id}">${prefixIcon}<span class="shop-card-btn-label">${btnText}</span></button>`;
           } else if (isPlaced) {
             cardAction = "toggle-place";
-            buttonHtml = `
-              <button type="button" class="shop-card-btn btn-placed" data-action="toggle-place" data-id="${item.id}">
-                ${item.category === "window_view" ? "✓ 적용 중" : "✓ 배치 완료"}
-              </button>
-            `;
+            const placedText = item.category === "window_view" ? "적용 중" : "배치 완료";
+            buttonHtml = `<button type="button" class="shop-card-btn btn-placed" data-action="toggle-place" data-id="${item.id}">${checkBtnSvg}<span class="shop-card-btn-label">${placedText}</span></button>`;
           } else if (isOwned) {
             cardAction = "toggle-place";
-            buttonHtml = `
-              <button type="button" class="shop-card-btn btn-equip" data-action="toggle-place" data-id="${item.id}">
-                ${item.category === "window_view" ? "적용하기" : "거실에 배치"}
-              </button>
-            `;
+            const equipText = item.category === "window_view" ? "적용하기" : "거실에 배치";
+            buttonHtml = `<button type="button" class="shop-card-btn btn-equip" data-action="toggle-place" data-id="${item.id}"><span class="shop-card-btn-label">${equipText}</span></button>`;
           } else {
             cardAction = "open-buy";
-            buttonHtml = `
-              <button type="button" class="shop-card-btn ${canAfford ? "btn-buy" : "btn-short"}" data-action="open-buy" data-id="${item.id}">
-                ${buyBtnBoneSvg}<span>${formatBones(item.price)} 구매하기</span>
-              </button>
-            `;
+            buttonHtml = `<button type="button" class="shop-card-btn ${canAfford ? "btn-buy" : "btn-short"}" data-action="open-buy" data-id="${item.id}">${buyBtnBoneSvg}<span class="shop-card-btn-label">${formatBones(item.price)} 구매하기</span></button>`;
           }
 
           return `
