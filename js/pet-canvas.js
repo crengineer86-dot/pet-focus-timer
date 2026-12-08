@@ -10996,8 +10996,11 @@
 
         const isSleeping = a.state === "rest";
         const isWalking = !isSleeping && a.state === "walk";
-        if (poseActive) poseActive.style.display = !isSleeping && !isWalking ? "block" : "none";
-        if (poseWalk) poseWalk.style.display = isWalking ? "block" : "none";
+        const isEatingBowl = !isSleeping && a.state === "eat";
+        const isDrinkingBowl = !isSleeping && a.state === "drink";
+        const isSidePose = isWalking || isEatingBowl || isDrinkingBowl;
+        if (poseActive) poseActive.style.display = !isSleeping && !isSidePose ? "block" : "none";
+        if (poseWalk) poseWalk.style.display = isSidePose ? "block" : "none";
         if (poseSleep) poseSleep.style.display = isSleeping ? "block" : "none";
 
         const pandaWalkPhase = a.walkPhase * 0.72;
@@ -11010,6 +11013,14 @@
             visual.setAttribute(
               "transform",
               `translate(0, ${strideBob.toFixed(2)}) rotate(${waddleTilt.toFixed(2)} 0 -10) scale(${scaleX}, 1)`
+            );
+          } else if (isEatingBowl || isDrinkingBowl) {
+            // 그릇 옆에서 측면(옆모습)으로 서서 몸을 그릇 쪽으로 살짝 기울인 식사·음수 자세
+            const leanWave = Math.sin(elapsedSec * (isEatingBowl ? 9.2 : 7.4) + seed);
+            const leanDeg = -4.2 - leanWave * 0.9;
+            visual.setAttribute(
+              "transform",
+              `translate(0, 1.1) rotate(${leanDeg.toFixed(2)} 0 -10) scale(${scaleX}, ${breathSy.toFixed(3)})`
             );
           } else if (a.state === "react") {
             const happyHop = -Math.abs(Math.sin(elapsedSec * 9.0 + seed)) * 3.8;
@@ -11045,6 +11056,31 @@
             const earBob = Math.sin(pandaWalkPhase - 0.3) * 2.2;
             walkEars.setAttribute("transform", `rotate(${earBob.toFixed(1)} -10 -34)`);
           }
+        } else if (isEatingBowl || isDrinkingBowl) {
+          // 네 발을 그릇 옆에 단단히 딛고 측면 고개를 그릇 안쪽으로 깊이 숙여 냠냠/할짝 먹는 액션
+          const bobFreq = isEatingBowl ? 9.2 : 7.4;
+          const bobWave = Math.sin(elapsedSec * bobFreq + seed);
+          legFL?.setAttribute("transform", "rotate(5.5 -8.8 -6.5)");
+          legFR?.setAttribute("transform", "rotate(4.0 -6.8 -7.5)");
+          legBL?.setAttribute("transform", "rotate(-3.5 7.4 -6.5)");
+          legBR?.setAttribute("transform", "rotate(-2.5 8.2 -7.5)");
+          if (walkHead) {
+            const headDx = isEatingBowl ? -2.4 : -2.8;
+            const headDy = (isEatingBowl ? 10.6 : 11.4) + bobWave * (isEatingBowl ? 1.9 : 1.5);
+            const headPitch = (isEatingBowl ? -25.5 : -28.0) - bobWave * (isEatingBowl ? 4.4 : 3.5);
+            walkHead.setAttribute(
+              "transform",
+              `translate(${headDx.toFixed(2)}, ${headDy.toFixed(2)}) rotate(${headPitch.toFixed(1)} -10.5 -22)`
+            );
+          }
+          if (walkEars) {
+            const earWiggle = bobWave * 2.8;
+            walkEars.setAttribute("transform", `rotate(${earWiggle.toFixed(1)} -10 -34)`);
+          }
+          if (walkTail) {
+            const happyTail = Math.sin(elapsedSec * 5.2 + seed) * 5.5;
+            walkTail.setAttribute("transform", `rotate(${happyTail.toFixed(1)} 13.4 -11.8)`);
+          }
         } else if (isSleeping) {
           if (sleepBack) {
             const breathe = Math.sin(elapsedSec * 1.65 + seed);
@@ -11053,81 +11089,40 @@
             sleepBack.setAttribute("transform", `translate(0, ${dy.toFixed(2)}) scale(1, ${sy.toFixed(3)})`);
           }
         } else {
-          const isEatingBowl = a.state === "eat";
-          const isDrinkingBowl = a.state === "drink";
-          if (isEatingBowl || isDrinkingBowl) {
-            // 밥그릇·물그릇 앞에서 고개를 그릇 쪽으로 숙여 냠냠 먹거나 할짝이며 앞발을 움직이는 자연스러운 식사·음수 액션
-            if (bamboo) bamboo.style.display = "none";
-            const bobFreq = isEatingBowl ? 9.4 : 7.6;
-            const bobWave = Math.sin(elapsedSec * bobFreq + seed);
-            const dipY = (isEatingBowl ? 5.2 : 5.8) + bobWave * (isEatingBowl ? 1.5 : 1.3);
-            const dipTilt = (isEatingBowl ? 11.5 : 13.5) + bobWave * 3.8;
-            if (foxHead) {
-              foxHead.setAttribute(
-                "transform",
-                `translate(0, ${dipY.toFixed(2)}) rotate(${dipTilt.toFixed(1)} 0 -20)`
-              );
+          if (foxHead) foxHead.setAttribute("transform", "");
+          if (leftPaw) leftPaw.setAttribute("transform", "");
+          const munchCycle = (elapsedSec + seed * 3.4) % 12;
+          const isMunching = a.state === "play" || (a.state !== "react" && munchCycle < 4.8);
+          if (bamboo) bamboo.style.display = isMunching ? "inline" : "none";
+          if (munchPaw) {
+            if (isMunching) {
+              const chew = Math.sin(elapsedSec * 7.5 + seed);
+              const pawRot = -14 + chew * 6.0;
+              const pawY = -1.2 + chew * 0.8;
+              munchPaw.setAttribute("transform", `translate(0, ${pawY.toFixed(2)}) rotate(${pawRot.toFixed(1)} 9 -11)`);
+            } else {
+              munchPaw.setAttribute("transform", "");
             }
-            if (munchPaw) {
-              const rPawRot = isEatingBowl ? -10 + bobWave * 8.5 : -6 + bobWave * 3.5;
-              const rPawY = isEatingBowl ? 0.6 - bobWave * 1.1 : 1.0;
-              munchPaw.setAttribute(
-                "transform",
-                `translate(0, ${rPawY.toFixed(2)}) rotate(${rPawRot.toFixed(1)} 9 -11)`
-              );
-            }
-            if (leftPaw) {
-              const lPawRot = isEatingBowl ? 10 - bobWave * 8.5 : 6 - bobWave * 3.5;
-              const lPawY = isEatingBowl ? 0.6 + bobWave * 1.1 : 1.0;
-              leftPaw.setAttribute(
-                "transform",
-                `translate(0, ${lPawY.toFixed(2)}) rotate(${lPawRot.toFixed(1)} -9 -11)`
-              );
-            }
-            if (ears) {
-              const earWiggle = bobWave * 3.2;
-              ears.setAttribute("transform", `rotate(${earWiggle.toFixed(1)} 0 -34)`);
-            }
-            if (earR) earR.setAttribute("transform", "");
-            const happyMunchEyes = isBlink || bobWave > 0.15;
-            if (eyeOpen) eyeOpen.style.display = happyMunchEyes ? "none" : "block";
-            if (eyeHappy) eyeHappy.style.display = happyMunchEyes ? "block" : "none";
-          } else {
-            if (foxHead) foxHead.setAttribute("transform", "");
-            if (leftPaw) leftPaw.setAttribute("transform", "");
-            const munchCycle = (elapsedSec + seed * 3.4) % 12;
-            const isMunching = a.state === "play" || (a.state !== "react" && munchCycle < 4.8);
-            if (bamboo) bamboo.style.display = isMunching ? "inline" : "none";
-            if (munchPaw) {
-              if (isMunching) {
-                const chew = Math.sin(elapsedSec * 7.5 + seed);
-                const pawRot = -14 + chew * 6.0;
-                const pawY = -1.2 + chew * 0.8;
-                munchPaw.setAttribute("transform", `translate(0, ${pawY.toFixed(2)}) rotate(${pawRot.toFixed(1)} 9 -11)`);
-              } else {
-                munchPaw.setAttribute("transform", "");
-              }
-            }
-            if (ears) {
-              const perk =
-                a.state === "react"
-                  ? Math.sin(elapsedSec * 13 + seed) * 5.2
-                  : Math.sin(elapsedSec * 1.8 + seed) * 1.2;
-              ears.setAttribute("transform", `rotate(${perk.toFixed(1)} 0 -34)`);
-            }
-            if (earR) {
-              const perkPhase = (elapsedSec + seed * 2.9) % 5.2;
-              const singlePerk = a.state === "react"
-                ? Math.sin(elapsedSec * 15) * 4.5
-                : perkPhase < 0.65
-                  ? -Math.sin((perkPhase / 0.65) * Math.PI) * 6.5
-                  : 0;
-              earR.setAttribute("transform", singlePerk ? `rotate(${singlePerk.toFixed(1)} 9.8 -36.2)` : "");
-            }
-            const showHappyEyes = a.state === "react" || isBlink || isMunching;
-            if (eyeOpen) eyeOpen.style.display = showHappyEyes ? "none" : "block";
-            if (eyeHappy) eyeHappy.style.display = showHappyEyes ? "block" : "none";
           }
+          if (ears) {
+            const perk =
+              a.state === "react"
+                ? Math.sin(elapsedSec * 13 + seed) * 5.2
+                : Math.sin(elapsedSec * 1.8 + seed) * 1.2;
+            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} 0 -34)`);
+          }
+          if (earR) {
+            const perkPhase = (elapsedSec + seed * 2.9) % 5.2;
+            const singlePerk = a.state === "react"
+              ? Math.sin(elapsedSec * 15) * 4.5
+              : perkPhase < 0.65
+                ? -Math.sin((perkPhase / 0.65) * Math.PI) * 6.5
+                : 0;
+            earR.setAttribute("transform", singlePerk ? `rotate(${singlePerk.toFixed(1)} 9.8 -36.2)` : "");
+          }
+          const showHappyEyes = a.state === "react" || isBlink || isMunching;
+          if (eyeOpen) eyeOpen.style.display = showHappyEyes ? "none" : "block";
+          if (eyeHappy) eyeHappy.style.display = showHappyEyes ? "block" : "none";
         }
 
         if (zzz) {
