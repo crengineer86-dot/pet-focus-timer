@@ -2359,8 +2359,10 @@
               <ellipse cx="8.4" cy="-3.4" rx="4.6" ry="3.5" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" />
               <ellipse cx="8.4" cy="-3.4" rx="1.8" ry="1.3" fill="#5A504B" opacity="0.55" />
 
-              <!-- 배 앞쪽으로 다소곳이 모은 둥근 앞발 2개 (오른쪽 앞발은 대나무 잎 들기 연동) -->
-              <path d="M-11.2 -13.4 C-13.2 -10.4, -12.2 -6.6, -8.8 -6.4 C-6.2 -6.2, -5.6 -9.0, -7.0 -11.6" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 배 앞쪽으로 다소곳이 모은 둥근 앞발 2개 (오른쪽 앞발은 대나무 잎 들기 연동, 밥/물 먹을 때 양발 움직임) -->
+              <g data-part="panda-left-paw">
+                <path d="M-11.2 -13.4 C-13.2 -10.4, -12.2 -6.6, -8.8 -6.4 C-6.2 -6.2, -5.6 -9.0, -7.0 -11.6" fill="#35302D" stroke="#1F1E1D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
               <g data-part="panda-munch-paw">
                 <g data-part="panda-bamboo" style="display:none;">
                   <path d="M7.4 -9.4 C5.4 -13.2, 3.8 -16.8, 2.4 -20.2" fill="none" stroke="#6E8B5B" stroke-width="1.45" stroke-linecap="round" />
@@ -3492,6 +3494,19 @@
         <!-- ================= [1번 뭉게구름 맑은 날 전용: 창살을 넘어 방 안 바닥으로 부드럽게 퍼지는 햇살] ================= -->
         <g id="window-sunbeam-layer" style="pointer-events:none;"></g>
 
+        <!-- ================= [소품 드래그 시에만 스르륵 나타나는 바닥/벽면 옅은 점선 정렬 가이드라인] ================= -->
+        <g id="drag-align-guides-layer" class="drag-align-guides" style="pointer-events:none;">
+          <line x1="16" y1="${WINDOW_TOP_Y}" x2="364" y2="${WINDOW_TOP_Y}" class="drag-guide-line" />
+          <line x1="16" y1="${WINDOW_MID_Y}" x2="364" y2="${WINDOW_MID_Y}" class="drag-guide-line" />
+          <line x1="16" y1="${WINDOW_SILL_Y}" x2="364" y2="${WINDOW_SILL_Y}" class="drag-guide-line" />
+          <line x1="16" y1="250" x2="364" y2="250" class="drag-guide-line" />
+          <line x1="16" y1="340" x2="364" y2="340" class="drag-guide-line" />
+          <line x1="16" y1="430" x2="364" y2="430" class="drag-guide-line" />
+          <line x1="95" y1="-40" x2="95" y2="498" class="drag-guide-line" />
+          <line x1="190" y1="-40" x2="190" y2="498" class="drag-guide-line is-center" />
+          <line x1="285" y1="-40" x2="285" y2="498" class="drag-guide-line" />
+        </g>
+
         <!-- ================= [드래그 시 3단 가로 창틀(y=24, 92, 160)에만 표시되는 자석 가이드선] ================= -->
         <g id="snap-guides-layer" style="pointer-events:none;">
           <line id="snap-guide-h" x1="24" y1="${WINDOW_SILL_Y}" x2="356" y2="${WINDOW_SILL_Y}" stroke="#D97736" stroke-width="1.75" stroke-dasharray="5 3" opacity="0" />
@@ -3746,6 +3761,21 @@
 
       // 2) destination-out: 벽 스위치·천장등·상점 조명 어둠 제거 (창문 유리 사각형은 0.5x 캐시에 구멍을 뚫지 않고 1x 블릿 단계 + 전경 source-atop으로 분리 합성)
       ctx.globalCompositeOperation = "destination-out";
+
+      // 2-A) 야간 모드 창가 동물 실루엣 완화: 창문·창틀 영역 어둠 강도를 ~18% 은은하게 낮춰 눈·윤곽 디테일이 자연스럽게 보이도록 보정
+      ctx.save();
+      ctx.translate(toSx(190), toSy(92));
+      ctx.scale(Math.max(1, toSr(112)), Math.max(1, toSr(98)));
+      const winSoftGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      winSoftGrad.addColorStop(0, "rgba(0,0,0,0.22)");
+      winSoftGrad.addColorStop(0.55, "rgba(0,0,0,0.17)");
+      winSoftGrad.addColorStop(0.82, "rgba(0,0,0,0.06)");
+      winSoftGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = winSoftGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, 1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
 
       // 2-B) 좌측 상단 벽 스위치 플레이트 영역 개방 (라운드 모서리 안쪽 1px 인셋으로 흰 모서리 노출 방지)
       ctx.fillStyle = "rgba(0,0,0,1)";
@@ -6282,6 +6312,12 @@
       return Math.hypot(resolved.x - x, resolved.y - y) <= 4.5;
     }
 
+    setDragAlignGuidesVisible(visible) {
+      const layer = this.svg?.querySelector("#drag-align-guides-layer");
+      if (!layer) return;
+      layer.classList.toggle("is-visible", Boolean(visible));
+    }
+
     updateSnapGuidesVisual(snappedBar, curX) {
       if (!this.svg) return;
       const guideH = this.svg.querySelector("#snap-guide-h");
@@ -6543,6 +6579,7 @@
           if (!this.dragState.isDragging && distPx >= 7) {
             this.dragState.isDragging = true;
             el.classList.add("is-dragging");
+            this.setDragAlignGuidesVisible(true);
             this.hideSpeechBubble();
             if (this.dragState.itemId === "rattan_basket") {
               this.evictPetFromCotToFloor();
@@ -6674,6 +6711,7 @@
 
           this.updateSnapGuidesVisual(null, 0);
           this.updateDeskSnapHighlight(null);
+          this.setDragAlignGuidesVisible(false);
 
           try {
             el.releasePointerCapture(e.pointerId);
@@ -7406,6 +7444,7 @@
         if (!this.dragState.isDragging && distPx >= 7) {
           this.dragState.isDragging = true;
           el.classList.add("is-dragging");
+          this.setDragAlignGuidesVisible(true);
           this.hideSpeechBubble();
           if (this.dragState.itemId === "ceramic_bowl") {
             this.evictBowlOccupant(this.getPropKey(el, "ceramic_bowl"));
@@ -7494,6 +7533,7 @@
 
         this.updateSnapGuidesVisual(null, 0);
         this.updateDeskSnapHighlight(null);
+        this.setDragAlignGuidesVisible(false);
         try {
           el.releasePointerCapture(e.pointerId);
         } catch (_) {}
@@ -10908,8 +10948,10 @@
         const earR = root.querySelector('[data-part="fox-ear-r"]');
         const eyeOpen = root.querySelector('[data-part="fox-eye-open"]');
         const eyeHappy = root.querySelector('[data-part="fox-eye-happy"]');
+        const foxHead = root.querySelector('[data-part="fox-head"]');
         const bamboo = root.querySelector('[data-part="panda-bamboo"]');
         const munchPaw = root.querySelector('[data-part="panda-munch-paw"]');
+        const leftPaw = root.querySelector('[data-part="panda-left-paw"]');
         const walkHead = root.querySelector('[data-part="fox-walk-head"]');
         const walkTail = root.querySelector('[data-part="fox-walk-tail"]');
         const walkEars = root.querySelector('[data-part="fox-walk-ears"]');
@@ -10978,38 +11020,81 @@
             sleepBack.setAttribute("transform", `translate(0, ${dy.toFixed(2)}) scale(1, ${sy.toFixed(3)})`);
           }
         } else {
-          const munchCycle = (elapsedSec + seed * 3.4) % 12;
-          const isMunching = a.state === "play" || (a.state !== "react" && munchCycle < 4.8);
-          if (bamboo) bamboo.style.display = isMunching ? "inline" : "none";
-          if (munchPaw) {
-            if (isMunching) {
-              const chew = Math.sin(elapsedSec * 7.5 + seed);
-              const pawRot = -14 + chew * 6.0;
-              const pawY = -1.2 + chew * 0.8;
-              munchPaw.setAttribute("transform", `translate(0, ${pawY.toFixed(2)}) rotate(${pawRot.toFixed(1)} 9 -11)`);
-            } else {
-              munchPaw.setAttribute("transform", "");
+          const isEatingBowl = a.state === "eat";
+          const isDrinkingBowl = a.state === "drink";
+          if (isEatingBowl || isDrinkingBowl) {
+            // 밥그릇·물그릇 앞에서 고개를 그릇 쪽으로 숙여 냠냠 먹거나 할짝이며 앞발을 움직이는 자연스러운 식사·음수 액션
+            if (bamboo) bamboo.style.display = "none";
+            const bobFreq = isEatingBowl ? 9.4 : 7.6;
+            const bobWave = Math.sin(elapsedSec * bobFreq + seed);
+            const dipY = (isEatingBowl ? 5.2 : 5.8) + bobWave * (isEatingBowl ? 1.5 : 1.3);
+            const dipTilt = (isEatingBowl ? 11.5 : 13.5) + bobWave * 3.8;
+            if (foxHead) {
+              foxHead.setAttribute(
+                "transform",
+                `translate(0, ${dipY.toFixed(2)}) rotate(${dipTilt.toFixed(1)} 0 -20)`
+              );
             }
+            if (munchPaw) {
+              const rPawRot = isEatingBowl ? -10 + bobWave * 8.5 : -6 + bobWave * 3.5;
+              const rPawY = isEatingBowl ? 0.6 - bobWave * 1.1 : 1.0;
+              munchPaw.setAttribute(
+                "transform",
+                `translate(0, ${rPawY.toFixed(2)}) rotate(${rPawRot.toFixed(1)} 9 -11)`
+              );
+            }
+            if (leftPaw) {
+              const lPawRot = isEatingBowl ? 10 - bobWave * 8.5 : 6 - bobWave * 3.5;
+              const lPawY = isEatingBowl ? 0.6 + bobWave * 1.1 : 1.0;
+              leftPaw.setAttribute(
+                "transform",
+                `translate(0, ${lPawY.toFixed(2)}) rotate(${lPawRot.toFixed(1)} -9 -11)`
+              );
+            }
+            if (ears) {
+              const earWiggle = bobWave * 3.2;
+              ears.setAttribute("transform", `rotate(${earWiggle.toFixed(1)} 0 -34)`);
+            }
+            if (earR) earR.setAttribute("transform", "");
+            const happyMunchEyes = isBlink || bobWave > 0.15;
+            if (eyeOpen) eyeOpen.style.display = happyMunchEyes ? "none" : "block";
+            if (eyeHappy) eyeHappy.style.display = happyMunchEyes ? "block" : "none";
+          } else {
+            if (foxHead) foxHead.setAttribute("transform", "");
+            if (leftPaw) leftPaw.setAttribute("transform", "");
+            const munchCycle = (elapsedSec + seed * 3.4) % 12;
+            const isMunching = a.state === "play" || (a.state !== "react" && munchCycle < 4.8);
+            if (bamboo) bamboo.style.display = isMunching ? "inline" : "none";
+            if (munchPaw) {
+              if (isMunching) {
+                const chew = Math.sin(elapsedSec * 7.5 + seed);
+                const pawRot = -14 + chew * 6.0;
+                const pawY = -1.2 + chew * 0.8;
+                munchPaw.setAttribute("transform", `translate(0, ${pawY.toFixed(2)}) rotate(${pawRot.toFixed(1)} 9 -11)`);
+              } else {
+                munchPaw.setAttribute("transform", "");
+              }
+            }
+            if (ears) {
+              const perk =
+                a.state === "react"
+                  ? Math.sin(elapsedSec * 13 + seed) * 5.2
+                  : Math.sin(elapsedSec * 1.8 + seed) * 1.2;
+              ears.setAttribute("transform", `rotate(${perk.toFixed(1)} 0 -34)`);
+            }
+            if (earR) {
+              const perkPhase = (elapsedSec + seed * 2.9) % 5.2;
+              const singlePerk = a.state === "react"
+                ? Math.sin(elapsedSec * 15) * 4.5
+                : perkPhase < 0.65
+                  ? -Math.sin((perkPhase / 0.65) * Math.PI) * 6.5
+                  : 0;
+              earR.setAttribute("transform", singlePerk ? `rotate(${singlePerk.toFixed(1)} 9.8 -36.2)` : "");
+            }
+            const showHappyEyes = a.state === "react" || isBlink || isMunching;
+            if (eyeOpen) eyeOpen.style.display = showHappyEyes ? "none" : "block";
+            if (eyeHappy) eyeHappy.style.display = showHappyEyes ? "block" : "none";
           }
-          if (ears) {
-            const perk =
-              a.state === "react"
-                ? Math.sin(elapsedSec * 13 + seed) * 5.2
-                : Math.sin(elapsedSec * 1.8 + seed) * 1.2;
-            ears.setAttribute("transform", `rotate(${perk.toFixed(1)} 0 -34)`);
-          }
-          if (earR) {
-            const perkPhase = (elapsedSec + seed * 2.9) % 5.2;
-            const singlePerk = a.state === "react"
-              ? Math.sin(elapsedSec * 15) * 4.5
-              : perkPhase < 0.65
-                ? -Math.sin((perkPhase / 0.65) * Math.PI) * 6.5
-                : 0;
-            earR.setAttribute("transform", singlePerk ? `rotate(${singlePerk.toFixed(1)} 9.8 -36.2)` : "");
-          }
-          const showHappyEyes = a.state === "react" || isBlink || isMunching;
-          if (eyeOpen) eyeOpen.style.display = showHappyEyes ? "none" : "block";
-          if (eyeHappy) eyeHappy.style.display = showHappyEyes ? "block" : "none";
         }
 
         if (zzz) {
@@ -12962,13 +13047,14 @@
 
     const clone = liveSvg.cloneNode(true);
 
-    // 1) 일시적 클릭 이펙트·히트박스 및 비활성 레거시 레이어 정리
+    // 1) 일시적 클릭 이펙트·히트박스·드래그 가이드라인 및 비활성 레거시 레이어 정리
     [
       "#room-darkness-overlay",
       "#room-warm-glow-back",
       "#room-warm-glow-front",
       "#pet-reaction-fx-layer",
-      "#bowl-particle-fx-layer"
+      "#bowl-particle-fx-layer",
+      "#drag-align-guides-layer"
     ].forEach((sel) => {
       const node = clone.querySelector(sel);
       if (node) node.remove();

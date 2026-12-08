@@ -755,6 +755,35 @@ button {
   transform: translateY(-4px) scale(1.07);
 }
 
+/* 소품 드래그 배치 시에만 스르륵 나타나는 바닥/벽면 옅은 점선 정렬 가이드라인 */
+.drag-align-guides {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.drag-align-guides.is-visible {
+  opacity: 1;
+}
+
+.drag-guide-line {
+  stroke: rgba(122, 108, 92, 0.24);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+}
+
+.drag-guide-line.is-center {
+  stroke: rgba(168, 134, 96, 0.30);
+}
+
+body.room-lights-off .drag-guide-line {
+  stroke: rgba(255, 224, 182, 0.20);
+}
+
+body.room-lights-off .drag-guide-line.is-center {
+  stroke: rgba(255, 214, 158, 0.28);
+}
+
 .lamp-light-effect {
   transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -4017,33 +4046,47 @@ body.room-lights-off .polaroid-photo-frame {
 .polaroid-log-key {
   font-size: 0.6875rem;
   font-weight: 600;
+  line-height: 1.25;
   color: #8C857B;
   white-space: nowrap;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
 }
 
 .polaroid-log-val {
+  font-family: var(--font-body);
   font-size: 0.7188rem;
-  font-weight: 700;
-  color: var(--ink-black);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #3D352E;
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.polaroid-log-val-bone {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.polaroid-log-val-bone {
   gap: 0.25rem;
+}
+
+#diary-reward-bones-text {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
 }
 
 .diary-bone-svg {
   width: 0.9375rem;
   height: 0.5625rem;
   flex-shrink: 0;
-  color: var(--ink-black);
+  color: #3D352E;
 }
 
 /* 상단 통합 박스와 하단 일기 영역 사이 점선 제거 · 깔끔한 여백 연결 */
@@ -4078,7 +4121,7 @@ body.room-lights-off .polaroid-photo-frame {
   overflow: hidden;
 }
 
-/* 종이 구김(다방향 접힘 명암) 오버레이: multiply 블렌딩으로 잉크는 선명하게 유지하면서 종이와 빨간 선에 자연스러운 구김 표현 */
+/* 종이 구김(다방향 접힘 명암) 오버레이: 어두운 그림자 투명도를 절반 이하로 대폭 낮춰 은은한 종이 느낌만 유지 */
 .polaroid-quote-wrap::after {
   content: "";
   position: absolute;
@@ -4091,31 +4134,31 @@ body.room-lights-off .polaroid-photo-frame {
       115deg,
       rgba(255, 255, 255, 0) 0%,
       rgba(255, 255, 255, 0) 17%,
-      rgba(115, 106, 96, 0.19) 20.5%,
+      rgba(130, 120, 108, 0.065) 20.5%,
       rgba(255, 255, 255, 0) 27%
     ),
     linear-gradient(
       -28deg,
       rgba(255, 255, 255, 0) 34%,
-      rgba(110, 102, 92, 0.18) 47%,
+      rgba(126, 116, 104, 0.06) 47%,
       rgba(255, 255, 255, 0) 51%
     ),
     linear-gradient(
       42deg,
-      rgba(118, 108, 98, 0.14) 0%,
+      rgba(132, 122, 110, 0.045) 0%,
       rgba(255, 255, 255, 0) 14%,
       rgba(255, 255, 255, 0) 68%,
-      rgba(112, 104, 94, 0.17) 75%,
+      rgba(128, 118, 106, 0.055) 75%,
       rgba(255, 255, 255, 0) 83%
     ),
     radial-gradient(
       ellipse at 18% 24%,
-      rgba(120, 112, 102, 0.11) 0%,
+      rgba(132, 122, 110, 0.038) 0%,
       rgba(255, 255, 255, 0) 54%
     ),
     radial-gradient(
       ellipse at 84% 76%,
-      rgba(120, 112, 102, 0.12) 0%,
+      rgba(132, 122, 110, 0.04) 0%,
       rgba(255, 255, 255, 0) 52%
     );
 }

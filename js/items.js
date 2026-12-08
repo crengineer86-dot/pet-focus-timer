@@ -1096,7 +1096,7 @@
       defaultPos: { x: 192, y: 344 },
       badge: "가구",
       description: "소품을 올리는 원목 데스크",
-      reactionQuote: "작은 조명과 소품을 2~3개 나란히 올려둘 수 있는 원목 소품 데스크 🪵 (부스트 +3%)",
+      reactionQuote: "작은 조명과 소품을 올려두는 원목 데스크 🪵",
       cardBg: "#F5EDE1",
       svgThumb: `
         <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -3275,14 +3275,14 @@
           ctx.fillText(row.key, infoX + padLeft, cy);
 
           ctx.textAlign = "right";
-          ctx.fillStyle = "#1F1E1D";
-          ctx.font = "700 20px 'Pretendard', sans-serif";
+          ctx.fillStyle = "#3D352E";
+          ctx.font = "600 20px 'Pretendard', sans-serif";
           if (row.isBone) {
             const valRightX = infoX + infoW - padRight;
             const valWidth = ctx.measureText(row.val).width;
             ctx.fillText(row.val, valRightX, cy);
 
-            // [뼈다귀] +0 순서: 값 왼쪽에 앱 공용 기본 뼈다귀 아이콘(검은 테두리 + 흰색 채움) 렌더링
+            // [뼈다귀] +0 순서: 값 왼쪽에 앱 공용 기본 뼈다귀 아이콘(따뜻한 다크 차콜 테두리 + 흰색 채움) 렌더링
             const boneW = 26;
             const boneH = 15;
             const boneX = valRightX - valWidth - 8 - boneW;
@@ -3295,7 +3295,7 @@
             );
             ctx.fillStyle = "#FFFDF8";
             ctx.fill(bonePath);
-            ctx.strokeStyle = "#1F1E1D";
+            ctx.strokeStyle = "#3D352E";
             ctx.lineWidth = 1.9;
             ctx.lineJoin = "round";
             ctx.lineCap = "round";
@@ -3373,28 +3373,28 @@
           });
         });
 
-        // 뚜렷한 종이 구김(다방향 접힘 음영) 오버레이 (글씨를 뿌옇게 가리지 않도록 순수 접힘 음영만 multiply로 적용)
+        // 은은한 종이 구김(다방향 접힘 음영) 오버레이 — 어두운 그림자 투명도를 절반 이하로 최소화
         ctx.save();
         ctx.globalCompositeOperation = "multiply";
         const crease1 = ctx.createLinearGradient(innerX, quoteBoxY, innerX + innerW * 0.55, quoteBoxY + quoteBoxH);
         crease1.addColorStop(0, "rgba(255, 255, 255, 0)");
         crease1.addColorStop(0.28, "rgba(255, 255, 255, 0)");
-        crease1.addColorStop(0.33, "rgba(115, 106, 96, 0.19)");
+        crease1.addColorStop(0.33, "rgba(130, 120, 108, 0.065)");
         crease1.addColorStop(0.45, "rgba(255, 255, 255, 0)");
         ctx.fillStyle = crease1;
         ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
 
         const crease2 = ctx.createLinearGradient(innerX + innerW * 0.2, quoteBoxY + quoteBoxH, innerX + innerW * 0.9, quoteBoxY);
         crease2.addColorStop(0, "rgba(255, 255, 255, 0)");
-        crease2.addColorStop(0.45, "rgba(110, 102, 92, 0.18)");
+        crease2.addColorStop(0.45, "rgba(126, 116, 104, 0.06)");
         crease2.addColorStop(0.51, "rgba(255, 255, 255, 0)");
         ctx.fillStyle = crease2;
         ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
 
         const crease3 = ctx.createLinearGradient(innerX, quoteBoxY + quoteBoxH, innerX + innerW, quoteBoxY);
-        crease3.addColorStop(0, "rgba(118, 108, 98, 0.14)");
+        crease3.addColorStop(0, "rgba(132, 122, 110, 0.045)");
         crease3.addColorStop(0.16, "rgba(255, 255, 255, 0)");
-        crease3.addColorStop(0.72, "rgba(112, 104, 94, 0.17)");
+        crease3.addColorStop(0.72, "rgba(128, 118, 106, 0.055)");
         crease3.addColorStop(0.84, "rgba(255, 255, 255, 0)");
         ctx.fillStyle = crease3;
         ctx.fillRect(innerX, quoteBoxY, innerW, quoteBoxH);
@@ -3446,11 +3446,11 @@
               parsed = typeof rawResult === "string" ? JSON.parse(rawResult) : rawResult;
             } catch (_) {}
             if (parsed && parsed.saved) {
-              this.showMiniToast("앨범에 저장되었어요");
+              this.showMiniToast("📸 앨범에 그림일기를 저장했어요");
               return;
             }
           }
-          triggerDownload("앨범에 저장되었어요");
+          triggerDownload("📸 앨범에 그림일기를 저장했어요");
           return;
         }
 
@@ -3471,8 +3471,8 @@
           if (parsed && parsed.saved) {
             this.showMiniToast(
               parsed.shared
-                ? "📷 갤러리(Pictures/PetFocusTimer)에 저장하고 공유 창을 열었어요!"
-                : "앨범에 저장되었어요"
+                ? "💌 그림일기를 저장하고 공유 창을 열었어요"
+                : "📸 앨범에 그림일기를 저장했어요"
             );
             return;
           }
@@ -3490,7 +3490,7 @@
               text: quoteStr,
               files: [file]
             });
-            this.showMiniToast("📷 그림일기 카드를 공유했어요!");
+            this.showMiniToast("💌 그림일기를 저장하고 공유 창을 열었어요");
             return;
           } catch (shareErr) {
             if (shareErr && shareErr.name === "AbortError") return;
@@ -3503,7 +3503,7 @@
         }
 
         // Web Share API 미지원 환경(PC 등) 자동 이미지 다운로드 폴백
-        triggerDownload("앨범에 저장되었어요");
+        triggerDownload("📸 앨범에 그림일기를 저장했어요");
       } catch (err) {
         console.error("[DiaryExport]", err);
         this.showMiniToast(`이미지 저장/공유에 실패했어요 (${err?.message || "오류"})`);

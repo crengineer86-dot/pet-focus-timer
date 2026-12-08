@@ -1283,56 +1283,89 @@
         o.stop(now + 0.18 * d);
         spawnNoise(bus, now + 0.01, 0.21 * d, "lowpass", 440 * p, 210 * p, 0.75, 0.058);
       } else if (type === "lantern_ignite" || type === "lantern_off") {
-        // 빈티지 캠핑 랜턴: 심지에 불을 켜는 가벼운 '탁-/치익' 점화음 (소등 시 잔잔한 '탁- 후')
-        const bus = this.createReactionBus(now, 0.26 * d, 3800);
+        // 빈티지 캠핑 랜턴 전용 사운드: 공통 조명 '띵띵' 톤 완전 배제, '탁-' 레버/부싯돌 클릭 + 따뜻한 호롱불 점화음
+        const bus = this.createReactionBus(now, 0.28 * d, 3400);
         const isOn = type === "lantern_ignite";
-        // 작은 금속 레버/부싯돌 '탁'
-        const clickOsc = this.ctx.createOscillator();
-        const cg = this.ctx.createGain();
-        clickOsc.type = "triangle";
-        clickOsc.frequency.setValueAtTime((isOn ? 1180 : 880) * p, now);
-        clickOsc.frequency.exponentialRampToValueAtTime((isOn ? 520 : 410) * p, now + 0.024 * d);
-        cg.gain.setValueAtTime(0.0001, now);
-        cg.gain.linearRampToValueAtTime(0.046, now + 0.003);
-        cg.gain.exponentialRampToValueAtTime(0.0002, now + 0.028 * d);
-        clickOsc.connect(cg);
-        cg.connect(bus);
-        clickOsc.start(now);
-        clickOsc.stop(now + 0.035 * d);
+        // 1) 기계식 레버/부싯돌 '탁-' (짧은 필터 노이즈 임펄스 + 저음 바디 클릭)
+        spawnNoise(bus, now, 0.016 * d, "bandpass", (isOn ? 1850 : 1350) * p, (isOn ? 920 : 680) * p, 2.4, 0.068);
+        const thud = this.ctx.createOscillator();
+        const tg = this.ctx.createGain();
+        thud.type = "sine";
+        thud.frequency.setValueAtTime((isOn ? 270 : 220) * p, now);
+        thud.frequency.exponentialRampToValueAtTime(105 * p, now + 0.022 * d);
+        tg.gain.setValueAtTime(0.0001, now);
+        tg.gain.linearRampToValueAtTime(0.048, now + 0.0025);
+        tg.gain.exponentialRampToValueAtTime(0.0002, now + 0.026 * d);
+        thud.connect(tg);
+        tg.connect(bus);
+        thud.start(now);
+        thud.stop(now + 0.032 * d);
         if (isOn) {
-          // 심지 점화 '치익'
-          spawnNoise(bus, now + 0.018, 0.14 * d, "bandpass", 1950 * p, 1280 * p, 1.9, 0.052);
-          spawnNoise(bus, now + 0.025, 0.16 * d, "lowpass", 420 * p, 220 * p, 0.7, 0.042);
+          // 2) 심지에 호롱불이 부드럽게 붙는 '화르륵/치익' 점화음
+          spawnNoise(bus, now + 0.018, 0.16 * d, "bandpass", 1750 * p, 980 * p, 1.5, 0.056);
+          spawnNoise(bus, now + 0.026, 0.19 * d, "lowpass", 460 * p, 210 * p, 0.75, 0.052);
         } else {
-          spawnNoise(bus, now + 0.015, 0.13 * d, "lowpass", 580 * p, 210 * p, 0.7, 0.042);
+          // 소등 시 잔잔하게 꺼지는 '탁- 후~'
+          spawnNoise(bus, now + 0.016, 0.14 * d, "lowpass", 520 * p, 190 * p, 0.7, 0.044);
         }
       } else if (type === "calendar_flip") {
-        // 감성 미니 달력: 종이 한 장을 가볍게 넘기는 '팔랑/사각' 종이음
-        const bus = this.createReactionBus(now, 0.24 * d, 4600);
+        // 감성 탁상달력: 식물 바스락음과 완전히 구분되는 얇은 종이 한 장 '팔랑~' 넘김음
+        const bus = this.createReactionBus(now, 0.25 * d, 5200);
         if (noiseBuf) {
-          const src = this.ctx.createBufferSource();
-          src.buffer = noiseBuf;
-          const hp = this.ctx.createBiquadFilter();
-          hp.type = "highpass";
-          hp.frequency.setValueAtTime(1150 * p, now);
-          const bp = this.ctx.createBiquadFilter();
-          bp.type = "bandpass";
-          bp.frequency.setValueAtTime(2200 * p, now);
-          bp.frequency.exponentialRampToValueAtTime(3400 * p, now + 0.055 * d);
-          bp.frequency.exponentialRampToValueAtTime(1650 * p, now + 0.155 * d);
-          bp.Q.setValueAtTime(1.4, now);
-          const ng = this.ctx.createGain();
-          ng.gain.setValueAtTime(0.0001, now);
-          ng.gain.linearRampToValueAtTime(0.058, now + 0.014);
-          ng.gain.exponentialRampToValueAtTime(0.0002, now + 0.165 * d);
-          src.connect(hp);
-          hp.connect(bp);
-          bp.connect(ng);
-          ng.connect(bus);
-          src.start(now, Math.random() * 0.2, 0.18 * d);
+          // 1) 종이 모서리가 가볍게 들리는 찰나의 '사각'
+          const edgeSrc = this.ctx.createBufferSource();
+          edgeSrc.buffer = noiseBuf;
+          const edgeBp = this.ctx.createBiquadFilter();
+          edgeBp.type = "bandpass";
+          edgeBp.frequency.setValueAtTime(3200 * p, now);
+          edgeBp.frequency.exponentialRampToValueAtTime(4300 * p, now + 0.032 * d);
+          edgeBp.Q.setValueAtTime(2.6, now);
+          const edgeG = this.ctx.createGain();
+          edgeG.gain.setValueAtTime(0.0001, now);
+          edgeG.gain.linearRampToValueAtTime(0.038, now + 0.006);
+          edgeG.gain.exponentialRampToValueAtTime(0.0002, now + 0.042 * d);
+          edgeSrc.connect(edgeBp);
+          edgeBp.connect(edgeG);
+          edgeG.connect(bus);
+          edgeSrc.start(now, Math.random() * 0.18, 0.048 * d);
+
+          // 2) 얇은 종이가 공기를 가르는 부드러운 '팔랑~' 스윕
+          const flipStart = now + 0.032 * d;
+          const flipSrc = this.ctx.createBufferSource();
+          flipSrc.buffer = noiseBuf;
+          const flipHp = this.ctx.createBiquadFilter();
+          flipHp.type = "highpass";
+          flipHp.frequency.setValueAtTime(1400 * p, flipStart);
+          const flipBp = this.ctx.createBiquadFilter();
+          flipBp.type = "bandpass";
+          flipBp.frequency.setValueAtTime(1650 * p, flipStart);
+          flipBp.frequency.exponentialRampToValueAtTime(3100 * p, flipStart + 0.052 * d);
+          flipBp.frequency.exponentialRampToValueAtTime(1380 * p, flipStart + 0.135 * d);
+          flipBp.Q.setValueAtTime(1.85, flipStart);
+          const flipG = this.ctx.createGain();
+          flipG.gain.setValueAtTime(0.0001, flipStart);
+          flipG.gain.linearRampToValueAtTime(0.056, flipStart + 0.022 * d);
+          flipG.gain.exponentialRampToValueAtTime(0.0002, flipStart + 0.145 * d);
+          flipSrc.connect(flipHp);
+          flipHp.connect(flipBp);
+          flipBp.connect(flipG);
+          flipG.connect(bus);
+          flipSrc.start(flipStart, 0.22 + Math.random() * 0.2, 0.155 * d);
         }
-        // 종이 끝이 살짝 튕기는 미세 톤
-        spawnNoise(bus, now + 0.055 * d, 0.045 * d, "bandpass", 2950 * p, 1900 * p, 2.2, 0.032);
+        // 3) 넘어간 종이가 달력 받침에 가볍게 닿는 '톡' 착지음
+        const landT = now + 0.125 * d;
+        const landOsc = this.ctx.createOscillator();
+        const landG = this.ctx.createGain();
+        landOsc.type = "sine";
+        landOsc.frequency.setValueAtTime(255 * p, landT);
+        landOsc.frequency.exponentialRampToValueAtTime(145 * p, landT + 0.038 * d);
+        landG.gain.setValueAtTime(0.0001, landT);
+        landG.gain.linearRampToValueAtTime(0.032, landT + 0.005);
+        landG.gain.exponentialRampToValueAtTime(0.0002, landT + 0.044 * d);
+        landOsc.connect(landG);
+        landG.connect(bus);
+        landOsc.start(landT);
+        landOsc.stop(landT + 0.052 * d);
       } else if (type === "candle_on") {
         // 따뜻한 아로마 캔들 점등: 심지에 불이 붙는 작고 부드러운 '치익-/톡'
         const bus = this.createReactionBus(now, 0.24 * d, 3600);
