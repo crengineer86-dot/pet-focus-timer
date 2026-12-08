@@ -1297,8 +1297,12 @@
       this.updateMainBottomActionsUI();
       this.updateDndUI();
       this.updateSoundSyncSwitchUI();
-      this.renderShopScreen();
-      this.renderInventoryScreen();
+      if (this.currentScreen === "shop") {
+        this.renderShopScreen();
+      }
+      if (this.currentScreen === "inventory") {
+        this.renderInventoryScreen();
+      }
       if (this.managingItemId && !this.modalItemManageEl?.classList.contains("hidden")) {
         this.renderItemManageModal();
       }
@@ -3633,8 +3637,16 @@
     }
   }
 
-  window.addEventListener("DOMContentLoaded", () => {
+  function bootstrapPetFocusApp() {
+    if (window.petFocusApp) return;
     window.petFocusApp = new PetFocusTimerApp();
+
+    // 초기 부팅 완료: 야간 조명 캔버스 동기 페인트 직후 부팅 가드 해제 (다음 프레임부터 부드러운 전환 복원)
+    document.documentElement.classList.remove("app-boot-lights-off");
+    document.body.classList.remove("app-boot-lights-off");
+    requestAnimationFrame(() => {
+      document.body.classList.remove("app-boot-no-transition");
+    });
 
     // 로컬 프리뷰 서버(localhost) 접속 시 파일 변경 및 서버 재연결 감지 자동 새로고침(Live Reload)
     if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
@@ -3656,5 +3668,11 @@
         }
       }, 1000);
     }
-  });
+  }
+
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", bootstrapPetFocusApp);
+  } else {
+    bootstrapPetFocusApp();
+  }
 })(window);

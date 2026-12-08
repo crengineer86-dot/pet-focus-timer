@@ -4756,6 +4756,23 @@ body.room-lights-off #screen-main {
   background-color: #FEF9F1;
 }
 
+/* 소등 상태 재실행 시 초기 페인트·트랜지션 깜빡임(밝은 거실 노출) 원천 차단 */
+body.app-boot-no-transition,
+body.app-boot-no-transition * {
+  transition: none !important;
+}
+
+html.app-boot-lights-off,
+body.app-boot-lights-off,
+body.app-boot-lights-off .app-shell,
+body.app-boot-lights-off #screen-main {
+  background-color: #181614 !important;
+}
+
+body.app-boot-lights-off #living-room-svg {
+  opacity: 0;
+}
+
 /* 0.5x 오프스크린 캔버스 캐싱 기반 풀스크린 밤 모드 조명 오버레이 (상단 끝~하단 끝 경계선 0건) */
 .night-lighting-canvas {
   position: absolute;

@@ -7,10 +7,32 @@
   <title>반려동물 힐링 포모도로 집중 타이머 | Pet Focus Timer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Pretendard:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
+  <script>
+    /* 첫 페인트 직전 저장된 조명 상태를 동기 반영해 소등 재실행 시 밝은 거실 깜빡임(FOUC) 원천 차단 */
+    (function () {
+      try {
+        var raw = localStorage.getItem("pet_focus_timer_state_v3");
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        var s = parsed && parsed.settings;
+        if (!s) return;
+        if (s.roomLightsOn === false) {
+          document.documentElement.classList.add("app-boot-lights-off");
+          document.body.classList.add("room-lights-off", "app-boot-no-transition", "app-boot-lights-off");
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute("content", "#181614");
+        }
+        if (s.ceilingLightOn !== true) {
+          document.body.classList.add("ceiling-light-off");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <div class="app-shell" id="app-shell">
 
     <!-- =========================================================================
