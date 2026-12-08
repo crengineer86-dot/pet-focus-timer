@@ -755,33 +755,16 @@ button {
   transform: translateY(-4px) scale(1.07);
 }
 
-/* 소품 드래그 배치 시에만 스르륵 나타나는 바닥/벽면 옅은 점선 정렬 가이드라인 */
-.drag-align-guides {
-  opacity: 0;
-  transition: opacity 0.22s ease;
-}
-
-.drag-align-guides.is-visible {
-  opacity: 1;
-}
-
-.drag-guide-line {
-  stroke: rgba(122, 108, 92, 0.24);
-  stroke-width: 1;
-  stroke-dasharray: 4 5;
+/* 소품 드래그 시 가로 기준선 자석 정렬(Magnetic Horizontal Snap) 가이드라인 */
+.magnetic-align-guide {
+  stroke: rgba(122, 108, 92, 0.34);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 4;
   stroke-linecap: round;
 }
 
-.drag-guide-line.is-center {
-  stroke: rgba(168, 134, 96, 0.30);
-}
-
-body.room-lights-off .drag-guide-line {
-  stroke: rgba(255, 224, 182, 0.20);
-}
-
-body.room-lights-off .drag-guide-line.is-center {
-  stroke: rgba(255, 214, 158, 0.28);
+body.room-lights-off .magnetic-align-guide {
+  stroke: rgba(255, 224, 182, 0.30);
 }
 
 .lamp-light-effect {

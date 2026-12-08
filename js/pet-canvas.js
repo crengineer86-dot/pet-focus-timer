@@ -3494,21 +3494,9 @@
         <!-- ================= [1번 뭉게구름 맑은 날 전용: 창살을 넘어 방 안 바닥으로 부드럽게 퍼지는 햇살] ================= -->
         <g id="window-sunbeam-layer" style="pointer-events:none;"></g>
 
-        <!-- ================= [소품 드래그 시에만 스르륵 나타나는 바닥/벽면 옅은 점선 정렬 가이드라인] ================= -->
-        <g id="drag-align-guides-layer" class="drag-align-guides" style="pointer-events:none;">
-          <line x1="16" y1="${WINDOW_TOP_Y}" x2="364" y2="${WINDOW_TOP_Y}" class="drag-guide-line" />
-          <line x1="16" y1="${WINDOW_MID_Y}" x2="364" y2="${WINDOW_MID_Y}" class="drag-guide-line" />
-          <line x1="16" y1="${WINDOW_SILL_Y}" x2="364" y2="${WINDOW_SILL_Y}" class="drag-guide-line" />
-          <line x1="16" y1="250" x2="364" y2="250" class="drag-guide-line" />
-          <line x1="16" y1="340" x2="364" y2="340" class="drag-guide-line" />
-          <line x1="16" y1="430" x2="364" y2="430" class="drag-guide-line" />
-          <line x1="95" y1="-40" x2="95" y2="498" class="drag-guide-line" />
-          <line x1="190" y1="-40" x2="190" y2="498" class="drag-guide-line is-center" />
-          <line x1="285" y1="-40" x2="285" y2="498" class="drag-guide-line" />
-        </g>
-
-        <!-- ================= [드래그 시 3단 가로 창틀(y=24, 92, 160)에만 표시되는 자석 가이드선] ================= -->
+        <!-- ================= [드래그 시 3단 가로 창틀 자석 가이드선 & 소품 가로선 자석 정렬(Magnetic Horizontal Snap) 가이드라인] ================= -->
         <g id="snap-guides-layer" style="pointer-events:none;">
+          <line id="magnetic-align-guide-h" class="magnetic-align-guide" x1="16" y1="315" x2="364" y2="315" opacity="0" />
           <line id="snap-guide-h" x1="24" y1="${WINDOW_SILL_Y}" x2="356" y2="${WINDOW_SILL_Y}" stroke="#D97736" stroke-width="1.75" stroke-dasharray="5 3" opacity="0" />
           <circle id="snap-guide-dot" cx="190" cy="${WINDOW_SILL_Y}" r="3.6" fill="#D97736" opacity="0" />
         </g>
@@ -4752,7 +4740,7 @@
       };
     }
 
-    snapAndClampSvgPosition(rawX, rawY, itemId) {
+    snapAndClampSvgPosition(rawX, rawY, itemId, draggedEl = null) {
       const clamped = this.clampPositionForItem(rawX, rawY, itemId);
       let x = clamped.x;
       let y = clamped.y;
@@ -4834,12 +4822,54 @@
         });
       }
 
+      // 4) 소품 드래그 시 가로 기준선 자석 정렬 (Magnetic Horizontal Snap: 다른 배치 소품 바닥 Y 또는 바닥 기준선에 10px 이내 접근 시 자석 스냅)
+      let magneticGuideY = null;
+      if (itemId && !ALL_LIVING_PETS.has(itemId) && !snappedBar && !snappedToPerch && !snappedDeskEl) {
+        const SNAP_THRESHOLD = 10;
+        const bottomOffset = ITEM_BOTTOM_OFFSET[itemId] || 0;
+        const dragBottomY = y + bottomOffset;
+        const candidateYs = [250, 315, 380, 445];
+
+        if (this.svg) {
+          const propNodes = this.svg.querySelectorAll(
+            "#indoor-foreground-layer [data-item-id]"
+          );
+          propNodes.forEach((node) => {
+            if (node === draggedEl || node.style.display === "none") return;
+            const otherId = node.getAttribute("data-item-id");
+            if (!otherId || ALL_LIVING_PETS.has(otherId)) return;
+            const tf = node.getAttribute("transform") || "";
+            const m = tf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+            if (!m) return;
+            const otherY = parseFloat(m[2]);
+            if (Number.isNaN(otherY)) return;
+            candidateYs.push(otherY + (ITEM_BOTTOM_OFFSET[otherId] || 0));
+          });
+        }
+
+        let bestDist = SNAP_THRESHOLD + 0.001;
+        let bestAlignY = null;
+        for (let i = 0; i < candidateYs.length; i += 1) {
+          const candY = candidateYs[i];
+          const dist = Math.abs(dragBottomY - candY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestAlignY = candY;
+          }
+        }
+        if (bestAlignY !== null) {
+          y = bestAlignY - bottomOffset;
+          magneticGuideY = bestAlignY;
+        }
+      }
+
       const finalClamped = this.clampPositionForItem(x, y, itemId);
       return {
         x: snappedDeskEl ? x : finalClamped.x,
         y: snappedToPerch || snappedDeskEl ? y : finalClamped.y,
         snappedBar,
-        snappedDeskEl
+        snappedDeskEl,
+        magneticGuideY
       };
     }
 
@@ -6312,16 +6342,22 @@
       return Math.hypot(resolved.x - x, resolved.y - y) <= 4.5;
     }
 
-    setDragAlignGuidesVisible(visible) {
-      const layer = this.svg?.querySelector("#drag-align-guides-layer");
-      if (!layer) return;
-      layer.classList.toggle("is-visible", Boolean(visible));
-    }
-
-    updateSnapGuidesVisual(snappedBar, curX) {
+    updateSnapGuidesVisual(snappedBar, curX, magneticGuideY = null) {
       if (!this.svg) return;
       const guideH = this.svg.querySelector("#snap-guide-h");
       const guideDot = this.svg.querySelector("#snap-guide-dot");
+      const magGuideH = this.svg.querySelector("#magnetic-align-guide-h");
+
+      if (magGuideH) {
+        if (magneticGuideY !== null && !snappedBar) {
+          const yStr = Number(magneticGuideY).toFixed(1);
+          magGuideH.setAttribute("y1", yStr);
+          magGuideH.setAttribute("y2", yStr);
+          magGuideH.setAttribute("opacity", "1");
+        } else {
+          magGuideH.setAttribute("opacity", "0");
+        }
+      }
 
       if (guideH) {
         if (snappedBar) {
@@ -6579,7 +6615,6 @@
           if (!this.dragState.isDragging && distPx >= 7) {
             this.dragState.isDragging = true;
             el.classList.add("is-dragging");
-            this.setDragAlignGuidesVisible(true);
             this.hideSpeechBubble();
             if (this.dragState.itemId === "rattan_basket") {
               this.evictPetFromCotToFloor();
@@ -6624,7 +6659,8 @@
             const snapped = this.snapAndClampSvgPosition(
               rawX,
               rawY,
-              this.dragState.itemId
+              this.dragState.itemId,
+              el
             );
 
             const dx = snapped.x - this.dragState.currentX;
@@ -6632,7 +6668,7 @@
             this.dragState.currentY = snapped.y;
             this.dragState.snappedBar = snapped.snappedBar;
 
-            this.updateSnapGuidesVisual(snapped.snappedBar, snapped.x);
+            this.updateSnapGuidesVisual(snapped.snappedBar, snapped.x, snapped.magneticGuideY);
             this.updateDeskSnapHighlight(snapped.snappedDeskEl || null);
 
             const id = this.dragState.itemId;
@@ -6709,9 +6745,8 @@
           const state = this.dragState;
           this.dragState = null;
 
-          this.updateSnapGuidesVisual(null, 0);
+          this.updateSnapGuidesVisual(null, 0, null);
           this.updateDeskSnapHighlight(null);
-          this.setDragAlignGuidesVisible(false);
 
           try {
             el.releasePointerCapture(e.pointerId);
@@ -7444,7 +7479,6 @@
         if (!this.dragState.isDragging && distPx >= 7) {
           this.dragState.isDragging = true;
           el.classList.add("is-dragging");
-          this.setDragAlignGuidesVisible(true);
           this.hideSpeechBubble();
           if (this.dragState.itemId === "ceramic_bowl") {
             this.evictBowlOccupant(this.getPropKey(el, "ceramic_bowl"));
@@ -7475,7 +7509,7 @@
           const curSvg = this.clientToSvgPoint(e.clientX, e.clientY);
           const rawX = this.dragState.originX + (curSvg.x - this.dragState.startSvgX);
           const rawY = this.dragState.originY + (curSvg.y - this.dragState.startSvgY);
-          const snapped = this.snapAndClampSvgPosition(rawX, rawY, this.dragState.itemId);
+          const snapped = this.snapAndClampSvgPosition(rawX, rawY, this.dragState.itemId, el);
 
           const dx = snapped.x - this.dragState.currentX;
           this.dragState.currentX = snapped.x;
@@ -7495,7 +7529,7 @@
             }
           }
 
-          this.updateSnapGuidesVisual(snapped.snappedBar, snapped.x);
+          this.updateSnapGuidesVisual(snapped.snappedBar, snapped.x, snapped.magneticGuideY);
           this.updateDeskSnapHighlight(snapped.snappedDeskEl || null);
           el.setAttribute("transform", `translate(${snapped.x.toFixed(1)}, ${snapped.y.toFixed(1)})`);
           if (this.dragState.itemId === "wall_wood_branch") {
@@ -7531,9 +7565,8 @@
         const state = this.dragState;
         this.dragState = null;
 
-        this.updateSnapGuidesVisual(null, 0);
+        this.updateSnapGuidesVisual(null, 0, null);
         this.updateDeskSnapHighlight(null);
-        this.setDragAlignGuidesVisible(false);
         try {
           el.releasePointerCapture(e.pointerId);
         } catch (_) {}
@@ -13054,7 +13087,7 @@
       "#room-warm-glow-front",
       "#pet-reaction-fx-layer",
       "#bowl-particle-fx-layer",
-      "#drag-align-guides-layer"
+      "#snap-guides-layer"
     ].forEach((sel) => {
       const node = clone.querySelector(sel);
       if (node) node.remove();
