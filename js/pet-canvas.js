@@ -3464,6 +3464,10 @@
             <feComposite in="nightLightMap" in2="SourceGraphic" operator="atop" />
           </filter>
           <g id="tent-doorway-clip-defs"></g>
+          <filter id="terrarium-pet-blackout-filter" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+          </filter>
+          <g id="terrarium-occluder-mask-defs"></g>
           <!-- 단일 경량 어둠 마스크 (viewBox 맞춤 최소 영역 · <use href>/feColorMatrix/feGaussianBlur 완전 제거) -->
           <mask id="room-darkness-mask" maskUnits="userSpaceOnUse" x="-40" y="-80" width="460" height="650">
             <rect x="-40" y="-80" width="460" height="650" fill="#FFFFFF" />
@@ -12052,6 +12056,59 @@
                 dot.setAttribute("transform", `translate(${fx.toFixed(1)}, ${fy.toFixed(1)})`);
                 dot.setAttribute("opacity", (pulse * brightnessBoost).toFixed(2));
               });
+
+              // 테라리움보다 앞쪽(바닥 Y좌표가 더 아래)에 위치한 동물이 있을 때, 야광 도마뱀·반딧불이 오버레이가 동물 머리 위로 뚫고 나오지 않도록 동적 실루엣 마스크 적용
+              const maskDefs = this.svg.querySelector("#terrarium-occluder-mask-defs");
+              const petLayer = this.svg.querySelector("#living-pets-occluder-group");
+              if (maskDefs && petLayer) {
+                const frontPetIds = [];
+                for (let ci = 0; ci < petLayer.children.length; ci += 1) {
+                  const child = petLayer.children[ci];
+                  if (!child || child === targetEl || child.style.display === "none") continue;
+                  const cId = child.getAttribute("data-item-id");
+                  if (!cId || !ALL_LIVING_PETS.has(cId)) continue;
+                  const cTf = child.getAttribute("transform") || "";
+                  const cm = cTf.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
+                  if (!cm) continue;
+                  const px = parseFloat(cm[1]);
+                  const py = parseFloat(cm[2]) + (ITEM_BOTTOM_OFFSET[cId] || 0);
+                  if (py > ty + 1 && py - ty < 92 && Math.abs(px - tx) < 96) {
+                    if (!child.id) {
+                      const instAttr = child.getAttribute("data-instance-id") || String(ci);
+                      child.id = `extra-pet-occ-${instAttr.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+                    }
+                    frontPetIds.push(child.id);
+                  }
+                }
+                const safeMaskId = `terrarium-occ-mask-${fKey.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+                if (frontPetIds.length > 0) {
+                  const petKeyStr = frontPetIds.join(",");
+                  let maskEl = maskDefs.querySelector(`#${safeMaskId}`);
+                  if (!maskEl) {
+                    maskEl = document.createElementNS("http://www.w3.org/2000/svg", "mask");
+                    maskEl.setAttribute("id", safeMaskId);
+                    maskEl.setAttribute("maskUnits", "userSpaceOnUse");
+                    maskEl.setAttribute("x", "-100");
+                    maskEl.setAttribute("y", "-120");
+                    maskEl.setAttribute("width", "580");
+                    maskEl.setAttribute("height", "720");
+                    maskDefs.appendChild(maskEl);
+                  }
+                  if (maskEl.dataset.petKey !== petKeyStr) {
+                    maskEl.dataset.petKey = petKeyStr;
+                    const usesHtml = frontPetIds
+                      .map(
+                        (pid) =>
+                          `<use href="#${pid}" xlink:href="#${pid}" filter="url(#terrarium-pet-blackout-filter)" />`
+                      )
+                      .join("");
+                    maskEl.innerHTML = `<rect x="-100" y="-120" width="580" height="720" fill="#FFFFFF" />${usesHtml}`;
+                  }
+                  fg.setAttribute("mask", `url(#${safeMaskId})`);
+                } else if (fg.hasAttribute("mask")) {
+                  fg.removeAttribute("mask");
+                }
+              }
             }
           }
         });
