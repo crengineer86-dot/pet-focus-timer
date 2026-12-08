@@ -3777,21 +3777,6 @@
       // 2) destination-out: 벽 스위치·천장등·상점 조명 어둠 제거 (창문 유리 사각형은 0.5x 캐시에 구멍을 뚫지 않고 1x 블릿 단계 + 전경 source-atop으로 분리 합성)
       ctx.globalCompositeOperation = "destination-out";
 
-      // 2-A) 야간 모드 창가 동물 실루엣 완화: 창문·창틀 영역 어둠 강도를 ~18% 은은하게 낮춰 눈·윤곽 디테일이 자연스럽게 보이도록 보정
-      ctx.save();
-      ctx.translate(toSx(190), toSy(92));
-      ctx.scale(Math.max(1, toSr(112)), Math.max(1, toSr(98)));
-      const winSoftGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      winSoftGrad.addColorStop(0, "rgba(0,0,0,0.22)");
-      winSoftGrad.addColorStop(0.55, "rgba(0,0,0,0.17)");
-      winSoftGrad.addColorStop(0.82, "rgba(0,0,0,0.06)");
-      winSoftGrad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = winSoftGrad;
-      ctx.beginPath();
-      ctx.arc(0, 0, 1, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
       // 2-B) 좌측 상단 벽 스위치 플레이트 영역 개방 (라운드 모서리 안쪽 1px 인셋으로 흰 모서리 노출 방지)
       ctx.fillStyle = "rgba(0,0,0,1)";
       ctx.beginPath();
