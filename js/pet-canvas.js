@@ -4845,13 +4845,38 @@
         });
       }
 
-      // 4) 소품 드래그 시 가로 기준선 자석 정렬 (Magnetic Horizontal Snap: 다른 배치 소품 바닥 Y 또는 바닥 기준선에 10px 이내 접근 시 자석 스냅)
+      // 4) 소품 드래그 시 가로 기준선 자석 정렬 (Magnetic Horizontal Snap)
+      //    - 허공의 고정 기준선 없이, 오직 거실에 실제 배치되어 표시 중인 다른 소품의 시각적 바닥(다리 끝·밑면) Y좌표와 10px 이내 접근 시에만 자석 스냅
       let magneticGuideY = null;
       if (itemId && !ALL_LIVING_PETS.has(itemId) && !snappedBar && !snappedToPerch && !snappedDeskEl) {
         const SNAP_THRESHOLD = 10;
-        const bottomOffset = ITEM_BOTTOM_OFFSET[itemId] || 0;
-        const dragBottomY = y + bottomOffset;
-        const candidateYs = [250, 315, 380, 445];
+        const VISUAL_BOTTOM_OVERRIDES = {
+          stand_lamp: 49.5,
+          wall_clock: 18,
+          mini_bookshelf: 7,
+          tennis_ball: 10.5,
+          yarn_ball: 11,
+          beige_cushion: 17,
+          ceramic_bowl: 5,
+          carrot_nosework_mat: 2,
+          cloud_wall_lamp: 11,
+          croquis_frame: 14,
+          cozy_dreamcatcher: 26,
+          tulip_glass_vase: 24,
+          wall_wood_branch: 18
+        };
+        const getVisualBottomOffset = (id) => {
+          const base =
+            VISUAL_BOTTOM_OVERRIDES[id] !== undefined
+              ? VISUAL_BOTTOM_OVERRIDES[id]
+              : ITEM_BOTTOM_OFFSET[id] || 0;
+          const sc = PET_ROOM_SCALE[id] || 1;
+          return base * sc;
+        };
+
+        const dragBottomOffset = getVisualBottomOffset(itemId);
+        const dragBottomY = y + dragBottomOffset;
+        const candidateYs = [];
 
         if (this.svg) {
           const propNodes = this.svg.querySelectorAll(
@@ -4866,7 +4891,7 @@
             if (!m) return;
             const otherY = parseFloat(m[2]);
             if (Number.isNaN(otherY)) return;
-            candidateYs.push(otherY + (ITEM_BOTTOM_OFFSET[otherId] || 0));
+            candidateYs.push(otherY + getVisualBottomOffset(otherId));
           });
         }
 
@@ -4881,7 +4906,7 @@
           }
         }
         if (bestAlignY !== null) {
-          y = bestAlignY - bottomOffset;
+          y = bestAlignY - dragBottomOffset;
           magneticGuideY = bestAlignY;
         }
       }
