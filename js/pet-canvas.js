@@ -5216,6 +5216,10 @@
       if (itemId === "living_room_dog") {
         dx = 38;
         dy = -7;
+      } else if (itemId === "fennec_fox") {
+        // 아기 판다(1.13배 체급·측면 머리 돌출): 그릇과 식탁 다리를 덮지 않도록 바깥쪽으로 +12px 여유 확보
+        dx = 46;
+        dy = 4.5;
       } else if (smallLowPets.has(itemId)) {
         dx = 28;
         dy = 4.5;
