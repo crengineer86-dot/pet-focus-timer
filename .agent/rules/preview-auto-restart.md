@@ -5,7 +5,9 @@
 1. **자동 재시작 실행**:
    - `powershell -NoProfile -ExecutionPolicy Bypass -File "scripts/preview-server.ps1" -Port 5173`
    - 반드시 데몬(`IsDaemon: true`) 및 샌드박스 외부(`BypassSandbox: true`)로 실행하여 사용자의 브라우저에서 `http://localhost:5173/`로 바로 접속 가능하도록 유지합니다.
-2. **라이브 리로드 지원**:
-   - `scripts/preview-server.ps1`는 `/__version` 엔드포인트를 제공하므로, 서버가 재시작되면 이미 열려 있던 브라우저 탭도 자동으로 새로고침됩니다.
-3. **간결한 안내**:
-   - 재시작이 완료되면 `http://localhost:5173/` 프리뷰 서버가 자동 복구되었음을 한 줄로 안내합니다.
+2. **브라우저 프리뷰 자동 열기/새로고침**:
+   - 서버 실행 직후 `browser` 서브에이전트(`Model: "flash"`)로 `http://localhost:5173/`을 열거나 새로고침해 화면이 즉시 보이도록 복구합니다.
+3. **라이브 리로드 지원**:
+   - `scripts/preview-server.ps1`는 `/__version` 엔드포인트를 제공하므로, 코드 수정 시에도 열려 있는 브라우저 탭이 자동으로 새로고침됩니다.
+4. **간결한 안내**:
+   - 서버 복구와 브라우저 프리뷰 표시가 완료되면 `http://localhost:5173/` 프리뷰가 자동 복구되었음을 한 줄로 안내합니다.
